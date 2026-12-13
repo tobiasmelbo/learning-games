@@ -44,8 +44,10 @@ where it appears. Answers change the doc, not the architecture.
 11. **Placement test.** Proposed: short optional test per game that unlocks
     the right difficulty, so strong players skip easy levels. ([§8.1](#81-shared-game-rules))
 12. **Copy-paste transfer code** in addition to file export. ([§11.4](#114-exportimport-format))
-13. **Sources and licences** for the Norwegian element names and for the
-    typing paragraphs (the person will provide or generate paragraphs).
+13. **Sources and licences** for the Norwegian element names.
+14. **Knowledge base.** Format, topic list, and how content is written
+    (by the person, generated with AI and reviewed, or both), plus who checks
+    facts and the Norwegian versions. ([§12.3](#123-knowledge-base))
 
 ---
 
@@ -115,6 +117,7 @@ able to reach their level fast.
 | Elements | 5 difficulties. Symbol → name only. Common elements first; the top level samples all 118. |
 | Typing | 30 s test, 4 difficulties (short words → all words → paragraphs → full passage race). Loot tier = WPM × difficulty multiplier. |
 | Daily | Daily goals and a daily puzzle (e.g. a friendly hangman). Details open. |
+| Knowledge base | One shared base of topic texts, explanations and keywords (school subjects and science). It feeds the typing texts and the daily puzzle words, and later other games. |
 | Visual style | Clean, flat, rounded rectangles, matching Kenney's simple look. |
 
 ---
@@ -164,17 +167,18 @@ learning-games/
 │  │  └─ elements.json              # number, symbol, level (1-5)
 │  ├─ en/
 │  │  ├─ elements.json              # element names
-│  │  └─ texts.json                 # typing paragraphs
+│  │  └─ knowledge/<topic>.json     # knowledge base: paragraphs + keywords
 │  └─ nb/
 │     ├─ elements.json
-│     └─ texts.json
+│     └─ knowledge/<topic>.json
 ├─ data/                            # game design data, language-independent
 │  ├─ items.json                    # item catalog
 │  ├─ kits.json                     # per-Kenney-kit scale/offset
 │  ├─ families.json
 │  └─ drop-tables/{maths,elements,typing}.json
 ├─ scripts/
-│  └─ build-word-pools.ts           # derives typing word pools from texts.json
+│  └─ build-content.ts              # validates the knowledge base, derives word pools
+│                                   # and the daily word list
 ├─ src/
 │  ├─ main.tsx
 │  ├─ app/                          # shell, router, screens
@@ -573,22 +577,12 @@ reliable Norwegian source.
 A simple, clean typing test. Always **30 seconds**, or until the text is
 done. Live colouring of correct and wrong letters, a caret, a countdown.
 
-**Text source.** The person provides or generates a set of paragraphs per
-language in `content/<lang>/texts.json`. Everything else is derived from them:
-
-```json
-{
-  "source": "Written for Learning Games",
-  "licence": "CC0",
-  "paragraphs": [
-    { "id": "p001", "text": "The ocean covers more than seventy percent of Earth's surface.", "tags": ["science"] }
-  ]
-}
-```
-
-`scripts/build-word-pools.ts` runs at build time (or as a prebuild step) and
-produces word pools: lowercase, punctuation stripped, de-duplicated, split
-into short words (≤ 5 letters) and all words.
+**Text source.** The paragraphs come from the knowledge base
+([§12.3](#123-knowledge-base)), so students type real facts while they
+practise. `scripts/build-content.ts` runs as a prebuild step and derives word
+pools from all paragraphs: lowercase, punctuation stripped, de-duplicated,
+split into short words (≤ 5 letters) and all words. **[OPEN]** let the player
+pick a topic for Hard/Expert.
 
 | Difficulty | Text | Multiplier |
 |---|---|---|
@@ -628,10 +622,13 @@ shown as something harmless like balloons popping.
 - One puzzle per day, the same for every player on that date. The word is
   chosen from a list in `content/<lang>/daily.json` with a PRNG seeded by
   the local date, so it works without a server.
-- Words come from the learning subjects (element names, maths terms,
-  words from the typing texts), with a category hint ("A chemical element").
-  **[OPEN]** word list source.
-- Played on the keyboard; letters can also be clicked.
+- Words are **keywords from the knowledge base** ([§12.3](#123-knowledge-base)),
+  with the topic as a hint ("Biology"). After solving (or failing), the
+  player sees the keyword's short explanation and can read the paragraph it
+  comes from. The build script collects all keywords marked `daily: true`
+  into the daily list.
+- Played on the keyboard; letters can also be clicked. Keywords can contain
+  æ, ø, å, spaces and hyphens; spaces and hyphens are shown from the start.
 - Solving it gives a **daily box** (**[OPEN]** which tier/families; perhaps
   a small chance at a daily-only item).
 - If you miss a day, nothing happens. Past days can't be replayed
@@ -944,10 +941,82 @@ on school PCs where downloads are awkward.
 |---|---|
 | `content/shared/elements.json` | `[{ "number": 1, "symbol": "H", "level": 1 }, ...]` |
 | `content/<lang>/elements.json` | `{ "H": "Hydrogen", "He": "Helium", ... }` |
-| `content/<lang>/texts.json` | typing paragraphs (see [§8.4](#84-game-3-typing)) |
+| `content/<lang>/knowledge/<topic>.json` | knowledge base (see [§12.3](#123-knowledge-base)) |
 
 A game can be played in a language only if its content pack exists; it falls
 back to English content and says so.
+
+### 12.3 Knowledge base
+
+One shared base of short, school-relevant texts that several features draw
+from. The person wants content on topics taught in Norwegian schools and in
+science generally. It is the content backbone of the site.
+
+**Used by:**
+
+- Typing: paragraphs as Hard/Expert texts, and the source of Easy/Medium word
+  pools ([§8.4](#84-game-3-typing)).
+- Daily puzzle: keywords as the words to guess, with their explanations
+  ([§8.5](#85-daily-puzzle-and-goals)).
+- Later: a "learn more" reader, quiz games built from the keywords, links from
+  collection items to related topics.
+
+**Format (proposal, [OPEN]):** one file per topic and language.
+
+```json
+{
+  "id": "biology.cell",
+  "subject": "biology",
+  "title": "The cell",
+  "level": 2,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The cell is the smallest unit of life. Every living thing is made of one or more cells."
+    },
+    {
+      "id": "p2",
+      "text": "Mitochondria release energy from food through cellular respiration."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "mitochondria",
+      "explanation": "Parts of the cell that release energy from food.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    { "word": "cell", "explanation": "The smallest unit of life.", "paragraph": "p1", "daily": true }
+  ]
+}
+```
+
+- `id` is the same across languages (`content/en/knowledge/biology.cell.json`
+  and `content/nb/knowledge/biology.cell.json`), so a topic can exist in one
+  language before the other. Translations are written as real Norwegian text,
+  not word-for-word, and keywords are chosen per language.
+- `subject` is from a fixed list in `data/subjects.json` (e.g. `biology`,
+  `chemistry`, `physics`, `maths`, `geography`, `history`, `society`,
+  `technology`) with translated names. **[OPEN]** list, and whether to tag
+  topics with the Norwegian curriculum (LK20) competence aims.
+- `level` 1–5 is how advanced the topic is (middle school → college).
+- Paragraphs are 1–3 sentences, 100–300 characters, so one fits a 30 s
+  typing round. Plain text only; allowed punctuation is limited to what a
+  normal keyboard types easily.
+- `build-content.ts` validates every file (Zod), checks that every keyword
+  appears in its paragraph, and fails the build on errors.
+- `reviewed: false` content can be used in development but is flagged;
+  **[OPEN]** whether unreviewed content may ship.
+
+**Content sourcing [OPEN]:** write by hand, generate with an AI model and
+review by hand, or both. Whatever the method, facts must be checked before
+release, and every file records its source and licence. Don't copy text from
+textbooks, NDLA, Wikipedia or other sites unless the licence allows it and
+it's credited (Wikipedia is CC BY-SA, which would require attribution and
+share-alike on those texts).
 
 ---
 
@@ -1011,8 +1080,10 @@ it, reloads, and it's still there.
 - All 5 difficulties, Leitner mastery, periodic table view.
 - `nature`, `fantasy` and `creatures` families; creatures wander.
 
-### M4: Typing
-- Texts, word-pool build script, 4 difficulties, WPM × multiplier tiers,
+### M4: Knowledge base and typing
+- Knowledge base format, `build-content.ts`, a first set of topics in
+  English (5–10 topics is enough to start).
+- 4 typing difficulties, WPM × multiplier tiers,
   keyboard heatmap, typing language setting.
 - `tech` family.
 
@@ -1021,10 +1092,12 @@ it, reloads, and it's still there.
 - Audio pass, keyboard navigation, performance pass against the budget.
 
 ### M5b: Daily
-- Daily puzzle and daily goals ([§8.5](#85-daily-puzzle-and-goals)).
+- Daily puzzle using knowledge base keywords, and daily goals
+  ([§8.5](#85-daily-puzzle-and-goals)).
 
 ### M6: Norwegian release
 - Complete `nb` strings and content packs, reviewed by a native speaker.
+- Norwegian knowledge base topics, covering subjects from Norwegian schools.
 - Playtest and tune odds, thresholds and difficulty.
 
 ### Later
@@ -1038,7 +1111,7 @@ languages, optional backend (leaderboards), a real name and domain.
 - Kenney assets are CC0; no attribution needed, but list Kenney on a credits
   page anyway. Don't use the Kenney logo.
 - `CREDITS.md` records the source and licence of every asset pack, text and
-  data file.
+  data file, including each knowledge base topic.
 - Element facts aren't copyrightable, but record the source used.
 - Games inspired by other sites must not copy their names, text, styling or
   data.
