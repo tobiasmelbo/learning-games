@@ -1,6 +1,6 @@
 # Learning Games: Design Document
 
-Status: draft v0.2 (2026-12-13). This is the source of truth for what to build.
+Status: draft v0.3 (2026-12-13). This is the source of truth for what to build.
 "Learning Games" is a working name; it will change once a domain is chosen.
 
 > **For Claude Code:** read this whole document before writing code. Build one
@@ -14,40 +14,43 @@ Status: draft v0.2 (2026-12-13). This is the source of truth for what to build.
 
 ## 0. Open questions
 
-These are guesses made to keep the doc complete. Each is marked **[OPEN]**
-where it appears. Answers change the doc, not the architecture.
+Most design questions are answered. These remain; each is marked **[OPEN]**
+where it appears. Build the proposal as written until answered.
 
-1. **Block families per game.** Proposed: maths → city/modern, typing →
-   tech/industry, elements → nature/fantasy. Creatures from elements,
-   characters from maths and typing, ground and basic blocks from all.
-   ([§6.2](#62-families))
-2. **Clear thresholds.** Maths: answer all 10 before the timer runs out.
-   Elements: 10 of 12 correct in time. Typing: 90% accuracy.
-   ([§8](#8-games))
-3. **Drop weights, pity threshold (10 clears), bonus multipliers, typing WPM
-   bands and difficulty multipliers.** All starting values to tune by
-   playtesting. ([§7](#7-loot-system), [§8.4](#84-game-3-typing))
-4. **World size.** Proposed 32×32 cells, 12 levels high. ([§10.1](#101-world-model))
-5. **Worlds and inventory.** Proposed: up to 5 worlds, one shared inventory;
-   deleting a world returns its pieces. ([§10.6](#106-multiple-worlds))
-6. **Daily feature.** Wanted: daily goals, possibly a daily minigame such as
-   a friendly hangman. Rewards, word source and exact goals are open. No
-   mechanic that punishes missing a day. ([§8.5](#85-daily-puzzle-and-goals))
-7. **Anything beyond building.** Not answered. Proposed: purely creative.
-   Creatures wander, nothing produces resources.
-8. **Element answer format.** Proposed: 4-choice multiple choice at every
-   level. Typing the name could be an extra mode later. ([§8.3](#83-game-2-element-symbols))
-9. **Typing language separate from UI language** (e.g. Norwegian UI, English
-   typing). Proposed: yes, as a setting.
-10. **Tech stack and hosting.** Proposed: TypeScript, Vite, Preact, Three.js,
-    GitHub Pages. ([§3](#3-tech-stack))
-11. **Placement test.** Proposed: short optional test per game that unlocks
-    the right difficulty, so strong players skip easy levels. ([§8.1](#81-shared-game-rules))
-12. **Copy-paste transfer code** in addition to file export. ([§11.4](#114-exportimport-format))
-13. **Sources and licences** for the Norwegian element names.
-14. **Knowledge base.** Format, topic list, and how content is written
-    (by the person, generated with AI and reviewed, or both), plus who checks
-    facts and the Norwegian versions. ([§12.3](#123-knowledge-base))
+1. **Daily box.** Which tier the daily puzzle and goal boxes roll from, and
+   whether there are daily-only items. ([§8.5](#85-daily-puzzle-and-goals))
+2. **Daily word checking.** Must guesses be real words (needs a word list
+   per language and length), or is any string of letters accepted?
+3. **First-clear bonus.** Proposed: an extra box from the same tier. Should it
+   be boosted (e.g. guaranteed uncommon or better)? ([§8.1](#81-shared-game-rules))
+4. **Norwegian element names and spelling variants**, checked against a
+   reliable Norwegian source. ([§8.3](#83-game-2-element-symbols))
+5. **Knowledge base format and subjects.** The person and Claude will work on
+   the content together; the format in [§12.3](#123-knowledge-base) is a
+   starting point.
+6. **Smaller details** marked [OPEN] in place: starter kit, base plate style,
+   removing supporting pieces, game accent colours, thumbnail method.
+
+All odds, thresholds and timings are agreed **starting values** to tune by
+playtesting.
+
+### Answered (2026-12-13)
+
+- Families are a loose guideline for which game rewards which objects.
+- Clears: maths all 10 in time, elements 10 of 12 in time, typing 90%
+  accuracy. Failed rounds give nothing.
+- Stack: TypeScript, Vite, Preact, Three.js, GitHub Pages.
+- Odds, pity and bonuses as proposed.
+- World 32×32×12, easy to change later; up to 5 worlds, shared inventory.
+- Daily puzzle is Wordle-style with varying word lengths from the knowledge
+  base, plus daily goals.
+- Building only. Creatures wander; some fly, some hop; they collide with
+  blocks and the world edge and walk up slopes.
+- Elements: typed answers only, no multiple choice.
+- Typing uses the menu language.
+- No placement test. Each difficulty unlocks by clearing the previous one,
+  and the first clear of a difficulty gives a bonus drop.
+- Both copy-paste code and file export for moving devices.
 
 ---
 
@@ -113,10 +116,11 @@ able to reach their level fast.
 | Stats | Per game: times played, clears, and boxes earned per tier. |
 | Characters | No avatar. Characters and creatures are collectible and placeable. Animals walk around. |
 | Rounds | 30 s to 1 min. One item per successful round. |
+| Unlocking | No placement test. A difficulty unlocks by clearing the one before; the first clear of each difficulty gives a bonus drop. |
 | Maths | 5 difficulties. A task and a number input. Includes powers. Finish the set before the timer runs out. |
-| Elements | 5 difficulties. Symbol → name only. Common elements first; the top level samples all 118. |
-| Typing | 30 s test, 4 difficulties (short words → all words → paragraphs → full passage race). Loot tier = WPM × difficulty multiplier. |
-| Daily | Daily goals and a daily puzzle (e.g. a friendly hangman). Details open. |
+| Elements | 5 difficulties. Symbol → typed name only. Common elements first; the top level samples all 118. |
+| Typing | 30 s test in the menu language, 4 difficulties (short words → all words → paragraphs → full passage race). Loot tier = WPM × difficulty multiplier. |
+| Daily | A Wordle-style daily word puzzle using knowledge base keywords, plus 2–3 daily goals. |
 | Knowledge base | One shared base of topic texts, explanations and keywords (school subjects and science). It feeds the typing texts and the daily puzzle words, and later other games. |
 | Visual style | Clean, flat, rounded rectangles, matching Kenney's simple look. |
 
@@ -129,12 +133,12 @@ able to reach their level fast.
 | Language | TypeScript (strict) | |
 | Build/dev | Vite | Static output in `dist/`. |
 | 3D | Three.js | Pin the version at install. `GLTFLoader`, `InstancedMesh`. |
-| UI | Preact + `@preact/preset-vite` | **[OPEN]** Small and React-compatible. Alternatives: React, Svelte, vanilla TS. |
+| UI | Preact + `@preact/preset-vite` | Small and React-compatible. |
 | State | Small typed store around the save object | Zustand works with Preact; a hand-written store is fine too. |
 | Validation | Zod | Validates saves on load and import, and data files in tests. |
 | Tests | Vitest for logic; Playwright for a few smoke tests | Loot, generators, scoring, grid rules and migrations need unit tests. |
 | Lint/format | ESLint + Prettier | |
-| Deploy | GitHub Pages via GitHub Actions | **[OPEN]** Netlify or Cloudflare Pages work too, and make a custom domain easy. Set Vite `base` accordingly. |
+| Deploy | GitHub Pages via GitHub Actions | A custom domain comes later. Keep Vite `base` configurable. |
 | Routing | Hash routes (`#/worlds`, `#/play/maths`) | Works on any static host. |
 
 Rules:
@@ -198,7 +202,7 @@ learning-games/
 │  │  ├─ odds.ts                    # displayed odds (same code path as roll)
 │  │  └─ sources.ts                 # reverse lookup: item -> where it drops
 │  ├─ games/
-│  │  ├─ shared/                    # run lifecycle, timer, results, placement test
+│  │  ├─ shared/                    # round lifecycle, timer, results
 │  │  ├─ maths/
 │  │  ├─ elements/
 │  │  └─ typing/
@@ -221,8 +225,8 @@ lives in JSON under `data/` and `content/`, not in code.
 
 ```
 First launch ─► Welcome (pick language) ─► create first world ─► Hub
-Hub ─► Play ─► Game home ─► (first time: optional placement test)
-                        ─► pick difficulty ─► Round ─► Results ─► Box opening ─► back
+Hub ─► Play ─► Game home ─► pick unlocked difficulty ─► Round ─► Results
+                                                    ─► Box opening (+ first-clear bonus box) ─► back
 Hub ─► Inventory (drawer while building)
 Menu ─► Worlds · Collection · Stats · Settings
 ```
@@ -237,10 +241,10 @@ Menu ─► Worlds · Collection · Stats · Settings
 | `#/play/:game/run` | Active round |
 | `#/collection` | Collection page |
 | `#/stats` | Stats page |
-| `#/settings` | Language, typing language, sound, graphics, export/import, reset |
+| `#/settings` | Language, sound, graphics, export/import, reset |
 
 Keyboard shortcuts matter on PC: `Enter` to start/replay a round, `Esc` to
-leave, number keys for multiple choice, build hotkeys in the hub.
+leave, build hotkeys in the hub.
 
 **Starter kit:** a new save gets a handful of common blocks so the first
 world isn't empty. **[OPEN]** exact contents.
@@ -261,8 +265,9 @@ world isn't empty. **[OPEN]** exact contents.
 
 ### 6.2 Families
 
-**[OPEN]** proposal, following the person's idea that maths and typing give
-modern/tech items and elements give nature/fantasy/biology.
+Families are a **loose guideline** for which game rewards which objects, not
+a strict rule: maths and typing lean modern/tech, elements leans
+nature/fantasy/biology. Any table can `include` items from other families.
 
 | Family | Fed by | Kenney source (verify on kenney.nl) | Example items |
 |---|---|---|---|
@@ -343,7 +348,8 @@ scale and offset per kit to fit the grid.
       "rarity": "rare",
       "model": "models/animals/sheep.glb",
       "kit": "animals",
-      "stack": [1, 1]
+      "stack": [1, 1],
+      "movement": "walk"
     }
   ]
 }
@@ -415,7 +421,7 @@ result, not on a pick ([§8.4](#84-game-3-typing)):
 }
 ```
 
-All numbers are **[OPEN]** starting values.
+All numbers are agreed starting values, to tune by playtesting.
 
 ### 7.3 Performance bonus
 
@@ -495,12 +501,15 @@ interface RoundResult {
 }
 ```
 
-**Unlocking.** Difficulty *n+1* unlocks after the first clear of *n*.
+**Unlocking.** There is no placement test. Difficulty 1 is open; difficulty
+*n+1* unlocks after the first clear of *n*. This applies to all three games
+(typing's 4 difficulties too). Rounds are short, so a strong player reaches
+the top in a few minutes.
 
-**Placement test** (**[OPEN]**). Offered the first time a game is opened,
-skippable, retakeable from the game home. About 1–2 minutes, adaptive: start
-in the middle, step up after a streak of right answers, step down after
-misses. Unlocks every difficulty up to the one the player handled. No loot.
+**First-clear bonus.** The first clear of each difficulty gives a **bonus
+box** on top of the normal one, rolled from the same tier and shown with a
+"First clear!" banner. **[OPEN]** whether the bonus box is boosted. Tracked
+in `GameProgress.firstClears`.
 
 **Mastery bias.** Each game tracks what the player gets wrong and mixes more
 of it into later rounds. This is the learning layer under the game layer.
@@ -514,7 +523,7 @@ digits as the right answer and is wrong, the input flashes red and clears;
 that counts as a mistake, and the player tries again.
 
 - **Round:** 10 tasks.
-- **Clear:** all 10 answered before the time limit. **[OPEN]**
+- **Clear:** all 10 answered before the time limit.
 - **Score:** time taken (lower is better; stored as `bestTimeMs`).
 - **Flawless:** no mistakes.
 - Answers are always integers (negative allowed from D4). Input accepts
@@ -536,19 +545,23 @@ player's weakest tags at that difficulty.
 
 ### 8.3 Game 2: Element symbols
 
-The player sees a **symbol** and picks the element's **name**.
+The player sees a **symbol** and **types** the element's **name** in the menu
+language. No multiple choice.
 
 - **Round:** 12 symbols.
-- **Answer format:** 4 choices, also selectable with keys `1`–`4`.
-  **[OPEN]** a typed-name mode later.
-- **Clear:** at least 10 of 12 correct before the time limit (45 s). **[OPEN]**
+- **Input:** a text field, focused automatically. **When the typed name
+  matches, the next symbol appears immediately** (like maths). `Enter`
+  submits a wrong or unfinished answer, which counts as wrong; the correct
+  name is shown for about 1 s (the timer keeps running), so the player learns
+  it.
+- **Matching:** case-insensitive, trimmed. Accepts listed spelling variants
+  per language (e.g. English "aluminium"/"aluminum", "sulfur"/"sulphur";
+  Norwegian variants as needed). No other typo tolerance: spelling is part of
+  what's learned.
+- **Clear:** at least 10 of 12 correct before the time limit (60 s, since typing
+  names takes longer than clicking, tune in playtesting).
 - **Score:** correct answers, then time as a tiebreaker.
 - **Flawless:** 12/12.
-- After a wrong answer, show the right one for about 1 s (the timer keeps
-  running), so the player learns it.
-- At higher difficulties, distractors get harder: names that start the same
-  way or elements with similar symbols (e.g. for `Na`: Nitrogen, Neon,
-  Nickel).
 
 Elements are grouped by **how commonly known they are**, not by atomic
 number. Each element in `content/shared/elements.json` has a `level` from 1
@@ -562,15 +575,15 @@ to 5. A difficulty samples from all elements with `level <=` its number.
 | D4 | less common | ~85 | lanthanides partly, Ga, Ge, As, Rb, Cs, Zr, Mo, Pd, Cd, ... |
 | D5 | everything | 118 | the rest, including the superheavy elements |
 
-The exact lists are **[OPEN]**; put them in the JSON so they're easy to move.
+The exact lists are a first guess; they live in the JSON so they're easy to move.
 **Mastery:** a Leitner box (1–5) per element; right moves it up, wrong moves
 it to 1. About half of each round comes from the lowest boxes in the pool.
 The game home shows a small periodic table coloured by mastery.
 
 **Content:** `content/shared/elements.json` holds `number`, `symbol`, `level`.
-Names are per language in `content/<lang>/elements.json` (English "Sodium",
-Norwegian "Natrium"). **[OPEN]** Norwegian names must be checked against a
-reliable Norwegian source.
+Names and accepted variants are per language in `content/<lang>/elements.json`
+(English "Sodium", Norwegian "Natrium"). **[OPEN]** Norwegian names and
+variants must be checked against a reliable Norwegian source.
 
 ### 8.4 Game 3: Typing
 
@@ -581,7 +594,7 @@ done. Live colouring of correct and wrong letters, a caret, a countdown.
 ([§12.3](#123-knowledge-base)), so students type real facts while they
 practise. `scripts/build-content.ts` runs as a prebuild step and derives word
 pools from all paragraphs: lowercase, punctuation stripped, de-duplicated,
-split into short words (≤ 5 letters) and all words. **[OPEN]** let the player
+split into short words (≤ 5 letters) and all words. Later, the player could
 pick a topic for Hard/Expert.
 
 | Difficulty | Text | Multiplier |
@@ -594,7 +607,7 @@ pick a topic for Hard/Expert.
 - **WPM:** `(characters in correctly typed words, including spaces / 5) / minutes`.
   Also show accuracy and raw WPM.
 - **Clear:** accuracy at least 90% and the round reached the end (30 s or
-  passage done). **[OPEN]**
+  passage done).
 - **Loot tier:** `score = WPM × difficulty multiplier`, then the highest tier
   whose `minScore` is reached ([§7.2](#72-drop-table-format-datadrop-tablesmathsjson)).
   The results screen shows the calculation.
@@ -606,38 +619,39 @@ pick a topic for Hard/Expert.
 - **Light anti-cheat:** block paste; ignore impossible keystroke rates.
 - Must handle æ, ø, å and other non-ASCII letters, and dead keys.
 
-**Typing language** is a separate setting from the UI language (**[OPEN]**).
+**Typing language** follows the menu language.
 Content licence: don't copy text or word lists from other typing sites.
 
 ### 8.5 Daily puzzle and goals
 
-**[OPEN]** in the details; the person wants a daily feature and suggested a
-friendlier hangman.
+**Daily puzzle: a Wordle-style word game.** Guess the day's hidden word.
+After each guess, every letter is marked: right letter in the right place,
+right letter in the wrong place, or not in the word. Use our own name,
+layout and colours (from the design tokens), not Wordle's.
 
-**Daily puzzle (proposal):** a word-guessing game in the spirit of hangman,
-without the gallows. A picture builds up or a little creature gets closer to
-a treat with each correct letter; wrong guesses use up "tries" (e.g. 6),
-shown as something harmless like balloons popping.
+- **Word:** a keyword from the knowledge base ([§12.3](#123-knowledge-base))
+  marked `daily: true`. Single words only, **4 to 8 letters**, so the length
+  varies day to day. The topic is shown as a hint ("Biology").
+- **Guesses:** 6. A guess must have the word's length. **[OPEN]** whether
+  guesses must be real words; that needs a word list per language and
+  length. Until decided, accept any letters.
+- **Same for everyone:** chosen with a PRNG seeded by the local date from
+  the daily list the build script produces, so it works without a server.
+  Avoid repeating a word within a year.
+- **Letters:** the on-screen keyboard follows the menu language (æ, ø, å for
+  Norwegian) and shows each letter's best known state. Physical keyboard
+  works too.
+- **After the game:** show the keyword's explanation and a link to read the
+  paragraph it comes from. A shareable result grid (emoji squares) to copy is
+  a nice extra.
+- **Reward:** solving gives a **daily box** (**[OPEN]** which tier/families;
+  maybe a small chance at a daily-only item).
+- If you miss a day, nothing happens. Past days can't be replayed.
 
-- One puzzle per day, the same for every player on that date. The word is
-  chosen from a list in `content/<lang>/daily.json` with a PRNG seeded by
-  the local date, so it works without a server.
-- Words are **keywords from the knowledge base** ([§12.3](#123-knowledge-base)),
-  with the topic as a hint ("Biology"). After solving (or failing), the
-  player sees the keyword's short explanation and can read the paragraph it
-  comes from. The build script collects all keywords marked `daily: true`
-  into the daily list.
-- Played on the keyboard; letters can also be clicked. Keywords can contain
-  æ, ø, å, spaces and hyphens; spaces and hyphens are shown from the start.
-- Solving it gives a **daily box** (**[OPEN]** which tier/families; perhaps
-  a small chance at a daily-only item).
-- If you miss a day, nothing happens. Past days can't be replayed
-  (**[OPEN]**).
-
-**Daily goals (proposal):** 2–3 small goals each day, generated from the
-date, e.g. "Clear 3 maths rounds", "Reach 40 WPM", "Get 12/12 in elements".
-Each finished goal gives a box; finishing all of them gives a bonus box.
-Goals should nudge players across all games and toward their weak spots.
+**Daily goals:** 2–3 small goals each day, generated from the date, e.g.
+"Clear 3 maths rounds", "Reach 40 WPM", "Get 12/12 in elements". Each
+finished goal gives a box; finishing all of them gives a bonus box. Goals
+nudge players across all games and toward their weak spots.
 
 Save: `daily: { date: string; puzzle: { guesses: string[]; solved: boolean };
 goals: { id: string; progress: number; done: boolean }[] }`, reset when the
@@ -687,8 +701,10 @@ Overall: total boxes, items discovered / total, rarest item found.
 
 ### 10.1 World model
 
-- A fixed 3D grid: **32 × 32 cells, 12 levels high** (**[OPEN]**, easy to
-  change in one constant; keep it small for now).
+- A fixed 3D grid: **32 × 32 cells, 12 levels high**. Keep this in one
+  config constant (`WORLD_SIZE = { x: 32, y: 12, z: 32 }`) so it's easy to
+  change later, and store each world's size in the save so old worlds keep
+  working if the default changes.
 - A world starts with a flat base plate at level 0 (a free, non-removable
   ground) so there's always something to build on. **[OPEN]** base style.
 - One cell = one Kenney block unit after kit scaling.
@@ -740,17 +756,37 @@ view" button. Based on `MapControls`/`OrbitControls`. Touch support later.
 
 ### 10.5 Creatures and characters
 
-- Placed like props, but move at runtime.
-- **Wander:** pick a random neighbouring cell with standable ground and no
-  blocking piece, walk there (model's walk animation if it has one, else a
-  little hop), idle 1–5 s, repeat. They can step up or down one level on
-  slopes and stay within a few cells of where they were placed.
+The world is purely creative: creatures and characters bring it to life but
+don't produce anything.
+
+Each creature/character item has a `movement` field in the catalog:
+
+| Movement | Behaviour |
+|---|---|
+| `walk` | Picks a random nearby cell it can stand on, walks there (walk animation if the model has one), idles 1–5 s, repeats. |
+| `hop` | Like `walk`, but now and then does a small jump in place or hops to the next cell. |
+| `fly` | Flies between random free air cells within a few levels above the ground, with a gentle bob; lands now and then. |
+
+Collision and pathing (in `hub/creatures.ts`, rules tested in isolation):
+
+- **World edges are walls.** Nothing leaves the grid.
+- **Blocks, walls and props block movement.** Walkers can't move into an
+  occupied cell or across a wall edge.
+- **Slopes are walkable:** a walker can move up or down one level by a slope
+  in the slope's direction. Steps of one full block without a slope are
+  blocked (hoppers may jump up one block **[OPEN]**).
+- Walkers stand on the top of blocks, floors and the base plate.
+- Flyers avoid occupied cells and stay inside the grid's height.
+- Movement is grid-based (cell to cell, smoothly interpolated), which keeps
+  pathing cheap. Wander within a few cells of the placement spot.
+- If the world changes under a creature (e.g. its block is removed), it drops
+  or moves to the nearest valid cell.
 - Clicking one shows its name and a short, translatable flavour line.
 - Only the placement cell is saved, not the runtime position.
 
 ### 10.6 Multiple worlds
 
-- A player can have several worlds (**[OPEN]** proposed max 5) and name them.
+- A player can have up to 5 worlds and name them.
 - The inventory is shared: placing in any world uses the same stock.
 - Deleting a world (with confirmation) returns all its pieces to the
   inventory.
@@ -815,7 +851,6 @@ interface Save {
   lastExportAt?: string;
   settings: {
     locale: string;                          // "en" | "nb" | ...
-    typingLocale: string;
     sound: boolean;
     music: boolean;
     reducedMotion: "system" | "on" | "off";
@@ -845,7 +880,7 @@ interface Save {
 
 interface GameProgress {
   unlocked: number;                          // highest unlocked difficulty
-  placementDone: boolean;
+  firstClears: number[];                     // difficulties cleared at least once
   best: Record<string, { score: number; timeMs?: number; at: string }>; // by difficulty
   stats: {
     played: number;
@@ -862,6 +897,7 @@ interface World {
   id: string;
   name: string;
   createdAt: string;
+  size: { x: number; y: number; z: number };   // copied from WORLD_SIZE at creation
   pieces: Piece[];
 }
 
@@ -903,8 +939,10 @@ summary (worlds, items, discovered, last played) and asks before replacing.
 Bad files are rejected with a clear message. No attempt to stop players
 editing their own file; it's single-player.
 
-**[OPEN]** Also offer a copy-paste transfer code (compressed base64), handy
-on school PCs where downloads are awkward.
+**Transfer code:** settings also offer a copy-paste code (the same export,
+compressed with e.g. `lz-string` and base64-encoded) for moving between
+devices without files, handy on school PCs. Paste it on the other device to
+import, with the same validation and summary.
 
 ---
 
@@ -940,7 +978,7 @@ on school PCs where downloads are awkward.
 | File | Contents |
 |---|---|
 | `content/shared/elements.json` | `[{ "number": 1, "symbol": "H", "level": 1 }, ...]` |
-| `content/<lang>/elements.json` | `{ "H": "Hydrogen", "He": "Helium", ... }` |
+| `content/<lang>/elements.json` | `{ "H": { "name": "Hydrogen" }, "Al": { "name": "Aluminium", "variants": ["Aluminum"] }, ... }` |
 | `content/<lang>/knowledge/<topic>.json` | knowledge base (see [§12.3](#123-knowledge-base)) |
 
 A game can be played in a language only if its content pack exists; it falls
@@ -961,7 +999,7 @@ science generally. It is the content backbone of the site.
 - Later: a "learn more" reader, quiz games built from the keywords, links from
   collection items to related topics.
 
-**Format (proposal, [OPEN]):** one file per topic and language.
+**Format (proposal, to refine together):** one file per topic and language.
 
 ```json
 {
@@ -1011,8 +1049,7 @@ science generally. It is the content backbone of the site.
 - `reviewed: false` content can be used in development but is flagged;
   **[OPEN]** whether unreviewed content may ship.
 
-**Content sourcing [OPEN]:** write by hand, generate with an AI model and
-review by hand, or both. Whatever the method, facts must be checked before
+**Content sourcing:** the person and Claude will build the content together. Whatever the method, facts must be checked before
 release, and every file records its source and licence. Don't copy text from
 textbooks, NDLA, Wikipedia or other sites unless the licence allows it and
 it's credited (Wikipedia is CC BY-SA, which would require attribution and
@@ -1070,7 +1107,7 @@ Each milestone ends with a deploy and something playable.
 it, reloads, and it's still there.
 
 ### M2: Loot and maths done properly
-- All 5 maths difficulties, unlocking, mastery bias, placement test.
+- All 5 maths difficulties, unlocking, first-clear bonus, mastery bias.
 - Pity, performance bonuses, odds panel, better box opening with sound.
 - Inventory tabs, hotbar, pick block, undo/redo.
 - Walls and multi-cell pieces.
@@ -1083,8 +1120,8 @@ it, reloads, and it's still there.
 ### M4: Knowledge base and typing
 - Knowledge base format, `build-content.ts`, a first set of topics in
   English (5–10 topics is enough to start).
-- 4 typing difficulties, WPM × multiplier tiers,
-  keyboard heatmap, typing language setting.
+- 4 typing difficulties with unlocking, WPM × multiplier tiers,
+  keyboard heatmap.
 - `tech` family.
 
 ### M5: Collection, stats, worlds
