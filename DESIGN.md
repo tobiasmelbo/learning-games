@@ -17,19 +17,16 @@ Status: draft v0.3 (2026-12-13). This is the source of truth for what to build.
 Most design questions are answered. These remain; each is marked **[OPEN]**
 where it appears. Build the proposal as written until answered.
 
-1. **Daily box.** Which tier the daily puzzle and goal boxes roll from, and
-   whether there are daily-only items. ([§8.5](#85-daily-puzzle-and-goals))
-2. **Daily word checking.** Must guesses be real words (needs a word list
-   per language and length), or is any string of letters accepted?
-3. **First-clear bonus.** Proposed: an extra box from the same tier. Should it
+1. **First-clear bonus.** Proposed: an extra box from the same tier. Should it
    be boosted (e.g. guaranteed uncommon or better)? ([§8.1](#81-shared-game-rules))
-4. **Norwegian element names and spelling variants**, checked against a
+2. **Norwegian element names and spelling variants**, checked against a
    reliable Norwegian source. ([§8.3](#83-game-2-element-symbols))
-5. **Knowledge base format and subjects.** The person and Claude will work on
+3. **Knowledge base format and subjects.** The person and Claude will work on
    the content together; the format in [§12.3](#123-knowledge-base) is a
    starting point.
-6. **Smaller details** marked [OPEN] in place: starter kit, base plate style,
-   removing supporting pieces, game accent colours, thumbnail method.
+4. **Smaller details** marked [OPEN] in place: starter kit, base plate style,
+   removing supporting pieces, hoppers climbing, game accent colours,
+   thumbnail method, daily-only items.
 
 All odds, thresholds and timings are agreed **starting values** to tune by
 playtesting.
@@ -43,7 +40,8 @@ playtesting.
 - Odds, pity and bonuses as proposed.
 - World 32×32×12, easy to change later; up to 5 worlds, shared inventory.
 - Daily puzzle is Wordle-style with varying word lengths from the knowledge
-  base, plus daily goals.
+  base, plus daily goals. Solving it gives a daily crate with a real chance
+  of rare loot. Guesses don't have to be real words.
 - Building only. Creatures wander; some fly, some hop; they collide with
   blocks and the world edge and walk up slopes.
 - Elements: typed answers only, no multiple choice.
@@ -632,9 +630,8 @@ layout and colours (from the design tokens), not Wordle's.
 - **Word:** a keyword from the knowledge base ([§12.3](#123-knowledge-base))
   marked `daily: true`. Single words only, **4 to 8 letters**, so the length
   varies day to day. The topic is shown as a hint ("Biology").
-- **Guesses:** 6. A guess must have the word's length. **[OPEN]** whether
-  guesses must be real words; that needs a word list per language and
-  length. Until decided, accept any letters.
+- **Guesses:** 6. A guess must have the word's length but doesn't have to be
+  a real word (any letters are accepted; no dictionary needed).
 - **Same for everyone:** chosen with a PRNG seeded by the local date from
   the daily list the build script produces, so it works without a server.
   Avoid repeating a word within a year.
@@ -644,13 +641,30 @@ layout and colours (from the design tokens), not Wordle's.
 - **After the game:** show the keyword's explanation and a link to read the
   paragraph it comes from. A shareable result grid (emoji squares) to copy is
   a nice extra.
-- **Reward:** solving gives a **daily box** (**[OPEN]** which tier/families;
-  maybe a small chance at a daily-only item).
+- **Reward:** solving gives a **daily crate**, a special tier with much
+  better odds than normal boxes, drawing from all families. Defined in
+  `data/drop-tables/daily.json`:
+
+  ```json
+  {
+    "game": "daily",
+    "families": ["basic", "city", "tech", "nature", "fantasy", "creatures", "characters"],
+    "include": [],
+    "tiers": [
+      { "id": "daily.crate", "weights": { "uncommon": 45, "rare": 35, "epic": 15, "legendary": 5 } }
+    ]
+  }
+  ```
+
+  No commons, so it always feels special. Fewer guesses could add the
+  performance bonus (solved in 1–3 guesses = ×1.25). It has no pity counter.
+  It gets its own look in the box opening. **[OPEN]** daily-only items.
 - If you miss a day, nothing happens. Past days can't be replayed.
 
 **Daily goals:** 2–3 small goals each day, generated from the date, e.g.
 "Clear 3 maths rounds", "Reach 40 WPM", "Get 12/12 in elements". Each
-finished goal gives a box; finishing all of them gives a bonus box. Goals
+finished goal gives a normal box from the tier of the round that finished
+it; finishing all of them gives a second daily crate. Goals
 nudge players across all games and toward their weak spots.
 
 Save: `daily: { date: string; puzzle: { guesses: string[]; solved: boolean };
