@@ -1,1 +1,536 @@
-{}
+{
+  "app": {
+    "name": "Learning Games"
+  },
+  "nav": {
+    "label": "Main menu",
+    "build": "Build",
+    "play": "Play",
+    "worlds": "Worlds",
+    "collection": "Collection",
+    "stats": "Stats",
+    "settings": "Settings",
+    "about": "About"
+  },
+  "common": {
+    "loading": "Loading…",
+    "notFound": "This page doesn't exist.",
+    "back": "Back",
+    "ok": "OK",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "rarity": {
+    "common": "Common",
+    "uncommon": "Uncommon",
+    "rare": "Rare",
+    "epic": "Epic",
+    "legendary": "Legendary"
+  },
+  "categories": {
+    "block": "Blocks",
+    "slope": "Slopes",
+    "wall": "Walls",
+    "floor": "Floors",
+    "building": "Buildings",
+    "nature": "Nature",
+    "prop": "Props",
+    "character": "Characters",
+    "creature": "Creatures",
+    "vehicle": "Vehicles"
+  },
+  "families": {
+    "basic": "Basics",
+    "city": "City",
+    "tech": "Tech",
+    "nature": "Nature",
+    "fantasy": "Fantasy",
+    "creatures": "Creatures",
+    "characters": "Characters"
+  },
+  "welcome": {
+    "title": "Welcome to {name}",
+    "intro": "Play short learning games. Every round you clear opens a box with something new to build with. Then build your own 3D world.",
+    "language": "Choose your language",
+    "privacy": "Your progress stays in this browser. No accounts, no tracking. You can back it up in Settings.",
+    "start": "Start building"
+  },
+  "corrupt": {
+    "title": "Your save couldn't be read",
+    "text": "We started a fresh save. Your old data has been kept aside; you can download it in case it can be repaired.",
+    "download": "Download old data"
+  },
+  "play": {
+    "title": "Play",
+    "intro": "Clear a round to open a box. Harder levels give better odds at rare items.",
+    "progress": "Level {d} of {total} open · {cleared} clears",
+    "soon": "Coming soon"
+  },
+  "games": {
+    "maths": {
+      "title": "Mental maths",
+      "blurb": "Ten sums against the clock. Type the answer; the next one appears as soon as you're right.",
+      "howTo": "Type your answer. A wrong answer flashes red: just try again.",
+      "rules": {
+        "d1": "Plus and minus within 20 · 45 s",
+        "d2": "Plus and minus within 100, times tables · 60 s",
+        "d3": "Three-digit sums, 12 × 12, division, squares · 60 s",
+        "d4": "Bigger products, negatives, squares, cubes, powers of 2 · 60 s",
+        "d5": "Two-digit products, percentages, powers, square roots · 60 s"
+      },
+      "percentOf": "{p} % of {n}",
+      "solved": "Solved",
+      "progress": "Task {n} of {total}",
+      "answer": "Your answer"
+    },
+    "elements": {
+      "title": "Element symbols",
+      "blurb": "See a chemical symbol, type the element's name."
+    },
+    "typing": {
+      "title": "Typing",
+      "blurb": "A 30-second typing test with real facts. Faster and more accurate means better loot."
+    },
+    "target": {
+      "title": "Number target",
+      "blurb": "Reach the target number with + − × ÷ and the numbers you're given."
+    }
+  },
+  "game": {
+    "locked": "Clear level {d} to unlock",
+    "difficulty": "Level {d}",
+    "start": "Start (Enter)",
+    "keys": "Enter: start · Esc: leave",
+    "best": "Best: {v}",
+    "firstClearBonus": "First clear gives a bonus box",
+    "playDifficulty": "Play level {d}",
+    "enterHint": "or press Enter"
+  },
+  "results": {
+    "time": "Time",
+    "seconds": "{s} s",
+    "mistakes": "Mistakes",
+    "cleared": "Cleared!",
+    "lost": "Not this time",
+    "firstClear": "First clear! Bonus box",
+    "personalBest": "Personal best ×{x}",
+    "flawless": "Flawless ×{x}",
+    "unlocked": "Level {d} unlocked",
+    "odds": "Box odds:",
+    "noLoot": "Only cleared rounds give a box. Have another go!",
+    "review": "Go through the answers",
+    "openBox": {
+      "one": "Open box (Enter)",
+      "other": "Open {count} boxes (Enter)"
+    },
+    "again": "Play again (Enter)",
+    "gameHome": "Choose level",
+    "build": "Go build"
+  },
+  "box": {
+    "opening": "Opening the box",
+    "new": "NEW!",
+    "pity": "Guaranteed",
+    "back": "Back to results",
+    "next": "Next box (Enter)"
+  },
+  "odds": {
+    "title": "What level {d} can drop",
+    "items": {
+      "one": "{count} item",
+      "other": "{count} items"
+    },
+    "allItems": "Odds for every item"
+  },
+  "loot": {
+    "pityHint": {
+      "one": "Guaranteed {rarity} or better next clear",
+      "other": "Guaranteed {rarity} or better within {count} clears"
+    }
+  },
+  "collection": {
+    "title": "Collection",
+    "progress": "Found {n} of {total}",
+    "owned": {
+      "one": "You own {count} · first found {date}",
+      "other": "You own {count} · first found {date}"
+    },
+    "sources": "Where it drops",
+    "noSource": "Not available yet."
+  },
+  "stats": {
+    "title": "Stats",
+    "boxes": {
+      "one": "{count} box opened",
+      "other": "{count} boxes opened"
+    },
+    "discovered": "{n} of {total} items found",
+    "rarest": "Rarest:",
+    "played": "Rounds played",
+    "cleared": "Rounds cleared",
+    "time": "Time played",
+    "minutes": "{m} min",
+    "boxesByTier": "Boxes",
+    "rarities": "Drops by rarity",
+    "best": "Best on level {d}"
+  },
+  "about": {
+    "title": "About",
+    "intro": "{name} is a free website with short learning games. Clearing a round gives you blocks, buildings, characters and creatures to build your own 3D worlds.",
+    "privacy": "No accounts, no ads, no tracking. Your progress is stored only in your browser.",
+    "roles": {
+      "assets": "Art and models",
+      "tech": "Built with",
+      "content": "Content"
+    }
+  },
+  "worlds": {
+    "title": "Worlds",
+    "create": "New world",
+    "intro": "You can have up to {max} worlds. They share one inventory.",
+    "defaultName": "World {n}",
+    "name": "World name",
+    "pieces": {
+      "one": "{count} piece",
+      "other": "{count} pieces"
+    },
+    "open": "Open",
+    "delete": "Delete",
+    "deleteTitle": "Delete this world?",
+    "deleteText": {
+      "one": "\"{name}\" will be deleted. Its {count} piece goes back to your inventory.",
+      "other": "\"{name}\" will be deleted. Its {count} pieces go back to your inventory."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "general": "General",
+    "language": "Language",
+    "motion": "Reduce motion",
+    "motionOptions": {
+      "system": "Follow my computer",
+      "on": "On",
+      "off": "Off"
+    },
+    "shadows": "Shadows in the builder",
+    "sound": "Sound",
+    "backup": "Back up your progress",
+    "lastExport": "Last backup: {date}.",
+    "neverExported": "You haven't made a backup yet.",
+    "backupReminder": "School computers may wipe browser data. Back up now and then!",
+    "exportFile": "Download backup file",
+    "importFile": "Load backup file",
+    "transfer": "Move to another device",
+    "transferHelp": "Make a code here, then paste it on the other device. The code holds all your progress.",
+    "makeCode": "Make transfer code",
+    "copy": "Copy",
+    "pasteCode": "Paste a transfer code here",
+    "useCode": "Load from code",
+    "danger": "Start over",
+    "reset": "Reset all progress",
+    "importTitle": "Replace your progress?",
+    "summary": {
+      "worlds": {
+        "one": "{count} world, {pieces} pieces placed",
+        "other": "{count} worlds, {pieces} pieces placed"
+      },
+      "items": {
+        "one": "{count} item in the inventory",
+        "other": "{count} items in the inventory"
+      },
+      "discovered": {
+        "one": "{count} item discovered",
+        "other": "{count} items discovered"
+      },
+      "lastPlayed": "Last played {date}",
+      "neverPlayed": "No rounds played"
+    },
+    "importWarning": "Your current progress in this browser will be replaced.",
+    "importConfirm": "Replace",
+    "resetWarning": "All worlds, items and stats in this browser will be deleted. Download a backup first if you might want them back.",
+    "resetConfirm": "Delete everything",
+    "importErrors": {
+      "notJson": "That isn't a backup file.",
+      "notOurs": "That file isn't a backup from this site.",
+      "newerFormat": "That backup is from a newer version of the site.",
+      "badCode": "That code didn't work. Check that you copied all of it.",
+      "invalid": "That backup is damaged and can't be loaded."
+    }
+  },
+  "hub": {
+    "play": "Play",
+    "remove": "Remove (X)",
+    "removeHint": "Or Shift+click a piece",
+    "rotate": "Rotate (R)",
+    "undo": "Undo",
+    "redo": "Redo",
+    "resetView": "Reset view",
+    "help": "Click: place · Shift+click: remove · Middle-click: pick · R: rotate · Right-drag: turn · Wheel: zoom · WASD: move",
+    "inventory": "Inventory",
+    "all": "All",
+    "empty": "Your inventory is empty. Play a game to win something to build with!",
+    "errors": {
+      "unknown": "Unknown item.",
+      "bounds": "That's outside the world.",
+      "occupied": "Something is already there.",
+      "edge": "There's already a wall there.",
+      "support": "It needs something to stand on.",
+      "decor": "Remove the decoration first.",
+      "none": "You don't have any of those left.",
+      "supports": "Something rests on this piece. Remove that first."
+    }
+  },
+  "items": {
+    "basic": {
+      "block_grass": {
+        "name": "Grass block"
+      },
+      "block_snow": {
+        "name": "Snow block"
+      },
+      "block_grass_large": {
+        "name": "Large grass block"
+      },
+      "grass_hill": {
+        "name": "Grass hill"
+      },
+      "crate": {
+        "name": "Crate"
+      },
+      "barrel": {
+        "name": "Barrel"
+      },
+      "chest": {
+        "name": "Treasure chest"
+      }
+    },
+    "nature": {
+      "ground_grass": {
+        "name": "Grass tile"
+      },
+      "path_straight": {
+        "name": "Path"
+      },
+      "path_corner": {
+        "name": "Path corner"
+      },
+      "river_straight": {
+        "name": "River"
+      },
+      "river_corner": {
+        "name": "River bend"
+      },
+      "bridge_wood": {
+        "name": "Wooden bridge"
+      },
+      "rock_block": {
+        "name": "Rock block"
+      },
+      "rock_slope": {
+        "name": "Rock slope"
+      },
+      "tree": {
+        "name": "Tree"
+      },
+      "tree_oak": {
+        "name": "Oak"
+      },
+      "tree_pine": {
+        "name": "Pine"
+      },
+      "rock_large": {
+        "name": "Boulder"
+      },
+      "log": {
+        "name": "Log"
+      },
+      "flower_red": {
+        "name": "Red flowers"
+      },
+      "flower_yellow": {
+        "name": "Yellow flowers"
+      },
+      "grass_tuft": {
+        "name": "Grass tuft"
+      },
+      "mushroom": {
+        "name": "Mushroom"
+      },
+      "fence": {
+        "name": "Fence"
+      },
+      "fence_gate": {
+        "name": "Fence gate"
+      },
+      "campfire": {
+        "name": "Campfire"
+      },
+      "tent": {
+        "name": "Tent"
+      }
+    },
+    "fantasy": {
+      "castle_wall": {
+        "name": "Castle wall"
+      },
+      "tower_arch": {
+        "name": "Castle arch"
+      },
+      "tower": {
+        "name": "Castle tower"
+      },
+      "flag": {
+        "name": "Flag"
+      },
+      "catapult": {
+        "name": "Catapult"
+      },
+      "tree_large": {
+        "name": "Great tree"
+      }
+    },
+    "creatures": {
+      "cat": {
+        "name": "Cat"
+      },
+      "dog": {
+        "name": "Dog"
+      },
+      "pig": {
+        "name": "Pig"
+      },
+      "bunny": {
+        "name": "Bunny"
+      },
+      "bee": {
+        "name": "Bee"
+      },
+      "parrot": {
+        "name": "Parrot"
+      },
+      "fish": {
+        "name": "Fish"
+      },
+      "elephant": {
+        "name": "Elephant"
+      }
+    },
+    "characters": {
+      "villager_a": {
+        "name": "Villager"
+      },
+      "villager_b": {
+        "name": "Villager"
+      },
+      "worker": {
+        "name": "Worker"
+      },
+      "knight": {
+        "name": "Knight"
+      },
+      "robot": {
+        "name": "Robot"
+      },
+      "alien": {
+        "name": "Alien"
+      }
+    },
+    "city": {
+      "road_straight": {
+        "name": "Road"
+      },
+      "road_corner": {
+        "name": "Road corner"
+      },
+      "road_crossing": {
+        "name": "Crossing"
+      },
+      "light_post": {
+        "name": "Street light"
+      },
+      "tree_small": {
+        "name": "Street tree"
+      }
+    },
+    "tech": {
+      "rowboat": {
+        "name": "Rowboat"
+      },
+      "ambulance": {
+        "name": "Ambulance"
+      },
+      "delivery": {
+        "name": "Delivery van"
+      },
+      "delivery_flat": {
+        "name": "Flatbed van"
+      },
+      "firetruck": {
+        "name": "Fire engine"
+      },
+      "garbage_truck": {
+        "name": "Rubbish truck"
+      },
+      "hatchback_sports": {
+        "name": "Sporty hatchback"
+      },
+      "kart_oobi": {
+        "name": "Kart (Oobi)"
+      },
+      "kart_oodi": {
+        "name": "Kart (Oodi)"
+      },
+      "kart_ooli": {
+        "name": "Kart (Ooli)"
+      },
+      "kart_oopi": {
+        "name": "Kart (Oopi)"
+      },
+      "kart_oozi": {
+        "name": "Kart (Oozi)"
+      },
+      "police": {
+        "name": "Police car"
+      },
+      "race": {
+        "name": "Race car"
+      },
+      "race_future": {
+        "name": "Future racer"
+      },
+      "sedan": {
+        "name": "Saloon car"
+      },
+      "sedan_sports": {
+        "name": "Sports car"
+      },
+      "suv": {
+        "name": "SUV"
+      },
+      "suv_luxury": {
+        "name": "Luxury SUV"
+      },
+      "taxi": {
+        "name": "Taxi"
+      },
+      "tractor": {
+        "name": "Tractor"
+      },
+      "tractor_police": {
+        "name": "Police tractor"
+      },
+      "tractor_shovel": {
+        "name": "Digger"
+      },
+      "truck": {
+        "name": "Truck"
+      },
+      "truck_flat": {
+        "name": "Flatbed truck"
+      },
+      "van": {
+        "name": "Van"
+      }
+    }
+  }
+}

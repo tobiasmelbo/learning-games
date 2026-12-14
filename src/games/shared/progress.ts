@@ -1,7 +1,8 @@
 // What happens after a round (DESIGN.md §7, §8.1): stats, personal best,
 // unlocking, loot with bonuses and pity, first-clear bonus box, history.
 
-import type { DropTable, Item } from "../../catalog/schema";
+import type { DropTable, Item, Rarity } from "../../catalog/schema";
+import { poolOf, rarityOdds } from "../../loot/odds";
 import { nextPityCount, rollDrop, type Drop } from "../../loot/roll";
 import type { Rng } from "../../loot/rng";
 import type { GameId, Save } from "../../storage/schema";
@@ -30,6 +31,8 @@ export interface RoundOutcome {
   firstClear: boolean;
   /** A difficulty this round unlocked. */
   unlocked: number | null;
+  /** Rarity odds the main box was rolled with (after bonuses and pity). */
+  odds: Partial<Record<Rarity, number>>;
 }
 
 /** How a game ranks results: by time (lower is better) or by score (higher is better). */
@@ -59,7 +62,7 @@ export function applyRound(
   const g = draft.games[result.game];
   g.stats.played += 1;
   g.stats.playTimeMs += result.durationMs;
-  const outcome: RoundOutcome = { drops: [], personalBest: false, firstClear: false, unlocked: null };
+  const outcome: RoundOutcome = { drops: [], personalBest: false, firstClear: false, unlocked: null, odds: {} };
 
   if (result.cleared) {
     g.stats.cleared += 1;
@@ -81,11 +84,9 @@ export function applyRound(
     const boxes = outcome.firstClear ? [false, true] : [false];
     for (const bonus of boxes) {
       const pityCount = draft.loot.pity[result.tierId] ?? 0;
-      const drop = rollDrop(table, result.tierId, items, rng, {
-        personalBest: !bonus && outcome.personalBest,
-        flawless: !bonus && result.flawless,
-        pityCount,
-      });
+      const opts = { personalBest: !bonus && outcome.personalBest, flawless: !bonus && result.flawless, pityCount };
+      if (!bonus) outcome.odds = rarityOdds(table, result.tierId, poolOf(table, items), opts);
+      const drop = rollDrop(table, result.tierId, items, rng, opts);
       draft.loot.pity[result.tierId] = nextPityCount(table, pityCount, drop);
       if (!drop) continue;
       const isNew = !draft.discovered[drop.item];

@@ -1,0 +1,46 @@
+/* Design tokens (DESIGN.md §14). Games and screens use only these. */
+:root {
+  --bg: #eef1f5;
+  --panel: #ffffff;
+  --panel-2: #f6f7f9;
+  --line: #d6dae1;
+  --ink: #1f2633;
+  --muted: #677084;
+  --accent: #2f6fde;
+  --accent-dark: #1f4fa8;
+  --good: #2f9e55;
+  --good-dark: #217540;
+  --bad: #d04545;
+  --bad-dark: #9e2f2f;
+  --warn: #e8a317;
+
+  /* rarity colours (§7.6) */
+  --r-common: #9aa1ab;
+  --r-uncommon: #3aa655;
+  --r-rare: #2f7be0;
+  --r-epic: #8a4bd6;
+  --r-legendary: #e0a21a;
+
+  /* game accents (§14) TODO(design): target colour is [OPEN] */
+  --g-maths: #2f6fde;
+  --g-elements: #2f9e55;
+  --g-typing: #e07a1f;
+  --g-target: #8a4bd6;
+
+  --radius-s: 8px;
+  --radius: 12px;
+  --radius-l: 18px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fs-s: 13px;
+  --fs: 15px;
+  --fs-l: 18px;
+  --fs-xl: 24px;
+  --fs-xxl: 40px;
+  --shadow: 0 3px 0 var(--line);
+}

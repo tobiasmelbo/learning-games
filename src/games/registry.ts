@@ -1,0 +1,44 @@
+import { lazy } from "preact/compat";
+import type { ComponentType } from "preact";
+import type { GameId } from "../storage/schema";
+
+/** What a round component reports back when it ends. */
+export interface RoundReport {
+  cleared: boolean;
+  accuracy: number;
+  score: number;
+  durationMs: number;
+  flawless: boolean;
+  /** Typing: the score decides the tier. Others: the difficulty does. */
+  tierId?: string;
+  /** Lines for the results screen, already translated. */
+  details: { label: string; value: string }[];
+  /** Something to learn from after the round (solutions, corrections). */
+  review?: { prompt: string; answer: string; ok: boolean }[];
+}
+
+export interface RoundProps {
+  difficulty: number;
+  onFinish: (r: RoundReport) => void;
+}
+
+export interface GameDef {
+  id: GameId;
+  difficulties: number;
+  accent: string;
+  /** Tier for a difficulty (typing overrides per result). */
+  tierId: (difficulty: number) => string;
+  Round: ComponentType<RoundProps>;
+}
+
+export const GAMES: GameDef[] = [
+  {
+    id: "maths",
+    difficulties: 5,
+    accent: "var(--g-maths)",
+    tierId: (d) => `maths.d${d}`,
+    Round: lazy(() => import("./maths/MathsRound").then((m) => ({ default: m.MathsRound }))),
+  },
+];
+
+export const gameById = (id: string): GameDef | undefined => GAMES.find((g) => g.id === id);

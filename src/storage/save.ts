@@ -105,3 +105,15 @@ export function resetSave(): void {
   persist();
   for (const l of listeners) l(current);
 }
+
+// World thumbnails live beside the save, not in it, to keep the save small.
+const THUMB = (id: string) => `lg.thumb.${id}`;
+export const saveThumb = (worldId: string, dataUrl: string): void => {
+  try {
+    store?.setItem(THUMB(worldId), dataUrl);
+  } catch {
+    /* storage full: thumbnails are optional */
+  }
+};
+export const getThumb = (worldId: string): string | null => store?.getItem(THUMB(worldId)) ?? null;
+export const removeThumb = (worldId: string): void => store?.removeItem(THUMB(worldId));

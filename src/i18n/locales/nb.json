@@ -1,1 +1,536 @@
-{}
+{
+  "app": {
+    "name": "Læringsspill"
+  },
+  "nav": {
+    "label": "Hovedmeny",
+    "build": "Bygg",
+    "play": "Spill",
+    "worlds": "Verdener",
+    "collection": "Samling",
+    "stats": "Statistikk",
+    "settings": "Innstillinger",
+    "about": "Om"
+  },
+  "common": {
+    "loading": "Laster …",
+    "notFound": "Denne siden finnes ikke.",
+    "back": "Tilbake",
+    "ok": "OK",
+    "cancel": "Avbryt",
+    "close": "Lukk"
+  },
+  "rarity": {
+    "common": "Vanlig",
+    "uncommon": "Uvanlig",
+    "rare": "Sjelden",
+    "epic": "Episk",
+    "legendary": "Legendarisk"
+  },
+  "categories": {
+    "block": "Blokker",
+    "slope": "Skråninger",
+    "wall": "Vegger",
+    "floor": "Gulv",
+    "building": "Bygninger",
+    "nature": "Natur",
+    "prop": "Ting",
+    "character": "Figurer",
+    "creature": "Dyr",
+    "vehicle": "Kjøretøy"
+  },
+  "families": {
+    "basic": "Grunnleggende",
+    "city": "By",
+    "tech": "Teknologi",
+    "nature": "Natur",
+    "fantasy": "Fantasi",
+    "creatures": "Dyr",
+    "characters": "Figurer"
+  },
+  "welcome": {
+    "title": "Velkommen til {name}",
+    "intro": "Spill korte læringsspill. Hver runde du klarer, åpner en boks med noe nytt å bygge med. Så bygger du din egen 3D-verden.",
+    "language": "Velg språk",
+    "privacy": "Fremgangen din lagres bare i denne nettleseren. Ingen kontoer, ingen sporing. Du kan ta sikkerhetskopi under Innstillinger.",
+    "start": "Begynn å bygge"
+  },
+  "corrupt": {
+    "title": "Lagringen kunne ikke leses",
+    "text": "Vi har startet en ny lagring. De gamle dataene er tatt vare på, så du kan laste dem ned i tilfelle de kan repareres.",
+    "download": "Last ned gamle data"
+  },
+  "play": {
+    "title": "Spill",
+    "intro": "Klar en runde for å åpne en boks. Vanskeligere nivåer gir bedre sjanse for sjeldne ting.",
+    "progress": "Nivå {d} av {total} åpent · {cleared} klart",
+    "soon": "Kommer snart"
+  },
+  "games": {
+    "maths": {
+      "title": "Hoderegning",
+      "blurb": "Ti regnestykker mot klokka. Skriv svaret – neste kommer så snart du har rett.",
+      "howTo": "Skriv svaret ditt. Et feil svar blinker rødt – bare prøv igjen.",
+      "rules": {
+        "d1": "Pluss og minus opp til 20 · 45 s",
+        "d2": "Pluss og minus opp til 100, gangetabellen · 60 s",
+        "d3": "Tresifrede tall, 12 × 12, deling, kvadrattall · 60 s",
+        "d4": "Større produkter, negative tall, kvadrat- og kubikktall, toerpotenser · 60 s",
+        "d5": "Tosifret ganger tosifret, prosent, potenser, kvadratrøtter · 60 s"
+      },
+      "percentOf": "{p} % av {n}",
+      "solved": "Løst",
+      "progress": "Oppgave {n} av {total}",
+      "answer": "Svaret ditt"
+    },
+    "elements": {
+      "title": "Grunnstoffsymboler",
+      "blurb": "Se et kjemisk symbol og skriv navnet på grunnstoffet."
+    },
+    "typing": {
+      "title": "Tastatur",
+      "blurb": "En skrivetest på 30 sekunder med ekte fakta. Raskere og mer nøyaktig gir bedre premier."
+    },
+    "target": {
+      "title": "Tallmål",
+      "blurb": "Nå måltallet med + − × ÷ og tallene du får."
+    }
+  },
+  "game": {
+    "locked": "Klar nivå {d} for å låse opp",
+    "difficulty": "Nivå {d}",
+    "start": "Start (Enter)",
+    "keys": "Enter: start · Esc: gå ut",
+    "best": "Best: {v}",
+    "firstClearBonus": "Første gang du klarer det, får du en bonusboks",
+    "playDifficulty": "Spill nivå {d}",
+    "enterHint": "eller trykk Enter"
+  },
+  "results": {
+    "time": "Tid",
+    "seconds": "{s} s",
+    "mistakes": "Feil",
+    "cleared": "Klart!",
+    "lost": "Ikke denne gangen",
+    "firstClear": "Første gang! Bonusboks",
+    "personalBest": "Personlig rekord ×{x}",
+    "flawless": "Feilfritt ×{x}",
+    "unlocked": "Nivå {d} er låst opp",
+    "odds": "Sjanser i boksen:",
+    "noLoot": "Bare runder du klarer, gir boks. Prøv en gang til!",
+    "review": "Gå gjennom svarene",
+    "openBox": {
+      "one": "Åpne boksen (Enter)",
+      "other": "Åpne {count} bokser (Enter)"
+    },
+    "again": "Spill igjen (Enter)",
+    "gameHome": "Velg nivå",
+    "build": "Gå og bygg"
+  },
+  "box": {
+    "opening": "Åpner boksen",
+    "new": "NY!",
+    "pity": "Garantert",
+    "back": "Tilbake til resultatet",
+    "next": "Neste boks (Enter)"
+  },
+  "odds": {
+    "title": "Hva nivå {d} kan gi",
+    "items": {
+      "one": "{count} ting",
+      "other": "{count} ting"
+    },
+    "allItems": "Sjansen for hver ting"
+  },
+  "loot": {
+    "pityHint": {
+      "one": "Garantert {rarity} eller bedre neste gang du klarer en runde",
+      "other": "Garantert {rarity} eller bedre innen {count} klarte runder"
+    }
+  },
+  "collection": {
+    "title": "Samling",
+    "progress": "Funnet {n} av {total}",
+    "owned": {
+      "one": "Du har {count} · først funnet {date}",
+      "other": "Du har {count} · først funnet {date}"
+    },
+    "sources": "Hvor du kan få den",
+    "noSource": "Ikke tilgjengelig ennå."
+  },
+  "stats": {
+    "title": "Statistikk",
+    "boxes": {
+      "one": "{count} boks åpnet",
+      "other": "{count} bokser åpnet"
+    },
+    "discovered": "{n} av {total} ting funnet",
+    "rarest": "Sjeldneste:",
+    "played": "Runder spilt",
+    "cleared": "Runder klart",
+    "time": "Spilletid",
+    "minutes": "{m} min",
+    "boxesByTier": "Bokser",
+    "rarities": "Premier etter sjeldenhet",
+    "best": "Best på nivå {d}"
+  },
+  "about": {
+    "title": "Om",
+    "intro": "{name} er en gratis nettside med korte læringsspill. Når du klarer en runde, får du blokker, bygninger, figurer og dyr som du kan bygge dine egne 3D-verdener med.",
+    "privacy": "Ingen kontoer, ingen reklame, ingen sporing. Fremgangen din lagres bare i nettleseren din.",
+    "roles": {
+      "assets": "Grafikk og modeller",
+      "tech": "Laget med",
+      "content": "Innhold"
+    }
+  },
+  "worlds": {
+    "title": "Verdener",
+    "create": "Ny verden",
+    "intro": "Du kan ha opptil {max} verdener. De deler samme inventar.",
+    "defaultName": "Verden {n}",
+    "name": "Navn på verden",
+    "pieces": {
+      "one": "{count} del",
+      "other": "{count} deler"
+    },
+    "open": "Åpne",
+    "delete": "Slett",
+    "deleteTitle": "Slette denne verdenen?",
+    "deleteText": {
+      "one": "«{name}» blir slettet. Den {count} delen går tilbake til inventaret ditt.",
+      "other": "«{name}» blir slettet. De {count} delene går tilbake til inventaret ditt."
+    }
+  },
+  "settings": {
+    "title": "Innstillinger",
+    "general": "Generelt",
+    "language": "Språk",
+    "motion": "Redusert bevegelse",
+    "motionOptions": {
+      "system": "Følg datamaskinen",
+      "on": "På",
+      "off": "Av"
+    },
+    "shadows": "Skygger i byggeren",
+    "sound": "Lyd",
+    "backup": "Ta sikkerhetskopi",
+    "lastExport": "Siste sikkerhetskopi: {date}.",
+    "neverExported": "Du har ikke tatt sikkerhetskopi ennå.",
+    "backupReminder": "Skole-PC-er kan slette nettleserdata. Ta sikkerhetskopi innimellom!",
+    "exportFile": "Last ned sikkerhetskopi",
+    "importFile": "Hent sikkerhetskopi",
+    "transfer": "Flytt til en annen enhet",
+    "transferHelp": "Lag en kode her og lim den inn på den andre enheten. Koden inneholder all fremgangen din.",
+    "makeCode": "Lag overføringskode",
+    "copy": "Kopier",
+    "pasteCode": "Lim inn en overføringskode her",
+    "useCode": "Hent fra kode",
+    "danger": "Begynn på nytt",
+    "reset": "Nullstill all fremgang",
+    "importTitle": "Erstatte fremgangen din?",
+    "summary": {
+      "worlds": {
+        "one": "{count} verden, {pieces} deler plassert",
+        "other": "{count} verdener, {pieces} deler plassert"
+      },
+      "items": {
+        "one": "{count} ting i inventaret",
+        "other": "{count} ting i inventaret"
+      },
+      "discovered": {
+        "one": "{count} ting oppdaget",
+        "other": "{count} ting oppdaget"
+      },
+      "lastPlayed": "Sist spilt {date}",
+      "neverPlayed": "Ingen runder spilt"
+    },
+    "importWarning": "Fremgangen din i denne nettleseren blir erstattet.",
+    "importConfirm": "Erstatt",
+    "resetWarning": "Alle verdener, ting og all statistikk i denne nettleseren blir slettet. Last ned en sikkerhetskopi først hvis du kanskje vil ha dem tilbake.",
+    "resetConfirm": "Slett alt",
+    "importErrors": {
+      "notJson": "Det er ikke en sikkerhetskopi.",
+      "notOurs": "Den fila er ikke en sikkerhetskopi fra denne nettsiden.",
+      "newerFormat": "Sikkerhetskopien er fra en nyere versjon av nettsiden.",
+      "badCode": "Koden virket ikke. Sjekk at du kopierte hele.",
+      "invalid": "Sikkerhetskopien er skadet og kan ikke lastes inn."
+    }
+  },
+  "hub": {
+    "play": "Spill",
+    "remove": "Fjern (X)",
+    "removeHint": "Eller Shift+klikk på en del",
+    "rotate": "Roter (R)",
+    "undo": "Angre",
+    "redo": "Gjør om",
+    "resetView": "Tilbakestill visning",
+    "help": "Klikk: plasser · Shift+klikk: fjern · Midtklikk: velg · R: roter · Høyredra: snu · Hjul: zoom · WASD: flytt",
+    "inventory": "Inventar",
+    "all": "Alle",
+    "empty": "Inventaret ditt er tomt. Spill et spill for å vinne noe å bygge med!",
+    "errors": {
+      "unknown": "Ukjent ting.",
+      "bounds": "Det er utenfor verdenen.",
+      "occupied": "Det er allerede noe der.",
+      "edge": "Det står allerede en vegg der.",
+      "support": "Den trenger noe å stå på.",
+      "decor": "Fjern pynten først.",
+      "none": "Du har ingen igjen av dem.",
+      "supports": "Noe hviler på denne delen. Fjern det først."
+    }
+  },
+  "items": {
+    "basic": {
+      "block_grass": {
+        "name": "Gressblokk"
+      },
+      "block_snow": {
+        "name": "Snøblokk"
+      },
+      "block_grass_large": {
+        "name": "Stor gressblokk"
+      },
+      "grass_hill": {
+        "name": "Gressbakke"
+      },
+      "crate": {
+        "name": "Kasse"
+      },
+      "barrel": {
+        "name": "Tønne"
+      },
+      "chest": {
+        "name": "Skattekiste"
+      }
+    },
+    "nature": {
+      "ground_grass": {
+        "name": "Gressflis"
+      },
+      "path_straight": {
+        "name": "Sti"
+      },
+      "path_corner": {
+        "name": "Stisving"
+      },
+      "river_straight": {
+        "name": "Elv"
+      },
+      "river_corner": {
+        "name": "Elvesving"
+      },
+      "bridge_wood": {
+        "name": "Trebro"
+      },
+      "rock_block": {
+        "name": "Steinblokk"
+      },
+      "rock_slope": {
+        "name": "Steinskråning"
+      },
+      "tree": {
+        "name": "Tre"
+      },
+      "tree_oak": {
+        "name": "Eik"
+      },
+      "tree_pine": {
+        "name": "Furu"
+      },
+      "rock_large": {
+        "name": "Kampestein"
+      },
+      "log": {
+        "name": "Tømmerstokk"
+      },
+      "flower_red": {
+        "name": "Røde blomster"
+      },
+      "flower_yellow": {
+        "name": "Gule blomster"
+      },
+      "grass_tuft": {
+        "name": "Gresstust"
+      },
+      "mushroom": {
+        "name": "Sopp"
+      },
+      "fence": {
+        "name": "Gjerde"
+      },
+      "fence_gate": {
+        "name": "Grind"
+      },
+      "campfire": {
+        "name": "Leirbål"
+      },
+      "tent": {
+        "name": "Telt"
+      }
+    },
+    "fantasy": {
+      "castle_wall": {
+        "name": "Slottsmur"
+      },
+      "tower_arch": {
+        "name": "Slottsport"
+      },
+      "tower": {
+        "name": "Slottstårn"
+      },
+      "flag": {
+        "name": "Flagg"
+      },
+      "catapult": {
+        "name": "Katapult"
+      },
+      "tree_large": {
+        "name": "Kjempetre"
+      }
+    },
+    "creatures": {
+      "cat": {
+        "name": "Katt"
+      },
+      "dog": {
+        "name": "Hund"
+      },
+      "pig": {
+        "name": "Gris"
+      },
+      "bunny": {
+        "name": "Kanin"
+      },
+      "bee": {
+        "name": "Bie"
+      },
+      "parrot": {
+        "name": "Papegøye"
+      },
+      "fish": {
+        "name": "Fisk"
+      },
+      "elephant": {
+        "name": "Elefant"
+      }
+    },
+    "characters": {
+      "villager_a": {
+        "name": "Landsbyboer"
+      },
+      "villager_b": {
+        "name": "Landsbyboer"
+      },
+      "worker": {
+        "name": "Arbeider"
+      },
+      "knight": {
+        "name": "Ridder"
+      },
+      "robot": {
+        "name": "Robot"
+      },
+      "alien": {
+        "name": "Romvesen"
+      }
+    },
+    "city": {
+      "road_straight": {
+        "name": "Vei"
+      },
+      "road_corner": {
+        "name": "Veisving"
+      },
+      "road_crossing": {
+        "name": "Veikryss"
+      },
+      "light_post": {
+        "name": "Gatelykt"
+      },
+      "tree_small": {
+        "name": "Gatetre"
+      }
+    },
+    "tech": {
+      "rowboat": {
+        "name": "Robåt"
+      },
+      "ambulance": {
+        "name": "Ambulanse"
+      },
+      "delivery": {
+        "name": "Varebil"
+      },
+      "delivery_flat": {
+        "name": "Lasteplanbil"
+      },
+      "firetruck": {
+        "name": "Brannbil"
+      },
+      "garbage_truck": {
+        "name": "Søppelbil"
+      },
+      "hatchback_sports": {
+        "name": "Sporty kombi"
+      },
+      "kart_oobi": {
+        "name": "Gokart (Oobi)"
+      },
+      "kart_oodi": {
+        "name": "Gokart (Oodi)"
+      },
+      "kart_ooli": {
+        "name": "Gokart (Ooli)"
+      },
+      "kart_oopi": {
+        "name": "Gokart (Oopi)"
+      },
+      "kart_oozi": {
+        "name": "Gokart (Oozi)"
+      },
+      "police": {
+        "name": "Politibil"
+      },
+      "race": {
+        "name": "Racerbil"
+      },
+      "race_future": {
+        "name": "Fremtidsracer"
+      },
+      "sedan": {
+        "name": "Sedan"
+      },
+      "sedan_sports": {
+        "name": "Sportsbil"
+      },
+      "suv": {
+        "name": "SUV"
+      },
+      "suv_luxury": {
+        "name": "Luksus-SUV"
+      },
+      "taxi": {
+        "name": "Drosje"
+      },
+      "tractor": {
+        "name": "Traktor"
+      },
+      "tractor_police": {
+        "name": "Polititraktor"
+      },
+      "tractor_shovel": {
+        "name": "Gravemaskin"
+      },
+      "truck": {
+        "name": "Lastebil"
+      },
+      "truck_flat": {
+        "name": "Planbil"
+      },
+      "van": {
+        "name": "Minibuss"
+      }
+    }
+  }
+}

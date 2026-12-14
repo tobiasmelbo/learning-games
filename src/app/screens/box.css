@@ -1,0 +1,17 @@
+.box-stage { min-height: 380px; align-items: center; justify-content: center; position: relative; }
+.banner { background: var(--warn); color: #fff; font-weight: 800; padding: 4px 16px; border-radius: 999px; }
+.box { width: 140px; height: 120px; border-radius: 16px; position: relative; box-shadow: inset 0 -12px 0 rgb(0 0 0 / 0.18); cursor: pointer; margin: 60px auto; }
+.box .lid { position: absolute; left: -10px; right: -10px; top: -22px; height: 36px; border-radius: 12px; background: inherit; filter: brightness(1.15); box-shadow: inset 0 -6px 0 rgb(0 0 0 / 0.15); }
+.box::after { content: ""; position: absolute; left: 60px; width: 20px; top: -22px; bottom: 0; background: rgb(255 255 255 / 0.55); }
+.box.shake { animation: boxshake 1.3s ease-in; }
+@keyframes boxshake {
+  0%, 30% { transform: rotate(0); }
+  35%, 55%, 75% { transform: rotate(-6deg) scale(1.03); }
+  45%, 65%, 85% { transform: rotate(6deg) scale(1.06); }
+  100% { transform: rotate(0) scale(1.15); }
+}
+.reveal { position: relative; animation: pop 400ms ease-out; }
+.reveal .glow { position: absolute; inset: 10% 20% 30%; border-radius: 50%; background: radial-gradient(var(--rc), transparent 70%); opacity: 0.55; z-index: 0; }
+.reveal > :not(.glow) { position: relative; z-index: 1; }
+.tag.new { background: var(--bad); color: #fff; border-color: var(--bad); }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
