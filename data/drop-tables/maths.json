@@ -1,0 +1,13 @@
+{
+  "game": "maths",
+  "families": ["basic", "city", "characters"],
+  "include": [],
+  "pity": { "rarity": "rare", "after": 10 },
+  "tiers": [
+    { "id": "maths.d1", "weights": { "common": 100 } },
+    { "id": "maths.d2", "weights": { "common": 80, "uncommon": 20 } },
+    { "id": "maths.d3", "weights": { "common": 60, "uncommon": 30, "rare": 10 } },
+    { "id": "maths.d4", "weights": { "common": 45, "uncommon": 32, "rare": 18, "epic": 5 } },
+    { "id": "maths.d5", "weights": { "common": 35, "uncommon": 33, "rare": 20, "epic": 10, "legendary": 2 } }
+  ]
+}

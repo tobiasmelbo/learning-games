@@ -1,0 +1,13 @@
+{
+  "game": "typing",
+  "families": ["basic", "tech", "characters"],
+  "include": [],
+  "pity": { "rarity": "rare", "after": 10 },
+  "tiers": [
+    { "id": "typing.t1", "minScore": 0, "weights": { "common": 100 } },
+    { "id": "typing.t2", "minScore": 25, "weights": { "common": 80, "uncommon": 20 } },
+    { "id": "typing.t3", "minScore": 40, "weights": { "common": 60, "uncommon": 30, "rare": 10 } },
+    { "id": "typing.t4", "minScore": 60, "weights": { "common": 45, "uncommon": 32, "rare": 18, "epic": 5 } },
+    { "id": "typing.t5", "minScore": 80, "weights": { "common": 35, "uncommon": 33, "rare": 20, "epic": 10, "legendary": 2 } }
+  ]
+}

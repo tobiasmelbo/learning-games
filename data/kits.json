@@ -1,4 +1,11 @@
 {
   "version": 1,
-  "kits": {}
+  "kits": {
+    "cube-pets": {
+      "scale": 0.4
+    },
+    "watercraft": {
+      "scale": 0.4
+    }
+  }
 }

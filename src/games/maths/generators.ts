@@ -1,0 +1,138 @@
+// Mental maths task generators (DESIGN.md §8.2). Pure and seedable.
+
+import type { SkillStat } from "../../storage/schema";
+import { pick, randInt, shuffle, type Rng } from "../../loot/rng";
+
+export interface MathTask {
+  /** Display parts: plain text, or a {key, params} to translate (e.g. percent). */
+  text: string | { key: string; params: Record<string, number> };
+  answer: number;
+  /** Skill tag for mastery, e.g. "mul.tables". */
+  tag: string;
+}
+
+type Gen = (rng: Rng) => MathTask;
+
+const sup = (n: number) => String(n).replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]!);
+const MINUS = "−";
+
+const add = (max: number, tag: string): Gen => (rng) => {
+  const a = randInt(rng, 1, max - 1);
+  const b = randInt(rng, 1, max - a);
+  return { text: `${a} + ${b}`, answer: a + b, tag };
+};
+const sub = (max: number, tag: string): Gen => (rng) => {
+  const a = randInt(rng, 2, max);
+  const b = randInt(rng, 1, a);
+  return { text: `${a} ${MINUS} ${b}`, answer: a - b, tag };
+};
+const mul = (aMin: number, aMax: number, bMin: number, bMax: number, tag: string): Gen => (rng) => {
+  const a = randInt(rng, aMin, aMax);
+  const b = randInt(rng, bMin, bMax);
+  return { text: `${a} × ${b}`, answer: a * b, tag };
+};
+const div = (qMin: number, qMax: number, dMin: number, dMax: number, tag: string): Gen => (rng) => {
+  const d = randInt(rng, dMin, dMax);
+  const q = randInt(rng, qMin, qMax);
+  return { text: `${q * d} ÷ ${d}`, answer: q, tag };
+};
+const square = (max: number, tag: string): Gen => (rng) => {
+  const a = randInt(rng, 1, max);
+  return { text: `${a}${sup(2)}`, answer: a * a, tag };
+};
+const power = (pairs: [number, number][], tag: string): Gen => (rng) => {
+  const [b, e] = pick(rng, pairs);
+  return { text: `${b}${sup(e)}`, answer: b ** e, tag };
+};
+const negatives: Gen = (rng) => {
+  const a = randInt(rng, 1, 30);
+  const b = randInt(rng, a + 1, a + 40);
+  return rng.next() < 0.5
+    ? { text: `${a} ${MINUS} ${b}`, answer: a - b, tag: "neg" }
+    : { text: `${MINUS}${b} + ${a}`, answer: a - b, tag: "neg" };
+};
+const percent: Gen = (rng) => {
+  const p = pick(rng, [10, 20, 25, 50, 75, 5, 15, 30, 40, 60]);
+  const step = 100 / gcd(p, 100);
+  const n = step * randInt(rng, 1, Math.max(1, Math.floor(400 / step)));
+  return { text: { key: "games.maths.percentOf", params: { p, n } }, answer: (p * n) / 100, tag: "pct" };
+};
+const root: Gen = (rng) => {
+  const a = randInt(rng, 2, 20);
+  return { text: `√${a * a}`, answer: a, tag: "sqrt" };
+};
+function gcd(a: number, b: number): number {
+  return b ? gcd(b, a % b) : a;
+}
+
+const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+
+// Kinds per difficulty, each with a weight. Starting values, to tune.
+export const KINDS: Record<number, [Gen, number][]> = {
+  1: [[add(20, "add.20"), 1], [sub(20, "sub.20"), 1]],
+  2: [[add(100, "add.100"), 1], [sub(100, "sub.100"), 1], [mul(2, 10, 2, 10, "mul.tables"), 2]],
+  3: [
+    [add(999, "add.999"), 1], [sub(999, "sub.999"), 1], [mul(2, 12, 2, 12, "mul.12"), 2],
+    [div(2, 12, 2, 12, "div.12"), 1.5], [square(12, "sq.12"), 1],
+  ],
+  4: [
+    [mul(11, 99, 2, 9, "mul.2x1"), 2], [div(12, 111, 2, 9, "div.3x1"), 1.5], [negatives, 1.5],
+    [square(20, "sq.20"), 1], [power(range(1, 5).map((b) => [b, 3] as [number, number]), "cube"), 1],
+    [power(range(1, 10).map((e) => [2, e] as [number, number]), "pow2"), 1],
+  ],
+  5: [
+    [mul(11, 99, 11, 99, "mul.2x2"), 2], [percent, 2],
+    [power([[3, 3], [3, 4], [4, 3], [5, 3], [6, 3], [2, 7], [10, 4], [7, 3]], "pow"), 1.5], [root, 1.5],
+  ],
+};
+
+export const ROUND_TASKS = 10;
+export const TIME_LIMIT_MS: Record<number, number> = { 1: 45_000, 2: 60_000, 3: 60_000, 4: 60_000, 5: 60_000 };
+
+function weighted(rng: Rng, kinds: [Gen, number][]): Gen {
+  let x = rng.next() * kinds.reduce((s, [, w]) => s + w, 0);
+  for (const [g, w] of kinds) if ((x -= w) < 0) return g;
+  return kinds[kinds.length - 1]![0];
+}
+
+/** Weakness score: error rate counts most, then slowness. Unseen tags are not weak. */
+export function weakness(s: SkillStat | undefined): number {
+  if (!s || s.seen < 3) return 0;
+  return s.wrong / s.seen + Math.min(s.avgMs, 15_000) / 30_000;
+}
+
+/**
+ * A round of tasks. About 30% come from the player's two weakest tags at this
+ * difficulty (mastery bias); no task text repeats.
+ */
+export function generateRound(difficulty: number, rng: Rng, mastery: Record<string, SkillStat> = {}): MathTask[] {
+  const kinds = KINDS[difficulty];
+  if (!kinds) throw new Error(`No difficulty ${difficulty}`);
+  const sample = kinds.map(([g]) => g(rng).tag);
+  const weak = kinds
+    .map(([g], i) => ({ g, w: weakness(mastery[sample[i]!]) }))
+    .filter((k) => k.w > 0)
+    .sort((a, b) => b.w - a.w)
+    .slice(0, 2);
+  const biased = weak.length ? Math.round(ROUND_TASKS * 0.3) : 0;
+  const out: MathTask[] = [];
+  const seen = new Set<string>();
+  let guard = 0;
+  while (out.length < ROUND_TASKS && guard++ < 500) {
+    const g = out.length < biased ? pick(rng, weak).g : weighted(rng, kinds);
+    const task = g(rng);
+    const k = JSON.stringify(task.text);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(task);
+  }
+  return shuffle(rng, out);
+}
+
+/** Input state of a typed answer: correct, wrong (as many digits as the answer), or still typing. */
+export function checkAnswer(typed: string, answer: number): "correct" | "wrong" | "typing" {
+  if (typed === String(answer)) return "correct";
+  const digits = (s: string) => s.replace("-", "").length;
+  if (digits(typed) >= digits(String(answer)) && /\d/.test(typed)) return "wrong";
+  return "typing";
+}
