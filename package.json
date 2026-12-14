@@ -1,0 +1,15 @@
+{
+  "name": "learning-games",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "picker": "node scripts/picker/server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "three": "0.187.0"
+  }
+}

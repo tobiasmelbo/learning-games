@@ -1,0 +1,5 @@
+node_modules/
+dist/
+
+# Raw Kenney downloads: only the picked models are committed (public/models)
+kenney_raw/

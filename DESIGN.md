@@ -1,6 +1,6 @@
 # Learning Games: Design Document
 
-Status: draft v0.4 (2026-12-14). This is the source of truth for what to build.
+Status: draft v0.5 (2026-12-14). This is the source of truth for what to build.
 "Learning Games" is a working name; it will change once a domain is chosen.
 
 > **For Claude Code:** read this whole document before writing code. Build one
@@ -115,7 +115,7 @@ able to reach their level fast.
 | Inventory | Grouped by category, with counts. Placing uses one; removing returns it. |
 | Collection | A page with every block, character and creature, locked ones as silhouettes, and every way to get each one. |
 | Stats | Per game: times played, clears, and boxes earned per tier. |
-| Characters | No avatar. Characters and creatures are collectible and placeable. Animals walk around. |
+| Characters | No avatar. Characters, creatures and vehicles are collectible and placeable. Animals walk, hop, fly or swim; cars drive on roads; boats sail on water and rivers. |
 | Rounds | 30 s to 1 min. One item per successful round. |
 | Unlocking | No placement test. A difficulty unlocks by clearing the one before; the first clear of each difficulty gives a bonus drop. |
 | Maths | 5 difficulties. A task and a number input. Includes powers. Finish the set before the timer runs out. |
@@ -262,8 +262,15 @@ world isn't empty. **[OPEN]** exact contents.
 - **Item:** anything that goes in the inventory and can be placed.
 - **Category:** how the inventory and collection group items:
   `block`, `slope`, `wall`, `floor`, `building`, `nature`, `prop`,
-  `character`, `creature`.
+  `character`, `creature`, `vehicle`.
 - **Shape:** how an item sits in the grid ([§10.2](#102-piece-shapes)).
+- **Movement:** how a character, creature or vehicle moves on its own:
+  `walk`, `hop`, `fly`, `drive`, `sail`, `swim` ([§10.5](#105-creatures-characters-and-vehicles)).
+  Items without it stay put.
+- **Terrain:** what a ground piece is for movers: `road`, `path`, `water`,
+  `river`. Cars drive on roads, boats sail on water and rivers, walkers keep
+  to dry ground ([§10.2](#102-piece-shapes)). Pieces without it are plain
+  ground.
 - **Family:** the theme an item belongs to; families tie items to games.
 - **Rarity:** `common`, `uncommon`, `rare`, `epic`, `legendary`.
 
@@ -291,7 +298,16 @@ The asset research recommends the 2024–25 Kenney 3D remakes for one shared
 look, with the Island and City kits as the best-covered sets
 ([research report](https://claude.ai/artifact/DCTWaHRVeKSB6EVt7Z4wmY)).
 Different Kenney kits use different unit sizes, so `data/kits.json` stores a
-scale and offset per kit to fit the grid.
+scale per kit to fit the grid (`{ "version": 1, "kits": { "car": { "scale": 0.5 } } }`;
+a missing kit means scale 1, i.e. one model unit is one cell).
+
+**Placing a model in its footprint:** scale it by its kit's scale, centre
+its bounding box on the footprint (x and z) and put its lowest point on the
+floor of the bottom cell. Some Kenney models are not centred on their origin,
+so this avoids per-model offsets. The footprint (`size`), not the model's
+shape, is what collides ([§10.2](#102-piece-shapes)); a model may stick out
+of it a little. The asset picker shows both in a 3D preview and can fit the
+footprint to the model.
 
 ### 6.3 Item catalog format (`data/items.json`)
 
@@ -354,6 +370,30 @@ scale and offset per kit to fit the grid.
       "kit": "animals",
       "stack": [1, 1],
       "movement": "walk"
+    },
+    {
+      "id": "nature.ground_river_straight",
+      "family": "nature",
+      "category": "floor",
+      "shape": "floor",
+      "size": [1, 1, 1],
+      "rarity": "uncommon",
+      "model": "models/nature/ground_riverStraight.glb",
+      "kit": "nature",
+      "stack": [2, 4],
+      "terrain": "river"
+    },
+    {
+      "id": "tech.taxi",
+      "family": "tech",
+      "category": "vehicle",
+      "shape": "vehicle",
+      "size": [1, 1, 1],
+      "rarity": "rare",
+      "model": "models/car/taxi.glb",
+      "kit": "car",
+      "stack": [1, 1],
+      "movement": "drive"
     }
   ]
 }
@@ -364,6 +404,21 @@ scale and offset per kit to fit the grid.
 - `size` is `[width, height, depth]` in cells/levels at rotation 0.
 - `stack` is `[min, max]` copies per drop. Basic blocks drop in stacks so
   players can actually build terrain.
+- `movement` (optional) is set on characters, creatures and vehicles that
+  move; `terrain` (optional) on ground pieces that are road, path, water or
+  river.
+- `uphill` (slopes only, optional): `"n"`, `"e"`, `"s"` or `"w"`, the
+  direction the model rises **as authored** (at `rot` 0). Kenney kits differ
+  (platformer slopes rise north, nature-kit slopes south), so it is stored per
+  model. The asset picker measures it from the model's triangles and shows a
+  top view to confirm. A slope without `uphill` (e.g. a corner piece) is not
+  walkable ([§10.2](#102-piece-shapes)).
+- `through` (passages only): `"ns"`, `"ew"` or `"both"`, the direction of
+  the opening at `rot` 0. `clearance` (passages, and walls with a doorway):
+  how many levels at the bottom are open. The picker measures both
+  ([§10.2](#102-piece-shapes)).
+- The catalog is edited with the local asset picker (`npm run picker`, see
+  README), which also copies the chosen GLBs into `public/models/<kit>/`.
 - Display names come from i18n: `items.<id>.name`.
 - A test checks that every `model` file exists, every item has an English
   name, and every family is reachable from at least one drop table.
@@ -826,6 +881,9 @@ Overall: total boxes, items discovered / total, rarest item found.
   config constant (`WORLD_SIZE = { x: 32, y: 12, z: 32 }`) so it's easy to
   change later, and store each world's size in the save so old worlds keep
   working if the default changes.
+- **Directions:** `+Y` is up, **north is `-Z`**, east is `+X`, south is
+  `+Z`, west is `-X`. Edges (`edge`), slope directions (`uphill`) and the
+  picker's top view all use this.
 - A world starts with a flat base plate at level 0 (a free, non-removable
   ground) so there's always something to build on. **[OPEN]** base style.
 - One cell = one Kenney block unit after kit scaling.
@@ -843,13 +901,69 @@ grid supports them like this:
 | `floor` | thin layer at the bottom of a cell | yes | paths, tiles, roads |
 | `wall` | an **edge** of a cell, `size[1]` levels tall | no | fences, walls, windows; placed on the cell side you point at |
 | `prop` | its full `size` volume | no | buildings, trees, furniture, multi-cell (e.g. 2×4×2 skyscraper) |
-| `creature` / `character` | one cell, moves at runtime | no | needs standable ground |
+| `decor` | nothing: no collision, static | no | grass tufts, flowers, small plants; movers walk and drive through it |
+| `passage` | its full `size` volume, with an opening at the bottom | no | arches, gates, tunnels, road gantries; movers pass **under** it in the opening's direction |
+| `creature` / `character` | one cell, moves at runtime | no | needs standable ground (or water for swimmers) |
+| `vehicle` | its `size` volume, moves at runtime | no | cars are placed on `road`, boats on `water`/`river` |
+
+**Terrain.** A `floor`, `block`, `slope` or `passage` piece can carry a `terrain`:
+
+| Terrain | Walk / hop | Drive | Sail / swim | Examples |
+|---|---|---|---|---|
+| none (plain ground) | yes | no | no | grass, stone, sand |
+| `road` | yes | yes | no | road tiles, road ramps and bridges |
+| `path` | yes | no | no | footpaths, wooden and stone bridges |
+| `water` | no | no | yes | water tiles, lake, sea |
+| `river` | no | no | yes | river tiles (counts as water for boats and fish) |
+
+`fly` ignores terrain. A road slope lets cars change level like walkers do
+on slopes.
+
+**Slopes.** A slope is a one-way step between two levels:
+
+- **Direction.** Its uphill direction in the world is the item's `uphill`
+  turned by the piece's `rot` (each step turns 90° clockwise seen from
+  above: n → e → s → w). So `uphill: "n"` at `rot` 1 rises toward east.
+- **Rise and length.** A slope rises `size[1]` levels over its length along
+  the uphill direction (`size[2]` for north/south, `size[0]` for east/west).
+  It is walkable only if it rises at most one level per cell. A long ramp
+  (2 cells, 1 level) is one slope piece with a 2-cell footprint.
+- **Entering.** A mover enters at the low end, moving uphill, and leaves at
+  the high end onto standable ground one level up; or the reverse going
+  down. The sides are blocked, like the side of a wedge.
+- **Height on the slope** is interpolated along the uphill axis, so movers
+  climb smoothly.
+- **Not walkable:** corner slopes (they rise diagonally) and slopes without
+  `uphill`. They still block like a volume piece. Stairs follow the same
+  rules as slopes. **[OPEN]** whether walkers may wade through shallow river tiles,
+and whether a bridge over a river lets boats pass underneath.
 
 Rules (all in `hub/world.ts`, pure functions with unit tests):
 
 - Volume pieces can't overlap. Walls can't share the same edge.
+- `decor` needs support like any piece, and a cell holds at most one
+  `decor`. It never blocks movers. Placing a volume piece into a cell with
+  decor is refused. **[OPEN]** or the decor goes back to the inventory.
 - A piece above level 0 needs support: at least one cell under its footprint
   must be the top of a `block` or a `floor`.
+
+**Passages and doorways.** Some pieces can be walked *through* but not on:
+
+- A `passage` (arch, gate, tunnel) claims its whole footprint, so nothing
+  else can be placed in it and nothing stands on top. Its bottom `clearance`
+  levels are open along `through`, turned by `rot` (`ns` ↔ `ew` on odd
+  rotations; `both` stays). Above the clearance it is solid.
+- A mover may enter a passage cell only from one of its open ends, moving
+  along the opening, and leave at the other end; entering from a closed side
+  is blocked. A mover taller than `clearance` can't pass (all movers are 1
+  level tall for now).
+- A passage stands on the ground like any piece. Movers inside it use the
+  passage's own `terrain` if it has one (a road tunnel or a gantry over the
+  road has `terrain: "road"`, so cars drive through); otherwise it counts as
+  plain ground (walkers only).
+- A `wall` with a `clearance` is a **doorway**: movers may cross its edge
+  through the opening. A wall without one always blocks. Doors are always
+  open. **[OPEN]** doors that open and close.
 - Removing a piece that supports another piece is blocked, with a message.
   **[OPEN]** or remove everything resting on it.
 - Rotation in 90° steps swaps `size[0]` and `size[2]`.
@@ -875,26 +989,39 @@ Orbit around a target, pan, zoom, with clamps. Right-drag orbit,
 middle-drag or `Space`+drag pan, wheel zoom, `WASD`/arrows pan. A "reset
 view" button. Based on `MapControls`/`OrbitControls`. Touch support later.
 
-### 10.5 Creatures and characters
+### 10.5 Creatures, characters and vehicles
 
-The world is purely creative: creatures and characters bring it to life but
-don't produce anything.
+The world is purely creative: creatures, characters and vehicles bring it to
+life but don't produce anything.
 
-Each creature/character item has a `movement` field in the catalog:
+Each item that moves has a `movement` field in the catalog. Any character or
+creature can have any of the first three (a flying creature, a hopping
+character); vehicles use `drive`, `sail` or `fly`.
 
 | Movement | Behaviour |
 |---|---|
-| `walk` | Picks a random nearby cell it can stand on, walks there (walk animation if the model has one), idles 1–5 s, repeats. |
+| `walk` | Picks a random nearby cell it can stand on, walks there (walk animation if the model has one), idles 1–5 s, repeats. Avoids water and river. |
 | `hop` | Like `walk`, but now and then does a small jump in place or hops to the next cell. |
 | `fly` | Flies between random free air cells within a few levels above the ground, with a gentle bob; lands now and then. |
+| `drive` | Cars. Follows connected `road` cells: drives along the road, picks a random way at junctions, turns around at dead ends, idles now and then. Never leaves the road. |
+| `sail` | Boats. Moves through connected `water`/`river` cells, turning smoothly; slower than cars. Never leaves the water. |
+| `swim` | Fish and other water creatures. Like `sail`, with a small wiggle and bob. |
+
+A car placed off-road, or a boat off-water, stays parked until a road or
+water piece connects to it. Vehicles larger than one cell need every cell of
+their footprint on the right terrain. Two movers never share a cell; one
+waits until the other has passed. **[OPEN]** traffic rules (lanes, driving
+on the right) or simple "wait if blocked".
 
 Collision and pathing (in `hub/creatures.ts`, rules tested in isolation):
 
 - **World edges are walls.** Nothing leaves the grid.
 - **Blocks, walls and props block movement.** Walkers can't move into an
-  occupied cell or across a wall edge.
+  occupied cell or across a wall edge, except through a passage or doorway
+  in its open direction ([§10.2](#102-piece-shapes)).
 - **Slopes are walkable:** a walker can move up or down one level by a slope
-  in the slope's direction. Steps of one full block without a slope are
+  in the slope's direction, entering only at its low or high end (see
+  "Slopes" in [§10.2](#102-piece-shapes)). Steps of one full block without a slope are
   blocked (hoppers may jump up one block **[OPEN]**).
 - Walkers stand on the top of blocks, floors and the base plate.
 - Flyers avoid occupied cells and stay inside the grid's height.
@@ -1247,7 +1374,8 @@ it, reloads, and it's still there.
   English (5–10 topics is enough to start).
 - 4 typing difficulties with unlocking, WPM × multiplier tiers,
   keyboard heatmap.
-- `tech` family.
+- `tech` family, with cars that drive on roads and boats that sail on water
+  and rivers (§10.5); road, water and river terrain pieces.
 
 ### M4b: Number target
 - D1–D3 with generator, solver in a Web Worker, solutions after the round.
