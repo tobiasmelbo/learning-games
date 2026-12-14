@@ -1,10 +1,11 @@
 import { useEffect, useState } from "preact/hooks";
 
-// Hash routes (DESIGN.md §5): #/, #/worlds, #/world/:id, #/play, #/play/:game,
+// Hash routes (DESIGN.md §5): #/, #/menu, #/worlds, #/world/:id, #/play, #/play/:game,
 // #/play/:game/run, #/collection, #/stats, #/settings, #/about
 
 export type Route =
   | { name: "home" }
+  | { name: "menu" }
   | { name: "worlds" }
   | { name: "world"; id: string }
   | { name: "play" }
@@ -22,6 +23,7 @@ export function parse(hash: string): Route {
   const q = new URLSearchParams(query);
   const [a, b, c] = parts;
   if (!a) return { name: "home" };
+  if (a === "menu" && !b) return { name: "menu" };
   if (a === "worlds" && !b) return { name: "worlds" };
   if (a === "world" && b) return { name: "world", id: b };
   if (a === "play" && !b) return { name: "play" };

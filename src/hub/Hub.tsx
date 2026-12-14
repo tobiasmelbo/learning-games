@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import * as THREE from "three";
-import { itemById } from "../catalog";
+import { itemById, items } from "../catalog";
 import { CATEGORIES, RARITIES, type Category, type Item } from "../catalog/schema";
 import { t } from "../i18n";
 import { getSave, saveThumb, updateSave } from "../storage/save";
@@ -9,6 +9,7 @@ import { useSave } from "../app/state";
 import { go } from "../app/router";
 import { itemName } from "../ui/components";
 import { Thumb } from "../ui/Thumb";
+import { Icon } from "../ui/icons";
 import { HubScene } from "./scene";
 import { WorldIndex, canPlace, canRemove, footprint, type Rot, type PlaceError } from "./world";
 import { Creatures } from "./creatures";
@@ -18,7 +19,8 @@ const lookup = (id: string) => itemById.get(id);
 type Action = { kind: "place" | "remove"; piece: Piece };
 const UNDO_MAX = 50;
 
-export function Hub({ worldId }: { worldId: string }) {
+/** The 3D builder and its HUD. `paused` while a window is open over it. */
+export function Hub({ worldId, paused = false }: { worldId: string; paused?: boolean }) {
   const save = useSave();
   const world = save.worlds.find((w) => w.id === worldId) ?? save.worlds.find((w) => w.id === save.activeWorldId) ?? save.worlds[0]!;
   const host = useRef<HTMLDivElement>(null);
@@ -28,9 +30,11 @@ export function Hub({ worldId }: { worldId: string }) {
   const [rot, setRot] = useState<Rot>(0);
   const [removeMode, setRemoveMode] = useState(false);
   const [tab, setTab] = useState<Category | "all">("all");
-  const [drawer, setDrawer] = useState(true);
+  const [bag, setBag] = useState(false);
+  const [help, setHelp] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const [recent, setRecent] = useState<string[]>([]);
+  /** Items pinned to the hotbar, in slot order; free slots fill from the inventory. */
+  const [pinned, setPinned] = useState<string[]>([]);
   const undo = useRef<Action[]>([]);
   const redo = useRef<Action[]>([]);
   const hover = useRef<{ x: number; y: number } | null>(null);
@@ -136,7 +140,6 @@ export function Hub({ worldId }: { worldId: string }) {
     if (!c) return;
     if (c.error) return flash(t(`hub.errors.${c.error}`));
     apply({ kind: "place", piece: c.piece });
-    setRecent((r) => [c.item.id, ...r.filter((x) => x !== c.item.id)].slice(0, 9));
   };
 
   const remove = (i: number | null) => {
@@ -188,8 +191,7 @@ export function Hub({ worldId }: { worldId: string }) {
       const i = hoveredPiece();
       const p = i === null ? null : world.pieces[i];
       if (p) {
-        setSelected(p.item);
-        setRemoveMode(false);
+        choose(p.item);
         if ((getSave().inventory[p.item] ?? 0) <= 0) flash(t("hub.errors.none"));
       }
       return;
@@ -203,17 +205,23 @@ export function Hub({ worldId }: { worldId: string }) {
   useEffect(() => {
     const pan = new Set<string>();
     const k = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).closest("input, textarea, select")) return;
+      if (paused || e.defaultPrevented) return;
+      if ((e.target as HTMLElement).closest?.("input, textarea, select")) return;
       const key = e.key.toLowerCase();
       if ((e.ctrlKey || e.metaKey) && key === "z") return e.preventDefault(), doUndo();
       if ((e.ctrlKey || e.metaKey) && key === "y") return e.preventDefault(), doRedo();
       if (key === "r") setRot((r) => ((r + (e.shiftKey ? 3 : 1)) % 4) as Rot);
       else if (key === "escape") {
-        setSelected(null);
-        setRemoveMode(false);
-      }
-      else if (key === "x" || key === "delete") setRemoveMode((m) => !m);
-      else if (key === "i") setDrawer((o) => !o);
+        if (bag) setBag(false);
+        else if (selected || removeMode) {
+          setSelected(null);
+          setRemoveMode(false);
+        } else go("#/menu");
+      } else if (key === "x" || key === "delete") setRemoveMode((m) => !m);
+      else if (key === "i" || key === "b" || key === "e") setBag((o) => !o);
+      else if (key === "p") go("#/play");
+      else if (key === "c") go("#/collection");
+      else if (key === "h") setHelp((o) => !o);
       else if (/^[1-9]$/.test(key)) {
         const id = hotbar[Number(key) - 1];
         if (id) {
@@ -267,10 +275,20 @@ export function Hub({ worldId }: { worldId: string }) {
   );
   const tabs = CATEGORIES.filter((c) => owned.some((o) => o.item.category === c));
   const shown = owned.filter((o) => tab === "all" || o.item.category === tab);
-  const hotbar = [...recent.filter((id) => (save.inventory[id] ?? 0) > 0), ...owned.map((o) => o.item.id).filter((id) => !recent.includes(id))].slice(0, 9);
+  const pins = pinned.filter((id) => (save.inventory[id] ?? 0) > 0);
+  const hotbar = [...pins, ...owned.map((o) => o.item.id).filter((id) => !pins.includes(id))].slice(0, 9);
+
+  const choose = (id: string | null) => {
+    setSelected(id);
+    setRemoveMode(false);
+    // An item picked from the bag that isn't on the hotbar takes the last slot.
+    if (id && !hotbar.includes(id)) setPinned([...hotbar.slice(0, 8), id]);
+  };
+  const sel = selected ? lookup(selected) : undefined;
+  const discovered = Object.keys(save.discovered).length;
 
   return (
-    <div class="hub">
+    <div class={`hub ${paused ? "paused" : ""}`}>
       <div
         ref={host}
         class={`hub-canvas ${removeMode ? "remove" : ""}`}
@@ -281,50 +299,119 @@ export function Hub({ worldId }: { worldId: string }) {
         onContextMenu={(e) => e.preventDefault()}
         onAuxClick={(e) => e.preventDefault()}
       />
-      <div class="hub-toolbar">
-        <button class="btn primary" onClick={() => go("#/play")}>{t("hub.play")}</button>
-        <span class="hub-world">{world.name}</span>
-        <button class={`btn small ${removeMode ? "bad" : ""}`} onClick={() => setRemoveMode((m) => !m)} title={t("hub.removeHint")}>{t("hub.remove")}</button>
-        <button class="btn small" onClick={() => setRot((r) => ((r + 1) % 4) as Rot)} title="R">{t("hub.rotate")}</button>
-        <button class="btn small" onClick={doUndo} title="Ctrl+Z">{t("hub.undo")}</button>
-        <button class="btn small" onClick={doRedo} title="Ctrl+Y">{t("hub.redo")}</button>
-        <button class="btn small" onClick={() => sceneRef.current?.resetView()}>{t("hub.resetView")}</button>
+
+      <div class="hud hud-tl">
+        <button class="hud-btn" onClick={() => go("#/menu")} title={`${t("menu.title")} (Esc)`} aria-label={t("menu.title")}>
+          <Icon name="menu" />
+        </button>
+        <button class="hud-plaque" onClick={() => go("#/worlds")} title={t("nav.worlds")}>
+          <span class="hud-plaque-name">{world.name}</span>
+          <span class="hud-plaque-sub">{t("worlds.pieces", { count: world.pieces.length })}</span>
+        </button>
       </div>
-      <div class="hub-help muted">{t("hub.help")}</div>
-      {toast && <div class="hub-toast" role="status">{toast}</div>}
-      <div class={`hub-drawer ${drawer ? "" : "closed"}`}>
-        <div class="row hub-tabs">
-          <button class="btn small ghost" onClick={() => setDrawer((o) => !o)} aria-expanded={drawer}>{drawer ? "▾" : "▴"} {t("hub.inventory")} (I)</button>
-          {drawer && (
-            <>
+
+      <div class="hud hud-tr">
+        <button class="hud-chip" onClick={() => go("#/collection")} title={`${t("nav.collection")} (C)`}>
+          <Icon name="box" size={20} /> {discovered} / {items.length}
+        </button>
+        <button class="hud-btn" onClick={() => go("#/stats")} title={t("nav.stats")} aria-label={t("nav.stats")}>
+          <Icon name="stats" />
+        </button>
+        <button class="hud-btn" onClick={() => go("#/settings")} title={t("nav.settings")} aria-label={t("nav.settings")}>
+          <Icon name="settings" />
+        </button>
+      </div>
+
+      <button class="hud-play" onClick={() => go("#/play")} title={`${t("hub.play")} (P)`}>
+        <Icon name="play" size={34} />
+        <span>{t("hub.play")}</span>
+        <span class="hud-key">P</span>
+      </button>
+
+      <div class="hud-help">
+        {help ? (
+          <button class="hud-helptext" onClick={() => setHelp(false)}>{t("hub.help")}</button>
+        ) : (
+          <button class="hud-btn small" onClick={() => setHelp(true)} title={`${t("hub.controls")} (H)`} aria-label={t("hub.controls")}>
+            <Icon name="help" size={20} />
+          </button>
+        )}
+      </div>
+
+      {toast && <div class="hud-toast" role="status">{toast}</div>}
+
+      <div class="hud-bottom">
+        {bag && (
+          <div class="hud-bag">
+            <div class="row hub-tabs">
+              <b class="grow">{t("hub.inventory")}</b>
               <button class={`btn small ${tab === "all" ? "primary" : ""}`} onClick={() => setTab("all")}>{t("hub.all")}</button>
               {tabs.map((c) => (
                 <button key={c} class={`btn small ${tab === c ? "primary" : ""}`} onClick={() => setTab(c)}>{t(`categories.${c}`)}</button>
               ))}
-            </>
-          )}
-        </div>
-        {drawer && (
-          <div class="hub-items">
-            {shown.length === 0 && <p class="muted">{t("hub.empty")}</p>}
-            {shown.map(({ item, n }) => {
-              const slot = hotbar.indexOf(item.id);
-              return (
+            </div>
+            <div class="hub-items">
+              {shown.length === 0 && <p class="muted">{t("hub.empty")}</p>}
+              {shown.map(({ item, n }) => (
                 <button
                   key={item.id}
                   class={`hub-card rarity ${item.rarity} ${selected === item.id ? "on" : ""}`}
-                  onClick={() => (setSelected(selected === item.id ? null : item.id), setRemoveMode(false))}
+                  onClick={() => choose(selected === item.id ? null : item.id)}
                   title={itemName(item.id)}
                 >
                   <Thumb item={item} size={56} />
                   <span class="hub-count">{n}</span>
-                  {slot >= 0 && <span class="hub-key">{slot + 1}</span>}
                   <span class="hub-name">{itemName(item.id)}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <div class="hud-label">
+          {removeMode ? t("hub.removing") : sel ? `${itemName(sel.id)} · ${t("hub.rotateHint")}` : owned.length ? t("hub.pickHint") : t("hub.empty")}
+        </div>
+        <div class="hud-bar">
+          <div class="hud-tools">
+            <button class={`hud-tool ${removeMode ? "on bad" : ""}`} onClick={() => setRemoveMode((m) => !m)} title={`${t("hub.remove")} · ${t("hub.removeHint")}`} aria-label={t("hub.remove")}>
+              <Icon name="remove" />
+            </button>
+            <button class="hud-tool" onClick={() => setRot((r) => ((r + 1) % 4) as Rot)} title={t("hub.rotate")} aria-label={t("hub.rotate")}>
+              <Icon name="rotate" />
+            </button>
+            <button class="hud-tool" onClick={doUndo} title={`${t("hub.undo")} (Ctrl+Z)`} aria-label={t("hub.undo")}>
+              <Icon name="undo" />
+            </button>
+            <button class="hud-tool" onClick={doRedo} title={`${t("hub.redo")} (Ctrl+Y)`} aria-label={t("hub.redo")}>
+              <Icon name="redo" />
+            </button>
+            <button class="hud-tool" onClick={() => sceneRef.current?.resetView()} title={t("hub.resetView")} aria-label={t("hub.resetView")}>
+              <Icon name="camera" />
+            </button>
+          </div>
+          <div class="hud-slots">
+            {Array.from({ length: 9 }, (_, i) => {
+              const id = hotbar[i];
+              const item = id ? lookup(id) : undefined;
+              return (
+                <button
+                  key={i}
+                  class={`hud-slot ${item ? `rarity ${item.rarity}` : "empty"} ${id && selected === id ? "on" : ""}`}
+                  disabled={!item}
+                  onClick={() => item && choose(selected === item.id ? null : item.id)}
+                  title={item ? itemName(item.id) : undefined}
+                >
+                  {item && <Thumb item={item} size={48} />}
+                  {item && <span class="hud-slot-n">{save.inventory[item.id]}</span>}
+                  <span class="hud-slot-key">{i + 1}</span>
                 </button>
               );
             })}
           </div>
-        )}
+          <button class={`hud-tool bag ${bag ? "on" : ""}`} onClick={() => setBag((o) => !o)} title={`${t("hub.inventory")} (I)`} aria-label={t("hub.inventory")} aria-expanded={bag}>
+            <Icon name="bag" />
+            <span class="hud-tool-n">{owned.length}</span>
+          </button>
+        </div>
       </div>
     </div>
   );

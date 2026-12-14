@@ -1,6 +1,7 @@
 import { LOCALES, setLocale, t } from "../../i18n";
 import { updateSave } from "../../storage/save";
 import { useLocale, useSave } from "../state";
+import { Window } from "../../ui/Window";
 
 export function Welcome({ onDone }: { onDone: () => void }) {
   useLocale();
@@ -10,9 +11,8 @@ export function Welcome({ onDone }: { onDone: () => void }) {
     updateSave((s) => void (s.settings.locale = code));
   };
   return (
-    <div class="center" style={{ padding: "var(--space-5)" }}>
-      <div class="panel stack" style={{ maxWidth: 520, textAlign: "center" }}>
-        <h1>{t("welcome.title", { name: t("app.name") })}</h1>
+    <Window title={t("welcome.title", { name: t("app.name") })} size="s" escape={false}>
+      <div class="stack" style={{ textAlign: "center" }}>
         <p>{t("welcome.intro")}</p>
         <p class="muted">{t("welcome.language")}</p>
         <div class="row" style={{ justifyContent: "center" }}>
@@ -27,6 +27,6 @@ export function Welcome({ onDone }: { onDone: () => void }) {
           {t("welcome.start")}
         </button>
       </div>
-    </div>
+    </Window>
   );
 }

@@ -23,7 +23,6 @@ export function Collection() {
   const found = items.filter((i) => save.discovered[i.id]).length;
   return (
     <div class="page stack">
-      <h1>{t("collection.title")}</h1>
       <p>{t("collection.progress", { n: found, total: items.length })}</p>
       {families.map((f) => {
         const list = items

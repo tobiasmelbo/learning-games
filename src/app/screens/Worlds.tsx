@@ -38,12 +38,11 @@ export function Worlds() {
   return (
     <div class="page stack">
       <div class="row">
-        <h1 class="grow" style={{ margin: 0 }}>{t("worlds.title")}</h1>
+        <p class="muted grow" style={{ margin: 0 }}>{t("worlds.intro", { max: MAX_WORLDS })}</p>
         <button class="btn primary" disabled={save.worlds.length >= MAX_WORLDS} onClick={create}>
           {t("worlds.create")}
         </button>
       </div>
-      <p class="muted">{t("worlds.intro", { max: MAX_WORLDS })}</p>
       <div class="grid-cards" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))" }}>
         {save.worlds.map((w) => {
           const thumb = getThumb(w.id);

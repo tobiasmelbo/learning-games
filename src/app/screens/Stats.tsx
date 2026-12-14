@@ -15,7 +15,6 @@ export function Stats() {
     .sort((a, b) => RARITIES.indexOf(b!.rarity) - RARITIES.indexOf(a!.rarity))[0];
   return (
     <div class="page stack">
-      <h1>{t("stats.title")}</h1>
       <div class="panel row">
         <span>{t("stats.boxes", { count: totalBoxes })}</span>
         <span>· {t("stats.discovered", { n: Object.keys(save.discovered).length, total: items.length })}</span>

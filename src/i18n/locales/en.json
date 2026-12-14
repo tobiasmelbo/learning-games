@@ -12,6 +12,10 @@
     "settings": "Settings",
     "about": "About"
   },
+  "menu": {
+    "title": "Menu",
+    "resume": "Back to building"
+  },
   "common": {
     "loading": "Loading…",
     "notFound": "This page doesn't exist.",
@@ -316,7 +320,7 @@
     "undo": "Undo",
     "redo": "Redo",
     "resetView": "Reset view",
-    "help": "Click: place · Shift+click: remove · Middle-click: pick · R: rotate · Right-drag: turn · Wheel: zoom · WASD: move",
+    "help": "Click: place · Shift+click: remove · Middle-click: pick up the item · R: rotate · Right-drag: turn · Wheel: zoom · WASD: move · I: bag · P: play · Esc: menu",
     "inventory": "Inventory",
     "all": "All",
     "empty": "Your inventory is empty. Play a game to win something to build with!",
@@ -329,7 +333,11 @@
       "decor": "Remove the decoration first.",
       "none": "You don't have any of those left.",
       "supports": "Something rests on this piece. Remove that first."
-    }
+    },
+    "controls": "Controls",
+    "removing": "Removing: click a piece to take it back",
+    "rotateHint": "R to rotate",
+    "pickHint": "Pick something from the hotbar (1–9) or the bag (I)"
   },
   "items": {
     "basic": {

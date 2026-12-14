@@ -6,9 +6,15 @@ import { t } from "../i18n";
 export function Modal({ children, onClose, label }: { children: ComponentChildren; onClose?: () => void; label: string }) {
   useEffect(() => {
     if (!onClose) return;
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    addEventListener("keydown", k);
-    return () => removeEventListener("keydown", k);
+    // Capture phase, so the window under this dialog doesn't also close on Esc.
+    const k = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      onClose();
+    };
+    addEventListener("keydown", k, true);
+    return () => removeEventListener("keydown", k, true);
   }, [onClose]);
   return (
     <div class="modal-back" onClick={(e) => e.target === e.currentTarget && onClose?.()}>

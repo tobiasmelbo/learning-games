@@ -5,7 +5,6 @@ export function About() {
   const groups = ["assets", "tech", "content"] as const;
   return (
     <div class="page stack" style={{ maxWidth: 760 }}>
-      <h1>{t("about.title")}</h1>
       <p>{t("about.intro", { name: t("app.name") })}</p>
       <p class="muted">{t("about.privacy")}</p>
       {groups.map((g) => {

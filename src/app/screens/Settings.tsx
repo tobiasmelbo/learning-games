@@ -48,7 +48,6 @@ export function Settings() {
 
   return (
     <div class="page stack" style={{ maxWidth: 760 }}>
-      <h1>{t("settings.title")}</h1>
       <section class="panel stack">
         <h2>{t("settings.general")}</h2>
         <label class="row">

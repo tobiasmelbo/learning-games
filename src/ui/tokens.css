@@ -14,6 +14,12 @@
   --bad-dark: #9e2f2f;
   --warn: #e8a317;
 
+  /* game chrome: window frames and the HUD over the 3D world */
+  --frame: #2b3a55;
+  --hud: rgb(28 38 58 / 0.82);
+  --hud-line: rgb(255 255 255 / 0.14);
+  --sky: #bfe3f5;
+
   /* rarity colours (§7.6) */
   --r-common: #9aa1ab;
   --r-uncommon: #3aa655;

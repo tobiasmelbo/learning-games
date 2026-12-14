@@ -2,7 +2,8 @@
 
 * { box-sizing: border-box; }
 html, body, #app { height: 100%; margin: 0; }
-body { font: var(--fs)/1.45 var(--font); color: var(--ink); background: var(--bg); }
+body { font: var(--fs)/1.45 var(--font); color: var(--ink); background: var(--sky); overflow: hidden; user-select: none; }
+input, textarea, [contenteditable] { user-select: text; }
 h1, h2, h3 { margin: 0 0 var(--space-3); line-height: 1.2; }
 h1 { font-size: var(--fs-xl); }
 h2 { font-size: var(--fs-l); }
@@ -14,7 +15,7 @@ button, input, select { font: inherit; color: inherit; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   padding: 8px 16px; border: 2px solid var(--line); border-radius: var(--radius);
-  background: var(--panel); box-shadow: 0 3px 0 var(--line); cursor: pointer; font-weight: 600;
+  background: var(--panel); box-shadow: 0 3px 0 var(--line); cursor: pointer; font-weight: 700;
   transition: transform 60ms;
 }
 .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }

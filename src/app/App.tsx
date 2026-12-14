@@ -1,13 +1,15 @@
 import { lazy, Suspense } from "preact/compat";
 import { useEffect, useState } from "preact/hooks";
+import { gameById } from "../games/registry";
 import { t } from "../i18n";
 import { loadNotice } from "../storage/save";
+import { Window } from "../ui/Window";
 import { go, useRoute, type Route } from "./router";
 import { useLocale, useSave } from "./state";
 import { Welcome } from "./screens/Welcome";
+import { Menu } from "./screens/Menu";
 import { Play } from "./screens/Play";
 import { GameHome } from "./screens/GameHome";
-const Collection = lazy(() => import("./screens/Collection").then((m) => ({ default: m.Collection })));
 import { Stats } from "./screens/Stats";
 import { Settings } from "./screens/Settings";
 import { About } from "./screens/About";
@@ -16,19 +18,16 @@ import { RunScreen } from "./screens/RunScreen";
 import { CorruptNotice } from "./screens/CorruptNotice";
 import "./app.css";
 
+const Collection = lazy(() => import("./screens/Collection").then((m) => ({ default: m.Collection })));
 // The builder pulls in Three.js; load it only when needed (§10.7 first-load budget).
 const Hub = lazy(() => import("../hub/Hub").then((m) => ({ default: m.Hub })));
 
-const NAV = [
-  { hash: "#/", key: "nav.build", match: ["home", "world"] },
-  { hash: "#/play", key: "nav.play", match: ["play", "game", "run"] },
-  { hash: "#/worlds", key: "nav.worlds", match: ["worlds"] },
-  { hash: "#/collection", key: "nav.collection", match: ["collection"] },
-  { hash: "#/stats", key: "nav.stats", match: ["stats"] },
-  { hash: "#/settings", key: "nav.settings", match: ["settings"] },
-  { hash: "#/about", key: "nav.about", match: ["about"] },
-];
+const home = () => go("#/");
 
+/**
+ * The 3D world is always the game screen. Every other route opens as a window
+ * over it, so the site feels like one game rather than a set of pages.
+ */
 export function App() {
   useLocale();
   const route = useRoute();
@@ -36,68 +35,96 @@ export function App() {
   const [welcome, setWelcome] = useState(() => loadNotice() === "new");
   const [corrupt, setCorrupt] = useState(() => loadNotice() === "corrupt");
   const reduce = save.settings.reducedMotion;
+  const overlay = route.name !== "home" && route.name !== "world";
 
   useEffect(() => {
     document.documentElement.classList.toggle("reduce-motion", reduce === "on");
   }, [reduce]);
 
-  if (welcome) return <Welcome onDone={() => setWelcome(false)} />;
-
   return (
-    <div class="shell">
-      <header class="topbar">
-        <a class="brand" href="#/">
-          {t("app.name")}
-        </a>
-        <nav class="nav" aria-label={t("nav.label")}>
-          {NAV.map((n) => (
-            <a key={n.hash} href={n.hash} class={n.match.includes(route.name) ? "on" : ""}>
-              {t(n.key)}
-            </a>
-          ))}
-        </nav>
-      </header>
-      <main class="main">
-        <Screen route={route} worldId={route.name === "world" ? route.id : save.activeWorldId} />
-      </main>
+    <div class="game">
+      <Suspense fallback={<div class="splash">{t("common.loading")}</div>}>
+        <Hub worldId={route.name === "world" ? route.id : save.activeWorldId} paused={overlay || welcome || corrupt} />
+      </Suspense>
+      {welcome ? <Welcome onDone={() => setWelcome(false)} /> : overlay && <Screen route={route} />}
       {corrupt && <CorruptNotice onClose={() => setCorrupt(false)} />}
     </div>
   );
 }
 
-function Screen({ route, worldId }: { route: Route; worldId: string }) {
+function Screen({ route }: { route: Route }) {
   switch (route.name) {
-    case "home":
-    case "world":
+    case "menu":
       return (
-        <Suspense fallback={<div class="center muted">{t("common.loading")}</div>}>
-          <Hub worldId={worldId} />
-        </Suspense>
+        <Window title={t("menu.title")} onClose={home} size="s">
+          <Menu />
+        </Window>
       );
-    case "worlds":
-      return <Worlds />;
     case "play":
-      return <Play />;
-    case "game":
-      return <GameHome game={route.game} />;
-    case "run":
-      return <RunScreen key={`${route.game}-${route.difficulty}`} game={route.game} difficulty={route.difficulty} />;
+      return (
+        <Window title={t("nav.play")} onClose={home}>
+          <Play />
+        </Window>
+      );
+    case "game": {
+      const def = gameById(route.game);
+      return (
+        <Window title={def ? t(`games.${def.id}.title`) : "?"} accent={def?.accent} onBack={() => go("#/play")} onClose={home}>
+          <GameHome game={route.game} />
+        </Window>
+      );
+    }
+    case "run": {
+      const def = gameById(route.game);
+      return (
+        <Window
+          title={def ? `${t(`games.${def.id}.title`)} · ${t("game.difficulty", { d: route.difficulty })}` : "?"}
+          accent={def?.accent}
+          onBack={() => go(`#/play/${route.game}`)}
+          onClose={home}
+          escape={false}
+        >
+          <RunScreen key={`${route.game}-${route.difficulty}`} game={route.game} difficulty={route.difficulty} />
+        </Window>
+      );
+    }
+    case "worlds":
+      return (
+        <Window title={t("worlds.title")} onBack={() => go("#/menu")} onClose={home}>
+          <Worlds />
+        </Window>
+      );
     case "collection":
-      return <Collection />;
+      return (
+        <Window title={t("collection.title")} onBack={() => go("#/menu")} onClose={home} size="l">
+          <Suspense fallback={<p class="muted">{t("common.loading")}</p>}>
+            <Collection />
+          </Suspense>
+        </Window>
+      );
     case "stats":
-      return <Stats />;
+      return (
+        <Window title={t("stats.title")} onBack={() => go("#/menu")} onClose={home} size="l">
+          <Stats />
+        </Window>
+      );
     case "settings":
-      return <Settings />;
+      return (
+        <Window title={t("settings.title")} onBack={() => go("#/menu")} onClose={home}>
+          <Settings />
+        </Window>
+      );
     case "about":
-      return <About />;
+      return (
+        <Window title={t("about.title")} onBack={() => go("#/menu")} onClose={home}>
+          <About />
+        </Window>
+      );
     default:
       return (
-        <div class="page">
+        <Window title="?" onClose={home} size="s">
           <p>{t("common.notFound")}</p>
-          <button class="btn" onClick={() => go("#/")}>
-            {t("common.back")}
-          </button>
-        </div>
+        </Window>
       );
   }
 }

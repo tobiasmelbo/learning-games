@@ -12,6 +12,10 @@
     "settings": "Innstillinger",
     "about": "Om"
   },
+  "menu": {
+    "title": "Meny",
+    "resume": "Tilbake til byggingen"
+  },
   "common": {
     "loading": "Laster …",
     "notFound": "Denne siden finnes ikke.",
@@ -316,7 +320,7 @@
     "undo": "Angre",
     "redo": "Gjør om",
     "resetView": "Tilbakestill visning",
-    "help": "Klikk: plasser · Shift+klikk: fjern · Midtklikk: velg · R: roter · Høyredra: snu · Hjul: zoom · WASD: flytt",
+    "help": "Klikk: plasser · Shift+klikk: fjern · Midtklikk: ta samme ting · R: roter · Høyredra: snu · Hjul: zoom · WASD: flytt · I: sekk · P: spill · Esc: meny",
     "inventory": "Inventar",
     "all": "Alle",
     "empty": "Inventaret ditt er tomt. Spill et spill for å vinne noe å bygge med!",
@@ -329,7 +333,11 @@
       "decor": "Fjern pynten først.",
       "none": "Du har ingen igjen av dem.",
       "supports": "Noe hviler på denne delen. Fjern det først."
-    }
+    },
+    "controls": "Kontroller",
+    "removing": "Fjerner: klikk på en del for å ta den tilbake",
+    "rotateHint": "R for å rotere",
+    "pickHint": "Velg noe fra verktøylinja (1–9) eller sekken (I)"
   },
   "items": {
     "basic": {

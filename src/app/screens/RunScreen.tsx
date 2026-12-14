@@ -80,9 +80,6 @@ export function RunScreen({ game, difficulty }: { game: string; difficulty: numb
   const style = { "--accent-game": def.accent } as Record<string, string>;
   return (
     <div class="run" style={style}>
-      <h1>
-        {t(`games.${def.id}.title`)} · {t("game.difficulty", { d: difficulty })}
-      </h1>
       {phase.k === "ready" && (
         <div class="panel run-card stack">
           <p>{t(`games.${def.id}.rules.d${difficulty}`)}</p>

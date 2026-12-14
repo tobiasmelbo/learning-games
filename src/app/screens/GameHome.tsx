@@ -19,8 +19,10 @@ export function GameHome({ game }: { game: string }) {
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if (e.key === "Enter" && def) go(`#/play/${def.id}/run?d=${sel}`);
-      if (e.key === "Escape") go("#/play");
+      if (!def) return;
+      if (e.key === "Enter") go(`#/play/${def.id}/run?d=${sel}`);
+      const n = Number(e.key);
+      if (n >= 1 && n <= g!.unlocked) setSel(n);
     };
     addEventListener("keydown", k);
     return () => removeEventListener("keydown", k);
@@ -35,35 +37,34 @@ export function GameHome({ game }: { game: string }) {
     return RANKING[def.id] === "time" ? t("results.seconds", { s: formatSeconds(b.timeMs ?? 0) }) : (def.formatScore?.(b.score) ?? String(b.score));
   };
   return (
-    <div class="page stack" style={{ "--accent-game": def.accent } as Record<string, string>}>
-      <div class="row">
-        <h1 class="grow" style={{ color: def.accent, margin: 0 }}>{t(`games.${def.id}.title`)}</h1>
-        <button class="btn" onClick={() => go("#/play")}>{t("common.back")}</button>
-      </div>
-      <p>{t(`games.${def.id}.blurb`)}</p>
-      <div class="grid-cards" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(170px, 1fr))" }}>
+    <div class="stack" style={{ "--accent-game": def.accent } as Record<string, string>}>
+      <p style={{ margin: 0 }}>{t(`games.${def.id}.blurb`)}</p>
+      <div class="levels">
         {Array.from({ length: def.difficulties }, (_, i) => i + 1).map((d) => {
           const locked = d > g.unlocked;
+          const done = g.firstClears.includes(d);
           return (
             <button
               key={d}
-              class={`panel stack ${sel === d ? "selected" : ""}`}
+              class={`level ${sel === d ? "on" : ""}`}
               disabled={locked}
               onClick={() => setSel(d)}
               onDblClick={() => go(`#/play/${def.id}/run?d=${d}`)}
-              style={{ textAlign: "left", cursor: locked ? "default" : "pointer", opacity: locked ? 0.5 : 1, borderColor: sel === d ? def.accent : undefined }}
             >
-              <b>{t("game.difficulty", { d })}</b>
+              <span class="level-num">
+                {locked ? "🔒 " : ""}
+                {t("game.difficulty", { d })} {done && <span class="level-star">★</span>}
+              </span>
               <span class="muted" style={{ fontSize: "var(--fs-s)" }}>{t(`games.${def.id}.rules.d${d}`)}</span>
-              <span style={{ fontSize: "var(--fs-s)" }}>
-                {locked ? t("game.locked", { d: d - 1 }) : g.firstClears.includes(d) ? t("game.best", { v: best(d) ?? "–" }) : t("game.firstClearBonus")}
+              <span style={{ fontSize: "var(--fs-s)", fontWeight: 600 }}>
+                {locked ? t("game.locked", { d: d - 1 }) : done ? t("game.best", { v: best(d) ?? "–" }) : t("game.firstClearBonus")}
               </span>
             </button>
           );
         })}
       </div>
-      <div class="row">
-        <button class="btn primary big" onClick={() => go(`#/play/${def.id}/run?d=${sel}`)}>
+      <div class="row" style={{ justifyContent: "center" }}>
+        <button class="btn good big" onClick={() => go(`#/play/${def.id}/run?d=${sel}`)}>
           {t("game.playDifficulty", { d: sel })}
         </button>
         <span class="muted">{t("game.enterHint")}</span>

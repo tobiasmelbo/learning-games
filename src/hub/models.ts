@@ -38,7 +38,14 @@ export function loadPrepared(item: Item): Promise<Prepared> {
       const parts: Part[] = [];
       root.traverse((o) => {
         const m = o as THREE.Mesh;
-        if (m.isMesh) parts.push({ geometry: m.geometry, material: m.material, local: m.matrixWorld.clone() });
+        if (!m.isMesh) return;
+        // Some kits (nature) mark every material fully metallic; with no
+        // environment map that renders dark and dull, so treat them as matte.
+        for (const mat of Array.isArray(m.material) ? m.material : [m.material]) {
+          const std = mat as THREE.MeshStandardMaterial;
+          if (std.isMeshStandardMaterial && !std.metalnessMap) std.metalness = 0;
+        }
+        parts.push({ geometry: m.geometry, material: m.material, local: m.matrixWorld.clone() });
       });
       return { item, parts, box: new THREE.Box3().setFromObject(root) };
     });
