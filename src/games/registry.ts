@@ -29,6 +29,8 @@ export interface GameDef {
   /** Tier for a difficulty (typing overrides per result). */
   tierId: (difficulty: number) => string;
   Round: ComponentType<RoundProps>;
+  /** How a best score reads (score-ranked games). */
+  formatScore?: (score: number) => string;
 }
 
 export const GAMES: GameDef[] = [
@@ -38,6 +40,14 @@ export const GAMES: GameDef[] = [
     accent: "var(--g-maths)",
     tierId: (d) => `maths.d${d}`,
     Round: lazy(() => import("./maths/MathsRound").then((m) => ({ default: m.MathsRound }))),
+  },
+  {
+    id: "elements",
+    difficulties: 5,
+    accent: "var(--g-elements)",
+    tierId: (d) => `elements.d${d}`,
+    formatScore: (s) => `${Math.floor(s / 1000)} / 12`,
+    Round: lazy(() => import("./elements/ElementsRound").then((m) => ({ default: m.ElementsRound }))),
   },
 ];
 

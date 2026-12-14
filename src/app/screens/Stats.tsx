@@ -2,6 +2,7 @@ import { itemById, items } from "../../catalog";
 import { RARITIES } from "../../catalog/schema";
 import { formatNumber, formatPercent, formatSeconds, t } from "../../i18n";
 import { GAMES } from "../../storage/schema";
+import { gameById } from "../../games/registry";
 import { RarityTag, itemName } from "../../ui/components";
 import { useSave } from "../state";
 
@@ -49,7 +50,7 @@ export function Stats() {
                   {Object.entries(g.best).map(([d, b]) => (
                     <tr key={d}>
                       <td>{t("stats.best", { d })}</td>
-                      <td class="num">{b.timeMs !== undefined && (id === "maths" || id === "target") ? t("results.seconds", { s: formatSeconds(b.timeMs) }) : formatNumber(b.score)}</td>
+                      <td class="num">{b.timeMs !== undefined && (id === "maths" || id === "target") ? t("results.seconds", { s: formatSeconds(b.timeMs) }) : (gameById(id)?.formatScore?.(b.score) ?? formatNumber(b.score))}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -6,6 +6,9 @@ import { formatSeconds, t } from "../../i18n";
 import { go } from "../router";
 import { useSave } from "../state";
 import { OddsTable } from "./OddsTable";
+import { lazy, Suspense } from "preact/compat";
+
+const MasteryTable = lazy(() => import("../../games/elements/MasteryTable").then((m) => ({ default: m.MasteryTable })));
 
 export function GameHome({ game }: { game: string }) {
   const def = gameById(game);
@@ -28,7 +31,7 @@ export function GameHome({ game }: { game: string }) {
   const best = (d: number) => {
     const b = g.best[String(d)];
     if (!b) return null;
-    return RANKING[def.id] === "time" ? t("results.seconds", { s: formatSeconds(b.timeMs ?? 0) }) : String(b.score);
+    return RANKING[def.id] === "time" ? t("results.seconds", { s: formatSeconds(b.timeMs ?? 0) }) : (def.formatScore?.(b.score) ?? String(b.score));
   };
   return (
     <div class="page stack" style={{ "--accent-game": def.accent } as Record<string, string>}>
@@ -64,6 +67,14 @@ export function GameHome({ game }: { game: string }) {
         </button>
         <span class="muted">{t("game.enterHint")}</span>
       </div>
+      {def.id === "elements" && (
+        <div class="panel">
+          <h2>{t("games.elements.tableTitle")}</h2>
+          <Suspense fallback={null}>
+            <MasteryTable leitner={save.games.elements.leitner} difficulty={sel} />
+          </Suspense>
+        </div>
+      )}
       <div class="panel">
         <h2>{t("odds.title", { d: sel })}</h2>
         <OddsTable table={table} tierId={tierId} pityCount={save.loot.pity[tierId] ?? 0} />

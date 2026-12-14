@@ -85,7 +85,23 @@
     },
     "elements": {
       "title": "Grunnstoffsymboler",
-      "blurb": "Se et kjemisk symbol og skriv navnet på grunnstoffet."
+      "blurb": "Se et kjemisk symbol og skriv navnet på grunnstoffet.",
+      "howTo": "Skriv navnet på grunnstoffet. Neste symbol kommer så snart det er riktig. Trykk Enter for å hoppe over – da ser du svaret.",
+      "rules": {
+        "d1": "15 hverdagslige grunnstoffer · 12 symboler · 60 s",
+        "d2": "30 grunnstoffer fra skolekjemien · 60 s",
+        "d3": "Rundt 45 kjente grunnstoffer · 60 s",
+        "d4": "Rundt 85 grunnstoffer · 60 s",
+        "d5": "Alle 118 grunnstoffene · 60 s"
+      },
+      "correct": "Riktige",
+      "answer": "Navn på grunnstoffet",
+      "enterHint": "Enter: hopp over og se svaret. Klar med 10 av 12.",
+      "fallback": "(Navn på engelsk: ingen liste for ditt språk ennå.)",
+      "tableTitle": "Hvor godt du kan dem",
+      "tableLabel": "Periodesystemet farget etter hvor godt du kan hvert grunnstoff",
+      "box": "Boks {n}",
+      "unseen": "Ikke sett"
     },
     "typing": {
       "title": "Tastatur",

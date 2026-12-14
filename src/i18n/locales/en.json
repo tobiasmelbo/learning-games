@@ -85,7 +85,23 @@
     },
     "elements": {
       "title": "Element symbols",
-      "blurb": "See a chemical symbol, type the element's name."
+      "blurb": "See a chemical symbol, type the element's name.",
+      "howTo": "Type the element's name. The next symbol appears as soon as it's right. Press Enter to skip: you'll see the answer.",
+      "rules": {
+        "d1": "15 everyday elements · 12 symbols · 60 s",
+        "d2": "30 school-chemistry elements · 60 s",
+        "d3": "About 45 well-known elements · 60 s",
+        "d4": "About 85 elements · 60 s",
+        "d5": "All 118 elements · 60 s"
+      },
+      "correct": "Correct",
+      "answer": "Element name",
+      "enterHint": "Enter: skip and see the answer. Clear with 10 of 12.",
+      "fallback": "(Names in English: no list for your language yet.)",
+      "tableTitle": "How well you know them",
+      "tableLabel": "Periodic table coloured by how well you know each element",
+      "box": "Box {n}",
+      "unseen": "Not seen"
     },
     "typing": {
       "title": "Typing",

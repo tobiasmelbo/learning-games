@@ -18,3 +18,12 @@
 .kv dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 .review { text-align: left; font-size: var(--fs-s); max-height: 180px; overflow: auto; }
 .review .bad { color: var(--bad); }
+.dot.miss { background: var(--bad); border-color: var(--bad); }
+.element-tile { width: 140px; height: 140px; margin: 16px auto; border: 4px solid var(--accent-game, var(--accent)); border-radius: 16px; position: relative; display: grid; place-items: center; background: #fff; }
+.element-number { position: absolute; top: 8px; left: 12px; font-size: 16px; color: var(--muted); }
+.element-symbol { font-size: 64px; font-weight: 800; }
+.answer.wide { width: min(360px, 100%); }
+.answer.off { border-color: var(--warn); }
+.answer-shown { font-size: 28px; font-weight: 800; color: var(--bad); padding: 14px; }
+.ptable { display: grid; grid-template-columns: repeat(18, 1fr); grid-template-rows: repeat(7, 1fr) 8px repeat(2, 1fr); gap: 2px; max-width: 720px; }
+.ptable span { font-size: 11px; font-weight: 700; text-align: center; padding: 3px 0; border-radius: 3px; }
