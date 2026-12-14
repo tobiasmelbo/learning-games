@@ -109,7 +109,21 @@
     },
     "target": {
       "title": "Number target",
-      "blurb": "Reach the target number with + − × ÷ and the numbers you're given."
+      "blurb": "Reach the target number with + − × ÷ and the numbers you're given.",
+      "howTo": "Type a number to use a tile, and + − × ÷ ( ) to combine them. Each tile once; you don't need them all. Division must come out whole.",
+      "rules": {
+        "d1": "4 small numbers · 5 targets · the answer checks itself · 60 s",
+        "d2": "5 numbers · 4 targets · Enter to check: a wrong answer ends the round · 60 s",
+        "d3": "6 numbers with big ones · 2 targets up to 999 · 60 s",
+        "d4": "Algebra: build a polynomial from expressions · 3 targets · 60 s"
+      },
+      "solved": "Targets reached",
+      "typeNumbers": "Type numbers and + − × ÷",
+      "typeLetters": "Press a–e for tiles, then + − × ÷",
+      "liveHint": "Reach the target and the next one appears. Backspace: undo · Esc: clear",
+      "submitHint": "Enter: check. A wrong answer ends the round, so be sure! Backspace: undo · Esc: clear",
+      "check": "Check (Enter)",
+      "undo": "Undo"
     }
   },
   "game": {

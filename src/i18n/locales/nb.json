@@ -109,7 +109,21 @@
     },
     "target": {
       "title": "Tallmål",
-      "blurb": "Nå måltallet med + − × ÷ og tallene du får."
+      "blurb": "Nå måltallet med + − × ÷ og tallene du får.",
+      "howTo": "Skriv et tall for å bruke en brikke, og + − × ÷ ( ) for å sette dem sammen. Hver brikke én gang; du trenger ikke bruke alle. Deling må gå opp.",
+      "rules": {
+        "d1": "4 små tall · 5 mål · svaret sjekkes av seg selv · 60 s",
+        "d2": "5 tall · 4 mål · Enter for å sjekke: feil svar avslutter runden · 60 s",
+        "d3": "6 tall, også store · 2 mål opp til 999 · 60 s",
+        "d4": "Algebra: lag et polynom av uttrykk · 3 mål · 60 s"
+      },
+      "solved": "Mål nådd",
+      "typeNumbers": "Skriv tall og + − × ÷",
+      "typeLetters": "Trykk a–e for brikker, så + − × ÷",
+      "liveHint": "Nå målet, så kommer neste. Backspace: angre · Esc: tøm",
+      "submitHint": "Enter: sjekk. Feil svar avslutter runden, så vær sikker! Backspace: angre · Esc: tøm",
+      "check": "Sjekk (Enter)",
+      "undo": "Angre"
     }
   },
   "game": {

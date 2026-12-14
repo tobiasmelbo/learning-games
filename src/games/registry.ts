@@ -49,6 +49,13 @@ export const GAMES: GameDef[] = [
     formatScore: (s) => `${Math.floor(s / 1000)} / 12`,
     Round: lazy(() => import("./elements/ElementsRound").then((m) => ({ default: m.ElementsRound }))),
   },
+  {
+    id: "target",
+    difficulties: 4,
+    accent: "var(--g-target)",
+    tierId: (d) => `target.d${d}`,
+    Round: lazy(() => import("./target/TargetRound").then((m) => ({ default: m.TargetRound }))),
+  },
 ];
 
 export const gameById = (id: string): GameDef | undefined => GAMES.find((g) => g.id === id);

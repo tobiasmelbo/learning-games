@@ -81,7 +81,7 @@ function Screen({ route, worldId }: { route: Route; worldId: string }) {
     case "game":
       return <GameHome game={route.game} />;
     case "run":
-      return <RunScreen game={route.game} difficulty={route.difficulty} />;
+      return <RunScreen key={`${route.game}-${route.difficulty}`} game={route.game} difficulty={route.difficulty} />;
     case "collection":
       return <Collection />;
     case "stats":

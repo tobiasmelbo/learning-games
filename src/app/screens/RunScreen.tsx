@@ -32,7 +32,7 @@ export function RunScreen({ game, difficulty }: { game: string; difficulty: numb
   // Keyboard: Enter starts / replays, Esc leaves (§5)
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && phase.k !== "box") go(`#/play/${game}`);
+      if (e.key === "Escape" && !e.defaultPrevented && phase.k !== "box") go(`#/play/${game}`);
       if (e.key === "Enter" && phase.k === "ready") start();
     };
     addEventListener("keydown", k);
