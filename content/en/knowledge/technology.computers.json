@@ -1,0 +1,43 @@
+{
+  "id": "technology.computers",
+  "subject": "technology",
+  "title": "How computers work",
+  "level": 2,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "A computer follows instructions called a program. The processor carries out millions of simple steps every second."
+    },
+    {
+      "id": "p2",
+      "text": "Computers store everything as bits. A bit is either zero or one, and eight bits make one byte."
+    },
+    {
+      "id": "p3",
+      "text": "Memory holds what the computer is working on right now, while storage keeps files even when the power is off."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "program",
+      "explanation": "A list of instructions for a computer.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "bits",
+      "explanation": "The zeros and ones computers store everything as.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "storage",
+      "explanation": "Where files are kept when the power is off.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

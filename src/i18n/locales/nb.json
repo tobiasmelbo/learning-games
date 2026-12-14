@@ -105,7 +105,26 @@
     },
     "typing": {
       "title": "Tastatur",
-      "blurb": "En skrivetest på 30 sekunder med ekte fakta. Raskere og mer nøyaktig gir bedre premier."
+      "blurb": "En skrivetest på 30 sekunder med ekte fakta. Raskere og mer nøyaktig gir bedre premier.",
+      "howTo": "Skriv teksten så raskt og nøyaktig du kan. 30 sekunder. Klar med minst 90 % nøyaktighet.",
+      "rules": {
+        "d1": "Korte ord, ingen store bokstaver · poeng × 0,8",
+        "d2": "Ord av alle lengder · poeng × 1,0",
+        "d3": "Ekte setninger med store bokstaver og tegn · poeng × 1,2",
+        "d4": "Kappløp: én hel tekst, slik den står · poeng × 1,4"
+      },
+      "wpm": "Ord/min",
+      "accuracy": "Nøyaktighet",
+      "raw": "Rå ord/min",
+      "calc": "Poeng",
+      "calcValue": "{wpm} ord/min × {mult} = {pts} poeng → boks {tier}",
+      "input": "Skriv her",
+      "hint": "Skrivefeil blir røde; Backspace retter dem. Faktaene kommer fra kunnskapsbasen.",
+      "scoreHelp": "Poengene dine er ord per minutt × nivåets faktor. Flere poeng åpner en bedre boks.",
+      "heatmapTitle": "Tastene dine",
+      "heatmapLabel": "Tastatur farget etter hvor ofte hver bokstav blir feil",
+      "heatmapHelp": "Grønn: sjelden feil. Rød: ofte feil. Grå: ikke nok data ennå.",
+      "errors": "feil"
     },
     "target": {
       "title": "Tallmål",
@@ -170,7 +189,9 @@
       "one": "{count} ting",
       "other": "{count} ting"
     },
-    "allItems": "Sjansen for hver ting"
+    "allItems": "Sjansen for hver ting",
+    "byScore": "Bokser etter poeng",
+    "tierAt": "Boks {tier}: fra {n} poeng"
   },
   "loot": {
     "pityHint": {

@@ -37,3 +37,13 @@
 .expr.shake { animation: shake 300ms; }
 .running { font-size: 22px; min-height: 30px; }
 .btn.op { min-width: 52px; font-size: 22px; font-weight: 800; }
+.typing-text { position: relative; text-align: left; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 26px; line-height: 44px; height: 132px; overflow: hidden; padding: 0 8px; color: var(--muted); white-space: pre-wrap; word-break: normal; overflow-wrap: break-word; }
+.typing-text .ok { color: var(--ink); }
+.typing-text .bad { color: #fff; background: var(--bad); border-radius: 3px; }
+.typing-text .caret { box-shadow: -2px 0 0 0 var(--accent-game, var(--accent)); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { box-shadow: none; } }
+.typing-input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.typing { position: relative; cursor: text; }
+.keymap { display: grid; gap: 4px; justify-content: center; }
+.keymap div { display: flex; gap: 4px; justify-content: center; }
+.keymap span { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 6px; font-weight: 700; border: 2px solid var(--line); }

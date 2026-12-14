@@ -1,0 +1,43 @@
+{
+  "id": "technology.computers",
+  "subject": "technology",
+  "title": "Hvordan datamaskiner virker",
+  "level": 2,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "En datamaskin følger instruksjoner som kalles et program. Prosessoren utfører millioner av enkle steg hvert sekund."
+    },
+    {
+      "id": "p2",
+      "text": "Datamaskiner lagrer alt som biter. En bit er enten null eller én, og åtte biter blir én byte."
+    },
+    {
+      "id": "p3",
+      "text": "Minnet holder det maskinen jobber med akkurat nå, mens lagringen tar vare på filer også når strømmen er av."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "program",
+      "explanation": "En liste med instruksjoner til en datamaskin.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "biter",
+      "explanation": "Nullene og enerne datamaskiner lagrer alt som.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "lagringen",
+      "explanation": "Der filer blir tatt vare på når strømmen er av.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

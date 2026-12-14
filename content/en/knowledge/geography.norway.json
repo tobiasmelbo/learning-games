@@ -1,0 +1,43 @@
+{
+  "id": "geography.norway",
+  "subject": "geography",
+  "title": "Norway",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Norway is a long, narrow country in northern Europe. Its coast is full of fjords, which are deep valleys filled by the sea."
+    },
+    {
+      "id": "p2",
+      "text": "Oslo is the capital and the largest city. Other large cities are Bergen, Trondheim and Stavanger."
+    },
+    {
+      "id": "p3",
+      "text": "In the far north, the sun never sets in the middle of summer. This is called the midnight sun."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "fjords",
+      "explanation": "Deep, narrow inlets of the sea between mountains.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "Oslo",
+      "explanation": "The capital of Norway.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "midnight sun",
+      "explanation": "When the sun stays up all night in summer.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

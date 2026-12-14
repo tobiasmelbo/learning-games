@@ -1,0 +1,43 @@
+{
+  "id": "geography.norway",
+  "subject": "geography",
+  "title": "Norge",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Norge er et langt og smalt land nord i Europa. Kysten er full av fjorder, som er dype daler fylt av havet."
+    },
+    {
+      "id": "p2",
+      "text": "Oslo er hovedstaden og den største byen. Andre store byer er Bergen, Trondheim og Stavanger."
+    },
+    {
+      "id": "p3",
+      "text": "Langt nord i landet går ikke sola ned midt på sommeren. Dette kalles midnattssol, og om vinteren kommer mørketida."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "fjorder",
+      "explanation": "Dype, smale armer av havet mellom fjell.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "Oslo",
+      "explanation": "Hovedstaden i Norge.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "midnattssol",
+      "explanation": "Når sola er oppe hele natta om sommeren.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

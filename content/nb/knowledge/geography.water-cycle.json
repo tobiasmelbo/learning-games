@@ -1,0 +1,43 @@
+{
+  "id": "geography.water-cycle",
+  "subject": "geography",
+  "title": "Vannets kretsløp",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Sola varmer opp vann i hav og innsjøer, og noe av det fordamper. Vanndampen stiger, blir avkjølt og danner skyer."
+    },
+    {
+      "id": "p2",
+      "text": "Når dråpene i en sky blir tunge nok, faller de ned som regn, snø eller hagl. Dette kalles nedbør."
+    },
+    {
+      "id": "p3",
+      "text": "Regnet renner ut i elver eller siver ned i bakken og ender til slutt i havet igjen. Så starter kretsløpet på nytt."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "fordamper",
+      "explanation": "Går fra flytende vann til damp.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "nedbør",
+      "explanation": "Regn, snø eller hagl som faller fra skyene.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "kretsløpet",
+      "explanation": "Noe som gjentar seg om og om igjen.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

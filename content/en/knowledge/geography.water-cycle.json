@@ -1,0 +1,43 @@
+{
+  "id": "geography.water-cycle",
+  "subject": "geography",
+  "title": "The water cycle",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The sun heats water in seas and lakes, and some of it evaporates. The water vapour rises, cools and forms clouds."
+    },
+    {
+      "id": "p2",
+      "text": "When the droplets in a cloud grow heavy, they fall as rain or snow. This is called precipitation."
+    },
+    {
+      "id": "p3",
+      "text": "Rain runs into rivers or sinks into the ground and flows back to the sea. Then the cycle starts again."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "evaporates",
+      "explanation": "Turns from liquid water into vapour.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "precipitation",
+      "explanation": "Rain, snow or hail falling from clouds.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "cycle",
+      "explanation": "Something that repeats again and again.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

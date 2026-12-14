@@ -1,0 +1,43 @@
+{
+  "id": "chemistry.atoms",
+  "subject": "chemistry",
+  "title": "Atomer",
+  "level": 2,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Alt rundt oss er bygd opp av atomer. Et atom har en liten kjerne av protoner og nøytroner, med elektroner som beveger seg rundt den."
+    },
+    {
+      "id": "p2",
+      "text": "Antallet protoner bestemmer hvilket grunnstoff atomet er. Hydrogen har ett proton, karbon har seks og oksygen har åtte."
+    },
+    {
+      "id": "p3",
+      "text": "Atomer kan gå sammen og danne molekyler. Et vannmolekyl består av to hydrogenatomer og ett oksygenatom."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "atomer",
+      "explanation": "De små byggesteinene alt rundt oss består av.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "protoner",
+      "explanation": "Positive partikler i atomkjernen.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "molekyler",
+      "explanation": "Grupper av atomer som henger sammen.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

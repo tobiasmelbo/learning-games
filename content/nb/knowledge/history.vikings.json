@@ -1,0 +1,43 @@
+{
+  "id": "history.vikings",
+  "subject": "history",
+  "title": "Vikingtiden",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Vikingtiden varte fra omkring år 800 til omkring 1050. Folk fra Skandinavia seilte langt av gårde for å handle, plyndre og bosette seg."
+    },
+    {
+      "id": "p2",
+      "text": "Vikingene bygde raske langskip som kunne seile både på åpent hav og oppover grunne elver."
+    },
+    {
+      "id": "p3",
+      "text": "Vikinger slo seg ned på Island, Grønland og deler av De britiske øyer. Rundt år 1000 kom Leiv Eiriksson til Nord-Amerika."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "Skandinavia",
+      "explanation": "Norge, Sverige og Danmark.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "langskip",
+      "explanation": "Lange, smale vikingskip.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "Island",
+      "explanation": "En øy i Nord-Atlanteren som vikinger bosatte seg på.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

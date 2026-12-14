@@ -56,6 +56,15 @@ export const GAMES: GameDef[] = [
     tierId: (d) => `target.d${d}`,
     Round: lazy(() => import("./target/TargetRound").then((m) => ({ default: m.TargetRound }))),
   },
+  {
+    id: "typing",
+    difficulties: 4,
+    accent: "var(--g-typing)",
+    // The score picks the tier (§8.4); the run reports it.
+    tierId: () => "typing.t1",
+    formatScore: (s) => `${s} p`,
+    Round: lazy(() => import("./typing/TypingRound").then((m) => ({ default: m.TypingRound }))),
+  },
 ];
 
 export const gameById = (id: string): GameDef | undefined => GAMES.find((g) => g.id === id);

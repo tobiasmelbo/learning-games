@@ -1,0 +1,43 @@
+{
+  "id": "biology.cell",
+  "subject": "biology",
+  "title": "Cellen",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Cellen er den minste enheten som lever. Alt levende består av én eller flere celler, fra små bakterier til blåhvaler."
+    },
+    {
+      "id": "p2",
+      "text": "Cellekjernen inneholder cellens DNA. DNA er et langt molekyl som bærer oppskriften på hvordan kroppen bygges og fungerer."
+    },
+    {
+      "id": "p3",
+      "text": "Planteceller har en stiv cellevegg og grønnkorn. I grønnkornene skjer fotosyntesen, der sollys, vann og karbondioksid blir til sukker."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "cellen",
+      "explanation": "Den minste enheten som lever.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "cellekjernen",
+      "explanation": "Delen av cellen som inneholder DNA.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "fotosyntesen",
+      "explanation": "Måten planter lager sukker av sollys, vann og karbondioksid på.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

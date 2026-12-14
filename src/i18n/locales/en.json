@@ -105,7 +105,26 @@
     },
     "typing": {
       "title": "Typing",
-      "blurb": "A 30-second typing test with real facts. Faster and more accurate means better loot."
+      "blurb": "A 30-second typing test with real facts. Faster and more accurate means better loot.",
+      "howTo": "Type the text as fast and accurately as you can. 30 seconds. Clear with at least 90% accuracy.",
+      "rules": {
+        "d1": "Short words, no capitals · score × 0.8",
+        "d2": "Words of any length · score × 1.0",
+        "d3": "Real sentences with capitals and punctuation · score × 1.2",
+        "d4": "Race: one whole passage, as written · score × 1.4"
+      },
+      "wpm": "WPM",
+      "accuracy": "Accuracy",
+      "raw": "Raw WPM",
+      "calc": "Score",
+      "calcValue": "{wpm} WPM × {mult} = {pts} points → box {tier}",
+      "input": "Type here",
+      "hint": "Typos stay red; Backspace fixes them. Facts come from the knowledge base.",
+      "scoreHelp": "Your score is WPM × the level's multiplier. A higher score opens a better box.",
+      "heatmapTitle": "Your keys",
+      "heatmapLabel": "Keyboard coloured by how often each letter is mistyped",
+      "heatmapHelp": "Green: rarely wrong. Red: often wrong. Grey: not enough data yet.",
+      "errors": "wrong"
     },
     "target": {
       "title": "Number target",
@@ -170,7 +189,9 @@
       "one": "{count} item",
       "other": "{count} items"
     },
-    "allItems": "Odds for every item"
+    "allItems": "Odds for every item",
+    "byScore": "Boxes by score",
+    "tierAt": "Box {tier}: from {n} points"
   },
   "loot": {
     "pityHint": {
