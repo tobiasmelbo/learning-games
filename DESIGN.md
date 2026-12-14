@@ -231,7 +231,7 @@ First launch ─► Welcome (pick language) ─► create first world ─► Hub
 Hub ─► Play ─► Game home ─► pick unlocked difficulty ─► Round ─► Results
                                                     ─► Box opening (+ first-clear bonus box) ─► back
 Hub ─► Inventory (drawer while building)
-Menu ─► Worlds · Collection · Stats · Settings
+Menu ─► Worlds · Collection · Stats · Settings · About
 ```
 
 | Route | Screen |
@@ -245,6 +245,7 @@ Menu ─► Worlds · Collection · Stats · Settings
 | `#/collection` | Collection page |
 | `#/stats` | Stats page |
 | `#/settings` | Language, sound, graphics, export/import, reset |
+| `#/about` | About and credits ([§16](#16-credits-and-licences)) |
 
 Keyboard shortcuts matter on PC: `Enter` to start/replay a round, `Esc` to
 leave, build hotkeys in the hub.
@@ -1214,6 +1215,7 @@ Each milestone ends with a deploy and something playable.
 - Vite + TS + Preact + Three.js, ESLint, Prettier, Vitest, Playwright.
 - GitHub Actions: lint, test, build, deploy.
 - Hash router with placeholder screens; design tokens; base UI components.
+- About page with first credits (§16.1).
 - i18n module with `en` and a stub `nb`; language picker.
 - Storage module, v1 schema, export/import, tests.
 
@@ -1280,3 +1282,21 @@ languages, optional backend (leaderboards), a real name and domain.
 - Element facts aren't copyrightable, but record the source used.
 - Games inspired by other sites must not copy their names, text, styling or
   data.
+
+### 16.1 About and credits page
+
+A short in-site page at `#/about`, linked from the menu and the settings
+screen.
+
+- **Contents:** one line on what the site is, then the same credits as
+  `CREDITS.md`: art and assets (Kenney first, with a link to
+  [kenney.nl](https://kenney.nl)), technology (TypeScript, Vite, Preact,
+  Three.js, and the rest of §3), and content sources.
+- **Data:** `data/credits.json` holds the entries (name, role key, licence,
+  URL). The page renders from it, so adding a credit is a data change.
+- **i18n:** headings and role descriptions are i18n keys (`about.*`).
+  Names, licences and URLs are not translated. English first, Norwegian in M6.
+- External links open in a new tab with `rel="noopener noreferrer"`. No
+  logos, no embeds, no calls to other servers (§3 rules).
+- Lands in M0 as a placeholder with Kenney and the stack, and grows with
+  each kit or content source added.
