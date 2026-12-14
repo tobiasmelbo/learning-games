@@ -1,6 +1,6 @@
 # Learning Games: Design Document
 
-Status: draft v0.3 (2026-12-13). This is the source of truth for what to build.
+Status: draft v0.4 (2026-12-14). This is the source of truth for what to build.
 "Learning Games" is a working name; it will change once a domain is chosen.
 
 > **For Claude Code:** read this whole document before writing code. Build one
@@ -27,6 +27,8 @@ where it appears. Build the proposal as written until answered.
 4. **Smaller details** marked [OPEN] in place: starter kit, base plate style,
    removing supporting pieces, hoppers climbing, game accent colours,
    thumbnail method, daily-only items.
+5. **Number target game.** Final name, and the flawless rule for submit
+   difficulties. ([§8.5](#85-game-4-number-target))
 
 All odds, thresholds and timings are agreed **starting values** to tune by
 playtesting.
@@ -58,7 +60,8 @@ A website where you play short learning games and, by playing them, collect
 blocks, buildings, characters and creatures to build your own 3D worlds.
 
 - **The games teach.** Each game trains a real skill: mental maths, the
-  chemical element symbols, and typing. More games come later.
+  chemical element symbols, typing, and reaching a target number with
+  arithmetic (and, at the top level, algebra). More games come later.
 - **The hub motivates.** The hub is a 3D block builder. Every cleared game
   run drops one random item from a visible drop table. Better play and harder
   levels give better odds at rarer items.
@@ -117,6 +120,7 @@ able to reach their level fast.
 | Unlocking | No placement test. A difficulty unlocks by clearing the one before; the first clear of each difficulty gives a bonus drop. |
 | Maths | 5 difficulties. A task and a number input. Includes powers. Finish the set before the timer runs out. |
 | Elements | 5 difficulties. Symbol → typed name only. Common elements first; the top level samples all 118. |
+| Number target | 4 difficulties. Reach a target from a set of numbers with + − × ÷. D1 shows the running value; D2–D4 submit, and a wrong answer loses the round. D4 builds polynomials from expressions. |
 | Typing | 30 s test in the menu language, 4 difficulties (short words → all words → paragraphs → full passage race). Loot tier = WPM × difficulty multiplier. |
 | Daily | A Wordle-style daily word puzzle using knowledge base keywords, plus 2–3 daily goals. |
 | Knowledge base | One shared base of topic texts, explanations and keywords (school subjects and science). It feeds the typing texts and the daily puzzle words, and later other games. |
@@ -177,7 +181,7 @@ learning-games/
 │  ├─ items.json                    # item catalog
 │  ├─ kits.json                     # per-Kenney-kit scale/offset
 │  ├─ families.json
-│  └─ drop-tables/{maths,elements,typing}.json
+│  └─ drop-tables/{maths,elements,typing,target}.json
 ├─ scripts/
 │  └─ build-content.ts              # validates the knowledge base, derives word pools
 │                                   # and the daily word list
@@ -203,7 +207,8 @@ learning-games/
 │  │  ├─ shared/                    # round lifecycle, timer, results
 │  │  ├─ maths/
 │  │  ├─ elements/
-│  │  └─ typing/
+│  │  ├─ typing/
+│  │  └─ target/                  # generators, solver (Web Worker), poly.ts
 │  └─ hub/
 │     ├─ scene.ts                   # renderer, camera, lights
 │     ├─ world.ts                   # world data model + placement rules (pure, tested)
@@ -270,8 +275,8 @@ nature/fantasy/biology. Any table can `include` items from other families.
 | Family | Fed by | Kenney source (verify on kenney.nl) | Example items |
 |---|---|---|---|
 | `basic` | all games | Nature Kit, Platformer Kit blocks | grass block, dirt, stone, slopes, sand, water |
-| `city` | maths | City Kit (Roads, Suburban, Commercial) | road, house, shop, skyscraper |
-| `tech` | typing | City Kit Industrial, Car Kit, Space Kit | factory, car, antenna, rocket |
+| `city` | maths, target | City Kit (Roads, Suburban, Commercial) | road, house, shop, skyscraper |
+| `tech` | typing, target | City Kit Industrial, Car Kit, Space Kit | factory, car, antenna, rocket |
 | `nature` | elements | Nature Kit | trees, rocks, flowers, crystals |
 | `fantasy` | elements | Castle Kit, Fantasy Town Kit | tower, castle wall, wizard hut |
 | `creatures` | elements | Kenney animal/creature packs | cat, sheep, fish, dragon-like |
@@ -461,7 +466,7 @@ grey, uncommon green, rare blue, epic purple, legendary gold. Respect
 
 - Odds for every tier are one click away, before and after playing.
 - No purchases, no currency, no limited-time items.
-- Daily goals and the daily puzzle ([§8.5](#85-daily-puzzle-and-goals)) reward
+- Daily goals and the daily puzzle ([§8.6](#86-daily-puzzle-and-goals)) reward
   showing up, but nothing is lost by missing a day.
 
 ---
@@ -475,7 +480,7 @@ grey, uncommon green, rare blue, epic purple, legendary gold. Respect
 
 Rounds last 30 s to 1 min. Two kinds:
 
-- **Set rounds** (maths, elements): a fixed set of tasks and a time limit.
+- **Set rounds** (maths, elements, number target): a fixed set of tasks and a time limit.
   Finish quickly and the round ends early. Run out of time and the round is
   lost.
 - **Timed rounds** (typing): always 30 s; the result decides the reward.
@@ -487,8 +492,8 @@ nothing, but they still count as "played" in stats.
 
 ```ts
 interface RoundResult {
-  game: "maths" | "elements" | "typing";
-  difficulty: number;        // 1-5 for maths/elements, 1-4 for typing
+  game: "maths" | "elements" | "typing" | "target";
+  difficulty: number;        // 1-5 for maths/elements, 1-4 for typing/target
   tierId: string;            // drop tier, e.g. "maths.d3" or "typing.t4"
   cleared: boolean;
   accuracy: number;          // 0..1
@@ -500,8 +505,8 @@ interface RoundResult {
 ```
 
 **Unlocking.** There is no placement test. Difficulty 1 is open; difficulty
-*n+1* unlocks after the first clear of *n*. This applies to all three games
-(typing's 4 difficulties too). Rounds are short, so a strong player reaches
+*n+1* unlocks after the first clear of *n*. This applies to every game
+(the 4 difficulties of typing and number target too). Rounds are short, so a strong player reaches
 the top in a few minutes.
 
 **First-clear bonus.** The first clear of each difficulty gives a **bonus
@@ -620,7 +625,108 @@ pick a topic for Hard/Expert.
 **Typing language** follows the menu language.
 Content licence: don't copy text or word lists from other typing sites.
 
-### 8.5 Daily puzzle and goals
+### 8.5 Game 4: Number target
+
+Reach a target number by combining a set of numbers with `+ − × ÷`. It
+trains number sense, planning and working backwards, not just recall, so it
+is the reasoning game next to mental maths. The top difficulty moves from
+numbers to algebra: build a polynomial from smaller expressions.
+
+**Name.** "Number target" is a working name **[OPEN]**. The idea is a
+classic numbers puzzle that a TV quiz made famous; don't use that show's
+name, layout or music ([§16](#16-credits-and-licences)).
+
+**Screen.** The target is big at the top. Below it is a row of **tiles**
+(the numbers, or expressions at D4), then the expression the player is
+building, then operator buttons `+ − × ÷ ( )`.
+
+**Input** (keyboard first, mouse works too):
+
+- **Numbers (D1–D3):** type a number; it takes an unused tile with that
+  value. A number with no free tile is rejected with a short shake. Clicking
+  a tile inserts it too. Used tiles are greyed out.
+- **Expression tiles (D4):** each tile has a letter key (`a`–`e`) shown on
+  it; press the key or click the tile.
+- **Operators:** `+ - * /` (and `x` as ×), `(` `)`. `Backspace` removes the
+  last token, `Esc` clears the expression.
+- **Rules:** each tile can be used once, and you don't have to use them all.
+  Division must be exact. In D1–D3 every intermediate result must be a
+  positive whole number (no fractions, no negatives).
+
+**Checking an answer** changes with the difficulty, as the person designed:
+
+- **D1, live:** the running value is shown as you build. When it equals the
+  target, the next target appears at once (like maths). There are no wrong
+  answers; the only pressure is the timer.
+- **D2–D4, submit:** no running value. `Enter` submits. A wrong or invalid
+  answer **ends the round as lost**. The screen then shows a correct
+  solution, so a loss still teaches something.
+
+| Difficulty | Tiles | Target | Checking | Round | Time |
+|---|---|---|---|---|---|
+| D1 | 4 numbers, 1–10 | 10–50, needs 2–3 tiles | live | 5 targets | 60 s |
+| D2 | 5 numbers: four of 1–10 plus one of 10, 15, 20, 25 | 20–200, needs 3+ tiles | submit | 4 targets | 60 s |
+| D3 | 6 numbers: one or two of 25, 50, 75, 100, the rest 1–10 | 101–999, exact | submit | 2 targets | 60 s |
+| D4 | 4–5 expressions, e.g. `x`, `x + 1`, `x − 2`, `2`, `3` | a polynomial up to degree 3, e.g. `x² + x` | submit | 3 targets | 60 s |
+
+Starting values, to tune by playtesting. D3 is meant to be quite hard.
+
+- **Clear:** every target reached before the time runs out.
+- **Score:** time taken (lower is better, stored as `bestTimeMs`).
+- **Flawless:** D1: no `Backspace` or `Esc` used. D2–D4: finished in less
+  than half the time limit. **[OPEN]**
+- **After the round:** show one solution for every target, also the ones
+  you solved, since a shorter route is worth seeing.
+
+**D4, polynomials.** Example: target `x² + x` from tiles `x`, `x + 1`, `2`,
+`3`; one answer is `x × (x + 1)`. Allowed: `+ − ×`, and `÷` only by a
+whole-number tile when every coefficient divides exactly. Targets are shown
+in standard form with superscripts (`2x² − 3x + 1`). Checking expands the
+answer into integer coefficients and compares them with the target, so any
+equivalent form counts. Polynomial arithmetic lives in
+`games/target/poly.ts` (pure, unit-tested); no general CAS is needed.
+
+**Generating targets** (`games/target/generators.ts`, pure and seedable):
+
+1. Draw tiles for the difficulty.
+2. Build a random expression tree from a subset of them that follows the
+   rules, and take its value (or expanded polynomial) as the target.
+3. Run a **solver** over all tiles to confirm it is solvable, find the
+   shortest solution to show afterwards, and count solutions as a rough
+   difficulty measure. Reject targets that are too easy for the difficulty
+   (e.g. one tile already equals the target, or there are very many
+   solutions).
+
+A brute-force solver over 6 numbers is fast enough in TypeScript; run it in
+a Web Worker and generate the next round while the current one is played.
+
+**Mastery.** Tag each target by what its shortest solution needs: `steps.2`
+to `steps.5`, `uses.mul`, `uses.div`, `uses.parens`, and at D4 `poly.deg2`,
+`poly.deg3`, `poly.factor`. Track solve rate and time per tag, and bias
+about 30% of targets toward the player's weakest tags, like maths.
+
+**Loot.** Four difficulties, four tiers in
+`data/drop-tables/target.json`. Each round is harder than a maths round, so
+the tiers start one step higher:
+
+```json
+{
+  "game": "target",
+  "families": ["basic", "city", "tech"],
+  "include": [],
+  "pity": { "rarity": "rare", "after": 10 },
+  "tiers": [
+    { "id": "target.d1", "weights": { "common": 80, "uncommon": 20 } },
+    { "id": "target.d2", "weights": { "common": 60, "uncommon": 30, "rare": 10 } },
+    { "id": "target.d3", "weights": { "common": 45, "uncommon": 32, "rare": 18, "epic": 5 } },
+    { "id": "target.d4", "weights": { "common": 35, "uncommon": 33, "rare": 20, "epic": 10, "legendary": 2 } }
+  ]
+}
+```
+
+Unlocking and the first-clear bonus work as in [§8.1](#81-shared-game-rules).
+
+### 8.6 Daily puzzle and goals
 
 **Daily puzzle: a Wordle-style word game.** Guess the day's hidden word.
 After each guess, every letter is marked: right letter in the right place,
@@ -887,8 +993,11 @@ interface Save {
     typing: GameProgress & {
       keyStats: Record<string, SkillStat>;   // by letter or bigram
     };
+    target: GameProgress & {
+      mastery: Record<string, SkillStat>;    // by tag, e.g. uses.div
+    };
   };
-  daily: DailyState;                         // see §8.5
+  daily: DailyState;                         // see §8.6
   history: RoundLog[];                       // last 200 only
 }
 
@@ -1009,7 +1118,7 @@ science generally. It is the content backbone of the site.
 - Typing: paragraphs as Hard/Expert texts, and the source of Easy/Medium word
   pools ([§8.4](#84-game-3-typing)).
 - Daily puzzle: keywords as the words to guess, with their explanations
-  ([§8.5](#85-daily-puzzle-and-goals)).
+  ([§8.6](#86-daily-puzzle-and-goals)).
 - Later: a "learn more" reader, quiz games built from the keywords, links from
   collection items to related topics.
 
@@ -1092,7 +1201,7 @@ Not built now, but not blocked:
   spacing, the five rarity colours, font sizes.
 - Desktop first: layouts for 1280×720 and up, usable down to 1024 wide.
 - Games use the same tokens so they feel like one product, each with an
-  accent colour (maths blue, elements green, typing orange **[OPEN]**).
+  accent colour (maths blue, elements green, typing orange, number target purple **[OPEN]**).
 - Accessible contrast, visible focus rings, everything reachable by keyboard.
 
 ---
@@ -1138,13 +1247,18 @@ it, reloads, and it's still there.
   keyboard heatmap.
 - `tech` family.
 
+### M4b: Number target
+- D1–D3 with generator, solver in a Web Worker, solutions after the round.
+- D4 polynomials with `poly.ts`.
+- Mastery tags, drop table.
+
 ### M5: Collection, stats, worlds
 - Collection page with sources, stats page, multiple worlds with thumbnails.
 - Audio pass, keyboard navigation, performance pass against the budget.
 
 ### M5b: Daily
 - Daily puzzle using knowledge base keywords, and daily goals
-  ([§8.5](#85-daily-puzzle-and-goals)).
+  ([§8.6](#86-daily-puzzle-and-goals)).
 
 ### M6: Norwegian release
 - Complete `nb` strings and content packs, reviewed by a native speaker.
