@@ -2,3 +2,5 @@ dist
 public
 package-lock.json
 data/items.json
+# Hand-written docs: tables and line breaks are kept as written.
+*.md

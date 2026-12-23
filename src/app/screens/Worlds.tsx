@@ -1,4 +1,4 @@
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import { t } from "../../i18n";
 import { getThumb, removeThumb, updateSave } from "../../storage/save";
 import { MAX_WORLDS, newWorld } from "../../storage/schema";
@@ -9,6 +9,10 @@ import { useSave } from "../state";
 export function Worlds() {
   const save = useSave();
   const [confirm, setConfirm] = useState<string | null>(null);
+  // Read after mount: the Hub saves the current world's thumbnail in its effect,
+  // which runs just before this one when the window opens.
+  const [, setThumbsRead] = useState(0);
+  useEffect(() => setThumbsRead((n) => n + 1), []);
   const create = () => {
     const w = newWorld(t("worlds.defaultName", { n: save.worlds.length + 1 }));
     updateSave((s) => {
@@ -38,7 +42,9 @@ export function Worlds() {
   return (
     <div class="page stack">
       <div class="row">
-        <p class="muted grow" style={{ margin: 0 }}>{t("worlds.intro", { max: MAX_WORLDS })}</p>
+        <p class="muted grow" style={{ margin: 0 }}>
+          {t("worlds.intro", { max: MAX_WORLDS })}
+        </p>
         <button class="btn primary" disabled={save.worlds.length >= MAX_WORLDS} onClick={create}>
           {t("worlds.create")}
         </button>
@@ -47,22 +53,45 @@ export function Worlds() {
         {save.worlds.map((w) => {
           const thumb = getThumb(w.id);
           return (
-            <div key={w.id} class="panel stack" style={{ padding: 12, borderColor: w.id === save.activeWorldId ? "var(--accent)" : undefined }}>
-              <div style={{ aspectRatio: "16/10", background: "var(--panel-2)", borderRadius: 8, overflow: "hidden" }}>
-                {thumb && <img src={thumb} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />}
+            <div
+              key={w.id}
+              class="panel stack"
+              style={{ padding: 12, borderColor: w.id === save.activeWorldId ? "var(--accent)" : undefined }}
+            >
+              <div
+                style={{
+                  aspectRatio: "16/10",
+                  background: "var(--panel-2)",
+                  borderRadius: 8,
+                  overflow: "hidden",
+                }}
+              >
+                {thumb && (
+                  <img src={thumb} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                )}
               </div>
               <input
                 value={w.name}
                 aria-label={t("worlds.name")}
                 onChange={(e) => rename(w.id, (e.target as HTMLInputElement).value)}
-                style={{ fontWeight: 700, border: "2px solid var(--line)", borderRadius: 8, padding: "4px 8px" }}
+                style={{
+                  fontWeight: 700,
+                  border: "2px solid var(--line)",
+                  borderRadius: 8,
+                  padding: "4px 8px",
+                }}
               />
               <span class="muted">{t("worlds.pieces", { count: w.pieces.length })}</span>
               <div class="row">
-                <button class="btn primary" onClick={() => (updateSave((s) => void (s.activeWorldId = w.id)), go(`#/world/${w.id}`))}>
+                <button
+                  class="btn primary"
+                  onClick={() => (updateSave((s) => void (s.activeWorldId = w.id)), go(`#/world/${w.id}`))}
+                >
                   {t("worlds.open")}
                 </button>
-                <button class="btn ghost" onClick={() => setConfirm(w.id)}>{t("worlds.delete")}</button>
+                <button class="btn ghost" onClick={() => setConfirm(w.id)}>
+                  {t("worlds.delete")}
+                </button>
               </div>
             </div>
           );
@@ -74,8 +103,12 @@ export function Worlds() {
             <h2>{t("worlds.deleteTitle")}</h2>
             <p>{t("worlds.deleteText", { name: victim.name, count: victim.pieces.length })}</p>
             <div class="row">
-              <button class="btn bad" onClick={() => remove(victim.id)}>{t("worlds.delete")}</button>
-              <button class="btn" onClick={() => setConfirm(null)} autoFocus>{t("common.cancel")}</button>
+              <button class="btn bad" onClick={() => remove(victim.id)}>
+                {t("worlds.delete")}
+              </button>
+              <button class="btn" onClick={() => setConfirm(null)} autoFocus>
+                {t("common.cancel")}
+              </button>
             </div>
           </div>
         </Modal>

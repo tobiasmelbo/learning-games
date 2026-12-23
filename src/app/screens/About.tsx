@@ -16,7 +16,10 @@ export function About() {
             <ul>
               {list.map((c) => (
                 <li key={c.name}>
-                  <a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a> <span class="muted">· {c.licence}</span>
+                  <a href={c.url} target="_blank" rel="noopener noreferrer">
+                    {c.name}
+                  </a>{" "}
+                  <span class="muted">· {c.licence}</span>
                 </li>
               ))}
             </ul>

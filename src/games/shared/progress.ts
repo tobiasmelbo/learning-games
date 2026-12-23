@@ -3,9 +3,10 @@
 
 import type { DropTable, Item, Rarity } from "../../catalog/schema";
 import { poolOf, rarityOdds } from "../../loot/odds";
-import { nextPityCount, rollDrop, type Drop } from "../../loot/roll";
+import { keepBox } from "../../loot/boxes";
+import { nextPityCount, rollDrop } from "../../loot/roll";
 import type { Rng } from "../../loot/rng";
-import type { GameId, Save } from "../../storage/schema";
+import type { GameId, PendingBox, Save } from "../../storage/schema";
 
 export interface RoundResult {
   game: GameId;
@@ -19,14 +20,9 @@ export interface RoundResult {
   flawless: boolean;
 }
 
-export interface BoxDrop extends Drop {
-  isNew: boolean;
-  /** The first-clear bonus box. */
-  bonus: boolean;
-}
-
 export interface RoundOutcome {
-  drops: BoxDrop[];
+  /** Boxes earned, kept in the save's box pile until opened. */
+  drops: PendingBox[];
   personalBest: boolean;
   firstClear: boolean;
   /** A difficulty this round unlocked. */
@@ -43,7 +39,11 @@ export const RANKING: Record<GameId, "time" | "score"> = {
   typing: "score",
 };
 
-export function better(game: GameId, a: { score: number; timeMs?: number }, b: { score: number; timeMs?: number } | undefined): boolean {
+export function better(
+  game: GameId,
+  a: { score: number; timeMs?: number },
+  b: { score: number; timeMs?: number } | undefined,
+): boolean {
   if (!b) return true;
   if (RANKING[game] === "time") return (a.timeMs ?? Infinity) < (b.timeMs ?? Infinity);
   return a.score > b.score || (a.score === b.score && (a.timeMs ?? Infinity) < (b.timeMs ?? Infinity));
@@ -62,7 +62,13 @@ export function applyRound(
   const g = draft.games[result.game];
   g.stats.played += 1;
   g.stats.playTimeMs += result.durationMs;
-  const outcome: RoundOutcome = { drops: [], personalBest: false, firstClear: false, unlocked: null, odds: {} };
+  const outcome: RoundOutcome = {
+    drops: [],
+    personalBest: false,
+    firstClear: false,
+    unlocked: null,
+    odds: {},
+  };
 
   if (result.cleared) {
     g.stats.cleared += 1;
@@ -84,17 +90,18 @@ export function applyRound(
     const boxes = outcome.firstClear ? [false, true] : [false];
     for (const bonus of boxes) {
       const pityCount = draft.loot.pity[result.tierId] ?? 0;
-      const opts = { personalBest: !bonus && outcome.personalBest, flawless: !bonus && result.flawless, pityCount };
+      const opts = {
+        personalBest: !bonus && outcome.personalBest,
+        flawless: !bonus && result.flawless,
+        pityCount,
+      };
       if (!bonus) outcome.odds = rarityOdds(table, result.tierId, poolOf(table, items), opts);
       const drop = rollDrop(table, result.tierId, items, rng, opts);
       draft.loot.pity[result.tierId] = nextPityCount(table, pityCount, drop);
       if (!drop) continue;
-      const isNew = !draft.discovered[drop.item];
-      if (isNew) draft.discovered[drop.item] = now;
-      draft.inventory[drop.item] = (draft.inventory[drop.item] ?? 0) + drop.qty;
       g.stats.boxesByTier[result.tierId] = (g.stats.boxesByTier[result.tierId] ?? 0) + 1;
       g.stats.dropsByRarity[drop.rarity] = (g.stats.dropsByRarity[drop.rarity] ?? 0) + 1;
-      outcome.drops.push({ ...drop, isNew, bonus });
+      outcome.drops.push(keepBox(draft, drop, result.tierId, now, { bonus }));
     }
   }
 

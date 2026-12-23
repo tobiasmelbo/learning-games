@@ -1,7 +1,13 @@
 {
   "version": 1,
   "kits": {
+    "car": {
+      "scale": 0.45
+    },
     "cube-pets": {
+      "scale": 0.4
+    },
+    "pirate": {
       "scale": 0.4
     },
     "watercraft": {

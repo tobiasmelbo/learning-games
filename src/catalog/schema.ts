@@ -7,12 +7,30 @@ export type Rarity = (typeof RARITIES)[number];
 export const rarityRank = (r: Rarity): number => RARITIES.indexOf(r);
 
 export const CATEGORIES = [
-  "block", "slope", "wall", "floor", "building", "nature", "prop", "character", "creature", "vehicle",
+  "block",
+  "slope",
+  "wall",
+  "floor",
+  "building",
+  "nature",
+  "prop",
+  "character",
+  "creature",
+  "vehicle",
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 export const SHAPES = [
-  "block", "slope", "floor", "wall", "prop", "decor", "passage", "creature", "character", "vehicle",
+  "block",
+  "slope",
+  "floor",
+  "wall",
+  "prop",
+  "decor",
+  "passage",
+  "creature",
+  "character",
+  "vehicle",
 ] as const;
 export type Shape = (typeof SHAPES)[number];
 
@@ -30,9 +48,28 @@ export const ItemSchema = z.object({
   stack: z.tuple([z.number().int().min(1), z.number().int().min(1)]),
   movement: z.enum(["walk", "hop", "fly", "drive", "sail", "swim"]).optional(),
   terrain: z.enum(["road", "path", "water", "river"]).optional(),
+  /**
+   * Road tiles: the sides the road opens to at rot 0 ("ns" straight, "es"
+   * corner, "nesw" crossing). Vehicles only drive between cells whose
+   * openings meet (§10.5); build mode draws them (§10.8).
+   */
+  exits: z
+    .string()
+    .regex(/^n?e?s?w?$/)
+    .min(1)
+    .optional(),
+  /**
+   * Which way the model's front points, when it isn't +Z (the way movers
+   * walk and the default for Kenney kits). The space kit's movers face -Z.
+   */
+  forward: z.enum(["+z", "-z"]).optional(),
   uphill: Dir.optional(),
   through: z.enum(["ns", "ew", "both"]).optional(),
   clearance: z.number().int().min(1).optional(),
+  /** False for props nothing should stand on (trees, lamps, gravestones); default true. */
+  standOn: z.boolean().optional(),
+  /** Stretch the model to its cells' full height, so pieces stack flush (the rocket fins). */
+  fill: z.boolean().optional(),
   retired: z.boolean().optional(),
 });
 export type Item = z.infer<typeof ItemSchema>;

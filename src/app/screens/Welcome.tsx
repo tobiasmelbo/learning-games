@@ -17,7 +17,11 @@ export function Welcome({ onDone }: { onDone: () => void }) {
         <p class="muted">{t("welcome.language")}</p>
         <div class="row" style={{ justifyContent: "center" }}>
           {LOCALES.map((l) => (
-            <button key={l.code} class={`btn ${save.settings.locale === l.code ? "primary" : ""}`} onClick={() => pick(l.code)}>
+            <button
+              key={l.code}
+              class={`btn ${save.settings.locale === l.code ? "primary" : ""}`}
+              onClick={() => pick(l.code)}
+            >
               {l.name}
             </button>
           ))}

@@ -44,6 +44,9 @@ export function Turntable({ item, size = 240, spin = true }: { item: Item; size?
       alive = false;
       cancelAnimationFrame(raf);
       renderer.dispose();
+      // dispose() keeps the WebGL context alive until GC; browsers allow only ~16,
+      // then drop the oldest one (possibly the 3D world's). Release it now.
+      renderer.forceContextLoss();
       renderer.domElement.remove();
     };
   }, [item.id, size, spin]);

@@ -1,8 +1,11 @@
 import { z } from "zod";
+import { RARITIES } from "../catalog/schema";
+import { GROUND_PATTERN, starterGround } from "../hub/ground";
 
-// Save schema v1 (DESIGN.md §11.2). Change it only together with a migration.
+// Save schema v2 (DESIGN.md §11.2). Change it only together with a migration.
+// v2: worlds have paintable ground (§10.8); v1 saves start fresh (user's choice).
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 export const GAMES = ["maths", "elements", "typing", "target"] as const;
 export type GameId = (typeof GAMES)[number];
 
@@ -42,8 +45,31 @@ export const WorldSchema = z.object({
   createdAt: z.string(),
   size: z.object({ x: z.number().int(), y: z.number().int(), z: z.number().int() }),
   pieces: z.array(PieceSchema),
+  /** One character per cell, row by row (z * size.x + x); see src/hub/ground.ts. */
+  ground: z.string().regex(GROUND_PATTERN),
 });
 export type World = z.infer<typeof WorldSchema>;
+
+/**
+ * A box earned but not opened yet (§7.6). Its contents were rolled when it
+ * was earned (so odds and pity work as before); the item goes to the
+ * inventory when it's opened.
+ */
+const PendingBox = z.object({
+  id: z.string(),
+  /** Drop-table tier, for the box's colour ("daily.crate" for the daily crate). */
+  tierId: z.string(),
+  item: z.string(),
+  qty: z.number().int().min(1),
+  rarity: z.enum(RARITIES),
+  pity: z.boolean(),
+  /** The first-clear bonus box. */
+  bonus: z.boolean(),
+  /** Daily rewards: a finished daily goal, or a daily crate. */
+  source: z.enum(["goal", "crate"]).optional(),
+  at: z.string(),
+});
+export type PendingBox = z.infer<typeof PendingBox>;
 
 const RoundLog = z.object({
   game: z.string(),
@@ -58,8 +84,18 @@ export type RoundLog = z.infer<typeof RoundLog>;
 
 const DailyState = z.object({
   date: z.string(),
-  puzzle: z.object({ guesses: z.array(z.string()), solved: z.boolean() }),
+  puzzle: z.object({
+    guesses: z.array(z.string()),
+    solved: z.boolean(),
+    // Language the day's word was picked in, set on the first guess (added without a schema bump),
+    // so switching language mid-puzzle doesn't swap the answer under the saved guesses.
+    locale: z.string().optional(),
+  }),
   goals: z.array(z.object({ id: z.string(), progress: z.number(), done: z.boolean() })),
+  // Added without a schema bump: older saves get the default.
+  stats: z
+    .object({ daysPlayed: z.number().int(), puzzlesSolved: z.number().int() })
+    .default({ daysPlayed: 0, puzzlesSolved: 0 }),
 });
 
 export const SaveSchema = z.object({
@@ -73,12 +109,16 @@ export const SaveSchema = z.object({
     music: z.boolean(),
     reducedMotion: z.enum(["system", "on", "off"]),
     shadows: z.boolean(),
+    /** "auto" follows the local clock; a number is a fixed hour, 0–24. */
+    timeOfDay: z.union([z.literal("auto"), z.number().min(0).max(24)]).default("auto"),
   }),
   inventory: z.record(z.string(), z.number().int().min(0)),
   discovered: z.record(z.string(), z.string()),
   worlds: z.array(WorldSchema),
   activeWorldId: z.string(),
   loot: z.object({ pity: z.record(z.string(), z.number().int().min(0)) }),
+  /** Earned boxes waiting to be opened, oldest first. */
+  boxes: z.array(PendingBox).default([]),
   games: z.object({
     maths: GameProgress.extend({ mastery: z.record(z.string(), SkillStat) }),
     elements: GameProgress.extend({ leitner: z.record(z.string(), z.number().int().min(1).max(5)) }),
@@ -103,7 +143,14 @@ export const newId = (): string =>
   typeof crypto.randomUUID === "function" ? crypto.randomUUID() : Math.random().toString(36).slice(2);
 
 export function newWorld(name: string, now = new Date().toISOString()): World {
-  return { id: newId(), name, createdAt: now, size: { ...WORLD_SIZE }, pieces: [] };
+  return {
+    id: newId(),
+    name,
+    createdAt: now,
+    size: { ...WORLD_SIZE },
+    pieces: [],
+    ground: starterGround(WORLD_SIZE.x, WORLD_SIZE.z),
+  };
 }
 
 // TODO(design): starter kit contents are [OPEN] (DESIGN.md §5).
@@ -121,19 +168,32 @@ export function newSave(locale = "en", now = new Date().toISOString()): Save {
     schema: SCHEMA_VERSION,
     createdAt: now,
     updatedAt: now,
-    settings: { locale, sound: true, music: false, reducedMotion: "system", shadows: true },
+    settings: {
+      locale,
+      sound: true,
+      music: false,
+      reducedMotion: "system",
+      shadows: true,
+      timeOfDay: "auto",
+    },
     inventory: { ...STARTER_KIT },
     discovered: Object.fromEntries(Object.keys(STARTER_KIT).map((k) => [k, now])),
     worlds: [world],
     activeWorldId: world.id,
     loot: { pity: {} },
+    boxes: [],
     games: {
       maths: { ...emptyProgress(), mastery: {} },
       elements: { ...emptyProgress(), leitner: {} },
       typing: { ...emptyProgress(), keyStats: {} },
       target: { ...emptyProgress(), mastery: {} },
     },
-    daily: { date: "", puzzle: { guesses: [], solved: false }, goals: [] },
+    daily: {
+      date: "",
+      puzzle: { guesses: [], solved: false },
+      goals: [],
+      stats: { daysPlayed: 0, puzzlesSolved: 0 },
+    },
     history: [],
   };
 }

@@ -1,0 +1,48 @@
+{
+  "id": "biology.heart",
+  "subject": "biology",
+  "title": "Hjertet",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Hjertet er en muskel omtrent like stor som knyttneven din. Det pumper blod rundt i kroppen gjennom rør som kalles blodårer."
+    },
+    {
+      "id": "p2",
+      "text": "Arteriene fører blodet bort fra hjertet, og venene fører det tilbake. Små årer som kalles kapillærer, binder dem sammen."
+    },
+    {
+      "id": "p3",
+      "text": "Blodet frakter oksygen fra lungene til alle cellene i kroppen. Hjertet til en voksen i hvile slår omtrent 60 til 100 ganger i minuttet."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "hjertet",
+      "explanation": "En muskel som pumper blod rundt i kroppen.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "arteriene",
+      "explanation": "Blodårene som fører blodet bort fra hjertet.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "venene",
+      "explanation": "Blodårene som fører blodet tilbake til hjertet.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "oksygen",
+      "explanation": "Gassen kroppen trenger, som blodet henter i lungene.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

@@ -1,13 +1,51 @@
 {
   "game": "elements",
-  "families": ["basic", "nature", "fantasy", "creatures"],
+  "families": ["basic", "nature", "fantasy", "creatures", "spooky"],
   "include": [],
-  "pity": { "rarity": "rare", "after": 10 },
+  "pity": {
+    "rarity": "rare",
+    "after": 10
+  },
   "tiers": [
-    { "id": "elements.d1", "weights": { "common": 100 } },
-    { "id": "elements.d2", "weights": { "common": 80, "uncommon": 20 } },
-    { "id": "elements.d3", "weights": { "common": 60, "uncommon": 30, "rare": 10 } },
-    { "id": "elements.d4", "weights": { "common": 45, "uncommon": 32, "rare": 18, "epic": 5 } },
-    { "id": "elements.d5", "weights": { "common": 35, "uncommon": 33, "rare": 20, "epic": 10, "legendary": 2 } }
+    {
+      "id": "elements.d1",
+      "weights": {
+        "common": 100
+      }
+    },
+    {
+      "id": "elements.d2",
+      "weights": {
+        "common": 80,
+        "uncommon": 20
+      }
+    },
+    {
+      "id": "elements.d3",
+      "weights": {
+        "common": 60,
+        "uncommon": 30,
+        "rare": 10
+      }
+    },
+    {
+      "id": "elements.d4",
+      "weights": {
+        "common": 45,
+        "uncommon": 32,
+        "rare": 14.8,
+        "epic": 5
+      }
+    },
+    {
+      "id": "elements.d5",
+      "weights": {
+        "common": 35,
+        "uncommon": 26.5,
+        "rare": 12.8,
+        "epic": 6.6,
+        "legendary": 1.5
+      }
+    }
   ]
 }

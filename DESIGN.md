@@ -120,7 +120,7 @@ able to reach their level fast.
 | Unlocking | No placement test. A difficulty unlocks by clearing the one before; the first clear of each difficulty gives a bonus drop. |
 | Maths | 5 difficulties. A task and a number input. Includes powers. Finish the set before the timer runs out. |
 | Elements | 5 difficulties. Symbol → typed name only. Common elements first; the top level samples all 118. |
-| Number target | 4 difficulties. Reach a target from a set of numbers with + − × ÷. D1 shows the running value; D2–D4 submit, and a wrong answer loses the round. D4 builds polynomials from expressions. |
+| Number target | 4 difficulties. Reach a target from a set of numbers with + − × ÷. D1–D2 show the running value; D3–D4 submit, and a wrong answer loses the round. D4 builds polynomials from expressions. |
 | Typing | 30 s test in the menu language, 4 difficulties (short words → all words → paragraphs → full passage race). Loot tier = WPM × difficulty multiplier. |
 | Daily | A Wordle-style daily word puzzle using knowledge base keywords, plus 2–3 daily goals. |
 | Knowledge base | One shared base of topic texts, explanations and keywords (school subjects and science). It feeds the typing texts and the daily puzzle words, and later other games. |
@@ -289,6 +289,12 @@ nature/fantasy/biology. Any table can `include` items from other families.
 | `fantasy` | elements | Castle Kit, Fantasy Town Kit | tower, castle wall, wizard hut |
 | `creatures` | elements | Kenney animal/creature packs | cat, sheep, fish, dragon-like |
 | `characters` | maths, typing | Kenney character packs | townsfolk, workers, astronaut |
+| `winter` | maths | Holiday Kit | snowman, log cabin walls, reindeer, Christmas tree |
+| `space` | typing, target | Space Kit | astronaut, rocket pieces, space craft, moon roads |
+| `spooky` | elements | Graveyard Kit | ghost, skeleton, gravestones, crypt, iron fence |
+
+All families also feed the daily crate. Pirate Kit items (ships, cannon,
+treasure chest) belong to `fantasy`.
 
 An item can drop from more than one place: a table lists families **and**
 can `include` single items from other families. The collection page shows
@@ -480,7 +486,11 @@ result, not on a pick ([§8.4](#84-game-3-typing)):
 }
 ```
 
-All numbers are agreed starting values, to tune by playtesting.
+All numbers are agreed starting values, to tune by playtesting. **Rule:**
+within a tier, a rarer item never drops more often than a more common one
+(per item, after dividing by the pool size). `npm run balance-tables` caps
+the weights to keep this after catalog changes; `tests/balance.test.ts`
+checks it. The live weights are in `data/drop-tables/`.
 
 ### 7.3 Performance bonus
 
@@ -517,6 +527,17 @@ the item model spins on a turntable, "NEW!" if it's the first one, with a
 sound. Then "Play again" (`Enter`) or "Go build". Rarity colours: common
 grey, uncommon green, rare blue, epic purple, legendary gold. Respect
 `prefers-reduced-motion`.
+
+**The box pile.** Earned boxes are kept in the save (`boxes`), unopened,
+oldest first. What's inside is rolled when the box is earned, so odds,
+bonuses and pity work as above; the item only reaches the inventory (and
+counts as discovered) when the box is opened (`src/loot/boxes.ts`). The
+results screen offers "Open" or "Play again" (keeping the boxes). Boxes not
+opened wait behind a gold gift button in the hub's top bar, with their count
+(`O`), which opens them one by one (`#/boxes`). Closing the window early
+keeps the rest. A click anywhere opens a shaking box, and clicking "Next"
+within 1.5 s of a reveal opens the next box at once, with no shake, so a
+pile goes quickly.
 
 ### 7.7 Honesty rules
 
@@ -711,25 +732,31 @@ building, then operator buttons `+ − × ÷ ( )`.
 
 **Checking an answer** changes with the difficulty, as the person designed:
 
-- **D1, live:** the running value is shown as you build. When it equals the
+- **D1–D2, live:** the running value is shown as you build. When it equals the
   target, the next target appears at once (like maths). There are no wrong
   answers; the only pressure is the timer.
-- **D2–D4, submit:** no running value. `Enter` submits. A wrong or invalid
+- **D3–D4, submit:** no running value. `Enter` submits. A wrong or invalid
   answer **ends the round as lost**. The screen then shows a correct
   solution, so a loss still teaches something.
 
 | Difficulty | Tiles | Target | Checking | Round | Time |
 |---|---|---|---|---|---|
-| D1 | 4 numbers, 1–10 | 10–50, needs 2–3 tiles | live | 5 targets | 60 s |
-| D2 | 5 numbers: four of 1–10 plus one of 10, 15, 20, 25 | 20–200, needs 3+ tiles | submit | 4 targets | 60 s |
-| D3 | 6 numbers: one or two of 25, 50, 75, 100, the rest 1–10 | 101–999, exact | submit | 2 targets | 60 s |
-| D4 | 4–5 expressions, e.g. `x`, `x + 1`, `x − 2`, `2`, `3` | a polynomial up to degree 3, e.g. `x² + x` | submit | 3 targets | 60 s |
+| D1 | 4 numbers, 1–10 | 10–50, needs 2–3 tiles | live | 1 target | 30 s |
+| D2 | 5 numbers: four of 1–10 plus one of 10, 15, 20, 25 | 20–200, needs 3+ tiles | live | 1 target | 30 s |
+| D3 | 6 numbers: one or two of 25, 50, 75, 100, the rest 1–10 | 101–999, exact | submit | 1 target | 30 s |
+| D4 | 4–5 expressions, e.g. `x`, `x + 1`, `x − 2`, `2`, `3` | a polynomial up to degree 3, e.g. `x² + x` | submit | 1 target | 30 s |
 
-Starting values, to tune by playtesting. D3 is meant to be quite hard.
+Tuned after playtesting: one target in 30 s at every level (it was 2–5
+targets in 60 s, which was too tough). D3 is still meant to be quite hard.
+
+**Brackets:** `(` opens one. `)` closes an open one; with none open it wraps
+everything typed so far, so `3 + 3` becomes `(3 + 3)`, ready for `÷ 2`
+(`closeParen` in `expr.ts`). On a single value, or an expression already
+wrapped whole, it does nothing.
 
 - **Clear:** every target reached before the time runs out.
 - **Score:** time taken (lower is better, stored as `bestTimeMs`).
-- **Flawless:** D1: no `Backspace` or `Esc` used. D2–D4: finished in less
+- **Flawless:** D1–D2: no `Backspace` or `Esc` used. D3–D4: finished in less
   than half the time limit. **[OPEN]**
 - **After the round:** show one solution for every target, also the ones
   you solved, since a shorter route is worth seeing.
@@ -830,8 +857,18 @@ it; finishing all of them gives a second daily crate. Goals
 nudge players across all games and toward their weak spots.
 
 Save: `daily: { date: string; puzzle: { guesses: string[]; solved: boolean };
-goals: { id: string; progress: number; done: boolean }[] }`, reset when the
-date changes. Stats track days played and puzzles solved, but there is no
+goals: { id: string; progress: number; done: boolean }[]; stats: { daysPlayed;
+puzzlesSolved } }`, puzzle and goals reset when the date changes (`stats` has
+a default, so older saves load without a migration).
+
+**As built** (`src/games/daily/`): the word list comes straight from the
+knowledge base at run time (no build step); each pass through the list is a
+new seeded shuffle, so every word comes up once before any repeats. The
+paragraph the word comes from is shown under the explanation rather than
+linked. Goals: 3 a day from "clear 2 or 3 rounds of <game>" (at most one per
+game), "clear 5 rounds of any game", "type 25 or 40 WPM", "clear Element
+symbols without a mistake". The daily card and today's goals sit at the top of
+the Play window (key D); route `#/daily`. Stats track days played and puzzles solved, but there is no
 streak counter that resets.
 
 ---
@@ -884,8 +921,8 @@ Overall: total boxes, items discovered / total, rarest item found.
 - **Directions:** `+Y` is up, **north is `-Z`**, east is `+X`, south is
   `+Z`, west is `-X`. Edges (`edge`), slope directions (`uphill`) and the
   picker's top view all use this.
-- A world starts with a flat base plate at level 0 (a free, non-removable
-  ground) so there's always something to build on. **[OPEN]** base style.
+- Level 0 is **painted ground** (§10.8), not a fixed plate: a new world
+  starts with an 8 × 8 field in the middle, and the player paints more.
 - One cell = one Kenney block unit after kit scaling.
 - Positions are integer `(x, y, z)`: `x`/`z` across, `y` up.
 
@@ -1000,37 +1037,86 @@ character); vehicles use `drive`, `sail` or `fly`.
 
 | Movement | Behaviour |
 |---|---|
-| `walk` | Picks a random nearby cell it can stand on, walks there (walk animation if the model has one), idles 1–5 s, repeats. Avoids water and river. |
-| `hop` | Like `walk`, but now and then does a small jump in place or hops to the next cell. |
-| `fly` | Flies between random free air cells within a few levels above the ground, with a gentle bob; lands now and then. |
-| `drive` | Cars. Follows connected `road` cells: drives along the road, picks a random way at junctions, turns around at dead ends, idles now and then. Never leaves the road. |
-| `sail` | Boats. Moves through connected `water`/`river` cells, turning smoothly; slower than cars. Never leaves the water. |
+| `walk` | Picks a random spot nearby, turns toward it and walks there, idles 1–5 s, repeats. Avoids water. |
+| `hop` | Like `walk`, but moves in small hops. |
+| `fly` | Flies to random free spots in the air a few levels above home, with a gentle bob. |
+| `drive` | Cars. Steers along connected `road` cells to a random spot on the road; never leaves the road. |
+| `sail` | Boats. Steers along connected water (ground or floors marked `water`), turning slowly; slower than cars. Never leaves the water. |
 | `swim` | Fish and other water creatures. Like `sail`, with a small wiggle and bob. |
 
 A car placed off-road, or a boat off-water, stays parked until a road or
-water piece connects to it. Vehicles larger than one cell need every cell of
-their footprint on the right terrain. Two movers never share a cell; one
-waits until the other has passed. **[OPEN]** traffic rules (lanes, driving
-on the right) or simple "wait if blocked".
+water piece connects to it. **[OPEN]** traffic rules (lanes, driving on the
+right) and vehicles larger than one cell.
 
-Collision and pathing (in `hub/creatures.ts`, rules tested in isolation):
+Movement is **free, like Minecraft mobs** (`hub/physics.ts`, rules tested in
+isolation; `hub/creatures.ts` drives it). The world is a grid, but movers are
+not: each has a float position, a square collision box sized from its model
+(at most 0.9 wide) and a velocity. It turns gradually toward its goal and
+moves forward, slowing for sharp turns.
 
-- **World edges are walls.** Nothing leaves the grid.
-- **Blocks, walls and props block movement.** Walkers can't move into an
-  occupied cell or across a wall edge, except through a passage or doorway
-  in its open direction ([§10.2](#102-piece-shapes)).
-- **Slopes are walkable:** a walker can move up or down one level by a slope
-  in the slope's direction, entering only at its low or high end (see
-  "Slopes" in [§10.2](#102-piece-shapes)). Steps of one full block without a slope are
-  blocked (hoppers may jump up one block **[OPEN]**).
-- Walkers stand on the top of blocks, floors and the base plate.
-- Flyers avoid occupied cells and stay inside the grid's height.
-- Movement is grid-based (cell to cell, smoothly interpolated), which keeps
-  pathing cheap. Wander within a few cells of the placement spot.
-- If the world changes under a creature (e.g. its block is removed), it drops
-  or moves to the nearest valid cell.
+- **The edge of the ground is a wall** (§10.8). Nothing leaves the painted
+  ground; a mover whose spot is painted away goes back home.
+- **Blocks, props, slopes and the closed part of passages are solid**; walls
+  and the sides of a passage opening are thin boxes on cell edges. Movers
+  slide along whatever they hit, one axis at a time. Doorways (`clearance`)
+  and passage openings let them through.
+- **Steps and slopes:** rises up to 0.55 are walked up; a slope is a ramp
+  whose height follows its direction.
+- **Jumping:** walkers and hoppers jump onto something up to one block high
+  with room on top. Two blocks is too high.
+- **Gravity:** movers fall off ledges and land on whatever is below. Walkers
+  don't walk off drops deeper than two levels; cars and boats don't leave
+  their level except by slopes.
+- **Terrain:** the cell under a mover's centre must suit it (walkers off
+  water, cars on road, boats on water).
+- **Other movers:** overlapping movers are nudged apart, as in Minecraft.
+- **Wandering:** walkers and hoppers head straight for a random spot within a
+  few cells of home; if they stop getting closer for about a second (a wall,
+  water), they give up and pick another. Cars and boats get their way from
+  the road/water cells (`hub/movement.ts`) and steer through those cells.
+  Flyers only pick spots they can reach in a straight line.
+- If the world changes under a mover (e.g. its block is removed), it falls;
+  if it can no longer stand where it is (something placed on it, its ground
+  painted away or to the wrong kind), it goes back to its home cell.
 - Clicking one shows its name and a short, translatable flavour line.
 - Only the placement cell is saved, not the runtime position.
+- **Driving:** vehicles follow the road (`driveRoute` in `movement.ts`):
+  only between tiles whose `exits` meet, in the right-hand lane
+  (`lanePoint`, `LANE` 0.2), straight ahead three times as often as a turn
+  at junctions, never back except at a dead end. The route is extended a
+  few cells ahead as they go, so they don't stop. A vehicle slows behind
+  anything in its own lane (not oncoming traffic); two vehicles push apart
+  with lane-sized radii, so they pass without bumping.
+- **Made clips:** figures and animals with no clips of their own get clips
+  made in code (`madeClips` in `animated.ts`): limb swings for models with
+  `armLeft`/`armRight`/`legLeft`/`legRight` parts, a waddle (figures) or a
+  trot rock (animals) with bob and squash for one-piece models.
+- **Home markers:** while building (an item picked, remove mode or the
+  ground tool), every mover's home cell shows as a dashed outline (blue for
+  figures, orange for animals, yellow for vehicles) with a line to where the
+  mover is now. Placing on a home cell is refused, so this shows why; the
+  marker can be clicked like the mover (remove, middle-click to pick).
+
+**Animation** (`hub/animated.ts`). Models that come with clips play them;
+the rest stay static (with the old bob and wiggle).
+
+- Figures (mini characters, platformer and graveyard figures): `idle`,
+  `walk` or `sprint` by speed (played faster or slower to match it), `jump`
+  while rising (going up a step), `fall` while dropping, `emote-yes` while
+  talking. Clips cross-fade.
+- Pets (cube pets): `idle`, `walk`, `run`; when they stop they sometimes
+  `eat` or `dance`; fliers and swimmers keep flapping. A pet's seven moving
+  parts are rebuilt once into one skinned mesh (one bone per part), so it
+  costs one draw call, not seven (§10.7).
+
+**Speech bubbles.** When two movers bump into each other they stop, turn to
+each other and talk for about 2.5 s; the second answers a moment later.
+Animals show their emoji (sometimes with a feeling: ❤️ ❓ 🎵), figures say a
+short line for their role (`hub.chatter.<role>`: knight, astronaut, pirate,
+robot, doctor, police, scientist, soldier, adventurer, worker, spooky,
+gingerbread, alien; villager otherwise), vehicles beep or blow a horn. Each
+mover waits 12–18 s before the next chat, and at most four bubbles show at
+once. Bubbles are HTML over the canvas, with a soft blip.
 
 ### 10.6 Multiple worlds
 
@@ -1059,6 +1145,58 @@ Collision and pathing (in `hub/creatures.ts`, rules tested in isolation):
 | First load | < 3 MB before the hub is usable (lazy-load games and models) |
 
 A hidden debug overlay (`?debug`) shows fps and draw calls.
+
+### 10.8 Ground
+
+The 32 × 32 grid is the outer limit; the **ground the player has painted** is
+the world they live in. Pieces at level 0 need ground under them, and movers
+never leave it.
+
+- **Data:** `world.ground`, one character per cell (`z * size.x + x`):
+  `.` none, `g` grass, `s` sand, `w` water, `m` Mars dust, `n` snow, `r` rock.
+  Ground is free and separate from loot. Helpers in `src/hub/ground.ts`.
+- **Start:** a centred 8 × 8 grass field with a small pond in a beach.
+- **Unlock rings:** the paintable square grows from the centre, 8 → 12 → 16 → 20
+  → 24 → 28 → 32, at 0 / 5 / 15 / 35 / 60 / 100 / 150 of *cleared rounds plus
+  solved daily words*. A toast and a sound when a ring opens; while painting,
+  the land outside the square is shaded and the hint line says how many
+  rounds are left.
+- **Painting (tool G):** six swatches and "remove"; click or drag. A stroke is
+  one undo step. Refused: outside the square; removing ground under a piece;
+  water under something that needs land; land under a boat or fish.
+- **Water:** sunk a little (bed down to −0.42, surface at −0.12), with a
+  shader surface (waves, shallow-to-deep colour, foam at the shore). Only
+  boats, fish and floors (bridges, docks) go on water; a floor counts as land
+  for what stands on it. Boats ride the surface, fish swim just under it.
+  The old river and water pieces are retired.
+- **Look:** one generated mesh (`src/hub/terrain.ts`), rebuilt when ground
+  changes: colours blend across type borders, a faint checker shows cells,
+  outer corners are rounded and the edge of the ground gets soil-over-stone
+  walls, so the floating island follows whatever shape is painted. The build
+  grid shows only while building.
+
+#**Road marks** (build mode, `roadmarks.ts`): a line from each road tile's
+middle to every side it opens to, blue where the neighbour's road meets it,
+orange with an end bar where it doesn't. The placement preview of a road
+tile is drawn as if placed.
+
+## 10.9 Time of day
+
+- The world follows the **real local clock** by default
+  (`settings.timeOfDay: "auto"`, checked every minute). The HUD clock opens a
+  slider (live preview while dragging), four presets (sunrise, midday,
+  sunset, night) and "Follow the real clock". A chosen time is saved.
+- `src/hub/daylight.ts` blends hand-picked moments into light colour and
+  strength, fill light, sky gradient, fog, water brightness, stars and a
+  night value. Night is blue and soft, never dark: it has to stay playable.
+- The sun rises in the east and passes south; the moon takes over between
+  20:00 and 05:00. The hand-over happens when the light is dimmest (with a
+  short dip), so the shadows' jump isn't seen.
+- Stars and the moon are painted on the screen-space sky (the default view
+  looks down and sees no 3D sky), kept to the view's aspect.
+- Lamps, lanterns, candles and campfires glow at night: a warm halo and a
+  pool of light on the ground (two draw calls in all, no real lights).
+- Dev: `?dev&time=18.5` shows an hour without saving it.
 
 ---
 

@@ -1,0 +1,48 @@
+{
+  "id": "history.romans",
+  "subject": "history",
+  "title": "Ancient Rome",
+  "level": 2,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Ancient Rome began as a small town in Italy. Over hundreds of years it grew into an empire that ruled lands all around the Mediterranean Sea."
+    },
+    {
+      "id": "p2",
+      "text": "The Romans built long straight roads, bridges and aqueducts, which carried fresh water into their cities. Some of them are still standing today."
+    },
+    {
+      "id": "p3",
+      "text": "Latin, the language of the Romans, is the root of Italian, Spanish and French. Many English words also come from Latin."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "empire",
+      "explanation": "Many lands ruled by one government or ruler.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "roads",
+      "explanation": "The Romans built long straight ones across their empire.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "aqueducts",
+      "explanation": "Channels and bridges that carried water to Roman cities.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "Latin",
+      "explanation": "The language of the ancient Romans.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

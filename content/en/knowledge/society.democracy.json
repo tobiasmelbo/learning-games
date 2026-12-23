@@ -1,0 +1,49 @@
+{
+  "id": "society.democracy",
+  "subject": "society",
+  "title": "Democracy",
+  "level": 2,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "In a democracy the people decide who governs them. Adults can vote in elections, and the candidates with the most support win seats."
+    },
+    {
+      "id": "p2",
+      "text": "Norway's parliament is called the Storting. Its members are elected every four years and make the country's laws."
+    },
+    {
+      "id": "p3",
+      "text": "Democracies protect rights such as free speech and a free press, so people can criticise those in power without being punished."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "vote",
+      "explanation": "To choose in an election.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "Storting",
+      "explanation": "Norway's parliament.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "laws",
+      "explanation": "Rules for a country, made by its parliament.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "rights",
+      "explanation": "Freedoms everyone has, like free speech.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

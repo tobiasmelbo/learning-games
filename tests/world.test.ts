@@ -1,10 +1,36 @@
 import { describe, expect, it } from "vitest";
 import type { Item } from "../src/catalog/schema";
-import { WorldIndex, canPlace, canRemove, cellsOf, footprint, passageThrough, slopeUphill, turn } from "../src/hub/world";
+import {
+  WorldIndex,
+  buildLevel,
+  canPlace,
+  canRemove,
+  cellsOf,
+  footprint,
+  passageThrough,
+  slopeUphill,
+  turn,
+} from "../src/hub/world";
 import { newWorld, type Piece } from "../src/storage/schema";
 
-const mk = (id: string, shape: Item["shape"], size: Item["size"] = [1, 1, 1], extra: Partial<Item> = {}): Item => ({
-  id, family: "f", category: "block", shape, size, rarity: "common", model: "m.glb", kit: "k", stack: [1, 1], ...extra,
+// Ground everywhere, so these tests are about pieces only (ground has its own tests).
+const ALL_GRASS = "g".repeat(32 * 32);
+const mk = (
+  id: string,
+  shape: Item["shape"],
+  size: Item["size"] = [1, 1, 1],
+  extra: Partial<Item> = {},
+): Item => ({
+  id,
+  family: "f",
+  category: "block",
+  shape,
+  size,
+  rarity: "common",
+  model: "m.glb",
+  kit: "k",
+  stack: [1, 1],
+  ...extra,
 });
 const ITEMS = new Map<string, Item>([
   ["f.block", mk("f.block", "block")],
@@ -17,8 +43,14 @@ const ITEMS = new Map<string, Item>([
   ["f.arch", mk("f.arch", "passage", [1, 2, 1], { through: "ns", clearance: 1 })],
 ]);
 const lookup = (id: string) => ITEMS.get(id);
-const P = (item: string, x: number, y: number, z: number, rot: Piece["rot"] = 0): Piece => ({ item, x, y, z, rot });
-const world = (...pieces: Piece[]) => ({ ...newWorld("t"), pieces });
+const P = (item: string, x: number, y: number, z: number, rot: Piece["rot"] = 0): Piece => ({
+  item,
+  x,
+  y,
+  z,
+  rot,
+});
+const world = (...pieces: Piece[]) => ({ ...newWorld("t"), pieces, ground: ALL_GRASS });
 const check = (w: ReturnType<typeof world>, p: Piece) => canPlace(new WorldIndex(w, lookup), p);
 
 describe("footprint and rotation", () => {
@@ -82,5 +114,41 @@ describe("removing", () => {
   it("a wide piece stays if one cell is still supported", () => {
     const w = world(P("f.block", 0, 0, 0), P("f.block", 1, 0, 0), P("f.big", 0, 1, 0));
     expect(canRemove(w, lookup, 0)).toBe(true);
+  });
+});
+
+describe("floors over water", () => {
+  const items = new Map<string, Item>([
+    ...ITEMS,
+    ["f.boat", mk("f.boat", "vehicle", [1, 1, 1], { movement: "sail" })],
+  ]);
+  const look = (id: string) => items.get(id);
+  // Cell (0, 0) is water, the rest grass.
+  const wet = (...pieces: Piece[]) => ({ ...world(...pieces), ground: "w" + ALL_GRASS.slice(1) });
+
+  it("keeps a bridge that something stands on in the water", () => {
+    const w = wet(P("f.floor", 0, 0, 0), P("f.block", 0, 0, 0));
+    expect(canRemove(w, look, 0)).toBe(false);
+    expect(canRemove(w, look, 1)).toBe(true);
+  });
+
+  it("doesn't lay a floor over a boat", () => {
+    const w = wet(P("f.boat", 0, 0, 0));
+    expect(canPlace(new WorldIndex(w, look), P("f.floor", 0, 0, 0))).toBe("occupied");
+  });
+});
+
+describe("build level under the pointer", () => {
+  it("on a block's top: right above it, even where its model is lower than the cell", () => {
+    const w = world(P("f.block", 3, 0, 3), P("f.block", 3, 1, 3));
+    // A hit on the top of the upper block's model at 1.7 (a 0.7-high part).
+    expect(buildLevel(w, lookup, 1.72, 1, 1)).toBe(2);
+    expect(check(w, P("f.block", 3, buildLevel(w, lookup, 1.72, 1, 1), 3))).toBeNull();
+  });
+  it("elsewhere: the level the hit point is in", () => {
+    const w = world(P("f.block", 3, 0, 3), P("f.tree", 5, 0, 5));
+    expect(buildLevel(w, lookup, 0.5, 0, 0)).toBe(0); // the block's side
+    expect(buildLevel(w, lookup, 0.02, null, 1)).toBe(0); // the ground
+    expect(buildLevel(w, lookup, 1.3, 1, 1)).toBe(1); // a prop isn't built on
   });
 });

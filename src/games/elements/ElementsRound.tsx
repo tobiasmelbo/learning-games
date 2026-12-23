@@ -1,11 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { devExpose } from "../../app/dev";
+import { sfx } from "../../audio/sfx";
 import { formatSeconds, getLocale, t } from "../../i18n";
 import { defaultRng } from "../../loot/rng";
 import { getSave, updateSave } from "../../storage/save";
 import type { RoundProps } from "../registry";
 import { TimerBar } from "../shared/TimerBar";
 import { useTimer } from "../shared/useTimer";
-import { CLEAR_AT, ROUND_SIZE, TIME_LIMIT_MS, isPrefix, loadNames, matches, nextBox, pickRound, type ElementNames } from "./logic";
+import {
+  CLEAR_AT,
+  ROUND_SIZE,
+  TIME_LIMIT_MS,
+  isPrefix,
+  loadNames,
+  matches,
+  nextBox,
+  pickRound,
+  type ElementNames,
+} from "./logic";
 
 export function ElementsRound(props: RoundProps) {
   const [names, setNames] = useState<{ names: ElementNames; fallback: boolean } | null>(null);
@@ -14,8 +26,16 @@ export function ElementsRound(props: RoundProps) {
   return <Round {...props} names={names.names} fallback={names.fallback} />;
 }
 
-function Round({ difficulty, onFinish, names, fallback }: RoundProps & { names: ElementNames; fallback: boolean }) {
-  const tasks = useMemo(() => pickRound(difficulty, defaultRng(), getSave().games.elements.leitner), [difficulty]);
+function Round({
+  difficulty,
+  onFinish,
+  names,
+  fallback,
+}: RoundProps & { names: ElementNames; fallback: boolean }) {
+  const tasks = useMemo(
+    () => pickRound(difficulty, defaultRng(), getSave().games.elements.leitner),
+    [difficulty],
+  );
   const [i, setI] = useState(0);
   const [typed, setTyped] = useState("");
   const [showing, setShowing] = useState<string | null>(null); // the correct name after a miss
@@ -45,7 +65,11 @@ function Round({ difficulty, onFinish, names, fallback }: RoundProps & { names: 
         { label: t("games.elements.correct"), value: `${right} / ${ROUND_SIZE}` },
         { label: t("results.time"), value: t("results.seconds", { s: formatSeconds(durationMs) }) },
       ],
-      review: tasks.map((e, k) => ({ prompt: e.symbol, answer: names[e.symbol]?.name ?? "?", ok: results.current[k] === true })),
+      review: tasks.map((e, k) => ({
+        prompt: e.symbol,
+        answer: names[e.symbol]?.name ?? "?",
+        ok: results.current[k] === true,
+      })),
     });
   };
 
@@ -53,6 +77,7 @@ function Round({ difficulty, onFinish, names, fallback }: RoundProps & { names: 
   useEffect(() => input.current?.focus(), [i, showing]);
 
   const advance = (ok: boolean) => {
+    if (ok) sfx.correct();
     results.current.push(ok);
     setTyped("");
     if (i + 1 >= tasks.length) finish(timer.stop());
@@ -60,6 +85,7 @@ function Round({ difficulty, onFinish, names, fallback }: RoundProps & { names: 
   };
 
   const entry = names[tasks[i]!.symbol]!;
+  devExpose({ __answer: entry.name, __step: i });
   const onInput = (v: string) => {
     if (showing) return;
     if (matches(v, entry)) return advance(true);
@@ -69,6 +95,7 @@ function Round({ difficulty, onFinish, names, fallback }: RoundProps & { names: 
     if (e.key !== "Enter" || showing) return;
     e.preventDefault();
     // Enter on a wrong or unfinished answer: show the name ~1 s, count it wrong (§8.3).
+    sfx.wrong();
     setShowing(entry.name);
     setTimeout(() => {
       setShowing(null);
@@ -83,7 +110,10 @@ function Round({ difficulty, onFinish, names, fallback }: RoundProps & { names: 
       <TimerBar remaining={timer.remaining} limit={TIME_LIMIT_MS} />
       <div class="dots">
         {tasks.map((_, k) => (
-          <span key={k} class={`dot ${k < i ? (results.current[k] ? "done" : "miss") : k === i ? "now" : ""}`} />
+          <span
+            key={k}
+            class={`dot ${k < i ? (results.current[k] ? "done" : "miss") : k === i ? "now" : ""}`}
+          />
         ))}
       </div>
       <div class="element-tile" aria-live="polite">

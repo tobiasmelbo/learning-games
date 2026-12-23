@@ -5,12 +5,23 @@ import { itemOdds, poolOf, rarityOdds } from "../../loot/odds";
 import { RarityTag, itemName } from "../../ui/components";
 
 /** Odds for one tier: per rarity, and per item on demand (§7.7: one click away). */
-export function OddsTable({ table, tierId, pityCount }: { table: DropTable; tierId: string; pityCount: number }) {
+export function OddsTable({
+  table,
+  tierId,
+  pityCount,
+}: {
+  table: DropTable;
+  tierId: string;
+  pityCount: number;
+}) {
   const pool = poolOf(table, items);
   const odds = rarityOdds(table, tierId, pool);
   const perItem = itemOdds(table, tierId, items);
   const tier = table.tiers.find((x) => x.id === tierId)!;
-  const canPity = table.pity && RARITIES.indexOf(table.pity.rarity) <= Math.max(...Object.keys(tier.weights).map((r) => RARITIES.indexOf(r as never)));
+  const canPity =
+    table.pity &&
+    RARITIES.indexOf(table.pity.rarity) <=
+      Math.max(...Object.keys(tier.weights).map((r) => RARITIES.indexOf(r as never)));
   const left = table.pity ? table.pity.after - pityCount : 0;
   return (
     <div class="stack">
@@ -18,7 +29,9 @@ export function OddsTable({ table, tierId, pityCount }: { table: DropTable; tier
         <tbody>
           {RARITIES.filter((r) => odds[r]).map((r) => (
             <tr key={r}>
-              <td><RarityTag rarity={r} /></td>
+              <td>
+                <RarityTag rarity={r} />
+              </td>
               <td class="muted">{t("odds.items", { count: pool.filter((i) => i.rarity === r).length })}</td>
               <td class="num">{formatPercent(odds[r]!)}</td>
             </tr>

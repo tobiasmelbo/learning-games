@@ -62,7 +62,10 @@ export const numberDomain: Domain<number> = {
 export const polyDomain: Domain<P.Poly> = {
   key: P.key,
   combine: (a, b) => {
-    const out: [P.Poly, string, number][] = [[P.add(a, b), "+", OP_ADD], [P.mul(a, b), "×", OP_MUL]];
+    const out: [P.Poly, string, number][] = [
+      [P.add(a, b), "+", OP_ADD],
+      [P.mul(a, b), "×", OP_MUL],
+    ];
     out.push([P.sub(a, b), "−", OP_SUB]);
     const d = P.divConst(a, b);
     if (d) out.push([d, "÷", OP_DIV]);
@@ -76,7 +79,11 @@ export type Reach<V> = Map<string, { value: V; best: Solution; ways: number }>;
 export function solveAll<V>(tiles: V[], labels: string[], dom: Domain<V>): Reach<V> {
   const n = tiles.length;
   const table: Map<string, { v: V; e: Entry }>[] = Array.from({ length: 1 << n }, () => new Map());
-  for (let i = 0; i < n; i++) table[1 << i]!.set(dom.key(tiles[i]!), { v: tiles[i]!, e: { expr: labels[i]!, prec: labels[i]!.includes(" ") ? 1 : 3, ops: 0 } });
+  for (let i = 0; i < n; i++)
+    table[1 << i]!.set(dom.key(tiles[i]!), {
+      v: tiles[i]!,
+      e: { expr: labels[i]!, prec: labels[i]!.includes(" ") ? 1 : 3, ops: 0 },
+    });
   const masks = Array.from({ length: 1 << n }, (_, m) => m).sort((a, b) => popcount(a) - popcount(b));
   for (const mask of masks) {
     if (popcount(mask) < 2) continue;
@@ -95,7 +102,10 @@ export function solveAll<V>(tiles: V[], labels: string[], dom: Domain<V>): Reach
               const k = dom.key(v);
               if (here.has(k)) continue;
               // For numbers, combine() orders operands itself (bigger first).
-              const [x, y] = dom === (numberDomain as unknown as Domain<V>) && (p.v as number) < (q.v as number) ? [q, p] : [p, q];
+              const [x, y] =
+                dom === (numberDomain as unknown as Domain<V>) && (p.v as number) < (q.v as number)
+                  ? [q, p]
+                  : [p, q];
               here.set(k, { v, e: join(x.e, op, y.e, bit) });
             }
         }
@@ -106,7 +116,12 @@ export function solveAll<V>(tiles: V[], labels: string[], dom: Domain<V>): Reach
     for (const [k, { v, e }] of table[mask]!) {
       const got = out.get(k);
       if (got) got.ways++;
-      else out.set(k, { value: v, best: { tiles: popcount(mask), expr: e.expr, ops: e.ops, parens: e.expr.includes("(") }, ways: 1 });
+      else
+        out.set(k, {
+          value: v,
+          best: { tiles: popcount(mask), expr: e.expr, ops: e.ops, parens: e.expr.includes("(") },
+          ways: 1,
+        });
     }
   return out;
 }

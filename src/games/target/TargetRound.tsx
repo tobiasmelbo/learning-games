@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { devExpose } from "../../app/dev";
+import { sfx } from "../../audio/sfx";
 import { formatSeconds, t } from "../../i18n";
 import { defaultRng } from "../../loot/rng";
 import { getSave, updateSave } from "../../storage/save";
 import type { RoundProps } from "../registry";
 import { TimerBar } from "../shared/TimerBar";
 import { useTimer } from "../shared/useTimer";
-import { canAppend, evalNumbers, evalPoly, usedTiles, type Op, type Token } from "./expr";
+import { canAppend, closeParen, evalNumbers, evalPoly, usedTiles, type Op, type Token } from "./expr";
 import { ROUND, TIME_LIMIT_MS, generateRound, type Puzzle } from "./generators";
 import * as P from "./poly";
 
@@ -15,7 +17,10 @@ const OPS: Record<string, Op> = { "+": "+", "-": "−", "*": "×", x: "×", X: "
 export function TargetRound({ difficulty, onFinish }: RoundProps) {
   const poly = difficulty === 4;
   const live = ROUND[difficulty]!.live;
-  const puzzles = useMemo(() => generateRound(difficulty, defaultRng(), getSave().games.target.mastery), [difficulty]);
+  const puzzles = useMemo(
+    () => generateRound(difficulty, defaultRng(), getSave().games.target.mastery),
+    [difficulty],
+  );
   const [i, setI] = useState(0);
   const [tokens, setTokens] = useState<Token[]>([]);
   const [buffer, setBuffer] = useState("");
@@ -26,6 +31,10 @@ export function TargetRound({ difficulty, onFinish }: RoundProps) {
   const ended = useRef(false);
   const box = useRef<HTMLDivElement>(null);
   const pz: Puzzle = puzzles[i]!;
+  devExpose({
+    __answer: pz.solution.expr.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-"),
+    __step: i,
+  });
   const used = usedTiles(tokens);
 
   const finish = (cleared: boolean, durationMs: number) => {
@@ -54,7 +63,11 @@ export function TargetRound({ difficulty, onFinish }: RoundProps) {
         { label: t("results.time"), value: t("results.seconds", { s: formatSeconds(durationMs) }) },
       ],
       // One solution for every target, solved or not: a shorter route is worth seeing (§8.5).
-      review: puzzles.map((p, k) => ({ prompt: `${p.targetLabel}  ←  ${p.labels.join(", ")}`, answer: p.solution.expr, ok: k < n })),
+      review: puzzles.map((p, k) => ({
+        prompt: `${p.targetLabel}  ←  ${p.labels.join(", ")}`,
+        answer: p.solution.expr,
+        ok: k < n,
+      })),
     });
   };
   const timer = useTimer(TIME_LIMIT_MS, () => finish(false, TIME_LIMIT_MS));
@@ -62,11 +75,13 @@ export function TargetRound({ difficulty, onFinish }: RoundProps) {
   useEffect(() => box.current?.focus(), []);
 
   const bump = () => setShake((s) => s + 1);
-  const value = (toks: Token[]) => (poly ? evalPoly(toks, pz.tiles as P.Poly[]) : evalNumbers(toks, pz.tiles as number[]));
+  const value = (toks: Token[]) =>
+    poly ? evalPoly(toks, pz.tiles as P.Poly[]) : evalNumbers(toks, pz.tiles as number[]);
   const isTarget = (v: ReturnType<typeof value>) =>
     typeof v !== "string" && (poly ? P.equal(v as P.Poly, pz.target as P.Poly) : v === pz.target);
 
   const solve = () => {
+    sfx.correct();
     const now = performance.now();
     solved.current.push(now - started.current);
     started.current = now;
@@ -126,7 +141,8 @@ export function TargetRound({ difficulty, onFinish }: RoundProps) {
   const onToken = (tk: Token) => {
     const base = resolveBuffer(buffer);
     if (!base) return;
-    const next = append(tk, base);
+    const next = tk.t === ")" ? closeParen(base) : append(tk, base);
+    if (!next) return bump();
     if (next) commit(next);
   };
 
@@ -141,11 +157,11 @@ export function TargetRound({ difficulty, onFinish }: RoundProps) {
 
   const onKey = (e: KeyboardEvent) => {
     const k = e.key;
-    if (/^\d$/.test(k) && !poly) return e.preventDefault(), onDigit(k);
+    if (/^\d$/.test(k) && !poly) return (e.preventDefault(), onDigit(k));
     if (poly && LETTERS.includes(k.toLowerCase()) && LETTERS.indexOf(k.toLowerCase()) < pz.labels.length)
-      return e.preventDefault(), onToken({ t: "tile", i: LETTERS.indexOf(k.toLowerCase()) });
-    if (OPS[k]) return e.preventDefault(), onToken({ t: "op", op: OPS[k] });
-    if (k === "(" || k === ")") return e.preventDefault(), onToken({ t: k });
+      return (e.preventDefault(), onToken({ t: "tile", i: LETTERS.indexOf(k.toLowerCase()) }));
+    if (OPS[k]) return (e.preventDefault(), onToken({ t: "op", op: OPS[k] }));
+    if (k === "(" || k === ")") return (e.preventDefault(), onToken({ t: k }));
     if (k === "Backspace") {
       e.preventDefault();
       edited.current = true;
@@ -160,11 +176,14 @@ export function TargetRound({ difficulty, onFinish }: RoundProps) {
       setBuffer("");
       return;
     }
-    if (k === "Enter" && !live) return e.preventDefault(), submit();
+    if (k === "Enter" && !live) return (e.preventDefault(), submit());
   };
 
-  const label = (k: number) => (pz.labels[k]!.includes(" ") && tokens.length > 1 ? `(${pz.labels[k]})` : pz.labels[k]!);
-  const shown = tokens.map((tk) => (tk.t === "tile" ? label(tk.i) : tk.t === "op" ? tk.op : tk.t)).join(" ") + (buffer ? ` ${buffer}` : "");
+  const label = (k: number) =>
+    pz.labels[k]!.includes(" ") && tokens.length > 1 ? `(${pz.labels[k]})` : pz.labels[k]!;
+  const shown =
+    tokens.map((tk) => (tk.t === "tile" ? label(tk.i) : tk.t === "op" ? tk.op : tk.t)).join(" ") +
+    (buffer ? ` ${buffer}` : "");
   const running = live ? value(tokens) : null;
 
   return (
@@ -175,35 +194,56 @@ export function TargetRound({ difficulty, onFinish }: RoundProps) {
           <span key={k} class={`dot ${k < i ? "done" : k === i ? "now" : ""}`} />
         ))}
       </div>
-      <div class="target-number" aria-live="polite">{pz.targetLabel}</div>
+      <div class="target-number" aria-live="polite">
+        {pz.targetLabel}
+      </div>
       <div class="tiles">
         {pz.labels.map((l, k) => (
-          <button key={k} class={`tile ${used.has(k) ? "used" : ""}`} disabled={used.has(k)} onClick={() => (onToken({ t: "tile", i: k }), box.current?.focus())}>
+          <button
+            key={k}
+            class={`tile ${used.has(k) ? "used" : ""}`}
+            disabled={used.has(k)}
+            onClick={() => (onToken({ t: "tile", i: k }), box.current?.focus())}
+          >
             {poly && <span class="tile-key">{LETTERS[k]}</span>}
             {l}
           </button>
         ))}
       </div>
       <div key={shake} class={`expr ${shake ? "shake" : ""}`}>
-        {shown || <span class="muted">{t(poly ? "games.target.typeLetters" : "games.target.typeNumbers")}</span>}
-      </div>
-      {live && (
-        <div class="running muted">
-          = {typeof running === "number" ? running : "…"}
-        </div>
-      )}
-      <div class="row" style={{ justifyContent: "center" }}>
-        {(["+", "−", "×", "÷"] as Op[]).map((op) => (
-          <button key={op} class="btn op" onClick={() => (onToken({ t: "op", op }), box.current?.focus())}>{op}</button>
-        ))}
-        <button class="btn op" onClick={() => (onToken({ t: "(" }), box.current?.focus())}>(</button>
-        <button class="btn op" onClick={() => (onToken({ t: ")" }), box.current?.focus())}>)</button>
-        <button class="btn op" onClick={() => (onKey(new KeyboardEvent("keydown", { key: "Backspace" })), box.current?.focus())} aria-label={t("games.target.undo")}>⌫</button>
-        {!live && (
-          <button class="btn primary" onClick={() => (submit(), box.current?.focus())}>{t("games.target.check")}</button>
+        {shown || (
+          <span class="muted">{t(poly ? "games.target.typeLetters" : "games.target.typeNumbers")}</span>
         )}
       </div>
-      <p class="muted" style={{ fontSize: "var(--fs-s)" }}>{t(live ? "games.target.liveHint" : "games.target.submitHint")}</p>
+      {live && <div class="running muted">= {typeof running === "number" ? running : "…"}</div>}
+      <div class="row" style={{ justifyContent: "center" }}>
+        {(["+", "−", "×", "÷"] as Op[]).map((op) => (
+          <button key={op} class="btn op" onClick={() => (onToken({ t: "op", op }), box.current?.focus())}>
+            {op}
+          </button>
+        ))}
+        <button class="btn op" onClick={() => (onToken({ t: "(" }), box.current?.focus())}>
+          (
+        </button>
+        <button class="btn op" onClick={() => (onToken({ t: ")" }), box.current?.focus())}>
+          )
+        </button>
+        <button
+          class="btn op"
+          onClick={() => (onKey(new KeyboardEvent("keydown", { key: "Backspace" })), box.current?.focus())}
+          aria-label={t("games.target.undo")}
+        >
+          ⌫
+        </button>
+        {!live && (
+          <button class="btn primary" onClick={() => (submit(), box.current?.focus())}>
+            {t("games.target.check")}
+          </button>
+        )}
+      </div>
+      <p class="muted" style={{ fontSize: "var(--fs-s)" }}>
+        {t(live ? "games.target.liveHint" : "games.target.submitHint")}
+      </p>
     </div>
   );
 }

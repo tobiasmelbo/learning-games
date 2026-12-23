@@ -50,7 +50,10 @@
     "nature": "Natur",
     "fantasy": "Fantasi",
     "creatures": "Dyr",
-    "characters": "Figurer"
+    "characters": "Figurer",
+    "winter": "Vinter",
+    "space": "Verdensrommet",
+    "spooky": "Skummelt"
   },
   "welcome": {
     "title": "Velkommen til {name}",
@@ -128,23 +131,32 @@
       "heatmapTitle": "Tastene dine",
       "heatmapLabel": "Tastatur farget etter hvor ofte hver bokstav blir feil",
       "heatmapHelp": "Grønn: sjelden feil. Rød: ofte feil. Grå: ikke nok data ennå.",
-      "errors": "feil"
+      "errors": "feil",
+      "meter": {
+        "box": "Boks {tier}",
+        "next": {
+          "one": "{count} poeng til for {tier}",
+          "other": "{count} poeng til for {tier}"
+        },
+        "top": "Den beste boksen!",
+        "needAccuracy": "Hold nøyaktigheten på {pct} eller mer for å få en boks"
+      }
     },
     "target": {
       "title": "Tallmål",
       "blurb": "Nå måltallet med + − × ÷ og tallene du får.",
       "howTo": "Skriv et tall for å bruke en brikke, og + − × ÷ ( ) for å sette dem sammen. Hver brikke én gang; du trenger ikke bruke alle. Deling må gå opp.",
       "rules": {
-        "d1": "4 små tall · 5 mål · svaret sjekkes av seg selv · 60 s",
-        "d2": "5 tall · 4 mål · Enter for å sjekke: feil svar avslutter runden · 60 s",
-        "d3": "6 tall, også store · 2 mål opp til 999 · 60 s",
-        "d4": "Algebra: lag et polynom av uttrykk · 3 mål · 60 s"
+        "d1": "4 små tall · 1 mål · svaret sjekkes av seg selv · 30 s",
+        "d2": "5 tall · 1 mål · svaret sjekkes av seg selv · 30 s",
+        "d3": "6 tall, også store · 1 mål opp til 999 · 30 s",
+        "d4": "Algebra: lag et polynom av uttrykk · 1 mål · 30 s"
       },
       "solved": "Mål nådd",
       "typeNumbers": "Skriv tall og + − × ÷",
       "typeLetters": "Trykk a–e for brikker, så + − × ÷",
-      "liveHint": "Nå målet, så kommer neste. Backspace: angre · Esc: tøm",
-      "submitHint": "Enter: sjekk. Feil svar avslutter runden, så vær sikker! Backspace: angre · Esc: tøm",
+      "liveHint": "Nå målet for å vinne. ) setter parentes rundt det du har skrevet. Backspace: angre · Esc: tøm",
+      "submitHint": "Enter: sjekk. Feil svar avslutter runden, så vær sikker! ) setter parentes rundt det du har skrevet. Backspace: angre · Esc: tøm",
       "check": "Sjekk (Enter)",
       "undo": "Angre"
     }
@@ -185,7 +197,8 @@
     "new": "NY!",
     "pity": "Garantert",
     "back": "Tilbake til resultatet",
-    "next": "Neste boks (Enter)"
+    "next": "Neste boks (Enter)",
+    "done": "Ferdig (Enter)"
   },
   "odds": {
     "title": "Hva nivå {d} kan gi",
@@ -211,7 +224,14 @@
       "other": "Du har {count} · først funnet {date}"
     },
     "sources": "Hvor du kan få den",
-    "noSource": "Ikke tilgjengelig ennå."
+    "noSource": "Ikke tilgjengelig ennå.",
+    "roadHint": "Biler kan kjøre på denne",
+    "moves": {
+      "road": "Kjører på veier",
+      "water": "Beveger seg i vann",
+      "air": "Flyr gjennom lufta",
+      "land": "Går på land"
+    }
   },
   "stats": {
     "title": "Statistikk",
@@ -227,7 +247,8 @@
     "minutes": "{m} min",
     "boxesByTier": "Bokser",
     "rarities": "Premier etter sjeldenhet",
-    "best": "Best på nivå {d}"
+    "best": "Best på nivå {d}",
+    "daily": "Dagens ord: {days} dager, {solved} løst"
   },
   "about": {
     "title": "Om",
@@ -310,6 +331,13 @@
       "newerFormat": "Sikkerhetskopien er fra en nyere versjon av nettsiden.",
       "badCode": "Koden virket ikke. Sjekk at du kopierte hele.",
       "invalid": "Sikkerhetskopien er skadet og kan ikke lastes inn."
+    },
+    "dev": {
+      "title": "Utviklermodus",
+      "help": "Juks for testing. Slå på med ?dev i adressen, av med ?dev=0.",
+      "giveAll": "Gi {count} av hver ting",
+      "given": "Ferdig: alle ting ligger i inventaret (minst 20 av hver).",
+      "off": "Slå av utviklermodus"
     }
   },
   "hub": {
@@ -320,7 +348,7 @@
     "undo": "Angre",
     "redo": "Gjør om",
     "resetView": "Tilbakestill visning",
-    "help": "Klikk: plasser · Shift+klikk: fjern · Midtklikk: ta samme ting · R: roter · Høyredra: snu · Hjul: zoom · WASD: flytt · I: sekk · P: spill · Esc: meny",
+    "help": "Klikk: plasser · Shift+klikk: fjern · Midtklikk: ta samme ting · R: roter · G: bakke · Høyredra: snu · Hjul: zoom · WASD: flytt · I: sekk · M: lyd · O: åpne bokser · P: spill · Esc: meny",
     "inventory": "Inventar",
     "all": "Alle",
     "empty": "Inventaret ditt er tomt. Spill et spill for å vinne noe å bygge med!",
@@ -332,12 +360,65 @@
       "support": "Den trenger noe å stå på.",
       "decor": "Fjern pynten først.",
       "none": "Du har ingen igjen av dem.",
-      "supports": "Noe hviler på denne delen. Fjern det først."
+      "supports": "Noe hviler på denne delen. Fjern det først.",
+      "ground": "Den trenger bakke under seg. Mal litt med bakkeverktøyet (G).",
+      "water": "Den kan ikke stå i vann. Bruer og båter kan!",
+      "land": "Båter og fisk trenger vann.",
+      "locked": "Du kan ikke bygge her ute ennå. Spill for å låse opp mer land!",
+      "used": "Noe står her. Flytt det først.",
+      "waterUnder": "Noe her kan ikke stå i vann.",
+      "landUnder": "En båt eller en fisk trenger dette vannet."
     },
     "controls": "Kontroller",
     "removing": "Fjerner: klikk på en del for å ta den tilbake",
     "rotateHint": "R for å rotere",
-    "pickHint": "Velg noe fra verktøylinja (1–9) eller sekken (I)"
+    "pickHint": "Velg noe fra verktøylinja (1–9) eller sekken (I)",
+    "dailyOpen": "Dagens ord venter",
+    "ground": {
+      "tool": "Bakke",
+      "painting": "Maler bakke: klikk eller dra",
+      "remove": "Fjern",
+      "types": {
+        "grass": "Gress",
+        "sand": "Sand",
+        "water": "Vann",
+        "mars": "Marsstøv",
+        "snow": "Snø",
+        "rock": "Stein"
+      },
+      "next": {
+        "one": "1 runde til låser opp {size}×{size}",
+        "other": "{count} runder til låser opp {size}×{size}"
+      },
+      "all": "Alt landet er låst opp!",
+      "unlocked": "Nytt land! Nå kan du bygge på {size}×{size}."
+    },
+    "clock": {
+      "title": "Tid på døgnet",
+      "dawn": "Soloppgang",
+      "noon": "Midt på dagen",
+      "dusk": "Solnedgang",
+      "night": "Natt",
+      "auto": "Følg den ekte klokka"
+    },
+    "chatter": {
+      "knight": "Stopp! Hvem der?|For kongeriket!|Har du sett en drage?|Rustningen min skinner! // En edel dag til deg!|Vel møtt, venn!|Jeg vokter denne plassen.",
+      "astronaut": "Hallo, Houston!|Hei, jordboer!|Stjernene lyser i dag|Verdensrommet er stort! // Mottatt!|Over og ut!|Klar for oppskyting!",
+      "alien": "Ta meg til lederen din!|Blipp blopp!|Er dette planeten Jorda? // Zorp! Hallo!|Fin planet!|Pip... venn?",
+      "pirate": "Ohoi, kamerat!|Arr, hvor er skatten min?|Tusen tønner! // Jo ho ho!|Ja vel!|Gå planken? Nei takk!",
+      "robot": "Pip pip. Hallo.|Skanner... venn funnet!|Batteri: 100 % // Beregner ikke!|Pip pip!|Hallo, menneske.",
+      "doctor": "Si aaah!|Husk å drikke vann!|Hvordan har du det? // Kjempebra, takk!|Et eple om dagen!",
+      "police": "Alt i orden her?|Kjør forsiktig!|Hold deg unna bråk! // Alt klart!|Takk, betjent!|Ha en trygg dag!",
+      "scientist": "Eureka!|Vitenskap er gøy!|Jeg har en hypotese ... // Spennende!|La oss teste det!|Mer data, takk!",
+      "soldier": "Givakt!|Melder meg til tjeneste!|Alt rolig her. // Hvil!|Ja, sjef!|Mottatt!",
+      "adventurer": "Eventyret venter!|Har du et kart?|Til fjells! // Gå først!|Jeg fant et spor!|Fremover!",
+      "worker": "Mye å gjøre!|Tid for pause?|Fin dag å jobbe! // Hjelmen på!|Snart ferdig!|Kaffetid!",
+      "spooky": "Bø!|Uuuh, skummelt!|God spøking! // Eek!|Du skremte meg!|Bø på deg også!",
+      "gingerbread": "Løp, løp, så fort du kan!|Jeg lukter kaker!|Søt dag! // Nam!|Smuler!|Du tar meg ikke!",
+      "villager": "Hei!|Fin dag!|Hei på deg!|Hvordan går det?|Nydelig vær! // Hei!|Bra, takk!|Hei, hei!|For en fin dag!"
+    },
+    "soundOn": "Slå på lyd",
+    "soundOff": "Slå av lyd"
   },
   "items": {
     "basic": {
@@ -353,6 +434,9 @@
       "grass_hill": {
         "name": "Gressbakke"
       },
+      "grass_steps": {
+        "name": "Gresstrapp"
+      },
       "crate": {
         "name": "Kasse"
       },
@@ -361,6 +445,69 @@
       },
       "chest": {
         "name": "Skattekiste"
+      },
+      "block_grass_long": {
+        "name": "Lang gressblokk"
+      },
+      "block_grass_tall": {
+        "name": "Høy gressblokk"
+      },
+      "block_snow_large": {
+        "name": "Stor snøblokk"
+      },
+      "block_snow_long": {
+        "name": "Lang snøblokk"
+      },
+      "snow_hill": {
+        "name": "Snøbakke"
+      },
+      "crate_strong": {
+        "name": "Solid kasse"
+      },
+      "crate_item": {
+        "name": "Tingkasse"
+      },
+      "hedge": {
+        "name": "Hekk"
+      },
+      "fence_low": {
+        "name": "Lavt gjerde"
+      },
+      "sign": {
+        "name": "Skilt"
+      },
+      "signpost": {
+        "name": "Veiviser"
+      },
+      "platform_wood": {
+        "name": "Treplattform"
+      },
+      "spring": {
+        "name": "Fjær"
+      },
+      "bomb": {
+        "name": "Bombe"
+      },
+      "jewel": {
+        "name": "Juvel"
+      },
+      "star": {
+        "name": "Stjerne"
+      },
+      "heart": {
+        "name": "Hjerte"
+      },
+      "coin_gold": {
+        "name": "Gullmynt"
+      },
+      "key": {
+        "name": "Nøkkel"
+      },
+      "flag_red": {
+        "name": "Rødt flagg"
+      },
+      "arch": {
+        "name": "Bue"
       }
     },
     "nature": {
@@ -426,6 +573,138 @@
       },
       "tent": {
         "name": "Telt"
+      },
+      "stone_block": {
+        "name": "Steinblokk"
+      },
+      "stone_slope": {
+        "name": "Steinskråning"
+      },
+      "rock_steps": {
+        "name": "Steintrapp"
+      },
+      "rock_arch": {
+        "name": "Steinbue"
+      },
+      "path_cross": {
+        "name": "Stikryss"
+      },
+      "path_split": {
+        "name": "Stidele"
+      },
+      "path_end": {
+        "name": "Stislutt"
+      },
+      "path_tile": {
+        "name": "Stiflis"
+      },
+      "water": {
+        "name": "Vann"
+      },
+      "river_cross": {
+        "name": "Elvekryss"
+      },
+      "river_split": {
+        "name": "Elvedele"
+      },
+      "river_end": {
+        "name": "Elveende"
+      },
+      "fence_planks": {
+        "name": "Plankegjerde"
+      },
+      "flower_purple": {
+        "name": "Lilla blomst"
+      },
+      "grass_large": {
+        "name": "Høyt gress"
+      },
+      "bush": {
+        "name": "Busk"
+      },
+      "bush_large": {
+        "name": "Stor busk"
+      },
+      "mushrooms": {
+        "name": "Sopper"
+      },
+      "lily": {
+        "name": "Vannlilje"
+      },
+      "cactus": {
+        "name": "Kaktus"
+      },
+      "pumpkin": {
+        "name": "Gresskar"
+      },
+      "carrot": {
+        "name": "Gulrot"
+      },
+      "corn": {
+        "name": "Mais"
+      },
+      "wheat": {
+        "name": "Hvete"
+      },
+      "log_stack": {
+        "name": "Vedstabel"
+      },
+      "stump": {
+        "name": "Stubbe"
+      },
+      "rock_tall": {
+        "name": "Høy stein"
+      },
+      "stone_tall": {
+        "name": "Lys stein"
+      },
+      "column": {
+        "name": "Søyle"
+      },
+      "obelisk": {
+        "name": "Obelisk"
+      },
+      "stone_head": {
+        "name": "Steinhode"
+      },
+      "tree_palm": {
+        "name": "Palme"
+      },
+      "tree_blocky": {
+        "name": "Kantete tre"
+      },
+      "tree_cone": {
+        "name": "Kjegletre"
+      },
+      "tree_pine_round": {
+        "name": "Rund furu"
+      },
+      "tree_autumn": {
+        "name": "Høsttre"
+      },
+      "tree_autumn_large": {
+        "name": "Stort høsttre"
+      },
+      "tree_plateau": {
+        "name": "Flattoppet tre"
+      },
+      "tree_snow": {
+        "name": "Snødekt tre"
+      },
+      "tree_pine_snow": {
+        "name": "Snødekt furu"
+      },
+      "tent_small": {
+        "name": "Lite telt"
+      },
+      "pot": {
+        "name": "Leirkrukke"
+      },
+      "hay_bale": {
+        "name": "Høyball"
+      },
+      "palm_tall": {
+        "name": "Høy palme"
       }
     },
     "fantasy": {
@@ -446,6 +725,60 @@
       },
       "tree_large": {
         "name": "Kjempetre"
+      },
+      "tower_base": {
+        "name": "Tårnfot"
+      },
+      "tower_window": {
+        "name": "Tårnvinduer"
+      },
+      "tower_door": {
+        "name": "Tårndør"
+      },
+      "tower_battlement": {
+        "name": "Murtinde"
+      },
+      "tower_roof": {
+        "name": "Tårntak"
+      },
+      "castle_bridge": {
+        "name": "Steinbro"
+      },
+      "ballista": {
+        "name": "Ballista"
+      },
+      "trebuchet": {
+        "name": "Blide"
+      },
+      "tree_small": {
+        "name": "Lite grantre"
+      },
+      "rocks": {
+        "name": "Kampesteiner"
+      },
+      "pirate_ship": {
+        "name": "Piratskip"
+      },
+      "sailing_ship": {
+        "name": "Seilskute"
+      },
+      "cannon": {
+        "name": "Kanon"
+      },
+      "treasure_chest": {
+        "name": "Skattekiste"
+      },
+      "pirate_barrel": {
+        "name": "Piratfat"
+      },
+      "bottle_crate": {
+        "name": "Flaskekasse"
+      },
+      "flag_pirate": {
+        "name": "Piratflagg"
+      },
+      "stone_tower": {
+        "name": "Steintårn"
       }
     },
     "creatures": {
@@ -472,6 +805,54 @@
       },
       "elephant": {
         "name": "Elefant"
+      },
+      "beaver": {
+        "name": "Bever"
+      },
+      "caterpillar": {
+        "name": "Larve"
+      },
+      "chick": {
+        "name": "Kylling"
+      },
+      "cow": {
+        "name": "Ku"
+      },
+      "hog": {
+        "name": "Villsvin"
+      },
+      "crab": {
+        "name": "Krabbe"
+      },
+      "deer": {
+        "name": "Hjort"
+      },
+      "fox": {
+        "name": "Rev"
+      },
+      "penguin": {
+        "name": "Pingvin"
+      },
+      "giraffe": {
+        "name": "Sjiraff"
+      },
+      "koala": {
+        "name": "Koala"
+      },
+      "monkey": {
+        "name": "Ape"
+      },
+      "polar_bear": {
+        "name": "Isbjørn"
+      },
+      "lion": {
+        "name": "Løve"
+      },
+      "panda": {
+        "name": "Panda"
+      },
+      "tiger": {
+        "name": "Tiger"
       }
     },
     "characters": {
@@ -492,6 +873,63 @@
       },
       "alien": {
         "name": "Romvesen"
+      },
+      "oobi": {
+        "name": "Oobi"
+      },
+      "ooli": {
+        "name": "Ooli"
+      },
+      "oopi": {
+        "name": "Oopi"
+      },
+      "oozi": {
+        "name": "Oozi"
+      },
+      "oodi": {
+        "name": "Oodi"
+      },
+      "villager_c": {
+        "name": "Landsbyboer"
+      },
+      "villager_d": {
+        "name": "Landsbyboer"
+      },
+      "villager_e": {
+        "name": "Landsbyboer"
+      },
+      "villager_f": {
+        "name": "Landsbyboer"
+      },
+      "villager_g": {
+        "name": "Landsbyboer"
+      },
+      "villager_h": {
+        "name": "Landsbyboer"
+      },
+      "doctor": {
+        "name": "Lege"
+      },
+      "police_officer": {
+        "name": "Politibetjent"
+      },
+      "office_worker": {
+        "name": "Kontorarbeider"
+      },
+      "scientist": {
+        "name": "Forsker"
+      },
+      "pirate": {
+        "name": "Pirat"
+      },
+      "adventurer": {
+        "name": "Eventyrer"
+      },
+      "soldier": {
+        "name": "Soldat"
+      },
+      "archer": {
+        "name": "Bueskytter"
       }
     },
     "city": {
@@ -589,7 +1027,282 @@
       },
       "van": {
         "name": "Minibuss"
+      },
+      "rowboat_large": {
+        "name": "Stor robåt"
+      },
+      "canoe": {
+        "name": "Kano"
+      },
+      "fishing_boat": {
+        "name": "Fiskebåt"
+      },
+      "tugboat": {
+        "name": "Slepebåt"
+      },
+      "speedboat": {
+        "name": "Speedbåt"
+      },
+      "sailboat": {
+        "name": "Seilbåt"
+      },
+      "houseboat": {
+        "name": "Husbåt"
+      },
+      "buoy": {
+        "name": "Bøye"
+      }
+    },
+    "winter": {
+      "snowman": {
+        "name": "Snømann"
+      },
+      "snowman_hat": {
+        "name": "Snømann med hatt"
+      },
+      "reindeer": {
+        "name": "Reinsdyr"
+      },
+      "gingerbread": {
+        "name": "Pepperkakemann"
+      },
+      "nutcracker": {
+        "name": "Nøtteknekker"
+      },
+      "christmas_tree": {
+        "name": "Juletre"
+      },
+      "tree_snowy": {
+        "name": "Snødekt gran"
+      },
+      "present_red": {
+        "name": "Rød gave"
+      },
+      "present_green": {
+        "name": "Grønn gave"
+      },
+      "candy_cane": {
+        "name": "Polkagris"
+      },
+      "snow_pile": {
+        "name": "Snøhaug"
+      },
+      "wreath": {
+        "name": "Krans"
+      },
+      "sled": {
+        "name": "Kjelke"
+      },
+      "lantern": {
+        "name": "Gatelykt"
+      },
+      "bench": {
+        "name": "Benk"
+      },
+      "cabin_wall": {
+        "name": "Tømmervegg"
+      },
+      "cabin_window": {
+        "name": "Tømmervindu"
+      },
+      "cabin_door": {
+        "name": "Tømmerdør"
+      },
+      "cabin_wall_wreath": {
+        "name": "Tømmervegg med krans"
+      },
+      "floor_wood": {
+        "name": "Tregulv"
+      },
+      "floor_stone": {
+        "name": "Steingulv"
+      }
+    },
+    "space": {
+      "astronaut": {
+        "name": "Astronaut"
+      },
+      "astronaut_b": {
+        "name": "Astronaut"
+      },
+      "alien": {
+        "name": "Grønt romvesen"
+      },
+      "rover": {
+        "name": "Månebil"
+      },
+      "craft_racer": {
+        "name": "Romracer"
+      },
+      "craft_cargo": {
+        "name": "Lasteskip"
+      },
+      "craft_speeder": {
+        "name": "Stjernejager"
+      },
+      "ground": {
+        "name": "Månegrunn"
+      },
+      "road_straight": {
+        "name": "Månevei"
+      },
+      "road_corner": {
+        "name": "Månesving"
+      },
+      "road_cross": {
+        "name": "Månekryss"
+      },
+      "rocket_base": {
+        "name": "Rakettfot"
+      },
+      "rocket_fuel": {
+        "name": "Rakettank"
+      },
+      "rocket_middle": {
+        "name": "Rakettmidtdel"
+      },
+      "rocket_top": {
+        "name": "Rakettspiss"
+      },
+      "module": {
+        "name": "Rommodul"
+      },
+      "corridor": {
+        "name": "Korridor"
+      },
+      "hangar": {
+        "name": "Hangar"
+      },
+      "satellite_dish": {
+        "name": "Parabol"
+      },
+      "crystals": {
+        "name": "Krystaller"
+      },
+      "crater": {
+        "name": "Krater"
+      },
+      "barrels": {
+        "name": "Drivstofftønner"
+      }
+    },
+    "spooky": {
+      "ghost": {
+        "name": "Spøkelse"
+      },
+      "skeleton": {
+        "name": "Skjelett"
+      },
+      "zombie": {
+        "name": "Zombie"
+      },
+      "vampire": {
+        "name": "Vampyr"
+      },
+      "keeper": {
+        "name": "Graver"
+      },
+      "gravestone": {
+        "name": "Gravstein"
+      },
+      "gravestone_cross": {
+        "name": "Gravkors"
+      },
+      "gravestone_fancy": {
+        "name": "Pyntet gravstein"
+      },
+      "coffin": {
+        "name": "Likkiste"
+      },
+      "crypt": {
+        "name": "Krypt"
+      },
+      "crypt_large": {
+        "name": "Mausoleum"
+      },
+      "altar": {
+        "name": "Steinalter"
+      },
+      "jack_o_lantern": {
+        "name": "Gresskarlykt"
+      },
+      "jack_o_lantern_tall": {
+        "name": "Høy gresskarlykt"
+      },
+      "candles": {
+        "name": "Stearinlys"
+      },
+      "lantern": {
+        "name": "Lykt"
+      },
+      "iron_fence": {
+        "name": "Jerngjerde"
+      },
+      "stone_wall": {
+        "name": "Lav steinmur"
+      },
+      "lamp": {
+        "name": "Gammel lyktestolpe"
+      },
+      "tree_crooked": {
+        "name": "Skjev furu"
+      },
+      "tree_crooked_autumn": {
+        "name": "Skjev høstfuru"
+      },
+      "bench": {
+        "name": "Parkbenk"
       }
     }
+  },
+  "daily": {
+    "title": "Dagens ord",
+    "hint": "Dagens ord er fra {subject}: {n} bokstaver.",
+    "board": "Gjetninger",
+    "keyboard": "Tastatur",
+    "enter": "Enter",
+    "back": "Slett bokstav",
+    "solved": "Løst på {n}!",
+    "missed": "Ikke i dag. Ordet var:",
+    "share": "Kopier resultat",
+    "copied": "Kopiert!",
+    "toGames": "Spill et spill",
+    "tomorrow": "Et nytt ord kommer i morgen.",
+    "noWords": "Ingen dagens ord på dette språket ennå.",
+    "cardNew": "Et nytt ord å gjette. Løs det for en dagskasse!",
+    "cardGoing": "{n} gjetninger igjen",
+    "cardSolved": "Løst på {n}. Kom tilbake i morgen!",
+    "cardMissed": "Ikke i dag. Kom tilbake i morgen!",
+    "goalDone": "Dagens mål nådd!",
+    "crate": "Dagskasse",
+    "subjects": {
+      "biology": "biologi",
+      "chemistry": "kjemi",
+      "physics": "fysikk",
+      "maths": "matematikk",
+      "geography": "geografi",
+      "history": "historie",
+      "society": "samfunnsfag",
+      "technology": "teknologi"
+    },
+    "goals": {
+      "title": "Dagens mål",
+      "none": "Åpne dagens ord for å få dagens mål.",
+      "clear": "Klar {n} runder med {game}",
+      "any": "Klar {n} runder i et hvilket som helst spill",
+      "wpm": "Skriv {n} ord i minuttet",
+      "perfect": "Klar {game} uten feil",
+      "reward": "Hvert mål gir en kasse. Alle tre gir en dagskasse i tillegg."
+    }
+  },
+  "boxes": {
+    "title": "Bokser",
+    "open": {
+      "one": "Åpne {count} boks",
+      "other": "Åpne {count} bokser"
+    },
+    "none": "Ingen bokser venter. Klar et spill for å få en!",
+    "later": "Ikke nå? Boksene venter på deg: åpne dem senere med gaveknappen i verdenen din.",
+    "again": "Spill igjen"
   }
 }

@@ -20,6 +20,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..", "..");
 const ITEMS_FILE = path.join(ROOT, "data", "items.json");
 const KITS_FILE = path.join(ROOT, "data", "kits.json");
+// Items tagged automatically (scripts/picker/autotag.mjs) that still need a look.
+const REVIEW_FILE = path.join(ROOT, "data", "review.json");
 const THREE_DIR = path.join(ROOT, "node_modules", "three");
 // TODO(design): DESIGN.md §4 shows public/assets/models; using public/models as requested.
 const MODELS_DIR = path.join(ROOT, "public", "models");
@@ -153,6 +155,15 @@ async function modelBounds(models) {
   return out;
 }
 
+async function readReview() {
+  try {
+    return JSON.parse(await fsp.readFile(REVIEW_FILE, "utf8"));
+  } catch (err) {
+    if (err.code === "ENOENT") return { version: 1, items: [] };
+    throw err;
+  }
+}
+
 async function readKits() {
   try {
     return JSON.parse(await fsp.readFile(KITS_FILE, "utf8"));
@@ -213,14 +224,16 @@ function validate(items) {
       errors.push(`${it.id}: terrain must be one of ${TERRAINS.join(", ")}`);
     if (it.uphill !== undefined && !["n", "e", "s", "w"].includes(it.uphill))
       errors.push(`${it.id}: uphill must be n, e, s or w`);
-    if (it.uphill !== undefined && it.shape !== "slope")
-      errors.push(`${it.id}: uphill is only for slopes`);
+    if (it.uphill !== undefined && it.shape !== "slope") errors.push(`${it.id}: uphill is only for slopes`);
     if (it.shape === "passage") {
-      if (!["ns", "ew", "both"].includes(it.through)) errors.push(`${it.id}: a passage needs through: ns, ew or both`);
-      if (!(Number.isInteger(it.clearance) && it.clearance >= 1)) errors.push(`${it.id}: a passage needs clearance >= 1`);
+      if (!["ns", "ew", "both"].includes(it.through))
+        errors.push(`${it.id}: a passage needs through: ns, ew or both`);
+      if (!(Number.isInteger(it.clearance) && it.clearance >= 1))
+        errors.push(`${it.id}: a passage needs clearance >= 1`);
     } else if (it.through !== undefined) errors.push(`${it.id}: through is only for passages`);
     if (it.clearance !== undefined) {
-      if (!["passage", "wall"].includes(it.shape)) errors.push(`${it.id}: clearance is only for passages and doorway walls`);
+      if (!["passage", "wall"].includes(it.shape))
+        errors.push(`${it.id}: clearance is only for passages and doorway walls`);
       else if (!Number.isInteger(it.clearance) || it.clearance < 1 || it.clearance > it.size?.[1])
         errors.push(`${it.id}: clearance must be a whole number from 1 to the footprint height`);
     }
@@ -249,7 +262,8 @@ async function save(body) {
     const src = rawByModel.get(it.model);
     if (!src) {
       // Not from kenney_raw (added by hand): leave its files alone.
-      if (!fs.existsSync(dest)) return { ok: false, errors: [`${it.id}: no raw model and no file at ${it.model}`] };
+      if (!fs.existsSync(dest))
+        return { ok: false, errors: [`${it.id}: no raw model and no file at ${it.model}`] };
       unmanagedKitDirs.add(path.dirname(dest));
       continue;
     }
@@ -286,8 +300,9 @@ async function save(body) {
   const out = { ...(body.meta ?? {}), version: 1, items };
   await fsp.mkdir(path.dirname(ITEMS_FILE), { recursive: true });
   // Keep number arrays (size, stack) on one line, as in DESIGN.md §6.3.
-  const json = JSON.stringify(out, null, 2).replace(/\[\s+(-?[\d.]+(?:,\s+-?[\d.]+)*)\s+\]/g, (_, nums) =>
-    `[${nums.split(/,\s+/).join(", ")}]`,
+  const json = JSON.stringify(out, null, 2).replace(
+    /\[\s+(-?[\d.]+(?:,\s+-?[\d.]+)*)\s+\]/g,
+    (_, nums) => `[${nums.split(/,\s+/).join(", ")}]`,
   );
   await fsp.writeFile(ITEMS_FILE, json + "\n");
 
@@ -301,6 +316,14 @@ async function save(body) {
     file.kits = Object.fromEntries(Object.entries(file.kits).sort(([a], [b]) => a.localeCompare(b)));
     await fsp.writeFile(KITS_FILE, JSON.stringify(file, null, 2) + "\n");
   }
+  // data/review.json: ids still waiting for review (only ones still in the catalog).
+  if (Array.isArray(body.review)) {
+    const file = await readReview();
+    const ids = new Set(items.map((i) => i.id));
+    file.items = [...new Set(body.review)].filter((id) => ids.has(id)).sort();
+    if (file.items.length) await fsp.writeFile(REVIEW_FILE, JSON.stringify(file, null, 2) + "\n");
+    else await fsp.rm(REVIEW_FILE, { force: true });
+  }
   return { ok: true, count: items.length, copied, removed };
 }
 
@@ -310,7 +333,12 @@ async function removeEmptyDirs(dir) {
   if (dir !== MODELS_DIR && (await fsp.readdir(dir)).length === 0) await fsp.rmdir(dir);
 }
 
-const TYPES = { ".html": "text/html; charset=utf-8", ".png": "image/png", ".glb": "model/gltf-binary", ".js": "text/javascript" };
+const TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".png": "image/png",
+  ".glb": "model/gltf-binary",
+  ".js": "text/javascript",
+};
 
 function send(res, status, body, type = "application/json") {
   res.writeHead(status, { "Content-Type": type, "Cache-Control": "no-store" });
@@ -332,13 +360,15 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "GET" && url.pathname === "/preview.js") {
       return send(res, 200, await fsp.readFile(path.join(HERE, "preview.js")), TYPES[".js"]);
     }
-    if (req.method === "GET" && url.pathname === "/api/assets") return send(res, 200, (lastScan = await scan()));
+    if (req.method === "GET" && url.pathname === "/api/assets")
+      return send(res, 200, (lastScan = await scan()));
     if (req.method === "GET" && url.pathname === "/api/slope") {
       const info = await slopeInfo(url.searchParams.get("model") ?? "");
       return send(res, info.error ? 404 : 200, info);
     }
     if (req.method === "GET" && url.pathname === "/api/items") return send(res, 200, await readItems());
     if (req.method === "GET" && url.pathname === "/api/kits") return send(res, 200, await readKits());
+    if (req.method === "GET" && url.pathname === "/api/review") return send(res, 200, await readReview());
     if (req.method === "GET" && url.pathname === "/api/opening") {
       const scale = Number(url.searchParams.get("scale") ?? 1);
       const info = await openingInfo(url.searchParams.get("model") ?? "", scale > 0 ? scale : 1);
@@ -359,13 +389,17 @@ const server = http.createServer(async (req, res) => {
       if (req.headers.origin && req.headers.origin !== `http://${req.headers.host}`)
         return send(res, 403, { ok: false, errors: ["Forbidden origin"] });
       const result = await save(await readBody(req));
-      if (result.ok) console.log(`Saved ${result.count} items; copied ${result.copied.length}, removed ${result.removed.length} files.`);
+      if (result.ok)
+        console.log(
+          `Saved ${result.count} items; copied ${result.copied.length}, removed ${result.removed.length} files.`,
+        );
       return send(res, result.ok ? 200 : 400, result);
     }
     if (req.method === "GET" && url.pathname.startsWith("/raw/")) {
       const p = path.resolve(RAW, decodeURIComponent(url.pathname.slice(5)));
       const type = TYPES[path.extname(p).toLowerCase()];
-      if (!p.startsWith(RAW + path.sep) || !type || !fs.existsSync(p)) return send(res, 404, "Not found", "text/plain");
+      if (!p.startsWith(RAW + path.sep) || !type || !fs.existsSync(p))
+        return send(res, 404, "Not found", "text/plain");
       res.writeHead(200, { "Content-Type": type, "Cache-Control": "max-age=3600" });
       return fs.createReadStream(p).pipe(res);
     }

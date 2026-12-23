@@ -7,11 +7,28 @@ import { mulberry32 } from "../src/loot/rng";
 import { sourcesOf } from "../src/loot/sources";
 
 const item = (id: string, rarity: Item["rarity"], family = "f"): Item => ({
-  id, family, category: "block", shape: "block", size: [1, 1, 1], rarity, model: "m.glb", kit: "k", stack: [1, 3],
+  id,
+  family,
+  category: "block",
+  shape: "block",
+  size: [1, 1, 1],
+  rarity,
+  model: "m.glb",
+  kit: "k",
+  stack: [1, 3],
 });
-const ITEMS = [item("f.a", "common"), item("f.b", "common"), item("f.c", "uncommon"), item("f.d", "rare"), item("g.x", "epic", "g")];
+const ITEMS = [
+  item("f.a", "common"),
+  item("f.b", "common"),
+  item("f.c", "uncommon"),
+  item("f.d", "rare"),
+  item("g.x", "epic", "g"),
+];
 const TABLE: DropTable = {
-  game: "t", families: ["f"], include: [], pity: { rarity: "rare", after: 3 },
+  game: "t",
+  families: ["f"],
+  include: [],
+  pity: { rarity: "rare", after: 3 },
   tiers: [
     { id: "t.1", weights: { common: 100 } },
     { id: "t.2", weights: { common: 60, uncommon: 30, rare: 10 } },
@@ -58,7 +75,8 @@ describe("roll", () => {
       expect(d.qty).toBeGreaterThanOrEqual(1);
       expect(d.qty).toBeLessThanOrEqual(3);
     }
-    for (const [id, p] of itemOdds(TABLE, "t.2", ITEMS)) expect(Math.abs((counts.get(id) ?? 0) / N - p)).toBeLessThan(0.01);
+    for (const [id, p] of itemOdds(TABLE, "t.2", ITEMS))
+      expect(Math.abs((counts.get(id) ?? 0) / N - p)).toBeLessThan(0.01);
   });
   it("pity counter resets on a rare or better and counts up otherwise", () => {
     expect(nextPityCount(TABLE, 4, { item: "f.d", qty: 1, rarity: "rare", pity: false })).toBe(0);
@@ -73,12 +91,18 @@ describe("roll", () => {
 
 describe("catalog data", () => {
   it("every family is reachable from a drop table", () => {
-    for (const f of families) expect(Object.values(dropTables).some((t) => t.families.includes(f)), f).toBe(true);
+    for (const f of families)
+      expect(
+        Object.values(dropTables).some((t) => t.families.includes(f)),
+        f,
+      ).toBe(true);
   });
   it("every item can drop somewhere", () => {
-    for (const i of catalogItems) expect(sourcesOf(i.id, dropTables, catalogItems).length, i.id).toBeGreaterThan(0);
+    for (const i of catalogItems)
+      expect(sourcesOf(i.id, dropTables, catalogItems).length, i.id).toBeGreaterThan(0);
   });
   it("every tier has something to drop", () => {
-    for (const t of Object.values(dropTables)) for (const tier of t.tiers) expect(itemOdds(t, tier.id, catalogItems).size, tier.id).toBeGreaterThan(0);
+    for (const t of Object.values(dropTables))
+      for (const tier of t.tiers) expect(itemOdds(t, tier.id, catalogItems).size, tier.id).toBeGreaterThan(0);
   });
 });

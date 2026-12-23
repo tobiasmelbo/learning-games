@@ -50,7 +50,10 @@
     "nature": "Nature",
     "fantasy": "Fantasy",
     "creatures": "Creatures",
-    "characters": "Characters"
+    "characters": "Characters",
+    "winter": "Winter",
+    "space": "Space",
+    "spooky": "Spooky"
   },
   "welcome": {
     "title": "Welcome to {name}",
@@ -128,23 +131,32 @@
       "heatmapTitle": "Your keys",
       "heatmapLabel": "Keyboard coloured by how often each letter is mistyped",
       "heatmapHelp": "Green: rarely wrong. Red: often wrong. Grey: not enough data yet.",
-      "errors": "wrong"
+      "errors": "wrong",
+      "meter": {
+        "box": "Box {tier}",
+        "next": {
+          "one": "{count} more point for {tier}",
+          "other": "{count} more points for {tier}"
+        },
+        "top": "The best box!",
+        "needAccuracy": "Keep accuracy at {pct} or more to get a box"
+      }
     },
     "target": {
       "title": "Number target",
       "blurb": "Reach the target number with + − × ÷ and the numbers you're given.",
       "howTo": "Type a number to use a tile, and + − × ÷ ( ) to combine them. Each tile once; you don't need them all. Division must come out whole.",
       "rules": {
-        "d1": "4 small numbers · 5 targets · the answer checks itself · 60 s",
-        "d2": "5 numbers · 4 targets · Enter to check: a wrong answer ends the round · 60 s",
-        "d3": "6 numbers with big ones · 2 targets up to 999 · 60 s",
-        "d4": "Algebra: build a polynomial from expressions · 3 targets · 60 s"
+        "d1": "4 small numbers · 1 target · the answer checks itself · 30 s",
+        "d2": "5 numbers · 1 target · the answer checks itself · 30 s",
+        "d3": "6 numbers with big ones · 1 target up to 999 · 30 s",
+        "d4": "Algebra: build a polynomial from expressions · 1 target · 30 s"
       },
       "solved": "Targets reached",
       "typeNumbers": "Type numbers and + − × ÷",
       "typeLetters": "Press a–e for tiles, then + − × ÷",
-      "liveHint": "Reach the target and the next one appears. Backspace: undo · Esc: clear",
-      "submitHint": "Enter: check. A wrong answer ends the round, so be sure! Backspace: undo · Esc: clear",
+      "liveHint": "Reach the target to win. ) puts brackets round what you've typed. Backspace: undo · Esc: clear",
+      "submitHint": "Enter: check. A wrong answer ends the round, so be sure! ) puts brackets round what you've typed. Backspace: undo · Esc: clear",
       "check": "Check (Enter)",
       "undo": "Undo"
     }
@@ -185,7 +197,8 @@
     "new": "NEW!",
     "pity": "Guaranteed",
     "back": "Back to results",
-    "next": "Next box (Enter)"
+    "next": "Next box (Enter)",
+    "done": "Done (Enter)"
   },
   "odds": {
     "title": "What level {d} can drop",
@@ -211,7 +224,14 @@
       "other": "You own {count} · first found {date}"
     },
     "sources": "Where it drops",
-    "noSource": "Not available yet."
+    "noSource": "Not available yet.",
+    "roadHint": "Cars can drive on this",
+    "moves": {
+      "road": "Drives on roads",
+      "water": "Moves in water",
+      "air": "Flies through the air",
+      "land": "Walks on land"
+    }
   },
   "stats": {
     "title": "Stats",
@@ -227,7 +247,8 @@
     "minutes": "{m} min",
     "boxesByTier": "Boxes",
     "rarities": "Drops by rarity",
-    "best": "Best on level {d}"
+    "best": "Best on level {d}",
+    "daily": "Daily word: {days} days, {solved} solved"
   },
   "about": {
     "title": "About",
@@ -310,6 +331,13 @@
       "newerFormat": "That backup is from a newer version of the site.",
       "badCode": "That code didn't work. Check that you copied all of it.",
       "invalid": "That backup is damaged and can't be loaded."
+    },
+    "dev": {
+      "title": "Developer mode",
+      "help": "Cheats for testing. Turn on with ?dev in the address, off with ?dev=0.",
+      "giveAll": "Give {count} of every item",
+      "given": "Done: every item is in your inventory (at least 20 of each).",
+      "off": "Turn off developer mode"
     }
   },
   "hub": {
@@ -320,7 +348,7 @@
     "undo": "Undo",
     "redo": "Redo",
     "resetView": "Reset view",
-    "help": "Click: place · Shift+click: remove · Middle-click: pick up the item · R: rotate · Right-drag: turn · Wheel: zoom · WASD: move · I: bag · P: play · Esc: menu",
+    "help": "Click: place · Shift+click: remove · Middle-click: pick up the item · R: rotate · G: ground · Right-drag: turn · Wheel: zoom · WASD: move · I: bag · M: sound · O: open boxes · P: play · Esc: menu",
     "inventory": "Inventory",
     "all": "All",
     "empty": "Your inventory is empty. Play a game to win something to build with!",
@@ -332,12 +360,65 @@
       "support": "It needs something to stand on.",
       "decor": "Remove the decoration first.",
       "none": "You don't have any of those left.",
-      "supports": "Something rests on this piece. Remove that first."
+      "supports": "Something rests on this piece. Remove that first.",
+      "ground": "It needs ground under it. Paint some with the ground tool (G).",
+      "water": "That can't go in water. Bridges and boats can!",
+      "land": "Boats and fish need water.",
+      "locked": "You can't build out here yet. Play games to unlock more land!",
+      "used": "Something stands here. Move it first.",
+      "waterUnder": "Something here can't stand in water.",
+      "landUnder": "A boat or a fish needs this water."
     },
     "controls": "Controls",
     "removing": "Removing: click a piece to take it back",
     "rotateHint": "R to rotate",
-    "pickHint": "Pick something from the hotbar (1–9) or the bag (I)"
+    "pickHint": "Pick something from the hotbar (1–9) or the bag (I)",
+    "dailyOpen": "Today's daily word is waiting",
+    "ground": {
+      "tool": "Ground",
+      "painting": "Painting ground: click or drag",
+      "remove": "Remove",
+      "types": {
+        "grass": "Grass",
+        "sand": "Sand",
+        "water": "Water",
+        "mars": "Mars dust",
+        "snow": "Snow",
+        "rock": "Rock"
+      },
+      "next": {
+        "one": "1 more round unlocks {size}×{size}",
+        "other": "{count} more rounds unlock {size}×{size}"
+      },
+      "all": "All land is unlocked!",
+      "unlocked": "New land! You can now build on {size}×{size}."
+    },
+    "clock": {
+      "title": "Time of day",
+      "dawn": "Sunrise",
+      "noon": "Midday",
+      "dusk": "Sunset",
+      "night": "Night",
+      "auto": "Follow the real clock"
+    },
+    "chatter": {
+      "knight": "Halt! Who goes there?|For the kingdom!|Have you seen a dragon?|My armour is shiny! // A noble day to you!|Well met, friend!|I shall guard this spot.",
+      "astronaut": "Houston, hello!|Greetings, earthling!|The stars are bright today|Space is big! // Roger that!|Over and out!|Ready for lift-off!",
+      "alien": "Take me to your leader!|Blip blop!|Is this planet Earth? // Zorp! Hello!|Your planet is nice!|Beep... friend?",
+      "pirate": "Ahoy, matey!|Arr, where is my treasure?|Shiver me timbers! // Yo ho ho!|Aye aye!|Walk the plank? No thanks!",
+      "robot": "Beep boop. Hello.|Scanning... friend found!|Battery at 100% // Does not compute!|Beep beep!|Hello, human.",
+      "doctor": "Say aaah!|Remember to drink water!|How are you feeling? // Feeling great, thanks!|An apple a day!",
+      "police": "Everything OK here?|Drive safely!|Stay out of trouble! // All clear!|Thank you, officer!|Have a safe day!",
+      "scientist": "Eureka!|Science is fun!|I have a hypothesis... // Fascinating!|Let us test it!|More data, please!",
+      "soldier": "Ten-hut!|Reporting for duty!|All quiet here. // At ease!|Yes, sir!|Roger!",
+      "adventurer": "Adventure awaits!|Got a map?|To the mountains! // Lead the way!|I found a clue!|Onwards!",
+      "worker": "Busy, busy, busy!|Time for a break?|Lovely day for work! // Hard hat on!|Almost done!|Coffee time!",
+      "spooky": "Boo!|Ooooh, spooky!|Happy haunting! // Eek!|You scared me!|Boo to you too!",
+      "gingerbread": "Run, run, fast as you can!|I smell cookies!|Sweet day! // Yum!|Crumbs!|You can't catch me!",
+      "villager": "Hello!|Nice day!|Hi there!|How are you?|Lovely weather! // Hi!|Good, thanks!|Hello to you!|What a nice day!"
+    },
+    "soundOn": "Turn sound on",
+    "soundOff": "Turn sound off"
   },
   "items": {
     "basic": {
@@ -353,6 +434,9 @@
       "grass_hill": {
         "name": "Grass hill"
       },
+      "grass_steps": {
+        "name": "Grass steps"
+      },
       "crate": {
         "name": "Crate"
       },
@@ -361,6 +445,69 @@
       },
       "chest": {
         "name": "Treasure chest"
+      },
+      "block_grass_long": {
+        "name": "Long grass block"
+      },
+      "block_grass_tall": {
+        "name": "Tall grass block"
+      },
+      "block_snow_large": {
+        "name": "Large snow block"
+      },
+      "block_snow_long": {
+        "name": "Long snow block"
+      },
+      "snow_hill": {
+        "name": "Snowy hill"
+      },
+      "crate_strong": {
+        "name": "Strong crate"
+      },
+      "crate_item": {
+        "name": "Item crate"
+      },
+      "hedge": {
+        "name": "Hedge"
+      },
+      "fence_low": {
+        "name": "Low fence"
+      },
+      "sign": {
+        "name": "Sign"
+      },
+      "signpost": {
+        "name": "Signpost"
+      },
+      "platform_wood": {
+        "name": "Wooden platform"
+      },
+      "spring": {
+        "name": "Spring"
+      },
+      "bomb": {
+        "name": "Bomb"
+      },
+      "jewel": {
+        "name": "Jewel"
+      },
+      "star": {
+        "name": "Star"
+      },
+      "heart": {
+        "name": "Heart"
+      },
+      "coin_gold": {
+        "name": "Gold coin"
+      },
+      "key": {
+        "name": "Key"
+      },
+      "flag_red": {
+        "name": "Red flag"
+      },
+      "arch": {
+        "name": "Arch"
       }
     },
     "nature": {
@@ -426,6 +573,138 @@
       },
       "tent": {
         "name": "Tent"
+      },
+      "stone_block": {
+        "name": "Stone block"
+      },
+      "stone_slope": {
+        "name": "Stone slope"
+      },
+      "rock_steps": {
+        "name": "Rock steps"
+      },
+      "rock_arch": {
+        "name": "Rock arch"
+      },
+      "path_cross": {
+        "name": "Path crossing"
+      },
+      "path_split": {
+        "name": "Path fork"
+      },
+      "path_end": {
+        "name": "Path end"
+      },
+      "path_tile": {
+        "name": "Path tile"
+      },
+      "water": {
+        "name": "Water"
+      },
+      "river_cross": {
+        "name": "River crossing"
+      },
+      "river_split": {
+        "name": "River fork"
+      },
+      "river_end": {
+        "name": "River end"
+      },
+      "fence_planks": {
+        "name": "Plank fence"
+      },
+      "flower_purple": {
+        "name": "Purple flower"
+      },
+      "grass_large": {
+        "name": "Tall grass"
+      },
+      "bush": {
+        "name": "Bush"
+      },
+      "bush_large": {
+        "name": "Big bush"
+      },
+      "mushrooms": {
+        "name": "Mushrooms"
+      },
+      "lily": {
+        "name": "Water lily"
+      },
+      "cactus": {
+        "name": "Cactus"
+      },
+      "pumpkin": {
+        "name": "Pumpkin"
+      },
+      "carrot": {
+        "name": "Carrot"
+      },
+      "corn": {
+        "name": "Corn"
+      },
+      "wheat": {
+        "name": "Wheat"
+      },
+      "log_stack": {
+        "name": "Log pile"
+      },
+      "stump": {
+        "name": "Tree stump"
+      },
+      "rock_tall": {
+        "name": "Tall rock"
+      },
+      "stone_tall": {
+        "name": "Pale rock"
+      },
+      "column": {
+        "name": "Column"
+      },
+      "obelisk": {
+        "name": "Obelisk"
+      },
+      "stone_head": {
+        "name": "Stone head"
+      },
+      "tree_palm": {
+        "name": "Palm tree"
+      },
+      "tree_blocky": {
+        "name": "Blocky tree"
+      },
+      "tree_cone": {
+        "name": "Cone tree"
+      },
+      "tree_pine_round": {
+        "name": "Round pine"
+      },
+      "tree_autumn": {
+        "name": "Autumn tree"
+      },
+      "tree_autumn_large": {
+        "name": "Big autumn tree"
+      },
+      "tree_plateau": {
+        "name": "Flat-top tree"
+      },
+      "tree_snow": {
+        "name": "Snowy tree"
+      },
+      "tree_pine_snow": {
+        "name": "Snowy pine"
+      },
+      "tent_small": {
+        "name": "Small tent"
+      },
+      "pot": {
+        "name": "Clay pot"
+      },
+      "hay_bale": {
+        "name": "Hay bale"
+      },
+      "palm_tall": {
+        "name": "Tall palm"
       }
     },
     "fantasy": {
@@ -446,6 +725,60 @@
       },
       "tree_large": {
         "name": "Great tree"
+      },
+      "tower_base": {
+        "name": "Tower base"
+      },
+      "tower_window": {
+        "name": "Tower windows"
+      },
+      "tower_door": {
+        "name": "Tower door"
+      },
+      "tower_battlement": {
+        "name": "Battlement"
+      },
+      "tower_roof": {
+        "name": "Tower roof"
+      },
+      "castle_bridge": {
+        "name": "Stone bridge"
+      },
+      "ballista": {
+        "name": "Ballista"
+      },
+      "trebuchet": {
+        "name": "Trebuchet"
+      },
+      "tree_small": {
+        "name": "Small fir"
+      },
+      "rocks": {
+        "name": "Boulders"
+      },
+      "pirate_ship": {
+        "name": "Pirate ship"
+      },
+      "sailing_ship": {
+        "name": "Sailing ship"
+      },
+      "cannon": {
+        "name": "Cannon"
+      },
+      "treasure_chest": {
+        "name": "Treasure chest"
+      },
+      "pirate_barrel": {
+        "name": "Pirate barrel"
+      },
+      "bottle_crate": {
+        "name": "Bottle crate"
+      },
+      "flag_pirate": {
+        "name": "Pirate flag"
+      },
+      "stone_tower": {
+        "name": "Stone tower"
       }
     },
     "creatures": {
@@ -472,6 +805,54 @@
       },
       "elephant": {
         "name": "Elephant"
+      },
+      "beaver": {
+        "name": "Beaver"
+      },
+      "caterpillar": {
+        "name": "Caterpillar"
+      },
+      "chick": {
+        "name": "Chick"
+      },
+      "cow": {
+        "name": "Cow"
+      },
+      "hog": {
+        "name": "Boar"
+      },
+      "crab": {
+        "name": "Crab"
+      },
+      "deer": {
+        "name": "Deer"
+      },
+      "fox": {
+        "name": "Fox"
+      },
+      "penguin": {
+        "name": "Penguin"
+      },
+      "giraffe": {
+        "name": "Giraffe"
+      },
+      "koala": {
+        "name": "Koala"
+      },
+      "monkey": {
+        "name": "Monkey"
+      },
+      "polar_bear": {
+        "name": "Polar bear"
+      },
+      "lion": {
+        "name": "Lion"
+      },
+      "panda": {
+        "name": "Panda"
+      },
+      "tiger": {
+        "name": "Tiger"
       }
     },
     "characters": {
@@ -492,6 +873,63 @@
       },
       "alien": {
         "name": "Alien"
+      },
+      "oobi": {
+        "name": "Oobi"
+      },
+      "ooli": {
+        "name": "Ooli"
+      },
+      "oopi": {
+        "name": "Oopi"
+      },
+      "oozi": {
+        "name": "Oozi"
+      },
+      "oodi": {
+        "name": "Oodi"
+      },
+      "villager_c": {
+        "name": "Villager"
+      },
+      "villager_d": {
+        "name": "Villager"
+      },
+      "villager_e": {
+        "name": "Villager"
+      },
+      "villager_f": {
+        "name": "Villager"
+      },
+      "villager_g": {
+        "name": "Villager"
+      },
+      "villager_h": {
+        "name": "Villager"
+      },
+      "doctor": {
+        "name": "Doctor"
+      },
+      "police_officer": {
+        "name": "Police officer"
+      },
+      "office_worker": {
+        "name": "Office worker"
+      },
+      "scientist": {
+        "name": "Scientist"
+      },
+      "pirate": {
+        "name": "Pirate"
+      },
+      "adventurer": {
+        "name": "Adventurer"
+      },
+      "soldier": {
+        "name": "Soldier"
+      },
+      "archer": {
+        "name": "Archer"
       }
     },
     "city": {
@@ -589,7 +1027,282 @@
       },
       "van": {
         "name": "Van"
+      },
+      "rowboat_large": {
+        "name": "Big rowboat"
+      },
+      "canoe": {
+        "name": "Canoe"
+      },
+      "fishing_boat": {
+        "name": "Fishing boat"
+      },
+      "tugboat": {
+        "name": "Tugboat"
+      },
+      "speedboat": {
+        "name": "Speedboat"
+      },
+      "sailboat": {
+        "name": "Sailboat"
+      },
+      "houseboat": {
+        "name": "Houseboat"
+      },
+      "buoy": {
+        "name": "Buoy"
+      }
+    },
+    "winter": {
+      "snowman": {
+        "name": "Snowman"
+      },
+      "snowman_hat": {
+        "name": "Snowman with hat"
+      },
+      "reindeer": {
+        "name": "Reindeer"
+      },
+      "gingerbread": {
+        "name": "Gingerbread man"
+      },
+      "nutcracker": {
+        "name": "Nutcracker"
+      },
+      "christmas_tree": {
+        "name": "Christmas tree"
+      },
+      "tree_snowy": {
+        "name": "Snowy fir"
+      },
+      "present_red": {
+        "name": "Red present"
+      },
+      "present_green": {
+        "name": "Green present"
+      },
+      "candy_cane": {
+        "name": "Candy cane"
+      },
+      "snow_pile": {
+        "name": "Snow pile"
+      },
+      "wreath": {
+        "name": "Wreath"
+      },
+      "sled": {
+        "name": "Sled"
+      },
+      "lantern": {
+        "name": "Street lantern"
+      },
+      "bench": {
+        "name": "Bench"
+      },
+      "cabin_wall": {
+        "name": "Log wall"
+      },
+      "cabin_window": {
+        "name": "Log window"
+      },
+      "cabin_door": {
+        "name": "Log doorway"
+      },
+      "cabin_wall_wreath": {
+        "name": "Log wall with wreath"
+      },
+      "floor_wood": {
+        "name": "Wooden floor"
+      },
+      "floor_stone": {
+        "name": "Stone floor"
+      }
+    },
+    "space": {
+      "astronaut": {
+        "name": "Astronaut"
+      },
+      "astronaut_b": {
+        "name": "Astronaut"
+      },
+      "alien": {
+        "name": "Green alien"
+      },
+      "rover": {
+        "name": "Moon rover"
+      },
+      "craft_racer": {
+        "name": "Space racer"
+      },
+      "craft_cargo": {
+        "name": "Cargo ship"
+      },
+      "craft_speeder": {
+        "name": "Starfighter"
+      },
+      "ground": {
+        "name": "Moon ground"
+      },
+      "road_straight": {
+        "name": "Moon road"
+      },
+      "road_corner": {
+        "name": "Moon road bend"
+      },
+      "road_cross": {
+        "name": "Moon road crossing"
+      },
+      "rocket_base": {
+        "name": "Rocket base"
+      },
+      "rocket_fuel": {
+        "name": "Rocket tank"
+      },
+      "rocket_middle": {
+        "name": "Rocket middle"
+      },
+      "rocket_top": {
+        "name": "Rocket nose"
+      },
+      "module": {
+        "name": "Space module"
+      },
+      "corridor": {
+        "name": "Corridor"
+      },
+      "hangar": {
+        "name": "Hangar"
+      },
+      "satellite_dish": {
+        "name": "Satellite dish"
+      },
+      "crystals": {
+        "name": "Crystals"
+      },
+      "crater": {
+        "name": "Crater"
+      },
+      "barrels": {
+        "name": "Fuel barrels"
+      }
+    },
+    "spooky": {
+      "ghost": {
+        "name": "Ghost"
+      },
+      "skeleton": {
+        "name": "Skeleton"
+      },
+      "zombie": {
+        "name": "Zombie"
+      },
+      "vampire": {
+        "name": "Vampire"
+      },
+      "keeper": {
+        "name": "Gravekeeper"
+      },
+      "gravestone": {
+        "name": "Gravestone"
+      },
+      "gravestone_cross": {
+        "name": "Cross gravestone"
+      },
+      "gravestone_fancy": {
+        "name": "Fancy gravestone"
+      },
+      "coffin": {
+        "name": "Coffin"
+      },
+      "crypt": {
+        "name": "Crypt"
+      },
+      "crypt_large": {
+        "name": "Mausoleum"
+      },
+      "altar": {
+        "name": "Stone altar"
+      },
+      "jack_o_lantern": {
+        "name": "Jack-o'-lantern"
+      },
+      "jack_o_lantern_tall": {
+        "name": "Tall jack-o'-lantern"
+      },
+      "candles": {
+        "name": "Candles"
+      },
+      "lantern": {
+        "name": "Lantern"
+      },
+      "iron_fence": {
+        "name": "Iron fence"
+      },
+      "stone_wall": {
+        "name": "Low stone wall"
+      },
+      "lamp": {
+        "name": "Old lamp post"
+      },
+      "tree_crooked": {
+        "name": "Crooked pine"
+      },
+      "tree_crooked_autumn": {
+        "name": "Crooked autumn pine"
+      },
+      "bench": {
+        "name": "Park bench"
       }
     }
+  },
+  "daily": {
+    "title": "Daily word",
+    "hint": "Today's word is from {subject}: {n} letters.",
+    "board": "Guesses",
+    "keyboard": "Keyboard",
+    "enter": "Enter",
+    "back": "Delete letter",
+    "solved": "Solved in {n}!",
+    "missed": "Not today. The word was:",
+    "share": "Copy result",
+    "copied": "Copied!",
+    "toGames": "Play a game",
+    "tomorrow": "A new word comes tomorrow.",
+    "noWords": "No daily words in this language yet.",
+    "cardNew": "A new word to guess. Solve it for a daily crate!",
+    "cardGoing": "{n} guesses left",
+    "cardSolved": "Solved in {n}. Come back tomorrow!",
+    "cardMissed": "Missed today. Come back tomorrow!",
+    "goalDone": "Daily goal done!",
+    "crate": "Daily crate",
+    "subjects": {
+      "biology": "biology",
+      "chemistry": "chemistry",
+      "physics": "physics",
+      "maths": "maths",
+      "geography": "geography",
+      "history": "history",
+      "society": "society",
+      "technology": "technology"
+    },
+    "goals": {
+      "title": "Today's goals",
+      "none": "Open the daily word to get today's goals.",
+      "clear": "Clear {n} rounds of {game}",
+      "any": "Clear {n} rounds of any game",
+      "wpm": "Type {n} words per minute",
+      "perfect": "Clear {game} without a mistake",
+      "reward": "Each goal gives a box. All three give a daily crate too."
+    }
+  },
+  "boxes": {
+    "title": "Boxes",
+    "open": {
+      "one": "Open {count} box",
+      "other": "Open {count} boxes"
+    },
+    "none": "No boxes waiting. Clear a game to earn one!",
+    "later": "Not now? Your boxes wait for you: open them later with the gift button in your world.",
+    "again": "Play again"
   }
 }

@@ -30,7 +30,8 @@ export function pityActive(table: DropTable, tier: Tier, pool: readonly Item[], 
   const p = table.pity;
   if (!p) return false;
   const canRoll = RARITIES.some(
-    (r) => rarityRank(r) >= rarityRank(p.rarity) && (tier.weights[r] ?? 0) > 0 && pool.some((i) => i.rarity === r),
+    (r) =>
+      rarityRank(r) >= rarityRank(p.rarity) && (tier.weights[r] ?? 0) > 0 && pool.some((i) => i.rarity === r),
   );
   return canRoll && (opts.pityCount ?? 0) + 1 >= p.after;
 }

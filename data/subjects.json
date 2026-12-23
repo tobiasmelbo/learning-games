@@ -1,12 +1,3 @@
 {
-  "subjects": [
-    "biology",
-    "chemistry",
-    "physics",
-    "maths",
-    "geography",
-    "history",
-    "society",
-    "technology"
-  ]
+  "subjects": ["biology", "chemistry", "physics", "maths", "geography", "history", "society", "technology"]
 }

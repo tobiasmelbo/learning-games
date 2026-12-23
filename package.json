@@ -12,7 +12,10 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "i18n:check": "node scripts/i18n-check.mjs",
-    "picker": "node scripts/picker/server.mjs"
+    "picker": "node scripts/picker/server.mjs",
+    "shots": "node scripts/shots.mjs",
+    "balance-tables": "node scripts/balance-tables.mjs",
+    "facing": "node scripts/facing.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -23,6 +26,7 @@
     "@types/node": "^24.19.5",
     "@types/three": "0.187.0",
     "eslint": "10.17.0",
+    "playwright": "^1.66.1",
     "prettier": "3.10.3",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0",

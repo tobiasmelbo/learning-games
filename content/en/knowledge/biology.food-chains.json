@@ -1,0 +1,48 @@
+{
+  "id": "biology.food-chains",
+  "subject": "biology",
+  "title": "Food chains",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "A food chain shows what eats what. It starts with a plant, which makes its own food from sunlight. A plant is a producer."
+    },
+    {
+      "id": "p2",
+      "text": "An animal that eats other living things is a consumer. Herbivores eat plants, carnivores eat animals, and omnivores eat both."
+    },
+    {
+      "id": "p3",
+      "text": "When living things die, decomposers such as fungi and bacteria break them down. This returns nutrients to the soil for new plants."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "producer",
+      "explanation": "A living thing, like a plant, that makes its own food.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "consumer",
+      "explanation": "An animal that eats other living things.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "herbivores",
+      "explanation": "Animals that eat only plants.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "fungi",
+      "explanation": "Living things like mushrooms that break down dead plants and animals.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

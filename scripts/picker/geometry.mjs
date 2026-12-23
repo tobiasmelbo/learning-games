@@ -45,8 +45,10 @@ export async function readTriangles(glbPath) {
     const stride = bv.byteStride ?? comps * size;
     const base = (bv.byteOffset ?? 0) + (acc.byteOffset ?? 0);
     const read = {
-      5121: (o) => data.readUInt8(o), 5123: (o) => data.readUInt16LE(o),
-      5125: (o) => data.readUInt32LE(o), 5126: (o) => data.readFloatLE(o),
+      5121: (o) => data.readUInt8(o),
+      5123: (o) => data.readUInt16LE(o),
+      5125: (o) => data.readUInt32LE(o),
+      5126: (o) => data.readFloatLE(o),
     }[acc.componentType];
     if (!read) throw new Error(`Unsupported component type ${acc.componentType}`);
     return { count: acc.count, get: (i, c = 0) => read(base + i * stride + c * size) };
@@ -89,7 +91,7 @@ export function bounds(tris) {
   return { min, max };
 }
 
-const IDENTITY =[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+const IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 
 function localMatrix(node) {
   if (node.matrix) return node.matrix;
@@ -97,18 +99,35 @@ function localMatrix(node) {
   const [sx, sy, sz] = node.scale ?? [1, 1, 1];
   const [tx, ty, tz] = node.translation ?? [0, 0, 0];
   return [
-    (1 - 2 * (y * y + z * z)) * sx, 2 * (x * y + z * w) * sx, 2 * (x * z - y * w) * sx, 0,
-    2 * (x * y - z * w) * sy, (1 - 2 * (x * x + z * z)) * sy, 2 * (y * z + x * w) * sy, 0,
-    2 * (x * z + y * w) * sz, 2 * (y * z - x * w) * sz, (1 - 2 * (x * x + y * y)) * sz, 0,
-    tx, ty, tz, 1,
+    (1 - 2 * (y * y + z * z)) * sx,
+    2 * (x * y + z * w) * sx,
+    2 * (x * z - y * w) * sx,
+    0,
+    2 * (x * y - z * w) * sy,
+    (1 - 2 * (x * x + z * z)) * sy,
+    2 * (y * z + x * w) * sy,
+    0,
+    2 * (x * z + y * w) * sz,
+    2 * (y * z - x * w) * sz,
+    (1 - 2 * (x * x + y * y)) * sz,
+    0,
+    tx,
+    ty,
+    tz,
+    1,
   ];
 }
 
-function mul(a, b) { // column-major 4x4: a * b
+function mul(a, b) {
+  // column-major 4x4: a * b
   const r = new Array(16);
   for (let c = 0; c < 4; c++)
     for (let row = 0; row < 4; row++)
-      r[c * 4 + row] = a[row] * b[c * 4] + a[4 + row] * b[c * 4 + 1] + a[8 + row] * b[c * 4 + 2] + a[12 + row] * b[c * 4 + 3];
+      r[c * 4 + row] =
+        a[row] * b[c * 4] +
+        a[4 + row] * b[c * 4 + 1] +
+        a[8 + row] * b[c * 4 + 2] +
+        a[12 + row] * b[c * 4 + 3];
   return r;
 }
 
@@ -126,13 +145,16 @@ const apply = (m, x, y, z) => [
 export function detectUphill(tris) {
   let [minX, minY, minZ, maxX, maxY, maxZ] = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
   for (let i = 0; i < tris.length; i += 3) {
-    minX = Math.min(minX, tris[i]); maxX = Math.max(maxX, tris[i]);
-    minY = Math.min(minY, tris[i + 1]); maxY = Math.max(maxY, tris[i + 1]);
-    minZ = Math.min(minZ, tris[i + 2]); maxZ = Math.max(maxZ, tris[i + 2]);
+    minX = Math.min(minX, tris[i]);
+    maxX = Math.max(maxX, tris[i]);
+    minY = Math.min(minY, tris[i + 1]);
+    maxY = Math.max(maxY, tris[i + 1]);
+    minZ = Math.min(minZ, tris[i + 2]);
+    maxZ = Math.max(maxZ, tris[i + 2]);
   }
   const h = maxY - minY || 1;
   // Sample points inset slightly from the edges so walls of the model don't count.
-  const at = (lo, hi, i) => lo + (hi - lo) * (0.04 + 0.92 * (i + 0.5) / GRID);
+  const at = (lo, hi, i) => lo + (hi - lo) * (0.04 + (0.92 * (i + 0.5)) / GRID);
   const grid = [];
   for (let r = 0; r < GRID; r++) {
     const z = at(minZ, maxZ, r);
@@ -171,7 +193,17 @@ export function detectUphill(tris) {
 function topAt(t, x, z) {
   let best = -Infinity;
   for (let i = 0; i < t.length; i += 9) {
-    const [ax, ay, az, bx, by, bz, cx, cy, cz] = [t[i], t[i + 1], t[i + 2], t[i + 3], t[i + 4], t[i + 5], t[i + 6], t[i + 7], t[i + 8]];
+    const [ax, ay, az, bx, by, bz, cx, cy, cz] = [
+      t[i],
+      t[i + 1],
+      t[i + 2],
+      t[i + 3],
+      t[i + 4],
+      t[i + 5],
+      t[i + 6],
+      t[i + 7],
+      t[i + 8],
+    ];
     const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
     if (Math.abs(d) < 1e-12) continue; // vertical triangle seen from above
     const u = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / d;
@@ -188,19 +220,30 @@ function topAt(t, x, z) {
 
 /** Does the segment from p along axis `ax` (0 = x, 2 = z) over length len hit a triangle? */
 function rayHits(t, px, py, pz, ax, len) {
-  const dx = ax === 0 ? len : 0, dz = ax === 2 ? len : 0;
+  const dx = ax === 0 ? len : 0,
+    dz = ax === 2 ? len : 0;
   for (let i = 0; i < t.length; i += 9) {
-    const e1x = t[i + 3] - t[i], e1y = t[i + 4] - t[i + 1], e1z = t[i + 5] - t[i + 2];
-    const e2x = t[i + 6] - t[i], e2y = t[i + 7] - t[i + 1], e2z = t[i + 8] - t[i + 2];
+    const e1x = t[i + 3] - t[i],
+      e1y = t[i + 4] - t[i + 1],
+      e1z = t[i + 5] - t[i + 2];
+    const e2x = t[i + 6] - t[i],
+      e2y = t[i + 7] - t[i + 1],
+      e2z = t[i + 8] - t[i + 2];
     // p = d × e2 (d = (dx, 0, dz))
-    const qx = -dz * e2y, qy = dz * e2x - dx * e2z, qz = dx * e2y;
+    const qx = -dz * e2y,
+      qy = dz * e2x - dx * e2z,
+      qz = dx * e2y;
     const det = e1x * qx + e1y * qy + e1z * qz;
     if (Math.abs(det) < 1e-12) continue;
     const inv = 1 / det;
-    const sx = px - t[i], sy = py - t[i + 1], sz = pz - t[i + 2];
+    const sx = px - t[i],
+      sy = py - t[i + 1],
+      sz = pz - t[i + 2];
     const u = (sx * qx + sy * qy + sz * qz) * inv;
     if (u < 0 || u > 1) continue;
-    const rx = sy * e1z - sz * e1y, ry = sz * e1x - sx * e1z, rz = sx * e1y - sy * e1x;
+    const rx = sy * e1z - sz * e1y,
+      ry = sz * e1x - sx * e1z,
+      rz = sx * e1y - sy * e1x;
     const v = (dx * rx + dz * rz) * inv;
     if (v < 0 || u + v > 1) continue;
     const s = (e2x * rx + e2y * ry + e2z * rz) * inv;
@@ -225,7 +268,11 @@ function rayHits(t, px, py, pz, ax, len) {
 export function detectOpening(tris, scale = 1) {
   const { min, max } = bounds(tris);
   const height = (max[1] - min[1]) * scale;
-  const STEP = 0.05, COLS = 17, MIN_WIDTH = 0.2, THRESHOLD = 0.15, MIN_OPEN = 0.6;
+  const STEP = 0.05,
+    COLS = 17,
+    MIN_WIDTH = 0.2,
+    THRESHOLD = 0.15,
+    MIN_OPEN = 0.6;
   const measure = (ax) => {
     const lat = ax === 2 ? 0 : 2; // the axis across the opening
     const span = max[lat] - min[lat];
@@ -246,10 +293,15 @@ export function detectOpening(tris, scale = 1) {
     let best = 0;
     for (let c = 0; c + k <= COLS; c++) best = Math.max(best, Math.min(...open.slice(c, c + k)));
     const openHeight = Math.round(best * 100) / 100;
-    return { openHeight, clearance: openHeight >= MIN_OPEN ? Math.max(1, Math.floor(openHeight + 1 - MIN_OPEN)) : 0 };
+    return {
+      openHeight,
+      clearance: openHeight >= MIN_OPEN ? Math.max(1, Math.floor(openHeight + 1 - MIN_OPEN)) : 0,
+    };
   };
-  const ns = measure(2), ew = measure(0);
+  const ns = measure(2),
+    ew = measure(0);
   const through = ns.clearance && ew.clearance ? "both" : ns.clearance ? "ns" : ew.clearance ? "ew" : null;
-  const clearance = through === "both" ? Math.min(ns.clearance, ew.clearance) : (through === "ns" ? ns : ew).clearance;
+  const clearance =
+    through === "both" ? Math.min(ns.clearance, ew.clearance) : (through === "ns" ? ns : ew).clearance;
   return { through, clearance: through ? clearance : 0, ns, ew };
 }

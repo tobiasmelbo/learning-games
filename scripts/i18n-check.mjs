@@ -7,12 +7,16 @@ const en = JSON.parse(readFileSync("src/i18n/locales/en.json", "utf8"));
 const nb = JSON.parse(readFileSync("src/i18n/locales/nb.json", "utf8"));
 const items = JSON.parse(readFileSync("data/items.json", "utf8"));
 const errors = [];
-const get = (tree, key) => key.split(".").reduce((n, p) => (n && typeof n === "object" ? n[p] : undefined), tree);
+const get = (tree, key) =>
+  key.split(".").reduce((n, p) => (n && typeof n === "object" ? n[p] : undefined), tree);
 
-for (const i of items.items ?? items) if (!get(en, `items.${i.id}.name`)) errors.push(`missing English name: items.${i.id}.name`);
+for (const i of items.items ?? items)
+  if (!get(en, `items.${i.id}.name`)) errors.push(`missing English name: items.${i.id}.name`);
 
 const walk = (dir) =>
-  readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : /\.tsx?$/.test(f) ? [join(dir, f)] : []));
+  readdirSync(dir).flatMap((f) =>
+    statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : /\.tsx?$/.test(f) ? [join(dir, f)] : [],
+  );
 for (const file of walk("src")) {
   const src = readFileSync(file, "utf8");
   for (const m of src.matchAll(/\bt\(\s*"([a-zA-Z0-9_.]+)"/g))

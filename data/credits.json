@@ -4,7 +4,12 @@
     { "name": "Three.js", "role": "tech", "licence": "MIT", "url": "https://threejs.org" },
     { "name": "Preact", "role": "tech", "licence": "MIT", "url": "https://preactjs.com" },
     { "name": "Vite", "role": "tech", "licence": "MIT", "url": "https://vite.dev" },
-    { "name": "TypeScript", "role": "tech", "licence": "Apache-2.0", "url": "https://www.typescriptlang.org" },
+    {
+      "name": "TypeScript",
+      "role": "tech",
+      "licence": "Apache-2.0",
+      "url": "https://www.typescriptlang.org"
+    },
     { "name": "Zod", "role": "tech", "licence": "MIT", "url": "https://zod.dev" }
   ]
 }

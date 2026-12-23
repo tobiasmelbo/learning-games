@@ -18,6 +18,10 @@ import { RunScreen } from "./screens/RunScreen";
 import { CorruptNotice } from "./screens/CorruptNotice";
 import "./app.css";
 
+const DailyScreen = lazy(() =>
+  import("../games/daily/DailyScreen").then((m) => ({ default: m.DailyScreen })),
+);
+const BoxPile = lazy(() => import("./screens/BoxPile").then((m) => ({ default: m.BoxPile })));
 const Collection = lazy(() => import("./screens/Collection").then((m) => ({ default: m.Collection })));
 // The builder pulls in Three.js; load it only when needed (§10.7 first-load budget).
 const Hub = lazy(() => import("../hub/Hub").then((m) => ({ default: m.Hub })));
@@ -44,7 +48,10 @@ export function App() {
   return (
     <div class="game">
       <Suspense fallback={<div class="splash">{t("common.loading")}</div>}>
-        <Hub worldId={route.name === "world" ? route.id : save.activeWorldId} paused={overlay || welcome || corrupt} />
+        <Hub
+          worldId={route.name === "world" ? route.id : save.activeWorldId}
+          paused={overlay || welcome || corrupt}
+        />
       </Suspense>
       {welcome ? <Welcome onDone={() => setWelcome(false)} /> : overlay && <Screen route={route} />}
       {corrupt && <CorruptNotice onClose={() => setCorrupt(false)} />}
@@ -69,7 +76,12 @@ function Screen({ route }: { route: Route }) {
     case "game": {
       const def = gameById(route.game);
       return (
-        <Window title={def ? t(`games.${def.id}.title`) : "?"} accent={def?.accent} onBack={() => go("#/play")} onClose={home}>
+        <Window
+          title={def ? t(`games.${def.id}.title`) : "?"}
+          accent={def?.accent}
+          onBack={() => go("#/play")}
+          onClose={home}
+        >
           <GameHome game={route.game} />
         </Window>
       );
@@ -78,16 +90,38 @@ function Screen({ route }: { route: Route }) {
       const def = gameById(route.game);
       return (
         <Window
-          title={def ? `${t(`games.${def.id}.title`)} · ${t("game.difficulty", { d: route.difficulty })}` : "?"}
+          title={
+            def ? `${t(`games.${def.id}.title`)} · ${t("game.difficulty", { d: route.difficulty })}` : "?"
+          }
           accent={def?.accent}
           onBack={() => go(`#/play/${route.game}`)}
           onClose={home}
           escape={false}
         >
-          <RunScreen key={`${route.game}-${route.difficulty}`} game={route.game} difficulty={route.difficulty} />
+          <RunScreen
+            key={`${route.game}-${route.difficulty}`}
+            game={route.game}
+            difficulty={route.difficulty}
+          />
         </Window>
       );
     }
+    case "daily":
+      return (
+        <Window title={t("daily.title")} accent="#e0a21a" onBack={() => go("#/play")} onClose={home}>
+          <Suspense fallback={<p class="muted">{t("common.loading")}</p>}>
+            <DailyScreen />
+          </Suspense>
+        </Window>
+      );
+    case "boxes":
+      return (
+        <Window title={t("boxes.title")} accent="#e0a21a" onClose={home}>
+          <Suspense fallback={<p class="muted">{t("common.loading")}</p>}>
+            <BoxPile />
+          </Suspense>
+        </Window>
+      );
     case "worlds":
       return (
         <Window title={t("worlds.title")} onBack={() => go("#/menu")} onClose={home}>

@@ -1,0 +1,48 @@
+{
+  "id": "society.democracy",
+  "subject": "society",
+  "title": "Demokrati",
+  "level": 2,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "I et demokrati bestemmer folket hvem som skal styre. Voksne kan stemme ved valg, og de som får mest støtte, vinner plasser."
+    },
+    {
+      "id": "p2",
+      "text": "Nasjonalforsamlingen i Norge heter Stortinget. Medlemmene velges hvert fjerde år og vedtar landets lover."
+    },
+    {
+      "id": "p3",
+      "text": "Demokratier beskytter rettigheter som ytringsfrihet og fri presse, så folk kan kritisere makthaverne uten å bli straffet."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "stemme",
+      "explanation": "Å velge ved et valg.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "Stortinget",
+      "explanation": "Norges nasjonalforsamling.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "lover",
+      "explanation": "Regler for et land, vedtatt av nasjonalforsamlingen.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "presse",
+      "explanation": "Aviser og andre medier.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

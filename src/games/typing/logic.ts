@@ -19,7 +19,12 @@ const weakLetters = (stats: Record<string, SkillStat>): Set<string> =>
   );
 
 /** The text to type. Easy/Medium lean slightly toward words with weak letters. */
-export function buildText(d: number, rng: Rng, topics: Topic[], stats: Record<string, SkillStat> = {}): string {
+export function buildText(
+  d: number,
+  rng: Rng,
+  topics: Topic[],
+  stats: Record<string, SkillStat> = {},
+): string {
   if (d <= 2) {
     const pools = wordPools(topics);
     const pool = d === 1 ? pools.short : pools.all;
@@ -32,7 +37,10 @@ export function buildText(d: number, rng: Rng, topics: Topic[], stats: Record<st
     }
     return out.join(" ");
   }
-  const paragraphs = shuffle(rng, topics.flatMap((t) => t.paragraphs.map((p) => p.text)));
+  const paragraphs = shuffle(
+    rng,
+    topics.flatMap((t) => t.paragraphs.map((p) => p.text)),
+  );
   if (d === 4) return paragraphs[0]!; // race: one passage, as written
   return paragraphs.slice(0, 4).join(" ");
 }
@@ -48,7 +56,13 @@ export interface TypingStats {
  * WPM counts characters of fully correct words, with their following space,
  * divided by 5, per minute (§8.4). Accuracy is right keystrokes / all keystrokes.
  */
-export function score(text: string, typed: string, keystrokes: number, wrongKeystrokes: number, elapsedMs: number): TypingStats {
+export function score(
+  text: string,
+  typed: string,
+  keystrokes: number,
+  wrongKeystrokes: number,
+  elapsedMs: number,
+): TypingStats {
   let correct = 0;
   let start = 0;
   while (start < typed.length) {
@@ -56,7 +70,8 @@ export function score(text: string, typed: string, keystrokes: number, wrongKeys
     if (end < 0) end = text.length;
     const word = text.slice(start, end);
     const done = typed.length >= end; // typed the whole word
-    if (done && typed.slice(start, end) === word) correct += word.length + (end < text.length && typed[end] === " " ? 1 : 0);
+    if (done && typed.slice(start, end) === word)
+      correct += word.length + (end < text.length && typed[end] === " " ? 1 : 0);
     start = end + 1;
   }
   const minutes = Math.max(elapsedMs, 1000) / 60_000;
@@ -75,4 +90,32 @@ export function tierFor(table: DropTable, pts: number): string {
   let best = table.tiers[0]!.id;
   for (const t of table.tiers) if ((t.minScore ?? 0) <= pts) best = t.id;
   return best;
+}
+
+/** What the box meter shows while typing (§8.4): the box you're on track for and the next. */
+export interface Meter {
+  /** Tier index reached (0 = the first box), or -1 while the round wouldn't clear (accuracy). */
+  tier: number;
+  /** The next tier's index and the points still missing; null at the top. */
+  next: { tier: number; missing: number } | null;
+  /** Fill of the bar, 0..1, and each tier's mark on it. */
+  fill: number;
+  marks: number[];
+}
+
+export function meter(table: DropTable, pts: number, clears: boolean): Meter {
+  const mins = table.tiers.map((t) => t.minScore ?? 0);
+  // The bar runs a quarter past the top box, so it isn't full at once.
+  const max = Math.max(1, mins.at(-1)! * 1.25);
+  let tier = 0;
+  mins.forEach((m, i) => {
+    if (pts >= m) tier = i;
+  });
+  const n = tier + 1 < mins.length ? tier + 1 : null;
+  return {
+    tier: clears ? tier : -1,
+    next: n === null ? null : { tier: n, missing: Math.max(1, Math.ceil(mins[n]! - pts)) },
+    fill: Math.min(1, Math.max(0, pts / max)),
+    marks: mins.map((m) => m / max),
+  };
 }

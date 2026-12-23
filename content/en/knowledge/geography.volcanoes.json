@@ -1,0 +1,49 @@
+{
+  "id": "geography.volcanoes",
+  "subject": "geography",
+  "title": "Volcanoes",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "A volcano is an opening in the Earth's crust where hot melted rock comes out. Underground, this melted rock is called magma."
+    },
+    {
+      "id": "p2",
+      "text": "When magma reaches the surface it is called lava. Lava cools and hardens into new rock, so volcanoes can build mountains and islands."
+    },
+    {
+      "id": "p3",
+      "text": "Many volcanoes lie where tectonic plates meet or move apart. Iceland has lots of them because two plates are slowly pulling apart under it."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "volcano",
+      "explanation": "An opening in the Earth's crust where melted rock comes out.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "magma",
+      "explanation": "Melted rock under the ground.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "lava",
+      "explanation": "Melted rock that has come out of a volcano.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "plates",
+      "explanation": "Huge slabs of the Earth's crust that slowly move.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mulberry32 } from "../src/loot/rng";
 import * as P from "../src/games/target/poly";
-import { evalNumbers, evalPoly, canAppend, type Token } from "../src/games/target/expr";
+import { evalNumbers, evalPoly, canAppend, closeParen, type Token } from "../src/games/target/expr";
 import { numberDomain, polyDomain, solveAll } from "../src/games/target/solver";
 import { generatePuzzle, generateRound, ROUND } from "../src/games/target/generators";
 
@@ -32,7 +32,9 @@ describe("player expressions", () => {
     expect(evalNumbers([T(0), O("+")], tiles)).toBe("incomplete");
   });
   it("checks polynomials by expanding", () => {
-    expect(evalPoly([T(0), O("×"), { t: "(" }, T(0), O("+"), T(1), { t: ")" }], [P.X, [1]])).toEqual([0, 1, 1]);
+    expect(evalPoly([T(0), O("×"), { t: "(" }, T(0), O("+"), T(1), { t: ")" }], [P.X, [1]])).toEqual([
+      0, 1, 1,
+    ]);
   });
   it("keeps input well-formed", () => {
     expect(canAppend([], O("+"), new Set())).toBe(false);
@@ -71,5 +73,34 @@ describe("generated rounds", () => {
     const t0 = performance.now();
     for (let s = 0; s < 5; s++) generatePuzzle(3, mulberry32(s));
     expect((performance.now() - t0) / 5).toBeLessThan(500);
+  });
+});
+
+describe(") wraps what's there", () => {
+  const tile = (i: number): Token => ({ t: "tile", i });
+  const plus: Token = { t: "op", op: "+" };
+  const show = (tks: Token[] | null) =>
+    tks?.map((tk) => (tk.t === "tile" ? String(tk.i) : tk.t === "op" ? tk.op : tk.t)).join("") ?? null;
+
+  it("with no open bracket, wraps the whole expression: 3 + 3 → (3 + 3), then ÷ 2 works", () => {
+    const wrapped = closeParen([tile(0), plus, tile(1)])!;
+    expect(show(wrapped)).toBe("(0+1)");
+    const div: Token = { t: "op", op: "÷" };
+    expect(canAppend(wrapped, div, new Set([0, 1]))).toBe(true);
+    expect(evalNumbers([...wrapped, div, tile(2)], [3, 3, 2])).toBe(3);
+  });
+
+  it("closes an open bracket as before", () => {
+    expect(show(closeParen([tile(0), plus, { t: "(" }, tile(1), plus, tile(2)]))).toBe("0+(1+2)");
+  });
+
+  it("does nothing on a single value, after an operator, or when already wrapped whole", () => {
+    expect(closeParen([tile(0)])).toBeNull();
+    expect(closeParen([tile(0), plus])).toBeNull();
+    expect(closeParen([{ t: "(" }, tile(0), plus, tile(1), { t: ")" }])).toBeNull();
+    // (3 + 3) + 2 is not wrapped whole: wrap again.
+    expect(show(closeParen([{ t: "(" }, tile(0), plus, tile(1), { t: ")" }, plus, tile(2)]))).toBe(
+      "((0+1)+2)",
+    );
   });
 });

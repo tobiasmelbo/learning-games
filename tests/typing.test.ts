@@ -1,13 +1,15 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { TopicSchema, wordPools, type Topic } from "../src/content/knowledge";
-import { buildText, points, score, tierFor } from "../src/games/typing/logic";
+import { buildText, meter, points, score, tierFor } from "../src/games/typing/logic";
 import { mulberry32 } from "../src/loot/rng";
 import typing from "../data/drop-tables/typing.json";
 import { DropTableSchema } from "../src/catalog/schema";
 
 const load = (lang: string): Topic[] =>
-  readdirSync(`content/${lang}/knowledge`).map((f) => TopicSchema.parse(JSON.parse(readFileSync(`content/${lang}/knowledge/${f}`, "utf8"))));
+  readdirSync(`content/${lang}/knowledge`).map((f) =>
+    TopicSchema.parse(JSON.parse(readFileSync(`content/${lang}/knowledge/${f}`, "utf8"))),
+  );
 
 describe("knowledge base", () => {
   for (const lang of ["en", "nb"])
@@ -25,7 +27,15 @@ describe("knowledge base", () => {
       }
     });
   it("every topic exists in both languages", () => {
-    expect(load("nb").map((t) => t.id).sort()).toEqual(load("en").map((t) => t.id).sort());
+    expect(
+      load("nb")
+        .map((t) => t.id)
+        .sort(),
+    ).toEqual(
+      load("en")
+        .map((t) => t.id)
+        .sort(),
+    );
   });
 });
 
@@ -57,5 +67,41 @@ describe("typing", () => {
     expect(tierFor(table, 10)).toBe("typing.t1");
     expect(tierFor(table, 60)).toBe("typing.t4");
     expect(tierFor(table, 999)).toBe("typing.t5");
+  });
+});
+
+describe("box meter", () => {
+  const table = DropTableSchema.parse(typing);
+  it("names the box on track for and the points to the next", () => {
+    // Tiers from 0, 25, 40, 60, 80 points.
+    expect(meter(table, 10, true)).toMatchObject({ tier: 0, next: { tier: 1, missing: 15 } });
+    expect(meter(table, 40, true)).toMatchObject({ tier: 2, next: { tier: 3, missing: 20 } });
+    expect(meter(table, 59.2, true).next).toEqual({ tier: 3, missing: 1 });
+    expect(meter(table, 95, true)).toMatchObject({ tier: 4, next: null });
+  });
+
+  it("no box while the round wouldn't clear; the bar runs past the top box", () => {
+    expect(meter(table, 50, false).tier).toBe(-1);
+    const m = meter(table, 0, true);
+    expect(m.marks).toEqual([0, 0.25, 0.4, 0.6, 0.8]);
+    expect(meter(table, 100, true).fill).toBe(1);
+    expect(meter(table, 50, true).fill).toBe(0.5);
+  });
+});
+
+describe("word pools (levels 1–2)", () => {
+  it("only letters with a key of their own: no é, ü and the like", () => {
+    for (const lang of ["en", "nb"]) {
+      const { all } = wordPools(load(lang));
+      expect(all.filter((w) => !/^[a-zæøå]+$/.test(w))).toEqual([]);
+    }
+    const pools = wordPools([
+      {
+        id: "x",
+        title: "x",
+        paragraphs: [{ text: "Én kaffe på kafé, blåbær og müsli." }],
+      } as unknown as Topic,
+    ]);
+    expect(pools.all).toEqual(["blåbær", "kaffe", "og", "på"]);
   });
 });

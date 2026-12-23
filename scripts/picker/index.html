@@ -1,698 +1,1294 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Asset picker</title>
-<style>
-  :root {
-    --bg: #f4f5f7; --panel: #fff; --line: #d9dce1; --ink: #1d2330; --muted: #6b7280;
-    --accent: #2f6fde; --danger: #c93838;
-    --common: #9aa1ab; --uncommon: #3aa655; --rare: #2f7be0; --epic: #8a4bd6; --legendary: #e0a21a;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; color: var(--ink); background: var(--bg);
-         display: grid; grid-template: "top top top" auto "kits grid edit" 1fr / 220px 1fr 320px; height: 100vh; }
-  header { grid-area: top; display: flex; gap: 10px; align-items: center; padding: 8px 12px;
-           background: var(--panel); border-bottom: 1px solid var(--line); }
-  header h1 { font-size: 16px; margin: 0 8px 0 0; }
-  header .grow { flex: 1; }
-  input, select, button { font: inherit; }
-  input[type=search] { width: 260px; }
-  input, select { padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
-  button { padding: 5px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer;
-           box-shadow: 0 2px 0 var(--line); }
-  button:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--line); }
-  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 2px 0 #1f4fa8; }
-  button.danger { color: var(--danger); }
-  button:disabled { opacity: .5; cursor: default; }
-  #status { color: var(--muted); }
-  #status.dirty { color: var(--danger); font-weight: 600; }
+  <head>
+    <meta charset="utf-8" />
+    <title>Asset picker</title>
+    <style>
+      :root {
+        --bg: #f4f5f7;
+        --panel: #fff;
+        --line: #d9dce1;
+        --ink: #1d2330;
+        --muted: #6b7280;
+        --accent: #2f6fde;
+        --danger: #c93838;
+        --common: #9aa1ab;
+        --uncommon: #3aa655;
+        --rare: #2f7be0;
+        --epic: #8a4bd6;
+        --legendary: #e0a21a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.4 system-ui,
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        display: grid;
+        grid-template: "top top top" auto "kits grid edit" 1fr / 220px 1fr 320px;
+        height: 100vh;
+      }
+      header {
+        grid-area: top;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 8px 12px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+      }
+      header h1 {
+        font-size: 16px;
+        margin: 0 8px 0 0;
+      }
+      header .grow {
+        flex: 1;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+      }
+      input[type="search"] {
+        width: 260px;
+      }
+      input,
+      select {
+        padding: 4px 6px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+      }
+      button {
+        padding: 5px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        cursor: pointer;
+        box-shadow: 0 2px 0 var(--line);
+      }
+      button:active {
+        transform: translateY(1px);
+        box-shadow: 0 1px 0 var(--line);
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+        box-shadow: 0 2px 0 #1f4fa8;
+      }
+      button.danger {
+        color: var(--danger);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      #status {
+        color: var(--muted);
+      }
+      #status.dirty {
+        color: var(--danger);
+        font-weight: 600;
+      }
 
-  nav { grid-area: kits; overflow: auto; background: var(--panel); border-right: 1px solid var(--line); padding: 6px; }
-  nav button { display: flex; width: 100%; justify-content: space-between; border: 0; box-shadow: none;
-               border-radius: 6px; padding: 4px 8px; text-align: left; }
-  nav button.on { background: #e5edfb; font-weight: 600; }
-  nav small { color: var(--muted); font-weight: normal; }
+      nav {
+        grid-area: kits;
+        overflow: auto;
+        background: var(--panel);
+        border-right: 1px solid var(--line);
+        padding: 6px;
+      }
+      nav button {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        border: 0;
+        box-shadow: none;
+        border-radius: 6px;
+        padding: 4px 8px;
+        text-align: left;
+      }
+      nav button.on {
+        background: #e5edfb;
+        font-weight: 600;
+      }
+      nav small {
+        color: var(--muted);
+        font-weight: normal;
+      }
 
-  main { grid-area: grid; overflow: auto; padding: 10px; }
-  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
-  .card { position: relative; background: var(--panel); border: 2px solid var(--line); border-radius: 10px;
-          padding: 4px; cursor: pointer; user-select: none; content-visibility: auto; contain-intrinsic-size: 118px 140px; }
-  .card img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; }
-  .card .noimg { aspect-ratio: 1; display: grid; place-items: center; color: var(--muted); font-size: 12px; }
-  .card .name { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .card .kit { font-size: 10px; color: var(--muted); }
-  .card.sel { outline: 3px solid var(--accent); outline-offset: 1px; }
-  .card.picked { border-width: 3px; }
-  .card.picked::after { content: attr(data-tag); position: absolute; top: 4px; right: 4px; max-width: calc(100% - 8px);
-                        font-size: 10px; background: var(--ink); color: #fff; border-radius: 4px; padding: 0 4px;
-                        overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .r-common { border-color: var(--common) !important; } .r-uncommon { border-color: var(--uncommon) !important; }
-  .r-rare { border-color: var(--rare) !important; } .r-epic { border-color: var(--epic) !important; }
-  .r-legendary { border-color: var(--legendary) !important; }
-  .card:not(.picked) img { opacity: .75; }
+      main {
+        grid-area: grid;
+        overflow: auto;
+        padding: 10px;
+      }
+      #grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+        gap: 8px;
+      }
+      .card {
+        position: relative;
+        background: var(--panel);
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 4px;
+        cursor: pointer;
+        user-select: none;
+        content-visibility: auto;
+        contain-intrinsic-size: 118px 140px;
+      }
+      .card img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: contain;
+        display: block;
+      }
+      .card .noimg {
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .card .name {
+        font-size: 11px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .card .kit {
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .card.sel {
+        outline: 3px solid var(--accent);
+        outline-offset: 1px;
+      }
+      .card.picked {
+        border-width: 3px;
+      }
+      .card.review::before {
+        content: "review";
+        position: absolute;
+        top: 22px;
+        right: 4px;
+        font-size: 10px;
+        font-weight: 700;
+        background: #f59e0b;
+        color: #fff;
+        border-radius: 4px;
+        padding: 0 4px;
+      }
+      .card.picked::after {
+        content: attr(data-tag);
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        max-width: calc(100% - 8px);
+        font-size: 10px;
+        background: var(--ink);
+        color: #fff;
+        border-radius: 4px;
+        padding: 0 4px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .r-common {
+        border-color: var(--common) !important;
+      }
+      .r-uncommon {
+        border-color: var(--uncommon) !important;
+      }
+      .r-rare {
+        border-color: var(--rare) !important;
+      }
+      .r-epic {
+        border-color: var(--epic) !important;
+      }
+      .r-legendary {
+        border-color: var(--legendary) !important;
+      }
+      .card:not(.picked) img {
+        opacity: 0.75;
+      }
 
-  aside { grid-area: edit; overflow: auto; background: var(--panel); border-left: 1px solid var(--line); padding: 12px; }
-  aside h2 { font-size: 15px; margin: 0 0 4px; }
-  aside .sub { color: var(--muted); font-size: 12px; margin-bottom: 10px; word-break: break-all; }
-  aside img.big { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--bg); border-radius: 10px; }
-  aside label { display: block; margin: 10px 0 2px; font-weight: 600; font-size: 12px; }
-  aside label small { font-weight: normal; color: var(--muted); }
-  aside input, aside select { width: 100%; }
-  .row { display: flex; gap: 6px; } .row > * { flex: 1; min-width: 0; }
-  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
-  .chips button { padding: 2px 8px; font-size: 12px; box-shadow: none; }
-  .chips button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .actions { display: flex; gap: 8px; margin-top: 14px; }
-  .errors { color: var(--danger); font-size: 12px; white-space: pre-wrap; }
-  .help { color: var(--muted); font-size: 12px; margin-top: 16px; }
-  kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; font-size: 11px; }
-  #preview3d { margin-top: 8px; }
-  .legend { display: flex; gap: 12px; font-size: 11px; color: var(--muted); margin-top: 4px; }
-  .legend i { display: inline-block; width: 14px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 4px; }
-  .fit { font-size: 12px; margin-top: 4px; }
-  .fit b.over { color: var(--danger); }
-</style>
-<script type="importmap">
-  { "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }
-</script>
-</head>
-<body>
-<header>
-  <h1>Asset picker</h1>
-  <input type="search" id="q" placeholder="Search name… (/)">
-  <select id="show">
-    <option value="all">All models</option>
-    <option value="picked">Picked only</option>
-    <option value="unpicked">Not picked</option>
-  </select>
-  <span id="count"></span>
-  <span class="grow"></span>
-  <span id="status">Loading…</span>
-  <button class="primary" id="save" disabled>Save (Ctrl+S)</button>
-</header>
-<nav id="kits"></nav>
-<main><div id="grid"></div></main>
-<aside id="edit"></aside>
+      aside {
+        grid-area: edit;
+        overflow: auto;
+        background: var(--panel);
+        border-left: 1px solid var(--line);
+        padding: 12px;
+      }
+      aside h2 {
+        font-size: 15px;
+        margin: 0 0 4px;
+      }
+      aside .sub {
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 10px;
+        word-break: break-all;
+      }
+      aside img.big {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: contain;
+        background: var(--bg);
+        border-radius: 10px;
+      }
+      aside label {
+        display: block;
+        margin: 10px 0 2px;
+        font-weight: 600;
+        font-size: 12px;
+      }
+      aside label small {
+        font-weight: normal;
+        color: var(--muted);
+      }
+      aside input,
+      aside select {
+        width: 100%;
+      }
+      .row {
+        display: flex;
+        gap: 6px;
+      }
+      .row > * {
+        flex: 1;
+        min-width: 0;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .chips button {
+        padding: 2px 8px;
+        font-size: 12px;
+        box-shadow: none;
+      }
+      .chips button.on {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .errors {
+        color: var(--danger);
+        font-size: 12px;
+        white-space: pre-wrap;
+      }
+      .help {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 16px;
+      }
+      kbd {
+        border: 1px solid var(--line);
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        padding: 0 4px;
+        font-size: 11px;
+      }
+      #preview3d {
+        margin-top: 8px;
+      }
+      .legend {
+        display: flex;
+        gap: 12px;
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 14px;
+        height: 0;
+        border-top: 2px solid;
+        vertical-align: middle;
+        margin-right: 4px;
+      }
+      .fit {
+        font-size: 12px;
+        margin-top: 4px;
+      }
+      .fit b.over {
+        color: var(--danger);
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/build/three.module.js",
+          "three/addons/": "/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1>Asset picker</h1>
+      <input type="search" id="q" placeholder="Search name… (/)" />
+      <select id="show">
+        <option value="all">All models</option>
+        <option value="picked">Picked only</option>
+        <option value="unpicked">Not picked</option>
+        <option value="review">Needs review</option>
+      </select>
+      <span id="count"></span>
+      <span class="grow"></span>
+      <span id="status">Loading…</span>
+      <button class="primary" id="save" disabled>Save (Ctrl+S)</button>
+    </header>
+    <nav id="kits"></nav>
+    <main><div id="grid"></div></main>
+    <aside id="edit"></aside>
 
-<script type="module">
-import { showPreview } from "/preview.js";
+    <script type="module">
+      import { showPreview } from "/preview.js";
 
-// Values from DESIGN.md §6 and §10. "Surface" is the catalog's `shape` field.
-const CATEGORIES = ["block", "slope", "wall", "floor", "building", "nature", "prop", "character", "creature", "vehicle"];
-const SHAPES = ["block", "slope", "floor", "wall", "prop", "decor", "passage", "creature", "character", "vehicle"];
-const RARITIES = ["common", "uncommon", "rare", "epic", "legendary"];
-const FAMILIES = ["basic", "city", "tech", "nature", "fantasy", "creatures", "characters"];
-// "none" = stays put (the field is left out). See DESIGN.md §10.5.
-const MOVEMENTS = ["none", "walk", "hop", "fly", "drive", "sail", "swim"];
-// What a ground piece is, for movers. "none" = plain ground (field left out). See DESIGN.md §10.2.
-const TERRAINS = ["none", "road", "path", "water", "river"];
+      // Values from DESIGN.md §6 and §10. "Surface" is the catalog's `shape` field.
+      const CATEGORIES = [
+        "block",
+        "slope",
+        "wall",
+        "floor",
+        "building",
+        "nature",
+        "prop",
+        "character",
+        "creature",
+        "vehicle",
+      ];
+      const SHAPES = [
+        "block",
+        "slope",
+        "floor",
+        "wall",
+        "prop",
+        "decor",
+        "passage",
+        "creature",
+        "character",
+        "vehicle",
+      ];
+      const RARITIES = ["common", "uncommon", "rare", "epic", "legendary"];
+      const FAMILIES = ["basic", "city", "tech", "nature", "fantasy", "creatures", "characters"];
+      // "none" = stays put (the field is left out). See DESIGN.md §10.5.
+      const MOVEMENTS = ["none", "walk", "hop", "fly", "drive", "sail", "swim"];
+      // What a ground piece is, for movers. "none" = plain ground (field left out). See DESIGN.md §10.2.
+      const TERRAINS = ["none", "road", "path", "water", "river"];
 
-// Guesses only; everything is editable. TODO(design): adjust kit → family mapping.
-const KIT_FAMILY = {
-  platformer: "basic", nature: "nature", "mini-forest": "nature", survival: "nature",
-  castle: "fantasy", graveyard: "fantasy", "mini-dungeon": "fantasy", "modular-dungeon": "fantasy",
-  "modular-cave": "fantasy", pirate: "fantasy", "tower-defense": "fantasy", "mini-arena": "fantasy",
-  car: "tech", factory: "tech", space: "tech", "space-station": "tech", "modular-space": "tech",
-  racing: "tech", watercraft: "tech",
-  "cube-pets": "creatures", "mini-characters": "characters",
-  food: "city", furniture: "city", holiday: "city", "mini-arcade": "city", "mini-shop": "city", minigolf: "city",
-};
+      // Guesses only; everything is editable. TODO(design): adjust kit → family mapping.
+      const KIT_FAMILY = {
+        platformer: "basic",
+        nature: "nature",
+        "mini-forest": "nature",
+        survival: "nature",
+        castle: "fantasy",
+        graveyard: "fantasy",
+        "mini-dungeon": "fantasy",
+        "modular-dungeon": "fantasy",
+        "modular-cave": "fantasy",
+        pirate: "fantasy",
+        "tower-defense": "fantasy",
+        "mini-arena": "fantasy",
+        car: "tech",
+        factory: "tech",
+        space: "tech",
+        "space-station": "tech",
+        "modular-space": "tech",
+        racing: "tech",
+        watercraft: "tech",
+        "cube-pets": "creatures",
+        "mini-characters": "characters",
+        food: "city",
+        furniture: "city",
+        holiday: "city",
+        "mini-arcade": "city",
+        "mini-shop": "city",
+        minigolf: "city",
+      };
 
-const $ = (s) => document.querySelector(s);
-const snake = (s) => s.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
-const autoId = (family, name) => `${family}.${snake(name)}`;
-const shapeFor = (category) =>
-  ({ block: "block", slope: "slope", wall: "wall", floor: "floor", creature: "creature", character: "character", vehicle: "vehicle" })[category] ?? "prop";
-const stackFor = (category) => ({ block: [3, 6], slope: [2, 4], floor: [2, 4], wall: [1, 2] })[category] ?? [1, 1];
-const MOVERS = new Set(["creature", "character", "vehicle"]);
-const defaultMovement = (category) => ({ creature: "walk", character: "walk", vehicle: "drive" })[category];
+      const $ = (s) => document.querySelector(s);
+      const snake = (s) =>
+        s
+          .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "_")
+          .replace(/^_|_$/g, "");
+      const autoId = (family, name) => `${family}.${snake(name)}`;
+      const shapeFor = (category) =>
+        ({
+          block: "block",
+          slope: "slope",
+          wall: "wall",
+          floor: "floor",
+          creature: "creature",
+          character: "character",
+          vehicle: "vehicle",
+        })[category] ?? "prop";
+      const stackFor = (category) =>
+        ({ block: [3, 6], slope: [2, 4], floor: [2, 4], wall: [1, 2] })[category] ?? [1, 1];
+      const MOVERS = new Set(["creature", "character", "vehicle"]);
+      const defaultMovement = (category) =>
+        ({ creature: "walk", character: "walk", vehicle: "drive" })[category];
 
-// Vehicles by file name: cars (car kit, racing kit, space rover) and boats/ships.
-const CAR = /^(ambulance|delivery(-flat)?|firetruck|garbage-truck|hatchback-sports|kart-.*|police|race(-future)?|sedan(-sports)?|suv(-luxury)?|taxi|tractor(-police|-shovel)?|truck(-flat)?|van|racecar.*|rover)$/;
-const BOAT = /^(boat-(?!house).*|ship-(?!wreck).*)$/; // boat-house is a building, ship-wreck a prop
-const AIRCRAFT = /^craft_/;
+      // Vehicles by file name: cars (car kit, racing kit, space rover) and boats/ships.
+      const CAR =
+        /^(ambulance|delivery(-flat)?|firetruck|garbage-truck|hatchback-sports|kart-.*|police|race(-future)?|sedan(-sports)?|suv(-luxury)?|taxi|tractor(-police|-shovel)?|truck(-flat)?|van|racecar.*|rover)$/;
+      const BOAT = /^(boat-(?!house).*|ship-(?!wreck).*)$/; // boat-house is a building, ship-wreck a prop
+      const AIRCRAFT = /^craft_/;
 
-// "ground_riverStraight" -> ["ground", "river", "straight"]: match whole words only
-const words = (name) => name.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase().split(/[^a-z0-9]+/);
+      // "ground_riverStraight" -> ["ground", "river", "straight"]: match whole words only
+      const words = (name) =>
+        name
+          .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+          .toLowerCase()
+          .split(/[^a-z0-9]+/);
 
-function guessTerrain(name) {
-  const w = new Set(words(name));
-  const has = (...xs) => xs.some((x) => w.has(x));
-  if (has("river", "waterfall", "waterfalltop")) return has("bridge") ? "path" : "river";
-  if (has("water", "lake", "sea", "ocean", "pond")) return "water";
-  if (has("road")) return "road";
-  if (has("path", "bridge")) return "path";
-  return undefined;
-}
+      function guessTerrain(name) {
+        const w = new Set(words(name));
+        const has = (...xs) => xs.some((x) => w.has(x));
+        if (has("river", "waterfall", "waterfalltop")) return has("bridge") ? "path" : "river";
+        if (has("water", "lake", "sea", "ocean", "pond")) return "water";
+        if (has("road")) return "road";
+        if (has("path", "bridge")) return "path";
+        return undefined;
+      }
 
-const OPENING_WORDS = /^(gate|gates|doorway|doorways|door|arch|tunnel|overhead|entrance|opening|portal)$/;
-const NOT_OPENING = /^(closed|debris|cabinet|bookcase|rug|doormat|television|doors)$/;
-function isOpening(name) {
-  const w = words(name);
-  return w.some((x) => OPENING_WORDS.test(x)) && !w.some((x) => NOT_OPENING.test(x));
-}
+      const OPENING_WORDS =
+        /^(gate|gates|doorway|doorways|door|arch|tunnel|overhead|entrance|opening|portal)$/;
+      const NOT_OPENING = /^(closed|debris|cabinet|bookcase|rug|doormat|television|doors)$/;
+      function isOpening(name) {
+        const w = words(name);
+        return w.some((x) => OPENING_WORDS.test(x)) && !w.some((x) => NOT_OPENING.test(x));
+      }
 
-function guess(a) {
-  const n = a.name.toLowerCase();
-  const family = KIT_FAMILY[a.kit] ?? "basic";
-  const vehicle = CAR.test(n) || BOAT.test(n) || AIRCRAFT.test(n);
-  const terrain = vehicle ? undefined : guessTerrain(a.name);
-  let category =
-    a.kit === "cube-pets" ? "creature" :
-    a.kit === "mini-characters" || /^astronaut|^alien$/.test(n) ? "character" :
-    vehicle ? "vehicle" :
-    /slope|ramp|stairs?/.test(n) ? "slope" :
-    terrain ? "floor" :
-    /wall|fence|gate|window|door/.test(n) ? "wall" :
-    /floor|tile|carpet|rug/.test(n) ? "floor" :
-    /^block|[-_]block|cube/.test(n) ? "block" :
-    /house|building|tower|shop|tent|hut|castle|station|skyscraper/.test(n) ? "building" :
-    /tree|plant|flower|rock|stone|grass|bush|mushroom|crop|cactus|log|stump/.test(n) ? "nature" : "prop";
-  const item = {
-    id: autoId(family, a.name), family, category, shape: shapeFor(category),
-    size: [1, 1, 1], rarity: "common", model: a.model, kit: a.kit, stack: stackFor(category),
-  };
-  if (terrain) item.terrain = terrain;
-  // Gates, arches, tunnels, doorways: a way through (DESIGN.md §10.2). The
-  // direction and height are measured after adding (detectOpenings).
-  if (isOpening(a.name)) {
-    if (item.category === "wall") item.clearance = 1;
-    else { item.shape = "passage"; item.through = "ns"; item.clearance = 1; }
-  }
-  // Small plants and similar: decoration you can walk through.
-  if ((category === "nature" || category === "prop") &&
-      words(a.name).some((x) => /^(grass|flowers?|plants?|mushrooms?|foliage|lily|clover|crops?|sprout|tuft|weeds?)$/.test(x)))
-    item.shape = "decor";
-  if (category === "vehicle")
-    item.movement = BOAT.test(n) ? "sail" : AIRCRAFT.test(n) ? "fly" : "drive";
-  else if (MOVERS.has(category))
-    item.movement =
-      /fish/.test(n) ? "swim" :
-      /bee|bird|parrot|bat|butterfly|dragon|owl/.test(n) ? "fly" :
-      /bunny|rabbit|frog|kangaroo/.test(n) ? "hop" : "walk";
-  return item;
-}
+      function guess(a) {
+        const n = a.name.toLowerCase();
+        const family = KIT_FAMILY[a.kit] ?? "basic";
+        const vehicle = CAR.test(n) || BOAT.test(n) || AIRCRAFT.test(n);
+        const terrain = vehicle ? undefined : guessTerrain(a.name);
+        let category =
+          a.kit === "cube-pets"
+            ? "creature"
+            : a.kit === "mini-characters" || /^astronaut|^alien$/.test(n)
+              ? "character"
+              : vehicle
+                ? "vehicle"
+                : /slope|ramp|stairs?/.test(n)
+                  ? "slope"
+                  : terrain
+                    ? "floor"
+                    : /wall|fence|gate|window|door/.test(n)
+                      ? "wall"
+                      : /floor|tile|carpet|rug/.test(n)
+                        ? "floor"
+                        : /^block|[-_]block|cube/.test(n)
+                          ? "block"
+                          : /house|building|tower|shop|tent|hut|castle|station|skyscraper/.test(n)
+                            ? "building"
+                            : /tree|plant|flower|rock|stone|grass|bush|mushroom|crop|cactus|log|stump/.test(n)
+                              ? "nature"
+                              : "prop";
+        const item = {
+          id: autoId(family, a.name),
+          family,
+          category,
+          shape: shapeFor(category),
+          size: [1, 1, 1],
+          rarity: "common",
+          model: a.model,
+          kit: a.kit,
+          stack: stackFor(category),
+        };
+        if (terrain) item.terrain = terrain;
+        // Gates, arches, tunnels, doorways: a way through (DESIGN.md §10.2). The
+        // direction and height are measured after adding (detectOpenings).
+        if (isOpening(a.name)) {
+          if (item.category === "wall") item.clearance = 1;
+          else {
+            item.shape = "passage";
+            item.through = "ns";
+            item.clearance = 1;
+          }
+        }
+        // Small plants and similar: decoration you can walk through.
+        if (
+          (category === "nature" || category === "prop") &&
+          words(a.name).some((x) =>
+            /^(grass|flowers?|plants?|mushrooms?|foliage|lily|clover|crops?|sprout|tuft|weeds?)$/.test(x),
+          )
+        )
+          item.shape = "decor";
+        if (category === "vehicle")
+          item.movement = BOAT.test(n) ? "sail" : AIRCRAFT.test(n) ? "fly" : "drive";
+        else if (MOVERS.has(category))
+          item.movement = /fish/.test(n)
+            ? "swim"
+            : /bee|bird|parrot|bat|butterfly|dragon|owl/.test(n)
+              ? "fly"
+              : /bunny|rabbit|frog|kangaroo/.test(n)
+                ? "hop"
+                : "walk";
+        return item;
+      }
 
-// ---- state ----
-let assets = [];               // from /api/assets
-const byModel = new Map();     // model -> asset
-const items = new Map();       // model -> catalog item
-let meta = {};                 // other top-level keys of items.json, kept as is
-let kits = {};                 // data/kits.json "kits": kit -> { scale, ... }
-const kitScale = (kit) => kits[kit]?.scale ?? 1;
-const selection = new Set();   // models
-let anchor = null;             // for shift-click ranges
-let kitFilter = null;
-let dirty = false;
-const cards = new Map();       // model -> card element
+      // ---- state ----
+      let assets = []; // from /api/assets
+      const byModel = new Map(); // model -> asset
+      const items = new Map(); // model -> catalog item
+      let meta = {}; // other top-level keys of items.json, kept as is
+      let kits = {}; // data/kits.json "kits": kit -> { scale, ... }
+      let review = new Set(); // ids tagged automatically that still need a look (data/review.json)
+      const kitScale = (kit) => kits[kit]?.scale ?? 1;
+      const selection = new Set(); // models
+      let anchor = null; // for shift-click ranges
+      let kitFilter = null;
+      let dirty = false;
+      const cards = new Map(); // model -> card element
 
-function setDirty(v) {
-  dirty = v;
-  $("#status").textContent = v ? "Unsaved changes" : `Saved · ${items.size} items`;
-  $("#status").classList.toggle("dirty", v);
-  $("#save").disabled = !v;
-}
-window.addEventListener("beforeunload", (e) => { if (dirty) e.preventDefault(); });
+      function setDirty(v) {
+        dirty = v;
+        $("#status").textContent = v ? "Unsaved changes" : `Saved · ${items.size} items`;
+        $("#status").classList.toggle("dirty", v);
+        $("#save").disabled = !v;
+      }
+      window.addEventListener("beforeunload", (e) => {
+        if (dirty) e.preventDefault();
+      });
 
-async function load() {
-  const [scan, catalog, kitFile] = await Promise.all(
-    ["/api/assets", "/api/items", "/api/kits"].map((u) => fetch(u).then((r) => r.json())));
-  kits = kitFile.kits ?? {};
-  assets = scan.assets;
-  for (const a of assets) byModel.set(a.model, a);
-  const { items: list = [], ...rest } = catalog;
-  meta = rest;
-  for (const it of list) items.set(it.model, it);
-  const missing = list.filter((it) => !byModel.has(it.model));
-  if (missing.length) console.warn("Items without a raw model (kept as is):", missing.map((i) => i.id));
+      async function load() {
+        const [scan, catalog, kitFile, reviewFile] = await Promise.all(
+          ["/api/assets", "/api/items", "/api/kits", "/api/review"].map((u) =>
+            fetch(u).then((r) => r.json()),
+          ),
+        );
+        kits = kitFile.kits ?? {};
+        review = new Set(reviewFile.items ?? []);
+        if (review.size) $("#show").value = "review";
+        assets = scan.assets;
+        for (const a of assets) byModel.set(a.model, a);
+        const { items: list = [], ...rest } = catalog;
+        meta = rest;
+        for (const it of list) items.set(it.model, it);
+        const missing = list.filter((it) => !byModel.has(it.model));
+        if (missing.length)
+          console.warn(
+            "Items without a raw model (kept as is):",
+            missing.map((i) => i.id),
+          );
 
-  // kit list
-  const nav = $("#kits");
-  const mk = (id, label, total) => {
-    const b = document.createElement("button");
-    b.dataset.kit = id ?? "";
-    b.innerHTML = `<span>${label}</span><small data-n></small>`;
-    b.onclick = () => { kitFilter = id; render(); };
-    b.dataset.total = total;
-    nav.append(b);
-  };
-  mk(null, "All kits", assets.length);
-  for (const k of scan.kits) mk(k.id, k.id, k.count);
+        // kit list
+        const nav = $("#kits");
+        const mk = (id, label, total) => {
+          const b = document.createElement("button");
+          b.dataset.kit = id ?? "";
+          b.innerHTML = `<span>${label}</span><small data-n></small>`;
+          b.onclick = () => {
+            kitFilter = id;
+            render();
+          };
+          b.dataset.total = total;
+          nav.append(b);
+        };
+        mk(null, "All kits", assets.length);
+        for (const k of scan.kits) mk(k.id, k.id, k.count);
 
-  // cards
-  const grid = $("#grid");
-  for (const a of assets) {
-    const c = document.createElement("div");
-    c.className = "card";
-    c.innerHTML = (a.preview
-      ? `<img loading="lazy" decoding="async" alt="" src="/raw/${encodeURI(a.preview)}">`
-      : `<div class="noimg">no preview</div>`) +
-      `<div class="name" title="${a.name}">${a.name}</div><div class="kit">${a.kit}</div>`;
-    c.onclick = (e) => clickCard(a.model, e);
-    c.ondblclick = () => { selection.clear(); selection.add(a.model); togglePick(); };
-    cards.set(a.model, c);
-    grid.append(c);
-  }
-  setDirty(false);
-  render();
-}
+        // cards
+        const grid = $("#grid");
+        for (const a of assets) {
+          const c = document.createElement("div");
+          c.className = "card";
+          c.innerHTML =
+            (a.preview
+              ? `<img loading="lazy" decoding="async" alt="" src="/raw/${encodeURI(a.preview)}">`
+              : `<div class="noimg">no preview</div>`) +
+            `<div class="name" title="${a.name}">${a.name}</div><div class="kit">${a.kit}</div>`;
+          c.onclick = (e) => clickCard(a.model, e);
+          c.ondblclick = () => {
+            selection.clear();
+            selection.add(a.model);
+            togglePick();
+          };
+          cards.set(a.model, c);
+          grid.append(c);
+        }
+        setDirty(false);
+        render();
+      }
 
-function visible() {
-  const q = $("#q").value.trim().toLowerCase();
-  const show = $("#show").value;
-  return assets.filter((a) =>
-    (!kitFilter || a.kit === kitFilter) &&
-    (!q || a.name.toLowerCase().includes(q) || items.get(a.model)?.id.includes(q)) &&
-    (show === "all" || (show === "picked") === items.has(a.model)));
-}
+      function visible() {
+        const q = $("#q").value.trim().toLowerCase();
+        const show = $("#show").value;
+        return assets.filter(
+          (a) =>
+            (!kitFilter || a.kit === kitFilter) &&
+            (!q || a.name.toLowerCase().includes(q) || items.get(a.model)?.id.includes(q)) &&
+            (show === "all" ||
+              (show === "review"
+                ? review.has(items.get(a.model)?.id)
+                : (show === "picked") === items.has(a.model))),
+        );
+      }
 
-function paintCard(model) {
-  const c = cards.get(model);
-  const it = items.get(model);
-  c.className = "card" + (selection.has(model) ? " sel" : "") + (it ? ` picked r-${it.rarity}` : "");
-  const arrow = it?.uphill ? `↑${it.uphill.toUpperCase()}` : it?.shape === "slope" ? "↑?" : "";
-  const way = it?.shape === "passage" ? `open ${(it.through ?? "?").toUpperCase()}` : it?.shape === "wall" && it.clearance ? "doorway" : "";
-  if (it) c.dataset.tag = [it.category, it.movement, it.terrain, arrow, way, it.size.join("×")].filter(Boolean).join(" · ");
-  else delete c.dataset.tag;
-}
+      function paintCard(model) {
+        const c = cards.get(model);
+        const it = items.get(model);
+        c.className =
+          "card" +
+          (selection.has(model) ? " sel" : "") +
+          (it ? ` picked r-${it.rarity}` : "") +
+          (it && review.has(it.id) ? " review" : "");
+        const arrow = it?.uphill ? `↑${it.uphill.toUpperCase()}` : it?.shape === "slope" ? "↑?" : "";
+        const way =
+          it?.shape === "passage"
+            ? `open ${(it.through ?? "?").toUpperCase()}`
+            : it?.shape === "wall" && it.clearance
+              ? "doorway"
+              : "";
+        if (it)
+          c.dataset.tag = [it.category, it.movement, it.terrain, arrow, way, it.size.join("×")]
+            .filter(Boolean)
+            .join(" · ");
+        else delete c.dataset.tag;
+      }
 
-function render() {
-  const vis = new Set(visible().map((a) => a.model));
-  for (const [m, c] of cards) { c.hidden = !vis.has(m); paintCard(m); }
-  $("#count").textContent = `${vis.size} shown · ${items.size} picked`;
-  for (const b of $("#kits").children) {
-    const kit = b.dataset.kit || null;
-    b.classList.toggle("on", kit === kitFilter);
-    const picked = [...items.values()].filter((i) => !kit || i.kit === kit).length;
-    b.querySelector("[data-n]").textContent = picked ? `${picked}/${b.dataset.total}` : b.dataset.total;
-  }
-  renderEditor();
-}
+      function render() {
+        const vis = new Set(visible().map((a) => a.model));
+        for (const [m, c] of cards) {
+          c.hidden = !vis.has(m);
+          paintCard(m);
+        }
+        $("#count").textContent =
+          `${vis.size} shown · ${items.size} picked` + (review.size ? ` · ${review.size} to review` : "");
+        for (const b of $("#kits").children) {
+          const kit = b.dataset.kit || null;
+          b.classList.toggle("on", kit === kitFilter);
+          const picked = [...items.values()].filter((i) => !kit || i.kit === kit).length;
+          b.querySelector("[data-n]").textContent = picked ? `${picked}/${b.dataset.total}` : b.dataset.total;
+        }
+        renderEditor();
+      }
 
-function clickCard(model, e) {
-  if (e.shiftKey && anchor) {
-    const order = visible().map((a) => a.model);
-    const [i, j] = [order.indexOf(anchor), order.indexOf(model)].sort((x, y) => x - y);
-    if (!(e.ctrlKey || e.metaKey)) selection.clear();
-    if (i >= 0) order.slice(i, j + 1).forEach((m) => selection.add(m));
-  } else if (e.ctrlKey || e.metaKey) {
-    selection.has(model) ? selection.delete(model) : selection.add(model);
-    anchor = model;
-  } else {
-    selection.clear(); selection.add(model); anchor = model;
-  }
-  for (const m of cards.keys()) paintCard(m);
-  renderEditor();
-}
+      function clickCard(model, e) {
+        if (e.shiftKey && anchor) {
+          const order = visible().map((a) => a.model);
+          const [i, j] = [order.indexOf(anchor), order.indexOf(model)].sort((x, y) => x - y);
+          if (!(e.ctrlKey || e.metaKey)) selection.clear();
+          if (i >= 0) order.slice(i, j + 1).forEach((m) => selection.add(m));
+        } else if (e.ctrlKey || e.metaKey) {
+          selection.has(model) ? selection.delete(model) : selection.add(model);
+          anchor = model;
+        } else {
+          selection.clear();
+          selection.add(model);
+          anchor = model;
+        }
+        for (const m of cards.keys()) paintCard(m);
+        renderEditor();
+      }
 
-function togglePick() {
-  const sel = [...selection];
-  if (!sel.length) return;
-  if (sel.every((m) => items.has(m))) {
-    for (const m of sel) items.delete(m);
-    setDirty(true);
-    render();
-  } else addItems(sel);
-}
+      function togglePick() {
+        const sel = [...selection];
+        if (!sel.length) return;
+        if (sel.every((m) => items.has(m))) {
+          for (const m of sel) items.delete(m);
+          setDirty(true);
+          render();
+        } else addItems(sel);
+      }
 
-function addItems(models) {
-  const added = models.filter((m) => !items.has(m));
-  for (const m of added) items.set(m, guess(byModel.get(m)));
-  setDirty(true);
-  render();
-  detectSlopes(added, false);
-  detectOpenings(added, false);
-}
+      function addItems(models) {
+        const added = models.filter((m) => !items.has(m));
+        for (const m of added) items.set(m, guess(byModel.get(m)));
+        setDirty(true);
+        render();
+        detectSlopes(added, false);
+        detectOpenings(added, false);
+      }
 
-// ---- slopes: which way is uphill at rot 0 (DESIGN.md §10.2) ----
-const slopeInfo = new Map(); // model -> detection result from /api/slope
-const DIRS = ["n", "e", "s", "w"];
-const DIR_NAMES = { n: "north", e: "east", s: "south", w: "west" };
+      // ---- slopes: which way is uphill at rot 0 (DESIGN.md §10.2) ----
+      const slopeInfo = new Map(); // model -> detection result from /api/slope
+      const DIRS = ["n", "e", "s", "w"];
+      const DIR_NAMES = { n: "north", e: "east", s: "south", w: "west" };
 
-async function fetchSlope(model) {
-  if (!slopeInfo.has(model))
-    slopeInfo.set(model, await fetch(`/api/slope?model=${encodeURIComponent(model)}`).then((r) => r.json()));
-  return slopeInfo.get(model);
-}
+      async function fetchSlope(model) {
+        if (!slopeInfo.has(model))
+          slopeInfo.set(
+            model,
+            await fetch(`/api/slope?model=${encodeURIComponent(model)}`).then((r) => r.json()),
+          );
+        return slopeInfo.get(model);
+      }
 
-/** Detects uphill for picked slopes. overwrite=false keeps directions already set. */
-async function detectSlopes(models, overwrite) {
-  const slopes = models.filter((m) => items.get(m)?.shape === "slope" && (overwrite || !items.get(m).uphill));
-  if (!slopes.length) return;
-  for (const m of slopes) {
-    const info = await fetchSlope(m);
-    const it = items.get(m);
-    if (!it || it.shape !== "slope") continue;
-    if (info.uphill) it.uphill = info.uphill; else if (overwrite) delete it.uphill;
-    paintCard(m);
-  }
-  setDirty(true);
-  renderEditor();
-}
+      /** Detects uphill for picked slopes. overwrite=false keeps directions already set. */
+      async function detectSlopes(models, overwrite) {
+        const slopes = models.filter(
+          (m) => items.get(m)?.shape === "slope" && (overwrite || !items.get(m).uphill),
+        );
+        if (!slopes.length) return;
+        for (const m of slopes) {
+          const info = await fetchSlope(m);
+          const it = items.get(m);
+          if (!it || it.shape !== "slope") continue;
+          if (info.uphill) it.uphill = info.uphill;
+          else if (overwrite) delete it.uphill;
+          paintCard(m);
+        }
+        setDirty(true);
+        renderEditor();
+      }
 
-/** Top view of the model's height, north up, with the chosen uphill arrow. */
-function drawSlope(canvas, info, uphill) {
-  const ctx = canvas.getContext("2d");
-  const S = canvas.width, pad = 22, cell = (S - 2 * pad) / info.grid.length;
-  ctx.clearRect(0, 0, S, S);
-  info.grid.forEach((row, r) => row.forEach((h, c) => {
-    const l = Math.round(25 + h * 65);
-    ctx.fillStyle = `hsl(140 30% ${l}%)`;
-    ctx.fillRect(pad + c * cell, pad + r * cell, cell + 0.5, cell + 0.5);
-  }));
-  ctx.strokeStyle = "#1d2330"; ctx.strokeRect(pad, pad, S - 2 * pad, S - 2 * pad);
-  ctx.fillStyle = "#1d2330"; ctx.font = "bold 12px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  const mid = S / 2;
-  [["N", mid, 10], ["S", mid, S - 10], ["W", 10, mid], ["E", S - 10, mid]].forEach(([t, x, y]) => ctx.fillText(t, x, y));
-  if (!uphill) return;
-  const v = { n: [0, -1], e: [1, 0], s: [0, 1], w: [-1, 0] }[uphill];
-  const len = (S - 2 * pad) * 0.32;
-  const [x0, y0, x1, y1] = [mid - v[0] * len, mid - v[1] * len, mid + v[0] * len, mid + v[1] * len];
-  ctx.strokeStyle = ctx.fillStyle = "#c93838"; ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(x1 + v[0] * 10, y1 + v[1] * 10);
-  ctx.lineTo(x1 - v[1] * 9, y1 + v[0] * 9);
-  ctx.lineTo(x1 + v[1] * 9, y1 - v[0] * 9);
-  ctx.fill();
-}
+      /** Top view of the model's height, north up, with the chosen uphill arrow. */
+      function drawSlope(canvas, info, uphill) {
+        const ctx = canvas.getContext("2d");
+        const S = canvas.width,
+          pad = 22,
+          cell = (S - 2 * pad) / info.grid.length;
+        ctx.clearRect(0, 0, S, S);
+        info.grid.forEach((row, r) =>
+          row.forEach((h, c) => {
+            const l = Math.round(25 + h * 65);
+            ctx.fillStyle = `hsl(140 30% ${l}%)`;
+            ctx.fillRect(pad + c * cell, pad + r * cell, cell + 0.5, cell + 0.5);
+          }),
+        );
+        ctx.strokeStyle = "#1d2330";
+        ctx.strokeRect(pad, pad, S - 2 * pad, S - 2 * pad);
+        ctx.fillStyle = "#1d2330";
+        ctx.font = "bold 12px system-ui";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const mid = S / 2;
+        [
+          ["N", mid, 10],
+          ["S", mid, S - 10],
+          ["W", 10, mid],
+          ["E", S - 10, mid],
+        ].forEach(([t, x, y]) => ctx.fillText(t, x, y));
+        if (!uphill) return;
+        const v = { n: [0, -1], e: [1, 0], s: [0, 1], w: [-1, 0] }[uphill];
+        const len = (S - 2 * pad) * 0.32;
+        const [x0, y0, x1, y1] = [mid - v[0] * len, mid - v[1] * len, mid + v[0] * len, mid + v[1] * len];
+        ctx.strokeStyle = ctx.fillStyle = "#c93838";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x1 + v[0] * 10, y1 + v[1] * 10);
+        ctx.lineTo(x1 - v[1] * 9, y1 + v[0] * 9);
+        ctx.lineTo(x1 + v[1] * 9, y1 - v[0] * 9);
+        ctx.fill();
+      }
 
-// ---- footprint vs. model size ----
-// A model may stick out of its footprint by this much (in cells) before
-// "Fit" rounds up, so a 1.08-wide block still counts as 1 cell.
-const FIT_TOLERANCE = 0.2;
-const fitCells = (cells) => cells.map((v) => Math.max(1, Math.ceil(v - FIT_TOLERANCE)));
-const AXES = ["width (east–west)", "height", "depth (north–south)"];
-const f2 = (v) => (Math.round(v * 100) / 100).toString();
+      // ---- footprint vs. model size ----
+      // A model may stick out of its footprint by this much (in cells) before
+      // "Fit" rounds up, so a 1.08-wide block still counts as 1 cell.
+      const FIT_TOLERANCE = 0.2;
+      const fitCells = (cells) => cells.map((v) => Math.max(1, Math.ceil(v - FIT_TOLERANCE)));
+      const AXES = ["width (east–west)", "height", "depth (north–south)"];
+      const f2 = (v) => (Math.round(v * 100) / 100).toString();
 
-function fitText(cells, size) {
-  const over = cells.map((v, k) => v - size[k]).map((d, k) => (d > 0.05 ? `${AXES[k]} by ${f2(d)}` : null)).filter(Boolean);
-  const suggest = fitCells(cells);
-  return `Model: <b>${cells.map(f2).join(" × ")}</b> cells · footprint ${size.join(" × ")}<br>` +
-    (over.length ? `<b class="over">Sticks out:</b> ${over.join(", ")}. ` : "Fits inside the footprint. ") +
-    (suggest.join() !== size.join() ? `Fit would make it ${suggest.join(" × ")}.` : "");
-}
+      function fitText(cells, size) {
+        const over = cells
+          .map((v, k) => v - size[k])
+          .map((d, k) => (d > 0.05 ? `${AXES[k]} by ${f2(d)}` : null))
+          .filter(Boolean);
+        const suggest = fitCells(cells);
+        return (
+          `Model: <b>${cells.map(f2).join(" × ")}</b> cells · footprint ${size.join(" × ")}<br>` +
+          (over.length
+            ? `<b class="over">Sticks out:</b> ${over.join(", ")}. `
+            : "Fits inside the footprint. ") +
+          (suggest.join() !== size.join() ? `Fit would make it ${suggest.join(" × ")}.` : "")
+        );
+      }
 
-async function fitFootprints(models) {
-  const picked = models.filter((m) => items.has(m) && byModel.has(m));
-  const all = {};
-  for (let i = 0; i < picked.length; i += 40) {
-    const q = picked.slice(i, i + 40).map((m) => `model=${encodeURIComponent(m)}`).join("&");
-    Object.assign(all, await fetch(`/api/bounds?${q}`).then((r) => r.json()));
-  }
-  for (const m of picked) {
-    const b = all[m];
-    if (!b) continue;
-    const it = items.get(m);
-    it.size = fitCells([0, 1, 2].map((k) => (b.max[k] - b.min[k]) * kitScale(it.kit)));
-    paintCard(m);
-  }
-  setDirty(true);
-  renderEditor();
-}
+      async function fitFootprints(models) {
+        const picked = models.filter((m) => items.has(m) && byModel.has(m));
+        const all = {};
+        for (let i = 0; i < picked.length; i += 40) {
+          const q = picked
+            .slice(i, i + 40)
+            .map((m) => `model=${encodeURIComponent(m)}`)
+            .join("&");
+          Object.assign(all, await fetch(`/api/bounds?${q}`).then((r) => r.json()));
+        }
+        for (const m of picked) {
+          const b = all[m];
+          if (!b) continue;
+          const it = items.get(m);
+          it.size = fitCells([0, 1, 2].map((k) => (b.max[k] - b.min[k]) * kitScale(it.kit)));
+          paintCard(m);
+        }
+        setDirty(true);
+        renderEditor();
+      }
 
-// ---- openings: gates, arches, doorways (DESIGN.md §10.2) ----
-const openingInfo = new Map(); // "model|scale" -> detection from /api/opening
-const THROUGH = { ns: "north–south", ew: "east–west", both: "both ways" };
+      // ---- openings: gates, arches, doorways (DESIGN.md §10.2) ----
+      const openingInfo = new Map(); // "model|scale" -> detection from /api/opening
+      const THROUGH = { ns: "north–south", ew: "east–west", both: "both ways" };
 
-async function fetchOpening(model, scale) {
-  const key = `${model}|${scale}`;
-  if (!openingInfo.has(key))
-    openingInfo.set(key, await fetch(`/api/opening?model=${encodeURIComponent(model)}&scale=${scale}`).then((r) => r.json()));
-  return openingInfo.get(key);
-}
+      async function fetchOpening(model, scale) {
+        const key = `${model}|${scale}`;
+        if (!openingInfo.has(key))
+          openingInfo.set(
+            key,
+            await fetch(`/api/opening?model=${encodeURIComponent(model)}&scale=${scale}`).then((r) =>
+              r.json(),
+            ),
+          );
+        return openingInfo.get(key);
+      }
 
-/** Measures the way through passages and doorway walls. overwrite=true also clears a doorway the model doesn't have. */
-async function detectOpenings(models, overwrite) {
-  const todo = models.filter((m) => {
-    const it = items.get(m);
-    return it && (it.shape === "passage" || (it.shape === "wall" && it.clearance));
-  });
-  if (!todo.length) return;
-  for (const m of todo) {
-    const it = items.get(m);
-    const info = await fetchOpening(m, kitScale(it.kit));
-    if (!items.has(m) || info.error) continue;
-    if (it.shape === "passage") {
-      if (info.through) { it.through = info.through; it.clearance = Math.min(info.clearance, it.size[1]); }
-    } else if (it.shape === "wall") {
-      if (info.clearance) it.clearance = Math.min(info.clearance, it.size[1]);
-      else if (overwrite) delete it.clearance;
-    }
-    paintCard(m);
-  }
-  setDirty(true);
-  renderEditor();
-}
+      /** Measures the way through passages and doorway walls. overwrite=true also clears a doorway the model doesn't have. */
+      async function detectOpenings(models, overwrite) {
+        const todo = models.filter((m) => {
+          const it = items.get(m);
+          return it && (it.shape === "passage" || (it.shape === "wall" && it.clearance));
+        });
+        if (!todo.length) return;
+        for (const m of todo) {
+          const it = items.get(m);
+          const info = await fetchOpening(m, kitScale(it.kit));
+          if (!items.has(m) || info.error) continue;
+          if (it.shape === "passage") {
+            if (info.through) {
+              it.through = info.through;
+              it.clearance = Math.min(info.clearance, it.size[1]);
+            }
+          } else if (it.shape === "wall") {
+            if (info.clearance) it.clearance = Math.min(info.clearance, it.size[1]);
+            else if (overwrite) delete it.clearance;
+          }
+          paintCard(m);
+        }
+        setDirty(true);
+        renderEditor();
+      }
 
-function openingText(info) {
-  if (info.error) return info.error;
-  const part = (k) => `${THROUGH[k]}: open ${info[k].openHeight} cells high`;
-  return `Measured at this kit scale. ${part("ns")}; ${part("ew")}. ` +
-    (info.through ? `Way through: ${THROUGH[info.through]}, ${info.clearance} level${info.clearance > 1 ? "s" : ""}.` : "No way through found (needs 0.2 cells wide, 0.6 high).");
-}
+      function openingText(info) {
+        if (info.error) return info.error;
+        const part = (k) => `${THROUGH[k]}: open ${info[k].openHeight} cells high`;
+        return (
+          `Measured at this kit scale. ${part("ns")}; ${part("ew")}. ` +
+          (info.through
+            ? `Way through: ${THROUGH[info.through]}, ${info.clearance} level${info.clearance > 1 ? "s" : ""}.`
+            : "No way through found (needs 0.2 cells wide, 0.6 high).")
+        );
+      }
 
-/** Problems with a slope's footprint vs. its direction, or "". */
-function slopeWarning(it) {
-  if (it.shape !== "slope") return "";
-  if (!it.uphill) return "No uphill direction: creatures and cars can't use this slope (fine for corner pieces).";
-  const length = it.uphill === "n" || it.uphill === "s" ? it.size[2] : it.size[0];
-  const rise = it.size[1];
-  if (rise > length) return `Too steep to walk: rises ${rise} levels over ${length} cell${length > 1 ? "s" : ""}. Check the footprint.`;
-  return "";
-}
+      /** Problems with a slope's footprint vs. its direction, or "". */
+      function slopeWarning(it) {
+        if (it.shape !== "slope") return "";
+        if (!it.uphill)
+          return "No uphill direction: creatures and cars can't use this slope (fine for corner pieces).";
+        const length = it.uphill === "n" || it.uphill === "s" ? it.size[2] : it.size[0];
+        const rise = it.size[1];
+        if (rise > length)
+          return `Too steep to walk: rises ${rise} levels over ${length} cell${length > 1 ? "s" : ""}. Check the footprint.`;
+        return "";
+      }
 
-/** Applies a change to every selected, picked item. */
-function apply(fn) {
-  for (const m of selection) {
-    const it = items.get(m);
-    if (it) fn(it, byModel.get(m));
-  }
-  setDirty(true);
-  for (const m of selection) paintCard(m);
-  renderEditor();
-  $("#count").textContent = `${visible().length} shown · ${items.size} picked`;
-}
+      /** Applies a change to every selected, picked item. */
+      function apply(fn) {
+        for (const m of selection) {
+          const it = items.get(m);
+          if (it) fn(it, byModel.get(m));
+        }
+        setDirty(true);
+        for (const m of selection) paintCard(m);
+        renderEditor();
+        $("#count").textContent = `${visible().length} shown · ${items.size} picked`;
+      }
 
-const common = (list, f) => { const v = list.map(f); return v.every((x) => JSON.stringify(x) === JSON.stringify(v[0])) ? v[0] : undefined; };
+      const common = (list, f) => {
+        const v = list.map(f);
+        return v.every((x) => JSON.stringify(x) === JSON.stringify(v[0])) ? v[0] : undefined;
+      };
 
-function renderEditor() {
-  const ed = $("#edit");
-  const sel = [...selection];
-  if (!sel.length) {
-    ed.innerHTML = `<h2>Nothing selected</h2>${HELP}`;
-    return;
-  }
-  const picked = sel.map((m) => items.get(m)).filter(Boolean);
-  const one = sel.length === 1 ? byModel.get(sel[0]) : null;
-  const head = one
-    ? `${one.preview ? `<img class="big" alt="" src="/raw/${encodeURI(one.preview)}">` : ""}
+      function renderEditor() {
+        const ed = $("#edit");
+        const sel = [...selection];
+        if (!sel.length) {
+          ed.innerHTML = `<h2>Nothing selected</h2>${HELP}`;
+          return;
+        }
+        const picked = sel.map((m) => items.get(m)).filter(Boolean);
+        const one = sel.length === 1 ? byModel.get(sel[0]) : null;
+        const head = one
+          ? `${one.preview ? `<img class="big" alt="" src="/raw/${encodeURI(one.preview)}">` : ""}
        <h2>${one.name}</h2><div class="sub">${one.glb}</div>`
-    : `<h2>${sel.length} selected</h2><div class="sub">${picked.length} in the catalog. Changes apply to all of them.</div>`;
+          : `<h2>${sel.length} selected</h2><div class="sub">${picked.length} in the catalog. Changes apply to all of them.</div>`;
 
-  if (!picked.length) {
-    ed.innerHTML = `${head}<div class="actions"><button class="primary" id="add">Add to catalog (Space)</button></div>${HELP}`;
-    $("#add").onclick = togglePick;
-    return;
-  }
+        if (!picked.length) {
+          ed.innerHTML = `${head}<div class="actions"><button class="primary" id="add">Add to catalog (Space)</button></div>${HELP}`;
+          $("#add").onclick = togglePick;
+          return;
+        }
 
-  const val = (f) => common(picked, f);
-  const chips = (field, values, current) =>
-    `<div class="chips" data-field="${field}">${values.map((v) => `<button class="${v === current ? "on" : ""}" data-v="${v}">${v}</button>`).join("")}</div>`;
-  const size = val((i) => i.size) ?? [];
-  const stack = val((i) => i.stack) ?? [];
-  const allSlopes = picked.every((i) => i.shape === "slope");
-  const allPassages = picked.every((i) => i.shape === "passage");
-  const allWalls = picked.every((i) => i.shape === "wall");
-  const clearance = val((i) => i.clearance);
-  const oneKit = val((i) => i.kit);
+        const val = (f) => common(picked, f);
+        const chips = (field, values, current) =>
+          `<div class="chips" data-field="${field}">${values.map((v) => `<button class="${v === current ? "on" : ""}" data-v="${v}">${v}</button>`).join("")}</div>`;
+        const size = val((i) => i.size) ?? [];
+        const stack = val((i) => i.stack) ?? [];
+        const allSlopes = picked.every((i) => i.shape === "slope");
+        const allPassages = picked.every((i) => i.shape === "passage");
+        const allWalls = picked.every((i) => i.shape === "wall");
+        const clearance = val((i) => i.clearance);
+        const oneKit = val((i) => i.kit);
 
-  ed.innerHTML = `${head}
-    ${picked.length === 1 ? `<label>Id <small>family.snake_name, never change once shipped</small></label>
-      <input id="f-id" value="${picked[0].id}">` : ""}
-    <label>Category</label>${chips("category", CATEGORIES, val((i) => i.category))}
-    <label>Rarity <small>keys 1–5</small></label>${chips("rarity", RARITIES, val((i) => i.rarity))}
-    <label>Surface <small>how it sits in the grid and what it blocks (shape)</small></label>${chips("shape", SHAPES, val((i) => i.shape))}
+        ed.innerHTML = `${head}
+    ${
+      picked.length === 1
+        ? `<label>Id <small>family.snake_name, never change once shipped</small></label>
+      <input id="f-id" value="${picked[0].id}">`
+        : ""
+    }
+    <label>Category</label>${chips(
+      "category",
+      CATEGORIES,
+      val((i) => i.category),
+    )}
+    <label>Rarity <small>keys 1–5</small></label>${chips(
+      "rarity",
+      RARITIES,
+      val((i) => i.rarity),
+    )}
+    <label>Surface <small>how it sits in the grid and what it blocks (shape)</small></label>${chips(
+      "shape",
+      SHAPES,
+      val((i) => i.shape),
+    )}
     <label>Footprint <small>width × height × depth, in cells</small></label>
     <div class="row">${[0, 1, 2].map((k) => `<input type="number" min="1" max="32" data-size="${k}" value="${size[k] ?? ""}" placeholder="mixed">`).join("")}</div>
-    ${picked.length === 1 ? `<div id="preview3d"><div class="sub">Loading 3D preview…</div></div>
+    ${
+      picked.length === 1
+        ? `<div id="preview3d"><div class="sub">Loading 3D preview…</div></div>
       <div class="legend"><span><i style="border-color:#2f6fde"></i>footprint</span>
         <span><i style="border-color:#f08a24;border-top-style:dashed"></i>model</span><span><i style="border-color:#2fa84f;border-top-style:dashed"></i>way through</span><span>drag to turn, wheel to zoom</span></div>
-      <div class="fit" id="fit-info"></div>` : ""}
+      <div class="fit" id="fit-info"></div>`
+        : ""
+    }
     <div class="actions"><button id="fit">Fit footprint to model</button></div>
-    ${oneKit ? `<label>Kit scale <small>all ${oneKit} models; 1 = model units are cells</small></label>
-      <input type="number" id="kit-scale" min="0.05" max="10" step="0.05" value="${kitScale(oneKit)}">` : ""}
-    <label>Family</label>${chips("family", FAMILIES, val((i) => i.family))}
+    ${
+      oneKit
+        ? `<label>Kit scale <small>all ${oneKit} models; 1 = model units are cells</small></label>
+      <input type="number" id="kit-scale" min="0.05" max="10" step="0.05" value="${kitScale(oneKit)}">`
+        : ""
+    }
+    <label>Family</label>${chips(
+      "family",
+      FAMILIES,
+      val((i) => i.family),
+    )}
     <label>Stack per drop <small>min – max</small></label>
     <div class="row">${[0, 1].map((k) => `<input type="number" min="1" max="64" data-stack="${k}" value="${stack[k] ?? ""}" placeholder="mixed">`).join("")}</div>
     <label>Movement <small>how it moves around the world</small></label>
-    ${chips("movement", MOVEMENTS, val((i) => i.movement ?? "none"))}
+    ${chips(
+      "movement",
+      MOVEMENTS,
+      val((i) => i.movement ?? "none"),
+    )}
     <label>Terrain <small>for ground pieces: where vehicles, boats and walkers can go</small></label>
-    ${chips("terrain", TERRAINS, val((i) => i.terrain ?? "none"))}
-    ${allPassages ? `
+    ${chips(
+      "terrain",
+      TERRAINS,
+      val((i) => i.terrain ?? "none"),
+    )}
+    ${
+      allPassages
+        ? `
       <label>Way through <small>direction of the opening before rotating (rot 0)</small></label>
-      ${chips("through", ["ns", "ew", "both"], val((i) => i.through))}
+      ${chips(
+        "through",
+        ["ns", "ew", "both"],
+        val((i) => i.through),
+      )}
       <label>Clearance <small>open levels at the bottom; movers up to this tall fit</small></label>
       <input type="number" id="clearance" min="1" max="12" value="${clearance ?? ""}" placeholder="mixed">
       <div class="sub" id="opening-info"></div>
-      <div class="actions"><button id="detect-opening">Detect from model</button></div>` : ""}
-    ${allWalls ? `
+      <div class="actions"><button id="detect-opening">Detect from model</button></div>`
+        : ""
+    }
+    ${
+      allWalls
+        ? `
       <label>Doorway <small>can movers cross this wall? open levels at the bottom</small></label>
       ${chips("clearance", ["none", "1", "2", "3"], String(clearance ?? "none"))}
       <div class="sub" id="opening-info"></div>
-      <div class="actions"><button id="detect-opening">Detect from model</button></div>` : ""}
-    ${allSlopes ? `
+      <div class="actions"><button id="detect-opening">Detect from model</button></div>`
+        : ""
+    }
+    ${
+      allSlopes
+        ? `
       <label>Uphill <small>which way it rises before rotating (rot 0)</small></label>
-      ${chips("uphill", [...DIRS, "none"], val((i) => i.uphill ?? "none"))}
-      ${picked.length === 1 ? `<canvas id="slope" width="180" height="180" style="display:block;margin:8px auto 0"></canvas>
-        <div class="sub" id="slope-info" style="text-align:center">Measuring…</div>` : ""}
-      <div class="actions"><button id="detect">Detect from model</button></div>` : ""}
+      ${chips(
+        "uphill",
+        [...DIRS, "none"],
+        val((i) => i.uphill ?? "none"),
+      )}
+      ${
+        picked.length === 1
+          ? `<canvas id="slope" width="180" height="180" style="display:block;margin:8px auto 0"></canvas>
+        <div class="sub" id="slope-info" style="text-align:center">Measuring…</div>`
+          : ""
+      }
+      <div class="actions"><button id="detect">Detect from model</button></div>`
+        : ""
+    }
     <div class="errors" id="warn">${[...new Set(picked.map(slopeWarning).filter(Boolean))].join("\n")}</div>
     <div class="errors" id="errs"></div>
     <div class="actions">
       ${picked.length < sel.length ? `<button id="add">Add ${sel.length - picked.length} more</button>` : ""}
+      ${picked.some((it) => review.has(it.id)) ? `<button class="primary" id="approve">Approve (A)</button>` : ""}
       <button class="danger" id="remove">Remove from catalog</button>
     </div>${HELP}`;
+        const ap = $("#approve");
+        if (ap) ap.onclick = approve;
 
-  ed.querySelectorAll(".chips").forEach((g) => g.onclick = (e) => {
-    const v = e.target.dataset?.v;
-    if (!v) return;
-    const field = g.dataset.field;
-    apply((it, a) => {
-      const before = it.family;
-      if (v === "none") delete it[field]; else it[field] = v;
-      if (field === "category") {
-        it.shape = shapeFor(v);
-        it.stack = stackFor(v);
-        if (MOVERS.has(v)) it.movement ??= defaultMovement(v); else delete it.movement;
+        ed.querySelectorAll(".chips").forEach(
+          (g) =>
+            (g.onclick = (e) => {
+              const v = e.target.dataset?.v;
+              if (!v) return;
+              const field = g.dataset.field;
+              apply((it, a) => {
+                const before = it.family;
+                if (v === "none") delete it[field];
+                else it[field] = v;
+                if (field === "category") {
+                  it.shape = shapeFor(v);
+                  it.stack = stackFor(v);
+                  if (MOVERS.has(v)) it.movement ??= defaultMovement(v);
+                  else delete it.movement;
+                }
+                // Something that moves on its own is a mover; give it a mover shape.
+                if (field === "movement" && v !== "none" && !MOVERS.has(it.category)) {
+                  it.category = /drive|sail/.test(v) ? "vehicle" : "creature";
+                  it.shape = shapeFor(it.category);
+                  it.stack = stackFor(it.category);
+                }
+                // Keep auto-generated ids in step with the family.
+                if (field === "family" && a && it.id === autoId(before, a.name)) it.id = autoId(v, a.name);
+                if (it.shape !== "slope") delete it.uphill;
+                if (field === "clearance" && v !== "none") it.clearance = Math.min(+v, it.size[1]);
+                if (field === "shape") {
+                  if (v === "passage") {
+                    it.through ??= "ns";
+                    it.clearance ??= 1;
+                  } else delete it.through;
+                  if (v !== "passage" && v !== "wall") delete it.clearance;
+                }
+              });
+              // A piece that just became a slope gets its direction measured.
+              if (field === "shape" || field === "category") detectSlopes([...selection], false);
+              if (field === "shape" && v === "passage") detectOpenings([...selection], true);
+            }),
+        );
+        $("#fit").onclick = () => fitFootprints([...selection]);
+        const ks = $("#kit-scale");
+        if (ks)
+          ks.onchange = () => {
+            const v = +ks.value;
+            if (!(v > 0)) return;
+            kits[oneKit] = { ...(kits[oneKit] ?? {}), scale: v };
+            setDirty(true);
+            renderEditor();
+          };
+        const clr = $("#clearance");
+        if (clr)
+          clr.onchange = () => {
+            const n = Math.max(1, Math.round(+clr.value || 1));
+            apply((it) => {
+              it.clearance = Math.min(n, it.size[1]);
+            });
+          };
+        const det = $("#detect-opening");
+        if (det) det.onclick = () => detectOpenings([...selection], true);
+        if ($("#opening-info") && picked.length === 1)
+          fetchOpening(picked[0].model, kitScale(picked[0].kit)).then((info) => {
+            if ($("#opening-info") && items.get([...selection][0]) === picked[0])
+              $("#opening-info").textContent = openingText(info);
+          });
+        if (picked.length === 1) {
+          const it = picked[0];
+          const a = byModel.get(it.model);
+          if (a)
+            showPreview($("#preview3d"), {
+              url: `/raw/${encodeURI(a.glb)}`,
+              size: it.size,
+              scale: kitScale(it.kit),
+              uphill: it.uphill,
+              shape: it.shape,
+              through: it.through,
+              clearance: it.clearance,
+            })
+              .then((cells) => {
+                if (cells && $("#fit-info")) $("#fit-info").innerHTML = fitText(cells, it.size);
+              })
+              .catch((err) => {
+                if ($("#preview3d"))
+                  $("#preview3d").innerHTML = `<div class="errors">Preview failed: ${err.message}</div>`;
+              });
+          else $("#preview3d").innerHTML = `<div class="sub">No raw model for ${it.model}</div>`;
+        }
+        if (allSlopes) {
+          $("#detect").onclick = () => detectSlopes([...selection], true);
+          if (picked.length === 1) {
+            const it = picked[0];
+            fetchSlope(it.model).then((info) => {
+              if (!$("#slope") || items.get([...selection][0]) !== it) return; // selection changed meanwhile
+              if (info.error) {
+                $("#slope-info").textContent = info.error;
+                return;
+              }
+              drawSlope($("#slope"), info, it.uphill);
+              $("#slope-info").textContent = info.uphill
+                ? `Top view, light = high. Measured: rises toward ${DIR_NAMES[info.uphill]} (${Math.round(info.confidence * 100)}% height difference).`
+                : `Top view, light = high. Measured: ${info.reason}.`;
+            });
+          }
+        }
+        ed.querySelectorAll("[data-size]").forEach(
+          (inp) =>
+            (inp.onchange = () => {
+              const n = Math.max(1, Math.round(+inp.value || 1));
+              apply((it) => {
+                it.size = [...it.size];
+                it.size[+inp.dataset.size] = n;
+              });
+            }),
+        );
+        ed.querySelectorAll("[data-stack]").forEach(
+          (inp) =>
+            (inp.onchange = () => {
+              const n = Math.max(1, Math.round(+inp.value || 1));
+              apply((it) => {
+                it.stack = [...it.stack];
+                it.stack[+inp.dataset.stack] = n;
+                if (it.stack[0] > it.stack[1]) it.stack[inp.dataset.stack === "0" ? 1 : 0] = n;
+              });
+            }),
+        );
+        const idInput = $("#f-id");
+        if (idInput)
+          idInput.onchange = () => {
+            const v = idInput.value.trim();
+            if (!/^[a-z0-9_]+\.[a-z0-9_]+$/.test(v)) {
+              $("#errs").textContent = "Id must look like family.snake_name";
+              return;
+            }
+            if ([...items.values()].some((i) => i.id === v && i !== picked[0])) {
+              $("#errs").textContent = `Id ${v} is already used`;
+              return;
+            }
+            apply((it) => {
+              it.id = v;
+            });
+          };
+        $("#remove").onclick = () => {
+          for (const m of selection) items.delete(m);
+          setDirty(true);
+          render();
+        };
+        const add = $("#add");
+        if (add) add.onclick = () => addItems([...selection]);
       }
-      // Something that moves on its own is a mover; give it a mover shape.
-      if (field === "movement" && v !== "none" && !MOVERS.has(it.category)) {
-        it.category = /drive|sail/.test(v) ? "vehicle" : "creature";
-        it.shape = shapeFor(it.category);
-        it.stack = stackFor(it.category);
-      }
-      // Keep auto-generated ids in step with the family.
-      if (field === "family" && a && it.id === autoId(before, a.name)) it.id = autoId(v, a.name);
-      if (it.shape !== "slope") delete it.uphill;
-      if (field === "clearance" && v !== "none") it.clearance = Math.min(+v, it.size[1]);
-      if (field === "shape") {
-        if (v === "passage") { it.through ??= "ns"; it.clearance ??= 1; }
-        else delete it.through;
-        if (v !== "passage" && v !== "wall") delete it.clearance;
-      }
-    });
-    // A piece that just became a slope gets its direction measured.
-    if (field === "shape" || field === "category") detectSlopes([...selection], false);
-    if (field === "shape" && v === "passage") detectOpenings([...selection], true);
-  });
-  $("#fit").onclick = () => fitFootprints([...selection]);
-  const ks = $("#kit-scale");
-  if (ks) ks.onchange = () => {
-    const v = +ks.value;
-    if (!(v > 0)) return;
-    kits[oneKit] = { ...(kits[oneKit] ?? {}), scale: v };
-    setDirty(true);
-    renderEditor();
-  };
-  const clr = $("#clearance");
-  if (clr) clr.onchange = () => {
-    const n = Math.max(1, Math.round(+clr.value || 1));
-    apply((it) => { it.clearance = Math.min(n, it.size[1]); });
-  };
-  const det = $("#detect-opening");
-  if (det) det.onclick = () => detectOpenings([...selection], true);
-  if ($("#opening-info") && picked.length === 1)
-    fetchOpening(picked[0].model, kitScale(picked[0].kit)).then((info) => {
-      if ($("#opening-info") && items.get([...selection][0]) === picked[0]) $("#opening-info").textContent = openingText(info);
-    });
-  if (picked.length === 1) {
-    const it = picked[0];
-    const a = byModel.get(it.model);
-    if (a) showPreview($("#preview3d"), { url: `/raw/${encodeURI(a.glb)}`, size: it.size, scale: kitScale(it.kit), uphill: it.uphill,
-      shape: it.shape, through: it.through, clearance: it.clearance })
-      .then((cells) => { if (cells && $("#fit-info")) $("#fit-info").innerHTML = fitText(cells, it.size); })
-      .catch((err) => { if ($("#preview3d")) $("#preview3d").innerHTML = `<div class="errors">Preview failed: ${err.message}</div>`; });
-    else $("#preview3d").innerHTML = `<div class="sub">No raw model for ${it.model}</div>`;
-  }
-  if (allSlopes) {
-    $("#detect").onclick = () => detectSlopes([...selection], true);
-    if (picked.length === 1) {
-      const it = picked[0];
-      fetchSlope(it.model).then((info) => {
-        if (!$("#slope") || items.get([...selection][0]) !== it) return; // selection changed meanwhile
-        if (info.error) { $("#slope-info").textContent = info.error; return; }
-        drawSlope($("#slope"), info, it.uphill);
-        $("#slope-info").textContent = info.uphill
-          ? `Top view, light = high. Measured: rises toward ${DIR_NAMES[info.uphill]} (${Math.round(info.confidence * 100)}% height difference).`
-          : `Top view, light = high. Measured: ${info.reason}.`;
-      });
-    }
-  }
-  ed.querySelectorAll("[data-size]").forEach((inp) => inp.onchange = () => {
-    const n = Math.max(1, Math.round(+inp.value || 1));
-    apply((it) => { it.size = [...it.size]; it.size[+inp.dataset.size] = n; });
-  });
-  ed.querySelectorAll("[data-stack]").forEach((inp) => inp.onchange = () => {
-    const n = Math.max(1, Math.round(+inp.value || 1));
-    apply((it) => {
-      it.stack = [...it.stack];
-      it.stack[+inp.dataset.stack] = n;
-      if (it.stack[0] > it.stack[1]) it.stack[inp.dataset.stack === "0" ? 1 : 0] = n;
-    });
-  });
-  const idInput = $("#f-id");
-  if (idInput) idInput.onchange = () => {
-    const v = idInput.value.trim();
-    if (!/^[a-z0-9_]+\.[a-z0-9_]+$/.test(v)) { $("#errs").textContent = "Id must look like family.snake_name"; return; }
-    if ([...items.values()].some((i) => i.id === v && i !== picked[0])) { $("#errs").textContent = `Id ${v} is already used`; return; }
-    apply((it) => { it.id = v; });
-  };
-  $("#remove").onclick = () => { for (const m of selection) items.delete(m); setDirty(true); render(); };
-  const add = $("#add");
-  if (add) add.onclick = () => addItems([...selection]);
-}
 
-const HELP = `<div class="help">
+      const HELP = `<div class="help">
   Click to select, <kbd>Ctrl</kbd>/<kbd>Shift</kbd>+click for several.<br>
   <kbd>Space</kbd> or double-click: add / remove from the catalog.<br>
-  <kbd>1</kbd>–<kbd>5</kbd>: rarity. <kbd>Ctrl</kbd>+<kbd>A</kbd>: select all shown. <kbd>Esc</kbd>: clear selection.<br>
+  <kbd>1</kbd>–<kbd>5</kbd>: rarity. <kbd>A</kbd>: approve (items tagged automatically). <kbd>Ctrl</kbd>+<kbd>A</kbd>: select all shown. <kbd>Esc</kbd>: clear selection.<br>
   <kbd>Ctrl</kbd>+<kbd>S</kbd>: save <code>data/items.json</code> and copy GLBs to <code>public/models</code>.
 </div>`;
 
-async function save() {
-  // Duplicate-id check before sending
-  const ids = new Map();
-  for (const it of items.values()) ids.set(it.id, (ids.get(it.id) ?? 0) + 1);
-  const dups = [...ids].filter(([, n]) => n > 1).map(([id]) => id);
-  if (dups.length) return alert(`Duplicate ids, fix them first:\n${dups.join("\n")}`);
-  $("#status").textContent = "Saving…";
-  const res = await fetch("/api/save", {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ meta, items: [...items.values()], kits }),
-  });
-  const out = await res.json();
-  if (!out.ok) { setDirty(true); return alert(`Not saved:\n${out.errors.join("\n")}`); }
-  setDirty(false);
-  $("#status").textContent = `Saved ${out.count} items · ${out.copied.length} copied · ${out.removed.length} removed`;
-}
+      /** Marks the selected items as reviewed. */
+      function approve() {
+        let n = 0;
+        for (const m of selection) if (review.delete(items.get(m)?.id)) n++;
+        if (n) {
+          setDirty(true);
+          render();
+        }
+      }
 
-$("#save").onclick = save;
-$("#q").oninput = render;
-$("#show").onchange = render;
-document.addEventListener("keydown", (e) => {
-  const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName);
-  if ((e.ctrlKey || e.metaKey) && e.key === "s") { e.preventDefault(); if (dirty) save(); return; }
-  if (typing) { if (e.key === "Escape") document.activeElement.blur(); return; }
-  if (e.key === "/") { e.preventDefault(); $("#q").focus(); }
-  else if (e.key === " ") { e.preventDefault(); togglePick(); }
-  else if (e.key === "Escape") { selection.clear(); render(); }
-  else if ((e.ctrlKey || e.metaKey) && e.key === "a") { e.preventDefault(); visible().forEach((a) => selection.add(a.model)); render(); }
-  else if (/^[1-5]$/.test(e.key)) apply((it) => { it.rarity = RARITIES[+e.key - 1]; });
-});
+      async function save() {
+        // Duplicate-id check before sending
+        const ids = new Map();
+        for (const it of items.values()) ids.set(it.id, (ids.get(it.id) ?? 0) + 1);
+        const dups = [...ids].filter(([, n]) => n > 1).map(([id]) => id);
+        if (dups.length) return alert(`Duplicate ids, fix them first:\n${dups.join("\n")}`);
+        $("#status").textContent = "Saving…";
+        const res = await fetch("/api/save", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ meta, items: [...items.values()], kits, review: [...review] }),
+        });
+        const out = await res.json();
+        if (!out.ok) {
+          setDirty(true);
+          return alert(`Not saved:\n${out.errors.join("\n")}`);
+        }
+        setDirty(false);
+        $("#status").textContent =
+          `Saved ${out.count} items · ${out.copied.length} copied · ${out.removed.length} removed`;
+      }
 
-load().catch((err) => { $("#status").textContent = `Failed to load: ${err.message}`; });
-</script>
-</body>
+      $("#save").onclick = save;
+      $("#q").oninput = render;
+      $("#show").onchange = render;
+      document.addEventListener("keydown", (e) => {
+        const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName);
+        if ((e.ctrlKey || e.metaKey) && e.key === "s") {
+          e.preventDefault();
+          if (dirty) save();
+          return;
+        }
+        if (typing) {
+          if (e.key === "Escape") document.activeElement.blur();
+          return;
+        }
+        if (e.key === "/") {
+          e.preventDefault();
+          $("#q").focus();
+        } else if (e.key === " ") {
+          e.preventDefault();
+          togglePick();
+        } else if (e.key === "Escape") {
+          selection.clear();
+          render();
+        } else if ((e.ctrlKey || e.metaKey) && e.key === "a") {
+          e.preventDefault();
+          visible().forEach((a) => selection.add(a.model));
+          render();
+        } else if (/^[1-5]$/.test(e.key))
+          apply((it) => {
+            it.rarity = RARITIES[+e.key - 1];
+          });
+        else if (e.key === "a" && !(e.ctrlKey || e.metaKey)) approve();
+      });
+
+      load().catch((err) => {
+        $("#status").textContent = `Failed to load: ${err.message}`;
+      });
+    </script>
+  </body>
 </html>

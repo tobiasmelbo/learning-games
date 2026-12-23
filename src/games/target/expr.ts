@@ -104,5 +104,26 @@ export function canAppend(tokens: Token[], next: Token, usedTiles: Set<number>):
   return afterValue;
 }
 
+/**
+ * ")" : closes an open "(", or, with none open, wraps everything typed so far
+ * ("3 + 3" → "(3 + 3)", ready for "÷ 2"). Null when it can't (nothing to
+ * close or wrap, or right after an operator).
+ */
+export function closeParen(tokens: Token[]): Token[] | null {
+  const last = tokens.at(-1);
+  const afterValue = last?.t === "tile" || last?.t === ")";
+  if (!afterValue) return null;
+  const depth = tokens.reduce((d, tk) => d + (tk.t === "(" ? 1 : tk.t === ")" ? -1 : 0), 0);
+  if (depth > 0) return [...tokens, { t: ")" }];
+  // A single value, or already wrapped whole: brackets would change nothing.
+  if (!tokens.some((tk) => tk.t === "op")) return null;
+  if (tokens[0]!.t === "(") {
+    let d = 0;
+    const closesAt = tokens.findIndex((tk) => (d += tk.t === "(" ? 1 : tk.t === ")" ? -1 : 0) === 0);
+    if (closesAt === tokens.length - 1) return null;
+  }
+  return [{ t: "(" }, ...tokens, { t: ")" }];
+}
+
 export const usedTiles = (tokens: Token[]): Set<number> =>
   new Set(tokens.flatMap((tk) => (tk.t === "tile" ? [tk.i] : [])));

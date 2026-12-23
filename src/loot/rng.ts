@@ -26,7 +26,8 @@ export function cryptoSeed(): number {
 export const defaultRng = (): Rng => mulberry32(cryptoSeed());
 
 /** Integer in [min, max], inclusive. */
-export const randInt = (rng: Rng, min: number, max: number): number => min + Math.floor(rng.next() * (max - min + 1));
+export const randInt = (rng: Rng, min: number, max: number): number =>
+  min + Math.floor(rng.next() * (max - min + 1));
 
 export function pick<T>(rng: Rng, list: readonly T[]): T {
   if (!list.length) throw new Error("pick from empty list");

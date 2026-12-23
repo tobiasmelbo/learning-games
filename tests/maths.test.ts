@@ -21,9 +21,11 @@ describe("maths generators", () => {
   it("biases toward the weakest tags", () => {
     const mastery = { "mul.tables": { seen: 20, wrong: 10, avgMs: 6000 } };
     let mul = 0;
-    for (let s = 0; s < 100; s++) mul += generateRound(2, mulberry32(s), mastery).filter((t) => t.tag === "mul.tables").length;
+    for (let s = 0; s < 100; s++)
+      mul += generateRound(2, mulberry32(s), mastery).filter((t) => t.tag === "mul.tables").length;
     let base = 0;
-    for (let s = 0; s < 100; s++) base += generateRound(2, mulberry32(s)).filter((t) => t.tag === "mul.tables").length;
+    for (let s = 0; s < 100; s++)
+      base += generateRound(2, mulberry32(s)).filter((t) => t.tag === "mul.tables").length;
     expect(mul).toBeGreaterThan(base);
   });
 

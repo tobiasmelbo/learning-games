@@ -1,3 +1,14 @@
 {
-  "families": ["basic", "city", "tech", "nature", "fantasy", "creatures", "characters"]
+  "families": [
+    "basic",
+    "city",
+    "tech",
+    "nature",
+    "fantasy",
+    "creatures",
+    "characters",
+    "winter",
+    "space",
+    "spooky"
+  ]
 }

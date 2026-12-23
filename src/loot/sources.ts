@@ -8,7 +8,11 @@ export interface Source {
 }
 
 /** Where an item can drop, with base chances (no bonuses, no pity). */
-export function sourcesOf(itemId: string, tables: Readonly<Record<string, DropTable>>, items: readonly Item[]): Source[] {
+export function sourcesOf(
+  itemId: string,
+  tables: Readonly<Record<string, DropTable>>,
+  items: readonly Item[],
+): Source[] {
   const out: Source[] = [];
   for (const table of Object.values(tables))
     for (const tier of table.tiers) {

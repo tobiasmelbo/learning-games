@@ -1,0 +1,49 @@
+{
+  "id": "maths.fractions",
+  "subject": "maths",
+  "title": "Brøk",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "En brøk er en del av en helhet. I 3/4 forteller tallet under streken at helheten er delt i fire like deler, og tallet over at vi har tre av dem."
+    },
+    {
+      "id": "p2",
+      "text": "Tallet over streken heter teller, og tallet under heter nevner. Brøker som 1/2 og 2/4 er like store, fordi de viser den samme mengden."
+    },
+    {
+      "id": "p3",
+      "text": "Prosent betyr hundredeler. En halv er 50 prosent, og en fjerdedel er 25 prosent."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "brøk",
+      "explanation": "En del av en helhet, som 3/4.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "teller",
+      "explanation": "Tallet over brøkstreken.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "nevner",
+      "explanation": "Tallet under brøkstreken.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "prosent",
+      "explanation": "Hundredeler: 50 prosent er en halv.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

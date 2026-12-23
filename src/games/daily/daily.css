@@ -1,0 +1,241 @@
+/* Daily word (DESIGN.md §8.6). Our own look: rounded tiles in the game's tokens. */
+.daily {
+  align-items: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.daily-hint {
+  margin: 0;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+}
+
+.daily-board {
+  display: grid;
+  gap: 6px;
+}
+.daily-row {
+  display: grid;
+  grid-template-columns: repeat(var(--len), 52px);
+  gap: 6px;
+}
+.daily-row.shake {
+  animation: daily-shake 0.35s;
+}
+@keyframes daily-shake {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+.daily-cell {
+  height: 52px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 900;
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+}
+.daily-cell.typed {
+  border-color: var(--frame);
+  animation: daily-pop 0.12s;
+}
+.daily-cell.hit,
+.daily-cell.near,
+.daily-cell.miss {
+  color: #fff;
+  animation: daily-flip 0.45s both;
+  animation-delay: calc(var(--i) * 80ms);
+}
+.daily-cell.hit {
+  background: var(--good);
+  border-color: var(--good-dark);
+}
+.daily-cell.near {
+  background: var(--warn);
+  border-color: #b57c0c;
+}
+.daily-cell.miss {
+  background: var(--muted);
+  border-color: #4c5466;
+}
+@keyframes daily-pop {
+  50% {
+    transform: scale(1.1);
+  }
+}
+@keyframes daily-flip {
+  0% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0);
+  }
+}
+.reduce-motion .daily-cell,
+.reduce-motion .daily-row {
+  animation: none !important;
+}
+
+.daily-keys {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+.daily-keyrow {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.daily-key {
+  min-width: 38px;
+  height: 50px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: var(--panel-2);
+  box-shadow: 0 3px 0 var(--line);
+  font: inherit;
+  font-weight: 800;
+  font-size: 17px;
+  cursor: pointer;
+}
+.daily-key:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--line);
+}
+.daily-key.wide {
+  min-width: 64px;
+  font-size: 13px;
+}
+.daily-key.hit {
+  background: var(--good);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--good-dark);
+}
+.daily-key.near {
+  background: var(--warn);
+  color: #fff;
+  box-shadow: 0 3px 0 #b57c0c;
+}
+.daily-key.miss {
+  background: var(--muted);
+  color: #fff;
+  box-shadow: 0 3px 0 #4c5466;
+}
+
+.daily-end {
+  width: 100%;
+  text-align: center;
+}
+.daily-end h2 {
+  margin: 0;
+}
+.daily-quote {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--panel-2);
+  border-left: 4px solid var(--accent);
+  text-align: left;
+  border-radius: var(--radius-s);
+}
+
+.daily-goals {
+  width: 100%;
+}
+.daily-goals h3 {
+  margin: 0 0 var(--space-2);
+}
+.daily-goals ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.daily-goals li {
+  display: grid;
+  grid-template-columns: 1fr 90px 52px;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.daily-goals li.done .goal-label {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.goal-bar {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.goal-bar span {
+  display: block;
+  height: 100%;
+  background: var(--good);
+}
+.goal-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.daily-goals.compact li {
+  grid-template-columns: 1fr 70px 44px;
+  font-size: var(--fs-s, 14px);
+}
+
+/* The daily card on the game picker */
+.daily-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: var(--radius-l);
+  color: #fff;
+  font: inherit;
+  background: linear-gradient(135deg, #e0a21a, #d0731f);
+  box-shadow: 0 5px 0 rgb(0 0 0 / 0.25);
+}
+.daily-card:hover {
+  transform: translateY(-2px);
+}
+.daily-card .daily-glyph {
+  font-size: 30px;
+  font-weight: 900;
+  background: rgb(255 255 255 / 0.2);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  letter-spacing: 2px;
+}
+.daily-card h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+}
+.daily-card p {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+.daily-card .key {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.2);
+}

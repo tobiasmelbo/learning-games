@@ -8,8 +8,12 @@ import { useSave } from "../state";
 import { OddsTable } from "./OddsTable";
 import { lazy, Suspense } from "preact/compat";
 
-const KeyHeatmap = lazy(() => import("../../games/typing/KeyHeatmap").then((m) => ({ default: m.KeyHeatmap })));
-const MasteryTable = lazy(() => import("../../games/elements/MasteryTable").then((m) => ({ default: m.MasteryTable })));
+const KeyHeatmap = lazy(() =>
+  import("../../games/typing/KeyHeatmap").then((m) => ({ default: m.KeyHeatmap })),
+);
+const MasteryTable = lazy(() =>
+  import("../../games/elements/MasteryTable").then((m) => ({ default: m.MasteryTable })),
+);
 
 export function GameHome({ game }: { game: string }) {
   const def = gameById(game);
@@ -34,7 +38,9 @@ export function GameHome({ game }: { game: string }) {
   const best = (d: number) => {
     const b = g.best[String(d)];
     if (!b) return null;
-    return RANKING[def.id] === "time" ? t("results.seconds", { s: formatSeconds(b.timeMs ?? 0) }) : (def.formatScore?.(b.score) ?? String(b.score));
+    return RANKING[def.id] === "time"
+      ? t("results.seconds", { s: formatSeconds(b.timeMs ?? 0) })
+      : (def.formatScore?.(b.score) ?? String(b.score));
   };
   return (
     <div class="stack" style={{ "--accent-game": def.accent } as Record<string, string>}>
@@ -55,9 +61,15 @@ export function GameHome({ game }: { game: string }) {
                 {locked ? "🔒 " : ""}
                 {t("game.difficulty", { d })} {done && <span class="level-star">★</span>}
               </span>
-              <span class="muted" style={{ fontSize: "var(--fs-s)" }}>{t(`games.${def.id}.rules.d${d}`)}</span>
+              <span class="muted" style={{ fontSize: "var(--fs-s)" }}>
+                {t(`games.${def.id}.rules.d${d}`)}
+              </span>
               <span style={{ fontSize: "var(--fs-s)", fontWeight: 600 }}>
-                {locked ? t("game.locked", { d: d - 1 }) : done ? t("game.best", { v: best(d) ?? "–" }) : t("game.firstClearBonus")}
+                {locked
+                  ? t("game.locked", { d: d - 1 })
+                  : done
+                    ? t("game.best", { v: best(d) ?? "–" })
+                    : t("game.firstClearBonus")}
               </span>
             </button>
           );
@@ -88,10 +100,14 @@ export function GameHome({ game }: { game: string }) {
       {table.tiers.some((x) => x.minScore !== undefined) ? (
         <div class="panel stack">
           <h2>{t("odds.byScore")}</h2>
-          <p class="muted" style={{ margin: 0 }}>{t(`games.${def.id}.scoreHelp`)}</p>
+          <p class="muted" style={{ margin: 0 }}>
+            {t(`games.${def.id}.scoreHelp`)}
+          </p>
           {table.tiers.map((tier) => (
             <details key={tier.id}>
-              <summary>{t("odds.tierAt", { tier: tier.id.split(".")[1]!.toUpperCase(), n: tier.minScore ?? 0 })}</summary>
+              <summary>
+                {t("odds.tierAt", { tier: tier.id.split(".")[1]!.toUpperCase(), n: tier.minScore ?? 0 })}
+              </summary>
               <OddsTable table={table} tierId={tier.id} pityCount={save.loot.pity[tier.id] ?? 0} />
             </details>
           ))}

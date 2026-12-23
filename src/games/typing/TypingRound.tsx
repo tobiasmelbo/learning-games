@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
+import { devExpose } from "../../app/dev";
 import { dropTables } from "../../catalog";
 import { formatNumber, formatPercent, getLocale, t } from "../../i18n";
 import { defaultRng } from "../../loot/rng";
@@ -7,6 +8,7 @@ import { getSave, updateSave } from "../../storage/save";
 import type { RoundProps } from "../registry";
 import { TimerBar } from "../shared/TimerBar";
 import { useTimer } from "../shared/useTimer";
+import { BoxMeter } from "./BoxMeter";
 import { CLEAR_ACCURACY, MULTIPLIER, ROUND_MS, buildText, points, score, tierFor } from "./logic";
 
 export function TypingRound(props: RoundProps) {
@@ -17,7 +19,11 @@ export function TypingRound(props: RoundProps) {
 }
 
 function Round({ difficulty, onFinish, topics }: RoundProps & { topics: Topic[] }) {
-  const text = useMemo(() => buildText(difficulty, defaultRng(), topics, getSave().games.typing.keyStats), [difficulty, topics]);
+  const text = useMemo(
+    () => buildText(difficulty, defaultRng(), topics, getSave().games.typing.keyStats),
+    [difficulty, topics],
+  );
+  devExpose({ __answer: text });
   const [typed, setTyped] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -46,6 +52,7 @@ function Round({ difficulty, onFinish, topics }: RoundProps & { topics: Topic[] 
       cleared,
       accuracy: st.accuracy,
       score: pts,
+      wpm: st.wpm,
       durationMs: elapsedMs,
       flawless: cleared && st.accuracy === 1,
       tierId,
@@ -55,7 +62,12 @@ function Round({ difficulty, onFinish, topics }: RoundProps & { topics: Topic[] 
         { label: t("games.typing.raw"), value: formatNumber(Math.round(st.rawWpm)) },
         {
           label: t("games.typing.calc"),
-          value: t("games.typing.calcValue", { wpm: Math.round(st.wpm), mult: formatNumber(mult), pts, tier: tierId.split(".")[1]!.toUpperCase() }),
+          value: t("games.typing.calcValue", {
+            wpm: Math.round(st.wpm),
+            mult: formatNumber(mult),
+            pts,
+            tier: tierId.split(".")[1]!.toUpperCase(),
+          }),
         },
       ],
     });
@@ -64,10 +76,15 @@ function Round({ difficulty, onFinish, topics }: RoundProps & { topics: Topic[] 
   const timer = useTimer(ROUND_MS, () => finish(ROUND_MS));
   useEffect(() => input.current?.focus(), []);
   useLayoutEffect(() => {
-    // Keep the caret's line in view.
+    // Keep the caret's line second from the top, whole lines only. The box
+    // is the characters' offsetParent (position: relative), so their
+    // offsetTop is already measured from its top.
     const c = caret.current;
     const b = box.current;
-    if (c && b) b.scrollTop = Math.max(0, c.offsetTop - b.offsetTop - 44);
+    if (!c || !b) return;
+    const line = parseFloat(getComputedStyle(b).lineHeight) || 44;
+    const row = Math.floor((c.offsetTop + c.offsetHeight / 2) / line);
+    b.scrollTop = Math.max(0, row - 1) * line;
   }, [typed]);
 
   const onInput = (e: InputEvent) => {
@@ -102,20 +119,43 @@ function Round({ difficulty, onFinish, topics }: RoundProps & { topics: Topic[] 
     if (v.length >= text.length) finish(timer.stop(), v);
   };
 
-  const live = score(text, typed, keys.current.all, keys.current.wrong, Math.max(1000, ROUND_MS - timer.remaining));
+  const live = score(
+    text,
+    typed,
+    keys.current.all,
+    keys.current.wrong,
+    Math.max(1000, ROUND_MS - timer.remaining),
+  );
 
   return (
     <div class="run-card typing" onClick={() => input.current?.focus()}>
       <TimerBar remaining={timer.remaining} limit={ROUND_MS} />
       <div class="row" style={{ justifyContent: "center", gap: 24, margin: "12px 0" }}>
-        <span>{t("games.typing.wpm")}: <b>{Math.round(live.wpm)}</b></span>
-        <span>{t("games.typing.accuracy")}: <b>{keys.current.all ? formatPercent(live.accuracy) : "–"}</b></span>
+        <span>
+          {t("games.typing.wpm")}: <b>{Math.round(live.wpm)}</b>
+        </span>
+        <span>
+          {t("games.typing.accuracy")}: <b>{keys.current.all ? formatPercent(live.accuracy) : "–"}</b>
+        </span>
       </div>
+      <BoxMeter
+        table={dropTables.typing!}
+        points={points(live.wpm, difficulty)}
+        clears={
+          keys.current.all === 0 ||
+          (live.accuracy >= CLEAR_ACCURACY && live.correctChars > 0) ||
+          typed.length < 8
+        }
+      />
       <div class="typing-text" ref={box} lang={getLocale()}>
         {[...text].map((ch, k) => {
           const cls = k < typed.length ? (typed[k] === ch ? "ok" : "bad") : "";
           return (
-            <span key={k} ref={k === typed.length ? caret : undefined} class={`${cls} ${k === typed.length ? "caret" : ""}`}>
+            <span
+              key={k}
+              ref={k === typed.length ? caret : undefined}
+              class={`${cls} ${k === typed.length ? "caret" : ""}`}
+            >
               {ch}
             </span>
           );
@@ -133,10 +173,15 @@ function Round({ difficulty, onFinish, topics }: RoundProps & { topics: Topic[] 
         onCompositionEnd={(e) => onInput(e as unknown as InputEvent)}
         onPaste={(e) => e.preventDefault()}
         onDrop={(e) => e.preventDefault()}
-        onKeyDown={(e) => ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key) && e.preventDefault()}
+        onKeyDown={(e) =>
+          ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key) &&
+          e.preventDefault()
+        }
         onMouseDown={(e) => e.preventDefault()}
       />
-      <p class="muted" style={{ fontSize: "var(--fs-s)" }}>{t("games.typing.hint")}</p>
+      <p class="muted" style={{ fontSize: "var(--fs-s)" }}>
+        {t("games.typing.hint")}
+      </p>
     </div>
   );
 }

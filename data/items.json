@@ -2,93 +2,611 @@
   "version": 1,
   "items": [
     {
+      "id": "basic.arch",
+      "family": "basic",
+      "category": "building",
+      "shape": "passage",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/platformer/door-large-open.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        2
+      ],
+      "through": "ns",
+      "clearance": 1
+    },
+    {
       "id": "basic.barrel",
       "family": "basic",
       "category": "prop",
       "shape": "prop",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/platformer/barrel.glb",
       "kit": "platformer",
-      "stack": [1, 3]
+      "stack": [
+        1,
+        3
+      ]
     },
     {
       "id": "basic.block_grass",
       "family": "basic",
       "category": "block",
       "shape": "block",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/platformer/block-grass.glb",
       "kit": "platformer",
-      "stack": [3, 6]
+      "stack": [
+        3,
+        6
+      ]
     },
     {
       "id": "basic.block_grass_large",
       "family": "basic",
       "category": "block",
       "shape": "block",
-      "size": [2, 1, 2],
+      "size": [
+        2,
+        1,
+        2
+      ],
       "rarity": "uncommon",
       "model": "models/platformer/block-grass-large.glb",
       "kit": "platformer",
-      "stack": [1, 2]
+      "stack": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "basic.block_grass_long",
+      "family": "basic",
+      "category": "block",
+      "shape": "block",
+      "size": [
+        2,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/platformer/block-grass-long.glb",
+      "kit": "platformer",
+      "stack": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "basic.block_grass_tall",
+      "family": "basic",
+      "category": "block",
+      "shape": "block",
+      "size": [
+        2,
+        2,
+        2
+      ],
+      "rarity": "uncommon",
+      "model": "models/platformer/block-grass-large-tall.glb",
+      "kit": "platformer",
+      "stack": [
+        2,
+        4
+      ]
     },
     {
       "id": "basic.block_snow",
       "family": "basic",
       "category": "block",
       "shape": "block",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "uncommon",
       "model": "models/platformer/block-snow.glb",
       "kit": "platformer",
-      "stack": [3, 6]
+      "stack": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "basic.block_snow_large",
+      "family": "basic",
+      "category": "block",
+      "shape": "block",
+      "size": [
+        2,
+        1,
+        2
+      ],
+      "rarity": "uncommon",
+      "model": "models/platformer/block-snow-large.glb",
+      "kit": "platformer",
+      "stack": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "basic.block_snow_long",
+      "family": "basic",
+      "category": "block",
+      "shape": "block",
+      "size": [
+        2,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/platformer/block-snow-long.glb",
+      "kit": "platformer",
+      "stack": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "basic.bomb",
+      "family": "basic",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/platformer/bomb.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
     },
     {
       "id": "basic.chest",
       "family": "basic",
       "category": "prop",
       "shape": "prop",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "rare",
       "model": "models/platformer/chest.glb",
       "kit": "platformer",
-      "stack": [1, 1]
+      "stack": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "basic.coin_gold",
+      "family": "basic",
+      "category": "prop",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/platformer/coin-gold.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        2
+      ]
     },
     {
       "id": "basic.crate",
       "family": "basic",
       "category": "prop",
       "shape": "prop",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/platformer/crate.glb",
       "kit": "platformer",
-      "stack": [2, 4]
+      "stack": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "basic.crate_item",
+      "family": "basic",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/platformer/crate-item.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "basic.crate_strong",
+      "family": "basic",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/platformer/crate-strong.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "basic.fence_low",
+      "family": "basic",
+      "category": "wall",
+      "shape": "wall",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/platformer/fence-low-straight.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "basic.flag_red",
+      "family": "basic",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/platformer/flag.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
     },
     {
       "id": "basic.grass_hill",
       "family": "basic",
       "category": "slope",
       "shape": "slope",
-      "size": [2, 1, 2],
+      "size": [
+        2,
+        1,
+        2
+      ],
       "rarity": "uncommon",
       "model": "models/platformer/block-grass-large-slope.glb",
       "kit": "platformer",
-      "stack": [1, 2],
+      "stack": [
+        1,
+        2
+      ],
       "uphill": "n"
+    },
+    {
+      "id": "basic.grass_steps",
+      "family": "basic",
+      "category": "slope",
+      "shape": "slope",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/platformer/steps-grass.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        2
+      ],
+      "uphill": "s"
+    },
+    {
+      "id": "basic.heart",
+      "family": "basic",
+      "category": "prop",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/platformer/heart.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "basic.hedge",
+      "family": "basic",
+      "category": "wall",
+      "shape": "wall",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/platformer/hedge.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "basic.jewel",
+      "family": "basic",
+      "category": "prop",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/platformer/jewel.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "basic.key",
+      "family": "basic",
+      "category": "prop",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/platformer/key.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "basic.platform_wood",
+      "family": "basic",
+      "category": "floor",
+      "shape": "floor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/platformer/platform.glb",
+      "kit": "platformer",
+      "stack": [
+        3,
+        6
+      ],
+      "terrain": "path"
+    },
+    {
+      "id": "basic.sign",
+      "family": "basic",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/platformer/sign.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
+    },
+    {
+      "id": "basic.signpost",
+      "family": "basic",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/platformer/arrow.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
+    },
+    {
+      "id": "basic.snow_hill",
+      "family": "basic",
+      "category": "slope",
+      "shape": "slope",
+      "size": [
+        2,
+        1,
+        2
+      ],
+      "rarity": "uncommon",
+      "model": "models/platformer/block-snow-large-slope.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        2
+      ],
+      "uphill": "n"
+    },
+    {
+      "id": "basic.spring",
+      "family": "basic",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/platformer/spring.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "basic.star",
+      "family": "basic",
+      "category": "prop",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "epic",
+      "model": "models/platformer/star.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "characters.adventurer",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/mini-characters/character-raider.glb",
+      "kit": "mini-characters",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
     },
     {
       "id": "characters.alien",
       "family": "characters",
       "category": "character",
       "shape": "character",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "legendary",
       "model": "models/mini-characters/character-alien.glb",
       "kit": "mini-characters",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "characters.archer",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/mini-forest/character-archer.glb",
+      "kit": "mini-forest",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "characters.doctor",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/mini-characters/character-female-e.glb",
+      "kit": "mini-characters",
+      "stack": [
+        1,
+        1
+      ],
       "movement": "walk"
     },
     {
@@ -96,11 +614,170 @@
       "family": "characters",
       "category": "character",
       "shape": "character",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "rare",
       "model": "models/mini-characters/character-knight.glb",
       "kit": "mini-characters",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "characters.office_worker",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/mini-characters/character-male-d.glb",
+      "kit": "mini-characters",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "characters.oobi",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/platformer/character-oobi.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "hop"
+    },
+    {
+      "id": "characters.oodi",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "epic",
+      "model": "models/platformer/character-oodi.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "hop"
+    },
+    {
+      "id": "characters.ooli",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/platformer/character-ooli.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "hop"
+    },
+    {
+      "id": "characters.oopi",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/platformer/character-oopi.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "hop"
+    },
+    {
+      "id": "characters.oozi",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/platformer/character-oozi.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "hop"
+    },
+    {
+      "id": "characters.pirate",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/mini-characters/character-male-g.glb",
+      "kit": "mini-characters",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "characters.police_officer",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/mini-characters/character-male-c.glb",
+      "kit": "mini-characters",
+      "stack": [
+        1,
+        1
+      ],
       "movement": "walk"
     },
     {
@@ -108,11 +785,56 @@
       "family": "characters",
       "category": "character",
       "shape": "character",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "epic",
       "model": "models/mini-characters/character-robot.glb",
       "kit": "mini-characters",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "characters.scientist",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/mini-characters/character-male-e.glb",
+      "kit": "mini-characters",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "characters.soldier",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/mini-characters/character-soldier.glb",
+      "kit": "mini-characters",
+      "stack": [
+        1,
+        1
+      ],
       "movement": "walk"
     },
     {
@@ -120,11 +842,18 @@
       "family": "characters",
       "category": "character",
       "shape": "character",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/mini-characters/character-male-a.glb",
       "kit": "mini-characters",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "walk"
     },
     {
@@ -132,11 +861,132 @@
       "family": "characters",
       "category": "character",
       "shape": "character",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/mini-characters/character-female-a.glb",
       "kit": "mini-characters",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "characters.villager_c",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/mini-characters/character-female-b.glb",
+      "kit": "mini-characters",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "characters.villager_d",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/mini-characters/character-female-c.glb",
+      "kit": "mini-characters",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "characters.villager_e",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/mini-characters/character-female-d.glb",
+      "kit": "mini-characters",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "characters.villager_f",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/mini-characters/character-female-f.glb",
+      "kit": "mini-characters",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "characters.villager_g",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/mini-characters/character-male-b.glb",
+      "kit": "mini-characters",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "characters.villager_h",
+      "family": "characters",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/mini-characters/character-male-f.glb",
+      "kit": "mini-characters",
+      "stack": [
+        1,
+        1
+      ],
       "movement": "walk"
     },
     {
@@ -144,11 +994,18 @@
       "family": "characters",
       "category": "character",
       "shape": "character",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "uncommon",
       "model": "models/mini-characters/character-worker.glb",
       "kit": "mini-characters",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "walk"
     },
     {
@@ -156,69 +1013,135 @@
       "family": "city",
       "category": "prop",
       "shape": "prop",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "uncommon",
       "model": "models/racing/lightPostModern.glb",
       "kit": "racing",
-      "stack": [1, 2]
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
     },
     {
       "id": "city.road_corner",
       "family": "city",
       "category": "floor",
       "shape": "floor",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/racing/roadCornerSmall.glb",
       "kit": "racing",
-      "stack": [2, 4],
-      "terrain": "road"
+      "stack": [
+        2,
+        4
+      ],
+      "terrain": "road",
+      "exits": "es"
     },
     {
       "id": "city.road_crossing",
       "family": "city",
       "category": "floor",
       "shape": "floor",
-      "size": [2, 1, 2],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "uncommon",
       "model": "models/racing/roadCrossing.glb",
       "kit": "racing",
-      "stack": [1, 2],
-      "terrain": "road"
+      "stack": [
+        1,
+        2
+      ],
+      "terrain": "road",
+      "exits": "nesw"
     },
     {
       "id": "city.road_straight",
       "family": "city",
       "category": "floor",
       "shape": "floor",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/racing/roadStraight.glb",
       "kit": "racing",
-      "stack": [3, 6],
-      "terrain": "road"
+      "stack": [
+        3,
+        6
+      ],
+      "terrain": "road",
+      "exits": "ns"
     },
     {
       "id": "city.tree_small",
       "family": "city",
       "category": "nature",
       "shape": "prop",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/racing/treeSmall.glb",
       "kit": "racing",
-      "stack": [1, 2]
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "creatures.beaver",
+      "family": "creatures",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/cube-pets/animal-beaver.glb",
+      "kit": "cube-pets",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
     },
     {
       "id": "creatures.bee",
       "family": "creatures",
       "category": "creature",
       "shape": "creature",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "rare",
       "model": "models/cube-pets/animal-bee.glb",
       "kit": "cube-pets",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "fly"
     },
     {
@@ -226,11 +1149,18 @@
       "family": "creatures",
       "category": "creature",
       "shape": "creature",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "rare",
       "model": "models/cube-pets/animal-bunny.glb",
       "kit": "cube-pets",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "hop"
     },
     {
@@ -238,23 +1168,132 @@
       "family": "creatures",
       "category": "creature",
       "shape": "creature",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "uncommon",
       "model": "models/cube-pets/animal-cat.glb",
       "kit": "cube-pets",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "walk"
+    },
+    {
+      "id": "creatures.caterpillar",
+      "family": "creatures",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/cube-pets/animal-caterpillar.glb",
+      "kit": "cube-pets",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "creatures.chick",
+      "family": "creatures",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/cube-pets/animal-chick.glb",
+      "kit": "cube-pets",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "hop"
+    },
+    {
+      "id": "creatures.cow",
+      "family": "creatures",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/cube-pets/animal-cow.glb",
+      "kit": "cube-pets",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "creatures.crab",
+      "family": "creatures",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/cube-pets/animal-crab.glb",
+      "kit": "cube-pets",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "creatures.deer",
+      "family": "creatures",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/cube-pets/animal-deer.glb",
+      "kit": "cube-pets",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "hop"
     },
     {
       "id": "creatures.dog",
       "family": "creatures",
       "category": "creature",
       "shape": "creature",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "uncommon",
       "model": "models/cube-pets/animal-dog.glb",
       "kit": "cube-pets",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "walk"
     },
     {
@@ -262,11 +1301,18 @@
       "family": "creatures",
       "category": "creature",
       "shape": "creature",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "legendary",
       "model": "models/cube-pets/animal-elephant.glb",
       "kit": "cube-pets",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "walk"
     },
     {
@@ -274,227 +1320,1227 @@
       "family": "creatures",
       "category": "creature",
       "shape": "creature",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "epic",
       "model": "models/cube-pets/animal-fish.glb",
       "kit": "cube-pets",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "swim"
+    },
+    {
+      "id": "creatures.fox",
+      "family": "creatures",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/cube-pets/animal-fox.glb",
+      "kit": "cube-pets",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "creatures.giraffe",
+      "family": "creatures",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/cube-pets/animal-giraffe.glb",
+      "kit": "cube-pets",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "creatures.hog",
+      "family": "creatures",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/cube-pets/animal-hog.glb",
+      "kit": "cube-pets",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "creatures.koala",
+      "family": "creatures",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/cube-pets/animal-koala.glb",
+      "kit": "cube-pets",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "creatures.lion",
+      "family": "creatures",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "epic",
+      "model": "models/cube-pets/animal-lion.glb",
+      "kit": "cube-pets",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "creatures.monkey",
+      "family": "creatures",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/cube-pets/animal-monkey.glb",
+      "kit": "cube-pets",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "hop"
+    },
+    {
+      "id": "creatures.panda",
+      "family": "creatures",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "epic",
+      "model": "models/cube-pets/animal-panda.glb",
+      "kit": "cube-pets",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
     },
     {
       "id": "creatures.parrot",
       "family": "creatures",
       "category": "creature",
       "shape": "creature",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "epic",
       "model": "models/cube-pets/animal-parrot.glb",
       "kit": "cube-pets",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "fly"
+    },
+    {
+      "id": "creatures.penguin",
+      "family": "creatures",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/cube-pets/animal-penguin.glb",
+      "kit": "cube-pets",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
     },
     {
       "id": "creatures.pig",
       "family": "creatures",
       "category": "creature",
       "shape": "creature",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "uncommon",
       "model": "models/cube-pets/animal-pig.glb",
       "kit": "cube-pets",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "walk"
+    },
+    {
+      "id": "creatures.polar_bear",
+      "family": "creatures",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/cube-pets/animal-polar.glb",
+      "kit": "cube-pets",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "creatures.tiger",
+      "family": "creatures",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "legendary",
+      "model": "models/cube-pets/animal-tiger.glb",
+      "kit": "cube-pets",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "fantasy.ballista",
+      "family": "fantasy",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        2,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/castle/siege-ballista.glb",
+      "kit": "castle",
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
+    },
+    {
+      "id": "fantasy.bottle_crate",
+      "family": "fantasy",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/pirate/crate-bottles.glb",
+      "kit": "pirate",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "fantasy.cannon",
+      "family": "fantasy",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/pirate/cannon.glb",
+      "kit": "pirate",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "fantasy.castle_bridge",
+      "family": "fantasy",
+      "category": "building",
+      "shape": "passage",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/castle/bridge-straight.glb",
+      "kit": "castle",
+      "stack": [
+        1,
+        1
+      ],
+      "through": "ns",
+      "clearance": 1
     },
     {
       "id": "fantasy.castle_wall",
       "family": "fantasy",
       "category": "wall",
       "shape": "block",
-      "size": [1, 2, 1],
+      "size": [
+        1,
+        2,
+        1
+      ],
       "rarity": "uncommon",
       "model": "models/castle/wall.glb",
       "kit": "castle",
-      "stack": [1, 3]
+      "stack": [
+        1,
+        3
+      ]
     },
     {
       "id": "fantasy.catapult",
       "family": "fantasy",
       "category": "prop",
       "shape": "prop",
-      "size": [2, 2, 2],
+      "size": [
+        2,
+        2,
+        2
+      ],
       "rarity": "epic",
       "model": "models/castle/siege-catapult.glb",
       "kit": "castle",
-      "stack": [1, 1]
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
     },
     {
       "id": "fantasy.flag",
       "family": "fantasy",
       "category": "prop",
       "shape": "prop",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "uncommon",
       "model": "models/castle/flag.glb",
       "kit": "castle",
-      "stack": [1, 1]
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
+    },
+    {
+      "id": "fantasy.flag_pirate",
+      "family": "fantasy",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/pirate/flag-pirate.glb",
+      "kit": "pirate",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "fantasy.pirate_barrel",
+      "family": "fantasy",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/pirate/barrel.glb",
+      "kit": "pirate",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "fantasy.pirate_ship",
+      "family": "fantasy",
+      "category": "vehicle",
+      "shape": "vehicle",
+      "size": [
+        2,
+        4,
+        4
+      ],
+      "rarity": "legendary",
+      "model": "models/pirate/ship-pirate-small.glb",
+      "kit": "pirate",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "sail"
+    },
+    {
+      "id": "fantasy.rocks",
+      "family": "fantasy",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        2,
+        1,
+        2
+      ],
+      "rarity": "uncommon",
+      "model": "models/castle/rocks-large.glb",
+      "kit": "castle",
+      "stack": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "fantasy.sailing_ship",
+      "family": "fantasy",
+      "category": "vehicle",
+      "shape": "vehicle",
+      "size": [
+        2,
+        4,
+        4
+      ],
+      "rarity": "epic",
+      "model": "models/pirate/ship-small.glb",
+      "kit": "pirate",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "sail"
+    },
+    {
+      "id": "fantasy.stone_tower",
+      "family": "fantasy",
+      "category": "building",
+      "shape": "prop",
+      "size": [
+        2,
+        3,
+        2
+      ],
+      "rarity": "epic",
+      "model": "models/pirate/tower-complete-small.glb",
+      "kit": "pirate",
+      "stack": [
+        1,
+        1
+      ]
     },
     {
       "id": "fantasy.tower",
       "family": "fantasy",
       "category": "building",
       "shape": "prop",
-      "size": [1, 2, 1],
+      "size": [
+        1,
+        2,
+        1
+      ],
       "rarity": "epic",
       "model": "models/castle/tower-square.glb",
       "kit": "castle",
-      "stack": [1, 1]
+      "stack": [
+        1,
+        1
+      ]
     },
     {
       "id": "fantasy.tower_arch",
       "family": "fantasy",
       "category": "building",
       "shape": "passage",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "rare",
       "model": "models/castle/tower-square-arch.glb",
       "kit": "castle",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "through": "both",
       "clearance": 1
+    },
+    {
+      "id": "fantasy.tower_base",
+      "family": "fantasy",
+      "category": "building",
+      "shape": "block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/castle/tower-square-base.glb",
+      "kit": "castle",
+      "stack": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "fantasy.tower_battlement",
+      "family": "fantasy",
+      "category": "building",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/castle/tower-square-top.glb",
+      "kit": "castle",
+      "stack": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "fantasy.tower_door",
+      "family": "fantasy",
+      "category": "building",
+      "shape": "block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/castle/tower-square-mid-door.glb",
+      "kit": "castle",
+      "stack": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "fantasy.tower_roof",
+      "family": "fantasy",
+      "category": "building",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/castle/tower-square-top-roof.glb",
+      "kit": "castle",
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
+    },
+    {
+      "id": "fantasy.tower_window",
+      "family": "fantasy",
+      "category": "building",
+      "shape": "block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/castle/tower-square-mid-windows.glb",
+      "kit": "castle",
+      "stack": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "fantasy.treasure_chest",
+      "family": "fantasy",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/pirate/chest.glb",
+      "kit": "pirate",
+      "stack": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "fantasy.trebuchet",
+      "family": "fantasy",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        2,
+        2,
+        2
+      ],
+      "rarity": "epic",
+      "model": "models/castle/siege-trebuchet.glb",
+      "kit": "castle",
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
     },
     {
       "id": "fantasy.tree_large",
       "family": "fantasy",
       "category": "nature",
       "shape": "prop",
-      "size": [1, 2, 1],
+      "size": [
+        1,
+        2,
+        1
+      ],
       "rarity": "uncommon",
       "model": "models/castle/tree-large.glb",
       "kit": "castle",
-      "stack": [1, 1]
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
+    },
+    {
+      "id": "fantasy.tree_small",
+      "family": "fantasy",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/castle/tree-small.glb",
+      "kit": "castle",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
     },
     {
       "id": "nature.bridge_wood",
       "family": "nature",
       "category": "floor",
       "shape": "floor",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "rare",
       "model": "models/nature/bridge_wood.glb",
       "kit": "nature",
-      "stack": [1, 2],
+      "stack": [
+        1,
+        2
+      ],
       "terrain": "path"
+    },
+    {
+      "id": "nature.bush",
+      "family": "nature",
+      "category": "nature",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/plant_bushLarge.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "nature.bush_large",
+      "family": "nature",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/plant_bushDetailed.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.cactus",
+      "family": "nature",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/nature/cactus_tall.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
     },
     {
       "id": "nature.campfire",
       "family": "nature",
       "category": "prop",
       "shape": "prop",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "uncommon",
       "model": "models/nature/campfire_stones.glb",
       "kit": "nature",
-      "stack": [1, 1]
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.carrot",
+      "family": "nature",
+      "category": "nature",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/crop_carrot.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "nature.column",
+      "family": "nature",
+      "category": "building",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/nature/statue_column.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.corn",
+      "family": "nature",
+      "category": "nature",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/crops_cornStageD.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ]
     },
     {
       "id": "nature.fence",
       "family": "nature",
       "category": "wall",
       "shape": "wall",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/nature/fence_simple.glb",
       "kit": "nature",
-      "stack": [2, 4]
+      "stack": [
+        2,
+        4
+      ]
     },
     {
       "id": "nature.fence_gate",
       "family": "nature",
       "category": "wall",
       "shape": "wall",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "uncommon",
       "model": "models/nature/fence_gate.glb",
       "kit": "nature",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "clearance": 1
+    },
+    {
+      "id": "nature.fence_planks",
+      "family": "nature",
+      "category": "wall",
+      "shape": "wall",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/fence_planks.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "nature.flower_purple",
+      "family": "nature",
+      "category": "nature",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/flower_purpleA.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ]
     },
     {
       "id": "nature.flower_red",
       "family": "nature",
       "category": "nature",
       "shape": "decor",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/nature/flower_redA.glb",
       "kit": "nature",
-      "stack": [2, 4]
+      "stack": [
+        2,
+        4
+      ]
     },
     {
       "id": "nature.flower_yellow",
       "family": "nature",
       "category": "nature",
       "shape": "decor",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/nature/flower_yellowA.glb",
       "kit": "nature",
-      "stack": [2, 4]
+      "stack": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "nature.grass_large",
+      "family": "nature",
+      "category": "nature",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/grass_large.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ]
     },
     {
       "id": "nature.grass_tuft",
       "family": "nature",
       "category": "nature",
       "shape": "decor",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/nature/grass.glb",
       "kit": "nature",
-      "stack": [3, 5]
+      "stack": [
+        3,
+        5
+      ]
     },
     {
       "id": "nature.ground_grass",
       "family": "nature",
       "category": "floor",
       "shape": "floor",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/nature/ground_grass.glb",
       "kit": "nature",
-      "stack": [3, 6]
+      "stack": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "nature.hay_bale",
+      "family": "nature",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/graveyard/hay-bale.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "nature.lily",
+      "family": "nature",
+      "category": "nature",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/nature/lily_large.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        2
+      ]
     },
     {
       "id": "nature.log",
       "family": "nature",
       "category": "nature",
       "shape": "prop",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/nature/log.glb",
       "kit": "nature",
-      "stack": [1, 2]
+      "stack": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "nature.log_stack",
+      "family": "nature",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/log_stack.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ]
     },
     {
       "id": "nature.mushroom",
       "family": "nature",
       "category": "nature",
       "shape": "decor",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "uncommon",
       "model": "models/nature/mushroom_red.glb",
       "kit": "nature",
-      "stack": [1, 3]
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "nature.mushrooms",
+      "family": "nature",
+      "category": "nature",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/mushroom_redGroup.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "nature.obelisk",
+      "family": "nature",
+      "category": "building",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/nature/statue_obelisk.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.palm_tall",
+      "family": "nature",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/pirate/palm-straight.glb",
+      "kit": "pirate",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
     },
     {
       "id": "nature.path_corner",
       "family": "nature",
       "category": "floor",
       "shape": "floor",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/nature/ground_pathCorner.glb",
       "kit": "nature",
-      "stack": [2, 4],
+      "stack": [
+        2,
+        4
+      ],
+      "terrain": "path"
+    },
+    {
+      "id": "nature.path_cross",
+      "family": "nature",
+      "category": "floor",
+      "shape": "floor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/ground_pathCross.glb",
+      "kit": "nature",
+      "stack": [
+        3,
+        6
+      ],
+      "terrain": "path"
+    },
+    {
+      "id": "nature.path_end",
+      "family": "nature",
+      "category": "floor",
+      "shape": "floor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/ground_pathEnd.glb",
+      "kit": "nature",
+      "stack": [
+        3,
+        6
+      ],
+      "terrain": "path"
+    },
+    {
+      "id": "nature.path_split",
+      "family": "nature",
+      "category": "floor",
+      "shape": "floor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/ground_pathSplit.glb",
+      "kit": "nature",
+      "stack": [
+        3,
+        6
+      ],
       "terrain": "path"
     },
     {
@@ -502,137 +2548,1592 @@
       "family": "nature",
       "category": "floor",
       "shape": "floor",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/nature/ground_pathStraight.glb",
       "kit": "nature",
-      "stack": [2, 4],
+      "stack": [
+        2,
+        4
+      ],
       "terrain": "path"
+    },
+    {
+      "id": "nature.path_tile",
+      "family": "nature",
+      "category": "floor",
+      "shape": "floor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/ground_pathTile.glb",
+      "kit": "nature",
+      "stack": [
+        3,
+        6
+      ],
+      "terrain": "path"
+    },
+    {
+      "id": "nature.pot",
+      "family": "nature",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/pot_large.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.pumpkin",
+      "family": "nature",
+      "category": "nature",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/crop_pumpkin.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ]
     },
     {
       "id": "nature.river_corner",
       "family": "nature",
       "category": "floor",
       "shape": "floor",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "uncommon",
       "model": "models/nature/ground_riverCorner.glb",
       "kit": "nature",
-      "stack": [1, 3],
-      "terrain": "river"
+      "stack": [
+        1,
+        3
+      ],
+      "terrain": "river",
+      "retired": true
+    },
+    {
+      "id": "nature.river_cross",
+      "family": "nature",
+      "category": "floor",
+      "shape": "floor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/nature/ground_riverCross.glb",
+      "kit": "nature",
+      "stack": [
+        2,
+        4
+      ],
+      "terrain": "river",
+      "retired": true
+    },
+    {
+      "id": "nature.river_end",
+      "family": "nature",
+      "category": "floor",
+      "shape": "floor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/ground_riverEnd.glb",
+      "kit": "nature",
+      "stack": [
+        3,
+        6
+      ],
+      "terrain": "river",
+      "retired": true
+    },
+    {
+      "id": "nature.river_split",
+      "family": "nature",
+      "category": "floor",
+      "shape": "floor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/nature/ground_riverSplit.glb",
+      "kit": "nature",
+      "stack": [
+        2,
+        4
+      ],
+      "terrain": "river",
+      "retired": true
     },
     {
       "id": "nature.river_straight",
       "family": "nature",
       "category": "floor",
       "shape": "floor",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "uncommon",
       "model": "models/nature/ground_riverStraight.glb",
       "kit": "nature",
-      "stack": [2, 4],
-      "terrain": "river"
+      "stack": [
+        2,
+        4
+      ],
+      "terrain": "river",
+      "retired": true
     },
     {
       "id": "nature.rock_block",
       "family": "nature",
       "category": "block",
       "shape": "block",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
-      "model": "models/nature/cliff_block_rock.glb",
-      "kit": "nature",
-      "stack": [3, 6]
+      "model": "models/platformer/block-rock.glb",
+      "kit": "platformer",
+      "stack": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "nature.rock_arch",
+      "family": "nature",
+      "category": "building",
+      "shape": "passage",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/platformer/arch-rock.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        2
+      ],
+      "through": "ns",
+      "clearance": 1
     },
     {
       "id": "nature.rock_large",
       "family": "nature",
       "category": "nature",
       "shape": "prop",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
       "model": "models/nature/rock_largeA.glb",
       "kit": "nature",
-      "stack": [1, 2]
+      "stack": [
+        1,
+        2
+      ]
     },
     {
       "id": "nature.rock_slope",
       "family": "nature",
       "category": "slope",
       "shape": "slope",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "common",
-      "model": "models/nature/cliff_blockSlope_rock.glb",
-      "kit": "nature",
-      "stack": [2, 4],
+      "model": "models/platformer/slope-rock.glb",
+      "kit": "platformer",
+      "stack": [
+        2,
+        4
+      ],
       "uphill": "s"
+    },
+    {
+      "id": "nature.rock_steps",
+      "family": "nature",
+      "category": "slope",
+      "shape": "slope",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/platformer/steps-rock.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        2
+      ],
+      "uphill": "s"
+    },
+    {
+      "id": "nature.rock_tall",
+      "family": "nature",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/nature/rock_tallA.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.stone_block",
+      "family": "nature",
+      "category": "block",
+      "shape": "block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/platformer/block-stone.glb",
+      "kit": "platformer",
+      "stack": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "nature.stone_head",
+      "family": "nature",
+      "category": "building",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "epic",
+      "model": "models/nature/statue_head.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.stone_slope",
+      "family": "nature",
+      "category": "slope",
+      "shape": "slope",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/platformer/slope-stone.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        3
+      ],
+      "uphill": "s"
+    },
+    {
+      "id": "nature.stone_tall",
+      "family": "nature",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/nature/stone_tallA.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.stump",
+      "family": "nature",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/stump_round.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ]
     },
     {
       "id": "nature.tent",
       "family": "nature",
       "category": "building",
       "shape": "prop",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "rare",
       "model": "models/nature/tent_detailedOpen.glb",
       "kit": "nature",
-      "stack": [1, 1]
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.tent_small",
+      "family": "nature",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/tent_smallClosed.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
     },
     {
       "id": "nature.tree",
       "family": "nature",
       "category": "nature",
       "shape": "prop",
-      "size": [1, 2, 1],
+      "size": [
+        1,
+        2,
+        1
+      ],
       "rarity": "common",
       "model": "models/nature/tree_default.glb",
       "kit": "nature",
-      "stack": [1, 2]
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.tree_autumn",
+      "family": "nature",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/nature/tree_fat_fall.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.tree_autumn_large",
+      "family": "nature",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/nature/tree_detailed_fall.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.tree_blocky",
+      "family": "nature",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/tree_blocks.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.tree_cone",
+      "family": "nature",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/tree_cone.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
     },
     {
       "id": "nature.tree_oak",
       "family": "nature",
       "category": "nature",
       "shape": "prop",
-      "size": [1, 2, 1],
+      "size": [
+        1,
+        2,
+        1
+      ],
       "rarity": "uncommon",
       "model": "models/nature/tree_oak.glb",
       "kit": "nature",
-      "stack": [1, 2]
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.tree_palm",
+      "family": "nature",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/nature/tree_palm.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
     },
     {
       "id": "nature.tree_pine",
       "family": "nature",
       "category": "nature",
       "shape": "prop",
-      "size": [1, 2, 1],
+      "size": [
+        1,
+        2,
+        1
+      ],
       "rarity": "common",
       "model": "models/nature/tree_pineDefaultA.glb",
       "kit": "nature",
-      "stack": [1, 2]
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.tree_pine_round",
+      "family": "nature",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/tree_pineRoundA.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.tree_pine_snow",
+      "family": "nature",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/platformer/tree-pine-snow.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.tree_plateau",
+      "family": "nature",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/nature/tree_plateau.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.tree_snow",
+      "family": "nature",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/platformer/tree-snow.glb",
+      "kit": "platformer",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "nature.water",
+      "family": "nature",
+      "category": "floor",
+      "shape": "floor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/ground_riverOpen.glb",
+      "kit": "nature",
+      "stack": [
+        3,
+        6
+      ],
+      "terrain": "water",
+      "retired": true
+    },
+    {
+      "id": "nature.wheat",
+      "family": "nature",
+      "category": "nature",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/nature/crops_wheatStageB.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "space.alien",
+      "family": "space",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "epic",
+      "model": "models/space/alien.glb",
+      "kit": "space",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "hop",
+      "forward": "-z"
+    },
+    {
+      "id": "space.astronaut",
+      "family": "space",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/space/astronautA.glb",
+      "kit": "space",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk",
+      "forward": "-z"
+    },
+    {
+      "id": "space.astronaut_b",
+      "family": "space",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/space/astronautB.glb",
+      "kit": "space",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk",
+      "forward": "-z"
+    },
+    {
+      "id": "space.barrels",
+      "family": "space",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/space/barrels.glb",
+      "kit": "space",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "space.corridor",
+      "family": "space",
+      "category": "building",
+      "shape": "passage",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/space/corridor_open.glb",
+      "kit": "space",
+      "stack": [
+        1,
+        2
+      ],
+      "through": "both",
+      "clearance": 1
+    },
+    {
+      "id": "space.craft_cargo",
+      "family": "space",
+      "category": "vehicle",
+      "shape": "vehicle",
+      "size": [
+        2,
+        1,
+        3
+      ],
+      "rarity": "epic",
+      "model": "models/space/craft_cargoA.glb",
+      "kit": "space",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "fly",
+      "forward": "-z"
+    },
+    {
+      "id": "space.craft_racer",
+      "family": "space",
+      "category": "vehicle",
+      "shape": "vehicle",
+      "size": [
+        1,
+        1,
+        2
+      ],
+      "rarity": "epic",
+      "model": "models/space/craft_racer.glb",
+      "kit": "space",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "fly",
+      "forward": "-z"
+    },
+    {
+      "id": "space.craft_speeder",
+      "family": "space",
+      "category": "vehicle",
+      "shape": "vehicle",
+      "size": [
+        2,
+        1,
+        2
+      ],
+      "rarity": "legendary",
+      "model": "models/space/craft_speederA.glb",
+      "kit": "space",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "fly",
+      "forward": "-z"
+    },
+    {
+      "id": "space.crater",
+      "family": "space",
+      "category": "nature",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/space/crater.glb",
+      "kit": "space",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "space.crystals",
+      "family": "space",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/space/rock_crystals.glb",
+      "kit": "space",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "space.ground",
+      "family": "space",
+      "category": "floor",
+      "shape": "floor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/space/terrain.glb",
+      "kit": "space",
+      "stack": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "space.hangar",
+      "family": "space",
+      "category": "building",
+      "shape": "prop",
+      "size": [
+        2,
+        1,
+        2
+      ],
+      "rarity": "epic",
+      "model": "models/space/hangar_smallA.glb",
+      "kit": "space",
+      "stack": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "space.module",
+      "family": "space",
+      "category": "building",
+      "shape": "block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/space/structure_closed.glb",
+      "kit": "space",
+      "stack": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "space.road_corner",
+      "family": "space",
+      "category": "floor",
+      "shape": "floor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/racing/roadCornerSmall.glb",
+      "kit": "racing",
+      "stack": [
+        3,
+        6
+      ],
+      "terrain": "road",
+      "exits": "es"
+    },
+    {
+      "id": "space.road_cross",
+      "family": "space",
+      "category": "floor",
+      "shape": "floor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/racing/roadCrossing.glb",
+      "kit": "racing",
+      "stack": [
+        2,
+        4
+      ],
+      "terrain": "road",
+      "exits": "nesw"
+    },
+    {
+      "id": "space.road_straight",
+      "family": "space",
+      "category": "floor",
+      "shape": "floor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/racing/roadStraight.glb",
+      "kit": "racing",
+      "stack": [
+        3,
+        6
+      ],
+      "terrain": "road",
+      "exits": "ns"
+    },
+    {
+      "id": "space.rocket_base",
+      "family": "space",
+      "category": "building",
+      "shape": "block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/space/rocket_finsA.glb",
+      "kit": "space",
+      "stack": [
+        2,
+        4
+      ],
+      "fill": true
+    },
+    {
+      "id": "space.rocket_fuel",
+      "family": "space",
+      "category": "building",
+      "shape": "block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/space/rocket_fuelB.glb",
+      "kit": "space",
+      "stack": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "space.rocket_middle",
+      "family": "space",
+      "category": "building",
+      "shape": "block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/space/rocket_sidesA.glb",
+      "kit": "space",
+      "stack": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "space.rocket_top",
+      "family": "space",
+      "category": "building",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/space/rocket_topA.glb",
+      "kit": "space",
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
+    },
+    {
+      "id": "space.rover",
+      "family": "space",
+      "category": "vehicle",
+      "shape": "vehicle",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/space/rover.glb",
+      "kit": "space",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "drive",
+      "forward": "-z"
+    },
+    {
+      "id": "space.satellite_dish",
+      "family": "space",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/space/satelliteDish_large.glb",
+      "kit": "space",
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
+    },
+    {
+      "id": "spooky.altar",
+      "family": "spooky",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/graveyard/altar-stone.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
+    },
+    {
+      "id": "spooky.bench",
+      "family": "spooky",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/graveyard/bench.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
+    },
+    {
+      "id": "spooky.candles",
+      "family": "spooky",
+      "category": "prop",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/graveyard/candle-multiple.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "spooky.coffin",
+      "family": "spooky",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/graveyard/coffin.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "spooky.crypt",
+      "family": "spooky",
+      "category": "building",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/graveyard/crypt.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "spooky.crypt_large",
+      "family": "spooky",
+      "category": "building",
+      "shape": "prop",
+      "size": [
+        2,
+        1,
+        3
+      ],
+      "rarity": "epic",
+      "model": "models/graveyard/crypt-large.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "spooky.ghost",
+      "family": "spooky",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/graveyard/character-ghost.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "fly"
+    },
+    {
+      "id": "spooky.gravestone",
+      "family": "spooky",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/graveyard/gravestone-round.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
+    },
+    {
+      "id": "spooky.gravestone_cross",
+      "family": "spooky",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/graveyard/gravestone-cross.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
+    },
+    {
+      "id": "spooky.gravestone_fancy",
+      "family": "spooky",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/graveyard/gravestone-decorative.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "spooky.iron_fence",
+      "family": "spooky",
+      "category": "wall",
+      "shape": "wall",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/graveyard/iron-fence.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "spooky.jack_o_lantern",
+      "family": "spooky",
+      "category": "prop",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/graveyard/pumpkin-carved.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "spooky.jack_o_lantern_tall",
+      "family": "spooky",
+      "category": "prop",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/graveyard/pumpkin-tall-carved.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "spooky.keeper",
+      "family": "spooky",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/graveyard/character-keeper.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "spooky.lamp",
+      "family": "spooky",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/graveyard/lightpost-single.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "spooky.lantern",
+      "family": "spooky",
+      "category": "prop",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/graveyard/lantern-candle.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "spooky.skeleton",
+      "family": "spooky",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/graveyard/character-skeleton.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "spooky.stone_wall",
+      "family": "spooky",
+      "category": "wall",
+      "shape": "wall",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/graveyard/stone-wall.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "spooky.tree_crooked",
+      "family": "spooky",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        2,
+        2
+      ],
+      "rarity": "common",
+      "model": "models/graveyard/pine-crooked.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
+    },
+    {
+      "id": "spooky.tree_crooked_autumn",
+      "family": "spooky",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        2,
+        2
+      ],
+      "rarity": "uncommon",
+      "model": "models/graveyard/pine-fall-crooked.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "spooky.vampire",
+      "family": "spooky",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "epic",
+      "model": "models/graveyard/character-vampire.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "spooky.zombie",
+      "family": "spooky",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/graveyard/character-zombie.glb",
+      "kit": "graveyard",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
     },
     {
       "id": "tech.ambulance",
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [2, 2, 3],
+      "size": [
+        1,
+        1,
+        2
+      ],
       "rarity": "rare",
       "model": "models/car/ambulance.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
+    },
+    {
+      "id": "tech.buoy",
+      "family": "tech",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/watercraft/buoy.glb",
+      "kit": "watercraft",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
+    },
+    {
+      "id": "tech.canoe",
+      "family": "tech",
+      "category": "vehicle",
+      "shape": "vehicle",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/nature/canoe.glb",
+      "kit": "nature",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "sail"
     },
     {
       "id": "tech.delivery",
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [2, 2, 3],
+      "size": [
+        1,
+        1,
+        2
+      ],
       "rarity": "rare",
       "model": "models/car/delivery.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -640,11 +4141,18 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [2, 1, 3],
+      "size": [
+        1,
+        1,
+        2
+      ],
       "rarity": "rare",
       "model": "models/car/delivery-flat.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -652,23 +4160,56 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [2, 2, 3],
+      "size": [
+        1,
+        1,
+        2
+      ],
       "rarity": "rare",
       "model": "models/car/firetruck.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
+    },
+    {
+      "id": "tech.fishing_boat",
+      "family": "tech",
+      "category": "vehicle",
+      "shape": "vehicle",
+      "size": [
+        1,
+        1,
+        2
+      ],
+      "rarity": "uncommon",
+      "model": "models/watercraft/boat-fishing-small.glb",
+      "kit": "watercraft",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "sail"
     },
     {
       "id": "tech.garbage_truck",
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [2, 2, 3],
+      "size": [
+        1,
+        1,
+        2
+      ],
       "rarity": "rare",
       "model": "models/car/garbage-truck.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -676,23 +4217,56 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 2],
+      "size": [
+        1,
+        1,
+        2
+      ],
       "rarity": "rare",
       "model": "models/car/hatchback-sports.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
+    },
+    {
+      "id": "tech.houseboat",
+      "family": "tech",
+      "category": "vehicle",
+      "shape": "vehicle",
+      "size": [
+        1,
+        1,
+        2
+      ],
+      "rarity": "epic",
+      "model": "models/watercraft/boat-house-a.glb",
+      "kit": "watercraft",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "sail"
     },
     {
       "id": "tech.kart_oobi",
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "legendary",
       "model": "models/car/kart-oobi.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -700,11 +4274,18 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "legendary",
       "model": "models/car/kart-oodi.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -712,11 +4293,18 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "legendary",
       "model": "models/car/kart-ooli.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -724,11 +4312,18 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "legendary",
       "model": "models/car/kart-oopi.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -736,11 +4331,18 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "legendary",
       "model": "models/car/kart-oozi.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -748,11 +4350,18 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 2],
+      "size": [
+        1,
+        1,
+        2
+      ],
       "rarity": "rare",
       "model": "models/car/police.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -760,11 +4369,18 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 2],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "epic",
       "model": "models/car/race.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -772,11 +4388,18 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 2],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "epic",
       "model": "models/car/race-future.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -784,11 +4407,56 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 1],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "rare",
       "model": "models/watercraft/boat-row-small.glb",
       "kit": "watercraft",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "sail"
+    },
+    {
+      "id": "tech.rowboat_large",
+      "family": "tech",
+      "category": "vehicle",
+      "shape": "vehicle",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/watercraft/boat-row-large.glb",
+      "kit": "watercraft",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "sail"
+    },
+    {
+      "id": "tech.sailboat",
+      "family": "tech",
+      "category": "vehicle",
+      "shape": "vehicle",
+      "size": [
+        1,
+        2,
+        2
+      ],
+      "rarity": "rare",
+      "model": "models/watercraft/boat-sail-a.glb",
+      "kit": "watercraft",
+      "stack": [
+        1,
+        1
+      ],
       "movement": "sail"
     },
     {
@@ -796,11 +4464,18 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 2],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "rare",
       "model": "models/car/sedan.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -808,23 +4483,56 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 2],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "epic",
       "model": "models/car/sedan-sports.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
+    },
+    {
+      "id": "tech.speedboat",
+      "family": "tech",
+      "category": "vehicle",
+      "shape": "vehicle",
+      "size": [
+        1,
+        1,
+        2
+      ],
+      "rarity": "rare",
+      "model": "models/watercraft/boat-speed-a.glb",
+      "kit": "watercraft",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "sail"
     },
     {
       "id": "tech.suv",
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 2],
+      "size": [
+        1,
+        1,
+        2
+      ],
       "rarity": "rare",
       "model": "models/car/suv.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -832,11 +4540,18 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 2],
+      "size": [
+        1,
+        1,
+        2
+      ],
       "rarity": "rare",
       "model": "models/car/suv-luxury.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -844,11 +4559,18 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 2],
+      "size": [
+        1,
+        1,
+        2
+      ],
       "rarity": "rare",
       "model": "models/car/taxi.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -856,11 +4578,18 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 2],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "rare",
       "model": "models/car/tractor.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -868,11 +4597,18 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 2],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "epic",
       "model": "models/car/tractor-police.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -880,11 +4616,18 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 2],
+      "size": [
+        1,
+        1,
+        1
+      ],
       "rarity": "rare",
       "model": "models/car/tractor-shovel.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -892,11 +4635,18 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 2],
+      "size": [
+        1,
+        1,
+        2
+      ],
       "rarity": "rare",
       "model": "models/car/truck.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
     },
     {
@@ -904,24 +4654,446 @@
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 2],
+      "size": [
+        1,
+        1,
+        2
+      ],
       "rarity": "rare",
       "model": "models/car/truck-flat.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
+    },
+    {
+      "id": "tech.tugboat",
+      "family": "tech",
+      "category": "vehicle",
+      "shape": "vehicle",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/watercraft/boat-tug-c.glb",
+      "kit": "watercraft",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "sail"
     },
     {
       "id": "tech.van",
       "family": "tech",
       "category": "vehicle",
       "shape": "vehicle",
-      "size": [1, 1, 2],
+      "size": [
+        1,
+        1,
+        2
+      ],
       "rarity": "rare",
       "model": "models/car/van.glb",
       "kit": "car",
-      "stack": [1, 1],
+      "stack": [
+        1,
+        1
+      ],
       "movement": "drive"
+    },
+    {
+      "id": "winter.bench",
+      "family": "winter",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/holiday/bench.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
+    },
+    {
+      "id": "winter.cabin_door",
+      "family": "winter",
+      "category": "wall",
+      "shape": "wall",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/holiday/cabin-doorway.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        2
+      ],
+      "clearance": 1
+    },
+    {
+      "id": "winter.cabin_wall",
+      "family": "winter",
+      "category": "wall",
+      "shape": "wall",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/holiday/cabin-wall.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "winter.cabin_wall_wreath",
+      "family": "winter",
+      "category": "wall",
+      "shape": "wall",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/holiday/cabin-wall-wreath.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "winter.cabin_window",
+      "family": "winter",
+      "category": "wall",
+      "shape": "wall",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/holiday/cabin-window-a.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "winter.candy_cane",
+      "family": "winter",
+      "category": "prop",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/holiday/candy-cane-red.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "winter.christmas_tree",
+      "family": "winter",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        3,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/holiday/tree-decorated.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        1
+      ],
+      "standOn": false
+    },
+    {
+      "id": "winter.floor_stone",
+      "family": "winter",
+      "category": "floor",
+      "shape": "floor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/holiday/floor-stone.glb",
+      "kit": "holiday",
+      "stack": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "winter.floor_wood",
+      "family": "winter",
+      "category": "floor",
+      "shape": "floor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/holiday/floor-wood.glb",
+      "kit": "holiday",
+      "stack": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "winter.gingerbread",
+      "family": "winter",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/holiday/gingerbread-man.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "hop"
+    },
+    {
+      "id": "winter.lantern",
+      "family": "winter",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/holiday/lantern.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "winter.nutcracker",
+      "family": "winter",
+      "category": "character",
+      "shape": "character",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "epic",
+      "model": "models/holiday/nutcracker.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "winter.present_green",
+      "family": "winter",
+      "category": "prop",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/holiday/present-b-round.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "winter.present_red",
+      "family": "winter",
+      "category": "prop",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/holiday/present-a-cube.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "winter.reindeer",
+      "family": "winter",
+      "category": "creature",
+      "shape": "creature",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "rare",
+      "model": "models/holiday/reindeer.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        1
+      ],
+      "movement": "walk"
+    },
+    {
+      "id": "winter.sled",
+      "family": "winter",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/holiday/sled.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "winter.snow_pile",
+      "family": "winter",
+      "category": "nature",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/holiday/snow-pile.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "winter.snowman",
+      "family": "winter",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/holiday/snowman.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
+    },
+    {
+      "id": "winter.snowman_hat",
+      "family": "winter",
+      "category": "prop",
+      "shape": "prop",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/holiday/snowman-hat.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        2
+      ],
+      "standOn": false
+    },
+    {
+      "id": "winter.tree_snowy",
+      "family": "winter",
+      "category": "nature",
+      "shape": "prop",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "rarity": "common",
+      "model": "models/holiday/tree-snow-a.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        3
+      ],
+      "standOn": false
+    },
+    {
+      "id": "winter.wreath",
+      "family": "winter",
+      "category": "prop",
+      "shape": "decor",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "rarity": "uncommon",
+      "model": "models/holiday/wreath-decorated.glb",
+      "kit": "holiday",
+      "stack": [
+        1,
+        2
+      ]
     }
   ]
 }

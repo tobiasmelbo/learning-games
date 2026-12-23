@@ -1,0 +1,48 @@
+{
+  "id": "maths.fractions",
+  "subject": "maths",
+  "title": "Fractions",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "A fraction is a part of a whole. In 3/4, the bottom number says the whole is split into four equal parts, and the top number says we have three."
+    },
+    {
+      "id": "p2",
+      "text": "The top number is the numerator and the bottom number is the denominator. Fractions like 1/2 and 2/4 are equal, because they show the same amount."
+    },
+    {
+      "id": "p3",
+      "text": "A percentage is a fraction of 100. A half is 50 percent, and a quarter is 25 percent."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "fraction",
+      "explanation": "A part of a whole, like 3/4.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "numerator",
+      "explanation": "The top number of a fraction.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "half",
+      "explanation": "One of two equal parts, 1/2 or 50 percent.",
+      "paragraph": "p3",
+      "daily": true
+    },
+    {
+      "word": "quarter",
+      "explanation": "One of four equal parts, 1/4 or 25 percent.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

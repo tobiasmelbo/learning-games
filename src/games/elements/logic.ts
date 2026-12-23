@@ -20,7 +20,9 @@ export const ROUND_SIZE = 12;
 export const CLEAR_AT = 10;
 export const TIME_LIMIT_MS = 60_000;
 
-const packs = import.meta.glob<{ default: Record<string, ElementName | string> }>("../../../content/*/elements.json");
+const packs = import.meta.glob<{ default: Record<string, ElementName | string> }>(
+  "../../../content/*/elements.json",
+);
 
 /** Names in a language, falling back to English (§12.2). */
 export async function loadNames(locale: string): Promise<{ names: ElementNames; fallback: boolean }> {
@@ -60,4 +62,5 @@ export function pickRound(difficulty: number, rng: Rng, leitner: Record<string, 
 }
 
 /** Right moves a card up one box (max 5); wrong sends it back to 1. */
-export const nextBox = (box: number | undefined, right: boolean): number => (right ? Math.min(5, (box ?? 1) + 1) : 1);
+export const nextBox = (box: number | undefined, right: boolean): number =>
+  right ? Math.min(5, (box ?? 1) + 1) : 1;

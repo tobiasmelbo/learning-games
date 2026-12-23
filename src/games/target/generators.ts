@@ -18,13 +18,14 @@ export interface Puzzle {
   tags: string[];
 }
 
+// One target per round, 30 seconds (it was 2–5 targets in 60 s: too tough).
 export const ROUND: Record<number, { targets: number; live: boolean }> = {
-  1: { targets: 5, live: true },
-  2: { targets: 4, live: false },
-  3: { targets: 2, live: false },
-  4: { targets: 3, live: false },
+  1: { targets: 1, live: true },
+  2: { targets: 1, live: true },
+  3: { targets: 1, live: false },
+  4: { targets: 1, live: false },
 };
-export const TIME_LIMIT_MS = 60_000;
+export const TIME_LIMIT_MS = 30_000;
 
 function numberTiles(d: number, rng: Rng): number[] {
   const small = (k: number) => Array.from({ length: k }, () => randInt(rng, 1, 10));
@@ -35,8 +36,16 @@ function numberTiles(d: number, rng: Rng): number[] {
 }
 
 const POLY_TILES: [string, P.Poly][] = [
-  ["x", P.X], ["x + 1", [1, 1]], ["x + 2", [2, 1]], ["x − 1", [-1, 1]], ["x − 2", [-2, 1]], ["x + 3", [3, 1]],
-  ["2", [2]], ["3", [3]], ["4", [4]], ["2x", [0, 2]],
+  ["x", P.X],
+  ["x + 1", [1, 1]],
+  ["x + 2", [2, 1]],
+  ["x − 1", [-1, 1]],
+  ["x − 2", [-2, 1]],
+  ["x + 3", [3, 1]],
+  ["2", [2]],
+  ["3", [3]],
+  ["4", [4]],
+  ["2x", [0, 2]],
 ];
 
 const RULES: Record<number, { min: number; max: number; tiles: [number, number] }> = {
@@ -64,28 +73,57 @@ export function generatePuzzle(d: number, rng: Rng, weak: Set<string> = new Set(
       // Always at least one x tile and one constant.
       if (!chosen.some(([, p]) => P.degree(p) === 1) || !chosen.some(([, p]) => P.isConstant(p))) continue;
       const tiles = chosen.map(([, p]) => p);
-      const reach = solveAll(tiles, chosen.map(([l]) => l), polyDomain);
+      const reach = solveAll(
+        tiles,
+        chosen.map(([l]) => l),
+        polyDomain,
+      );
       const ok = [...reach.values()].filter(
         ({ value, best, ways }) =>
-          P.degree(value) >= 2 && P.degree(value) <= 3 && value.at(-1)! > 0 && best.tiles >= 2 && best.tiles <= 3 && ways <= 6 && value.every((c) => Math.abs(c) <= 30),
+          P.degree(value) >= 2 &&
+          P.degree(value) <= 3 &&
+          value.at(-1)! > 0 &&
+          best.tiles >= 2 &&
+          best.tiles <= 3 &&
+          ways <= 6 &&
+          value.every((c) => Math.abs(c) <= 30),
       );
       if (!ok.length) continue;
-      const pool = weak.size && attempt < 20 ? ok.filter((o) => tagsOf(o.best, true).some((t) => weak.has(t))) : ok;
+      const pool =
+        weak.size && attempt < 20 ? ok.filter((o) => tagsOf(o.best, true).some((t) => weak.has(t))) : ok;
       const c = pick(rng, pool.length ? pool : ok);
       const tags = [...tagsOf(c.best, true), `poly.deg${P.degree(c.value)}`];
-      return { labels: chosen.map(([l]) => l), tiles, target: c.value, targetLabel: P.format(c.value), solution: c.best, tags };
+      return {
+        labels: chosen.map(([l]) => l),
+        tiles,
+        target: c.value,
+        targetLabel: P.format(c.value),
+        solution: c.best,
+        tags,
+      };
     }
     const rule = RULES[d]!;
     const tiles = numberTiles(d, rng);
     const reach = solveAll(tiles, tiles.map(String), numberDomain);
     const ok = [...reach.values()].filter(
       ({ value, best }) =>
-        value >= rule.min && value <= rule.max && best.tiles >= rule.tiles[0] && best.tiles <= rule.tiles[1] && !tiles.includes(value),
+        value >= rule.min &&
+        value <= rule.max &&
+        best.tiles >= rule.tiles[0] &&
+        best.tiles <= rule.tiles[1] &&
+        !tiles.includes(value),
     );
     if (!ok.length) continue;
     const pool = weak.size && attempt < 20 ? ok.filter((o) => tagsOf(o.best).some((t) => weak.has(t))) : ok;
     const c = pick(rng, pool.length ? pool : ok);
-    return { labels: tiles.map(String), tiles, target: c.value, targetLabel: String(c.value), solution: c.best, tags: tagsOf(c.best) };
+    return {
+      labels: tiles.map(String),
+      tiles,
+      target: c.value,
+      targetLabel: String(c.value),
+      solution: c.best,
+      tags: tagsOf(c.best),
+    };
   }
 }
 

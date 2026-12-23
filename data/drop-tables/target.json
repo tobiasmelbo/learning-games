@@ -1,12 +1,45 @@
 {
   "game": "target",
-  "families": ["basic", "city", "tech"],
+  "families": ["basic", "city", "tech", "space"],
   "include": [],
-  "pity": { "rarity": "rare", "after": 10 },
+  "pity": {
+    "rarity": "rare",
+    "after": 10
+  },
   "tiers": [
-    { "id": "target.d1", "weights": { "common": 80, "uncommon": 20 } },
-    { "id": "target.d2", "weights": { "common": 60, "uncommon": 30, "rare": 10 } },
-    { "id": "target.d3", "weights": { "common": 45, "uncommon": 32, "rare": 18, "epic": 5 } },
-    { "id": "target.d4", "weights": { "common": 35, "uncommon": 33, "rare": 20, "epic": 10, "legendary": 2 } }
+    {
+      "id": "target.d1",
+      "weights": {
+        "common": 80,
+        "uncommon": 20
+      }
+    },
+    {
+      "id": "target.d2",
+      "weights": {
+        "common": 60,
+        "uncommon": 30,
+        "rare": 10
+      }
+    },
+    {
+      "id": "target.d3",
+      "weights": {
+        "common": 45,
+        "uncommon": 32,
+        "rare": 18,
+        "epic": 5
+      }
+    },
+    {
+      "id": "target.d4",
+      "weights": {
+        "common": 35,
+        "uncommon": 33,
+        "rare": 20,
+        "epic": 7.4,
+        "legendary": 2
+      }
+    }
   ]
 }

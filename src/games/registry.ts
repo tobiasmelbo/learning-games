@@ -9,6 +9,8 @@ export interface RoundReport {
   score: number;
   durationMs: number;
   flawless: boolean;
+  /** Typing: words per minute (daily goals). */
+  wpm?: number;
   /** Typing: the score decides the tier. Others: the difficulty does. */
   tierId?: string;
   /** Lines for the results screen, already translated. */

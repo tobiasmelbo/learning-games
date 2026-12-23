@@ -40,7 +40,12 @@ export function Window(props: {
       >
         <header class="win-bar">
           {onBack ? (
-            <button class="win-icon" onClick={onBack} aria-label={t("common.back")} title={`${t("common.back")} (Esc)`}>
+            <button
+              class="win-icon"
+              onClick={onBack}
+              aria-label={t("common.back")}
+              title={`${t("common.back")} (Esc)`}
+            >
               ‹
             </button>
           ) : (
@@ -48,7 +53,12 @@ export function Window(props: {
           )}
           <h1 class="win-title">{props.title}</h1>
           {onClose ? (
-            <button class="win-icon close" onClick={onClose} aria-label={t("common.close")} title={t("common.close")}>
+            <button
+              class="win-icon close"
+              onClick={onClose}
+              aria-label={t("common.close")}
+              title={t("common.close")}
+            >
               ×
             </button>
           ) : (

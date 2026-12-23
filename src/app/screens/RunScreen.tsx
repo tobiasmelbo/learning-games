@@ -1,9 +1,12 @@
 import { lazy, Suspense } from "preact/compat";
 import { useEffect, useState } from "preact/hooks";
+import { sfx } from "../../audio/sfx";
 import { dropTables, items } from "../../catalog";
 import { RARITIES } from "../../catalog/schema";
 import { gameById, type RoundReport } from "../../games/registry";
 import { applyRound, type RoundOutcome } from "../../games/shared/progress";
+import { applyGoals } from "../../games/daily/progress";
+import { localDate } from "../../games/daily/logic";
 import { formatPercent, t } from "../../i18n";
 import { BONUS } from "../../loot/odds";
 import { defaultRng } from "../../loot/rng";
@@ -40,18 +43,26 @@ export function RunScreen({ game, difficulty }: { game: string; difficulty: numb
   });
 
   useEffect(() => {
+    if (phase.k === "play") sfx.go();
     if (phase.k !== "countdown") return;
-    const id = setTimeout(() => setPhase(phase.n > 1 ? { k: "countdown", n: phase.n - 1 } : { k: "play", key: round }), 700);
+    sfx.tick();
+    const id = setTimeout(
+      () => setPhase(phase.n > 1 ? { k: "countdown", n: phase.n - 1 } : { k: "play", key: round }),
+      700,
+    );
     return () => clearTimeout(id);
   }, [phase]);
 
-  if (!def || difficulty < 1 || difficulty > def.difficulties) return <div class="page">{t("common.notFound")}</div>;
+  if (!def || difficulty < 1 || difficulty > def.difficulties)
+    return <div class="page">{t("common.notFound")}</div>;
   if (difficulty > unlocked)
     return (
       <div class="run">
         <div class="panel run-card stack">
           <p>{t("game.locked", { d: difficulty - 1 })}</p>
-          <button class="btn" onClick={() => go(`#/play/${game}`)}>{t("common.back")}</button>
+          <button class="btn" onClick={() => go(`#/play/${game}`)}>
+            {t("common.back")}
+          </button>
         </div>
       </div>
     );
@@ -67,13 +78,35 @@ export function RunScreen({ game, difficulty }: { game: string; difficulty: numb
     updateSave((s) => {
       outcome = applyRound(
         s,
-        { game: def.id, difficulty, tierId, cleared: report.cleared, accuracy: report.accuracy, score: report.score, durationMs: report.durationMs, flawless: report.flawless },
+        {
+          game: def.id,
+          difficulty,
+          tierId,
+          cleared: report.cleared,
+          accuracy: report.accuracy,
+          score: report.score,
+          durationMs: report.durationMs,
+          flawless: report.flawless,
+        },
         dropTables[def.id]!,
         items,
         defaultRng(),
         def.difficulties,
       );
+      // Daily goals (§8.6): each goal finished now adds a box, all of them a daily crate.
+      const daily = applyGoals(
+        s,
+        localDate(),
+        { game: def.id, tierId, cleared: report.cleared, accuracy: report.accuracy, wpm: report.wpm },
+        dropTables[def.id]!,
+        dropTables.daily!,
+        items,
+        defaultRng(),
+      );
+      outcome.drops.push(...daily);
     });
+    if (report.cleared) sfx.win();
+    else sfx.lose();
     setPhase({ k: "results", report, tierId, outcome });
   };
 
@@ -119,7 +152,11 @@ export function RunScreen({ game, difficulty }: { game: string; difficulty: numb
       )}
       {phase.k === "box" && (
         <Suspense fallback={null}>
-          <BoxOpening drops={phase.outcome.drops} tierId={phase.tierId} onDone={() => setPhase({ ...phase, k: "results", outcome: { ...phase.outcome, drops: [] } })} onAgain={start} />
+          <BoxOpening
+            drops={phase.outcome.drops}
+            onDone={() => setPhase({ ...phase, k: "results", outcome: { ...phase.outcome, drops: [] } })}
+            onAgain={start}
+          />
         </Suspense>
       )}
     </div>
@@ -163,19 +200,37 @@ function Results(props: {
       </dl>
       {report.cleared && (
         <div class="row" style={{ justifyContent: "center" }}>
-          {outcome.firstClear && <span class="tag" style={{ background: "var(--warn)", color: "#fff" }}>{t("results.firstClear")}</span>}
-          {outcome.personalBest && <span class="tag">{t("results.personalBest", { x: BONUS.personalBest })}</span>}
+          {outcome.firstClear && (
+            <span class="tag" style={{ background: "var(--warn)", color: "#fff" }}>
+              {t("results.firstClear")}
+            </span>
+          )}
+          {outcome.personalBest && (
+            <span class="tag">{t("results.personalBest", { x: BONUS.personalBest })}</span>
+          )}
           {report.flawless && <span class="tag">{t("results.flawless", { x: BONUS.flawless })}</span>}
           {outcome.unlocked && <span class="tag">{t("results.unlocked", { d: outcome.unlocked })}</span>}
+          {outcome.drops.some((d) => d.source === "goal") && (
+            <span class="tag" style={{ background: "#e0a21a", color: "#fff" }}>
+              {t("daily.goalDone")}
+            </span>
+          )}
         </div>
       )}
       {report.cleared && !opened && (
         <p class="muted" style={{ fontSize: "var(--fs-s)" }}>
           {t("results.odds")}{" "}
-          {RARITIES.filter((r) => odds[r]).map((r) => `${t(`rarity.${r}`)} ${formatPercent(odds[r]!)}`).join(" · ")}
+          {RARITIES.filter((r) => odds[r])
+            .map((r) => `${t(`rarity.${r}`)} ${formatPercent(odds[r]!)}`)
+            .join(" · ")}
         </p>
       )}
       {!report.cleared && <p class="muted">{t("results.noLoot")}</p>}
+      {report.cleared && !opened && (
+        <p class="muted" style={{ fontSize: "var(--fs-s)" }}>
+          {t("boxes.later")}
+        </p>
+      )}
       {report.review && report.review.length > 0 && (
         <details>
           <summary>{t("results.review")}</summary>
@@ -190,9 +245,14 @@ function Results(props: {
       )}
       <div class="row" style={{ justifyContent: "center" }}>
         {report.cleared && !opened ? (
-          <button class="btn good big" onClick={props.onOpen} autoFocus>
-            {t("results.openBox", { count: outcome.drops.length })}
-          </button>
+          <>
+            <button class="btn good big" onClick={props.onOpen} autoFocus>
+              {t("results.openBox", { count: outcome.drops.length })}
+            </button>
+            <button class="btn" onClick={props.onAgain}>
+              {t("boxes.again")}
+            </button>
+          </>
         ) : (
           <button class="btn primary big" onClick={props.onAgain} autoFocus>
             {t("results.again")}

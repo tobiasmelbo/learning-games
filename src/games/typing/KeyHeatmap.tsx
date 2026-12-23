@@ -22,7 +22,15 @@ export function KeyHeatmap({ stats }: { stats: Record<string, SkillStat> }) {
             {[...r].map((k) => {
               const s = stats[k];
               return (
-                <span key={k} style={{ background: colour(s) }} title={s ? `${k}: ${formatPercent(s.wrong / Math.max(1, s.seen))} ${t("games.typing.errors")}` : k}>
+                <span
+                  key={k}
+                  style={{ background: colour(s) }}
+                  title={
+                    s
+                      ? `${k}: ${formatPercent(s.wrong / Math.max(1, s.seen))} ${t("games.typing.errors")}`
+                      : k
+                  }
+                >
                   {k}
                 </span>
               );
@@ -30,7 +38,9 @@ export function KeyHeatmap({ stats }: { stats: Record<string, SkillStat> }) {
           </div>
         ))}
       </div>
-      <p class="muted" style={{ fontSize: "var(--fs-s)", margin: 0 }}>{t("games.typing.heatmapHelp")}</p>
+      <p class="muted" style={{ fontSize: "var(--fs-s)", margin: 0 }}>
+        {t("games.typing.heatmapHelp")}
+      </p>
     </div>
   );
 }

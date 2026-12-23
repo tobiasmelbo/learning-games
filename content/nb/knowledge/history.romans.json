@@ -1,0 +1,48 @@
+{
+  "id": "history.romans",
+  "subject": "history",
+  "title": "Romerriket",
+  "level": 2,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Roma begynte som en liten by i Italia. I løpet av flere hundre år vokste den til et rike som styrte land rundt hele Middelhavet."
+    },
+    {
+      "id": "p2",
+      "text": "Romerne bygde lange, rette veier, broer og akvedukter som fraktet friskt vann inn til byene. Noen av dem står fortsatt i dag."
+    },
+    {
+      "id": "p3",
+      "text": "Latin, språket til romerne, er roten til italiensk, spansk og fransk. Mange norske ord kommer også fra latin."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "rike",
+      "explanation": "Mange land styrt av én hersker eller regjering.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "veier",
+      "explanation": "Romerne bygde lange, rette veier over hele riket.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "akvedukter",
+      "explanation": "Kanaler og broer som fraktet vann til byene.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "latin",
+      "explanation": "Språket til romerne.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

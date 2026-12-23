@@ -1,0 +1,47 @@
+{
+  "id": "history.printing",
+  "subject": "history",
+  "title": "Boktrykkerkunsten",
+  "level": 2,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Før boktrykkerkunsten måtte alle bøker skrives av for hånd. Det tok lang tid å lage en bok, så bøker var sjeldne og dyre."
+    },
+    {
+      "id": "p2",
+      "text": "Rundt år 1450 bygde Johannes Gutenberg i Tyskland en trykkpresse med løse bokstaver av metall. Nå kunne sider trykkes raskt."
+    },
+    {
+      "id": "p3",
+      "text": "Billigere bøker spredte nyheter og ideer mye raskere. Flere lærte å lese, og det hjalp vitenskap og utdanning å vokse."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "bøker",
+      "explanation": "De måtte skrives av for hånd før trykkpressen kom.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "trykkpresse",
+      "explanation": "Maskinen Gutenberg brukte til å trykke sider.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "Gutenberg",
+      "explanation": "Tyskeren som bygde en trykkpresse med løse bokstaver rundt 1450.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "ideer",
+      "explanation": "Trykte bøker spredte dem raskere enn før.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

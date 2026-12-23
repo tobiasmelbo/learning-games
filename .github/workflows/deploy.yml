@@ -10,9 +10,11 @@ permissions:
   pages: write
   id-token: write
 
+# One queue per branch/PR, so a PR build never cancels a running Pages deploy from main.
+# Deploys from main are never cancelled mid-flight; PR builds supersede older ones.
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:

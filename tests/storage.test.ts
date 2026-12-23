@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { KEY, loadNotice, loadSave, getSave, updateSave, flush, corruptData, type KeyValueStore } from "../src/storage/save";
+import {
+  KEY,
+  loadNotice,
+  loadSave,
+  getSave,
+  updateSave,
+  flush,
+  corruptData,
+  type KeyValueStore,
+} from "../src/storage/save";
 import { migrate } from "../src/storage/migrations";
 import { newSave, SaveSchema } from "../src/storage/schema";
 import { exportJson, readExport } from "../src/storage/transfer";
@@ -9,7 +18,12 @@ import { mulberry32 } from "../src/loot/rng";
 
 const memory = (init: Record<string, string> = {}): KeyValueStore & { data: Record<string, string> } => {
   const data = { ...init };
-  return { data, getItem: (k) => data[k] ?? null, setItem: (k, v) => void (data[k] = v), removeItem: (k) => void delete data[k] };
+  return {
+    data,
+    getItem: (k) => data[k] ?? null,
+    setItem: (k, v) => void (data[k] = v),
+    removeItem: (k) => void delete data[k],
+  };
 };
 
 describe("save", () => {
@@ -33,7 +47,9 @@ describe("save", () => {
     expect(corruptData()).toBe("{not json");
   });
   it("migrations run in order and refuse newer saves", () => {
-    const list = [{ from: 0, to: 1, migrate: (o: Record<string, unknown>) => ({ ...o, schema: 1, added: true }) }];
+    const list = [
+      { from: 0, to: 1, migrate: (o: Record<string, unknown>) => ({ ...o, schema: 1, added: true }) },
+    ];
     expect(migrate({ schema: 0 }, 1, list)).toEqual({ schema: 1, added: true });
     expect(() => migrate({ schema: 2 }, 1, list)).toThrow();
   });
@@ -52,8 +68,20 @@ describe("round outcome", () => {
     const s = newSave();
     const out = applyRound(
       s,
-      { game: "maths", difficulty: 1, tierId: "maths.d1", cleared: true, accuracy: 1, score: 0, durationMs: 20_000, flawless: true },
-      dropTables.maths!, items, mulberry32(3), 5,
+      {
+        game: "maths",
+        difficulty: 1,
+        tierId: "maths.d1",
+        cleared: true,
+        accuracy: 1,
+        score: 0,
+        durationMs: 20_000,
+        flawless: true,
+      },
+      dropTables.maths!,
+      items,
+      mulberry32(3),
+      5,
     );
     expect(out.firstClear).toBe(true);
     expect(out.unlocked).toBe(2);
@@ -63,8 +91,20 @@ describe("round outcome", () => {
     expect(s.games.maths.best["1"]!.timeMs).toBe(20_000);
     const again = applyRound(
       s,
-      { game: "maths", difficulty: 1, tierId: "maths.d1", cleared: true, accuracy: 1, score: 0, durationMs: 15_000, flawless: false },
-      dropTables.maths!, items, mulberry32(4), 5,
+      {
+        game: "maths",
+        difficulty: 1,
+        tierId: "maths.d1",
+        cleared: true,
+        accuracy: 1,
+        score: 0,
+        durationMs: 15_000,
+        flawless: false,
+      },
+      dropTables.maths!,
+      items,
+      mulberry32(4),
+      5,
     );
     expect(again.drops).toHaveLength(1);
     expect(again.personalBest).toBe(true);
@@ -74,8 +114,20 @@ describe("round outcome", () => {
     const s = newSave();
     const out = applyRound(
       s,
-      { game: "maths", difficulty: 1, tierId: "maths.d1", cleared: false, accuracy: 0.5, score: 0, durationMs: 45_000, flawless: false },
-      dropTables.maths!, items, mulberry32(3), 5,
+      {
+        game: "maths",
+        difficulty: 1,
+        tierId: "maths.d1",
+        cleared: false,
+        accuracy: 0.5,
+        score: 0,
+        durationMs: 45_000,
+        flawless: false,
+      },
+      dropTables.maths!,
+      items,
+      mulberry32(3),
+      5,
     );
     expect(out.drops).toHaveLength(0);
     expect(s.games.maths.stats.played).toBe(1);

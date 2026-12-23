@@ -1,0 +1,48 @@
+{
+  "id": "physics.electricity",
+  "subject": "physics",
+  "title": "Electricity",
+  "level": 2,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Electricity is a flow of tiny charged particles called electrons. The flow is called a current, and it needs a closed loop to move in."
+    },
+    {
+      "id": "p2",
+      "text": "A closed loop of wires with a battery and a bulb is a circuit. If the loop is broken, for example by a switch, the bulb goes out."
+    },
+    {
+      "id": "p3",
+      "text": "Metals such as copper let electricity through easily, so they are good conductors. Plastic and rubber do not, so they are used as insulators."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "current",
+      "explanation": "A flow of electricity.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "circuit",
+      "explanation": "A closed loop that electricity can flow around.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "switch",
+      "explanation": "Something that opens or closes a circuit.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "conductors",
+      "explanation": "Materials that let electricity through easily.",
+      "paragraph": "p3"
+    }
+  ]
+}

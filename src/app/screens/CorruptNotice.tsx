@@ -17,8 +17,12 @@ export function CorruptNotice({ onClose }: { onClose: () => void }) {
         <h2>{t("corrupt.title")}</h2>
         <p>{t("corrupt.text")}</p>
         <div class="row">
-          <button class="btn" onClick={download}>{t("corrupt.download")}</button>
-          <button class="btn primary" onClick={() => (clearCorrupt(), onClose())}>{t("common.ok")}</button>
+          <button class="btn" onClick={download}>
+            {t("corrupt.download")}
+          </button>
+          <button class="btn primary" onClick={() => (clearCorrupt(), onClose())}>
+            {t("common.ok")}
+          </button>
         </div>
       </div>
     </Modal>

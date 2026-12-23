@@ -29,7 +29,8 @@ export function readExport(text: string): { save: Save; summary: ImportSummary }
   } catch {
     throw new Error("notJson");
   }
-  if (wrapper.app !== APP || typeof wrapper.save !== "object") throw new Error("notOurs");
+  if (!wrapper || typeof wrapper !== "object" || wrapper.app !== APP) throw new Error("notOurs");
+  if (!wrapper.save || typeof wrapper.save !== "object") throw new Error("notOurs");
   if (wrapper.format !== FORMAT) throw new Error("newerFormat");
   const { save } = parseSave(JSON.stringify(wrapper.save));
   return { save, summary: summarize(save) };
@@ -72,7 +73,9 @@ export async function fromTransferCode(code: string): Promise<string> {
   const trimmed = code.trim();
   if (!trimmed.startsWith("LG1.")) throw new Error("badCode");
   try {
-    return new TextDecoder().decode(await pipe(fromB64(trimmed.slice(4)), new DecompressionStream("deflate-raw")));
+    return new TextDecoder().decode(
+      await pipe(fromB64(trimmed.slice(4)), new DecompressionStream("deflate-raw")),
+    );
   } catch {
     throw new Error("badCode");
   }

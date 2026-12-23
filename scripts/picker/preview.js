@@ -12,8 +12,11 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-const W = 296, H = 260;
-const BLUE = 0x2f6fde, ORANGE = 0xf08a24, GREEN = 0x2fa84f;
+const W = 296,
+  H = 260;
+const BLUE = 0x2f6fde,
+  ORANGE = 0xf08a24,
+  GREEN = 0x2fa84f;
 
 let renderer, scene, camera, controls, root;
 const loader = new GLTFLoader();
@@ -43,7 +46,16 @@ const draw = () => renderer.render(scene, camera);
 
 function loadModel(url) {
   if (!cache.has(url))
-    cache.set(url, loader.loadAsync(url).then((g) => g.scene).catch((e) => { cache.delete(url); throw e; }));
+    cache.set(
+      url,
+      loader
+        .loadAsync(url)
+        .then((g) => g.scene)
+        .catch((e) => {
+          cache.delete(url);
+          throw e;
+        }),
+    );
   return cache.get(url);
 }
 
@@ -51,7 +63,13 @@ function loadModel(url) {
 function boxLines(x0, y0, z0, x1, y1, z1, color, dashed = false) {
   const geo = new THREE.EdgesGeometry(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0));
   const mat = dashed
-    ? new THREE.LineDashedMaterial({ color, dashSize: 0.08, gapSize: 0.06, depthTest: false, transparent: true })
+    ? new THREE.LineDashedMaterial({
+        color,
+        dashSize: 0.08,
+        gapSize: 0.06,
+        depthTest: false,
+        transparent: true,
+      })
     : new THREE.LineBasicMaterial({ color, depthTest: false, transparent: true });
   const lines = new THREE.LineSegments(geo, mat);
   lines.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
@@ -90,9 +108,14 @@ export async function showPreview(host, { url, size, scale, uphill, shape, throu
   const [w, h, d] = size;
 
   // Ground grid on whole cells, 2 cells beyond the footprint; lines inside the footprint in blue
-  const pts = [], cols = [];
-  const grey = new THREE.Color(0xc9cdd4), blue = new THREE.Color(BLUE);
-  const line = (x0, z0, x1, z1, c) => { pts.push(x0, 0.001, z0, x1, 0.001, z1); cols.push(c.r, c.g, c.b, c.r, c.g, c.b); };
+  const pts = [],
+    cols = [];
+  const grey = new THREE.Color(0xc9cdd4),
+    blue = new THREE.Color(BLUE);
+  const line = (x0, z0, x1, z1, c) => {
+    pts.push(x0, 0.001, z0, x1, 0.001, z1);
+    cols.push(c.r, c.g, c.b, c.r, c.g, c.b);
+  };
   for (let x = -2; x <= w + 2; x++) line(x, -2, x, d + 2, grey);
   for (let z = -2; z <= d + 2; z++) line(-2, z, w + 2, z, grey);
   for (let x = 1; x < w; x++) line(x, 0, x, d, blue);
@@ -118,7 +141,9 @@ export async function showPreview(host, { url, size, scale, uphill, shape, throu
   m.position.set(w / 2 - (b.min.x + b.max.x) / 2, -b.min.y, d / 2 - (b.min.z + b.max.z) / 2);
   root.add(m);
   const s = b.getSize(new THREE.Vector3());
-  root.add(boxLines(w / 2 - s.x / 2, 0, d / 2 - s.z / 2, w / 2 + s.x / 2, s.y, d / 2 + s.z / 2, ORANGE, true));
+  root.add(
+    boxLines(w / 2 - s.x / 2, 0, d / 2 - s.z / 2, w / 2 + s.x / 2, s.y, d / 2 + s.z / 2, ORANGE, true),
+  );
 
   // Compass: N is -Z. Uphill arrow for slopes.
   const n = label("N");
@@ -128,7 +153,14 @@ export async function showPreview(host, { url, size, scale, uphill, shape, throu
     const dir = { n: [0, 0, -1], e: [1, 0, 0], s: [0, 0, 1], w: [-1, 0, 0] }[uphill];
     const v = new THREE.Vector3(...dir);
     const len = (Math.abs(dir[0]) ? w : d) * 0.8;
-    const arrow = new THREE.ArrowHelper(v, new THREE.Vector3(w / 2, h + 0.05, d / 2).addScaledVector(v, -len / 2), len, 0xc93838, 0.25, 0.18);
+    const arrow = new THREE.ArrowHelper(
+      v,
+      new THREE.Vector3(w / 2, h + 0.05, d / 2).addScaledVector(v, -len / 2),
+      len,
+      0xc93838,
+      0.25,
+      0.18,
+    );
     arrow.renderOrder = 3;
     arrow.traverse((o) => o.material && Object.assign(o.material, { depthTest: false }));
     root.add(arrow);
@@ -141,13 +173,13 @@ export async function showPreview(host, { url, size, scale, uphill, shape, throu
   if (ways.length) {
     const top = Math.min(clearance, h);
     if (shape === "passage") {
-    const open = new THREE.Mesh(
-      new THREE.BoxGeometry(w, top, d),
-      new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.16, depthWrite: false }),
-    );
-    open.position.set(w / 2, top / 2, d / 2);
-    root.add(open);
-    root.add(boxLines(0, 0, 0, w, top, d, GREEN, true));
+      const open = new THREE.Mesh(
+        new THREE.BoxGeometry(w, top, d),
+        new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.16, depthWrite: false }),
+      );
+      open.position.set(w / 2, top / 2, d / 2);
+      root.add(open);
+      root.add(boxLines(0, 0, 0, w, top, d, GREEN, true));
     } // a doorway wall is thin: arrows only
     for (const way of ways) {
       const v = way === "ns" ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);

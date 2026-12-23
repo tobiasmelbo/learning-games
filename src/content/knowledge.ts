@@ -11,7 +11,14 @@ export const TopicSchema = z.object({
   licence: z.string(),
   reviewed: z.boolean(),
   paragraphs: z.array(z.object({ id: z.string(), text: z.string().min(40).max(320) })).min(1),
-  keywords: z.array(z.object({ word: z.string(), explanation: z.string(), paragraph: z.string(), daily: z.boolean().optional() })),
+  keywords: z.array(
+    z.object({
+      word: z.string(),
+      explanation: z.string(),
+      paragraph: z.string(),
+      daily: z.boolean().optional(),
+    }),
+  ),
 });
 export type Topic = z.infer<typeof TopicSchema>;
 
@@ -26,6 +33,9 @@ export async function loadTopics(locale: string): Promise<{ topics: Topic[]; fal
   return { topics, fallback };
 }
 
+/** Letters with a key of their own on the keyboards we teach (Norwegian has æ ø å). */
+const PLAIN = /^[a-zæøå]+$/;
+
 /** Words for Easy/Medium typing: lowercase, no punctuation, no duplicates. */
 export function wordPools(topics: Topic[]): { short: string[]; all: string[] } {
   const all = new Set<string>();
@@ -33,7 +43,9 @@ export function wordPools(topics: Topic[]): { short: string[]; all: string[] } {
     for (const p of t.paragraphs)
       for (const w of p.text.toLocaleLowerCase().split(/\s+/)) {
         const clean = w.replace(/[^\p{L}]/gu, "");
-        if (clean.length >= 2) all.add(clean);
+        // Levels 1–2 use only letters with a key of their own (a–z, æ ø å);
+        // words like "én" or "müsli" wait for the sentences of levels 3–4.
+        if (clean.length >= 2 && PLAIN.test(clean)) all.add(clean);
       }
   const list = [...all].sort();
   return { short: list.filter((w) => w.length <= 5), all: list };
