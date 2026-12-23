@@ -53,7 +53,8 @@
     "characters": "Figurer",
     "winter": "Vinter",
     "space": "Verdensrommet",
-    "spooky": "Skummelt"
+    "spooky": "Skummelt",
+    "home": "Hjem"
   },
   "welcome": {
     "title": "Velkommen til {name}",
@@ -88,7 +89,51 @@
       "percentOf": "{p} % av {n}",
       "solved": "Løst",
       "progress": "Oppgave {n} av {total}",
-      "answer": "Svaret ditt"
+      "answer": "Svaret ditt",
+      "tips": {
+        "t1": "9 ganger et tall? Ta 10 ganger og trekk fra tallet én gang: 9 × 7 = 70 − 7.",
+        "t2": "Pluss med 8 eller 9? Fyll opp til ti først: 8 + 5 = 8 + 2 + 3.",
+        "t3": "Deling er ganging baklengs: 56 ÷ 7 spør ? × 7 = 56.",
+        "t4": "5 ganger et tall er halvparten av 10 ganger: 5 × 14 = 140 ÷ 2.",
+        "t5": "Bommer du to ganger, kommer et tips under svaret."
+      },
+      "weakTitle": "Øv mer på",
+      "weakStat": "{pct} feil · {s} s per oppgave",
+      "weakHelp": "Runder på det nivået gir deg flere av disse, til de går bra.",
+      "weakEmpty": "Spill noen runder, så ser du her hva du synes er vanskeligst.",
+      "weakNone": "Ingenting skiller seg ut – bra jobba!",
+      "tags": {
+        "add": {
+          "20": "Pluss opp til 20",
+          "100": "Pluss opp til 100",
+          "999": "Pluss med tresifrede tall"
+        },
+        "sub": {
+          "20": "Minus opp til 20",
+          "100": "Minus opp til 100",
+          "999": "Minus med tresifrede tall"
+        },
+        "mul": {
+          "tables": "Gangetabellen",
+          "12": "Gangetabellen til 12 × 12",
+          "2x1": "Tosifret ganger ensifret",
+          "2x2": "Tosifret ganger tosifret"
+        },
+        "div": {
+          "12": "Deling i gangetabellen",
+          "3x1": "Deling med ensifret tall"
+        },
+        "sq": {
+          "12": "Kvadrattall opp til 12²",
+          "20": "Kvadrattall opp til 20²"
+        },
+        "neg": "Negative tall",
+        "cube": "Kubikktall",
+        "pow2": "Toerpotenser",
+        "pct": "Prosent",
+        "pow": "Potenser",
+        "sqrt": "Kvadratrøtter"
+      }
     },
     "elements": {
       "title": "Grunnstoffsymboler",
@@ -108,7 +153,18 @@
       "tableTitle": "Hvor godt du kan dem",
       "tableLabel": "Periodesystemet farget etter hvor godt du kan hvert grunnstoff",
       "box": "Boks {n}",
-      "unseen": "Ikke sett"
+      "unseen": "Ikke sett",
+      "tips": {
+        "t1": "De fleste symbolene starter med første bokstav i navnet: Mg er magnesium, Cl er klor.",
+        "t2": "Noen kommer fra latin: Fe ferrum (jern), Au aurum (gull), Ag argentum (sølv).",
+        "t3": "Usikker? Trykk Enter for å se svaret – da får du det oftere til du kan det."
+      },
+      "origin": "{symbol} kommer fra {lang} «{word}».",
+      "lang": {
+        "la": "latin",
+        "el": "gresk",
+        "de": "tysk"
+      }
     },
     "typing": {
       "title": "Tastatur",
@@ -140,7 +196,25 @@
         },
         "top": "Den beste boksen!",
         "needAccuracy": "Hold nøyaktigheten på {pct} eller mer for å få en boks"
-      }
+      },
+      "tips": {
+        "t1": "Hold pekefingrene på F og J – de små kulene hjelper deg å finne dem uten å se.",
+        "t2": "Nøyaktighet først: et jevnt tempo med få feil slår å stresse.",
+        "t3": "Se på skjermen, ikke på tastene."
+      },
+      "missedKey": "{key}: {n} feil",
+      "useFinger": "Skriv den med {finger}.",
+      "fingers": {
+        "lp": "venstre lillefinger",
+        "lr": "venstre ringfinger",
+        "lm": "venstre langfinger",
+        "li": "venstre pekefinger",
+        "ri": "høyre pekefinger",
+        "rm": "høyre langfinger",
+        "rr": "høyre ringfinger",
+        "rp": "høyre lillefinger"
+      },
+      "tipSlow": "Senk farten litt: få tastene riktig først, så kommer farten."
     },
     "target": {
       "title": "Tallmål",
@@ -158,7 +232,14 @@
       "liveHint": "Nå målet for å vinne. ) setter parentes rundt det du har skrevet. Backspace: angre · Esc: tøm",
       "submitHint": "Enter: sjekk. Feil svar avslutter runden, så vær sikker! ) setter parentes rundt det du har skrevet. Backspace: angre · Esc: tøm",
       "check": "Sjekk (Enter)",
-      "undo": "Angre"
+      "undo": "Angre",
+      "tips": {
+        "t1": "Start nær målet: finn et produkt som ligger nær, og juster med resten.",
+        "t2": "Du trenger ikke bruke alle tallene.",
+        "t3": "Stort mål? Gang de største tallene først."
+      },
+      "oneWay": "Én måte å komme dit på.",
+      "tipNear": "Nær er en god start: kom nær målet først, og fiks så differansen."
     }
   },
   "game": {
@@ -169,7 +250,8 @@
     "best": "Best: {v}",
     "firstClearBonus": "Første gang du klarer det, får du en bonusboks",
     "playDifficulty": "Spill nivå {d}",
-    "enterHint": "eller trykk Enter"
+    "enterHint": "eller trykk Enter",
+    "tip": "Tips:"
   },
   "results": {
     "time": "Tid",
@@ -190,7 +272,8 @@
     },
     "again": "Spill igjen (Enter)",
     "gameHome": "Velg nivå",
-    "build": "Gå og bygg"
+    "build": "Gå og bygg",
+    "practice": "Øv på dette"
   },
   "box": {
     "opening": "Åpner boksen",
@@ -282,8 +365,9 @@
     "title": "Innstillinger",
     "general": "Generelt",
     "language": "Språk",
-    "motion": "Redusert bevegelse",
-    "motionOptions": {
+    "animations": "Animasjoner",
+    "animationsHelp": "I menyer og vinduer, og når bokser åpnes. Av er roligere.",
+    "animationsOptions": {
       "system": "Følg datamaskinen",
       "on": "På",
       "off": "Av"
@@ -348,7 +432,7 @@
     "undo": "Angre",
     "redo": "Gjør om",
     "resetView": "Tilbakestill visning",
-    "help": "Klikk: plasser · Shift+klikk: fjern · Midtklikk: ta samme ting · R: roter · G: bakke · Høyredra: snu · Hjul: zoom · WASD: flytt · I: sekk · M: lyd · O: åpne bokser · P: spill · Esc: meny",
+    "help": "Klikk: plasser · Shift+klikk: fjern · Midtklikk: ta samme ting · R: roter · G: bakke · Høyredra: snu · Hjul: zoom · WASD: flytt · I: sekk · /: søk · M: lyd · O: åpne bokser · P: spill · Esc: meny",
     "inventory": "Inventar",
     "all": "Alle",
     "empty": "Inventaret ditt er tomt. Spill et spill for å vinne noe å bygge med!",
@@ -418,7 +502,12 @@
       "villager": "Hei!|Fin dag!|Hei på deg!|Hvordan går det?|Nydelig vær! // Hei!|Bra, takk!|Hei, hei!|For en fin dag!"
     },
     "soundOn": "Slå på lyd",
-    "soundOff": "Slå av lyd"
+    "soundOff": "Slå av lyd",
+    "search": {
+      "placeholder": "Søk…",
+      "label": "Søk i sekken",
+      "none": "Ingenting i sekken heter «{query}»."
+    }
   },
   "items": {
     "basic": {
@@ -511,15 +600,6 @@
       }
     },
     "nature": {
-      "ground_grass": {
-        "name": "Gressflis"
-      },
-      "path_straight": {
-        "name": "Sti"
-      },
-      "path_corner": {
-        "name": "Stisving"
-      },
       "river_straight": {
         "name": "Elv"
       },
@@ -585,18 +665,6 @@
       },
       "rock_arch": {
         "name": "Steinbue"
-      },
-      "path_cross": {
-        "name": "Stikryss"
-      },
-      "path_split": {
-        "name": "Stidele"
-      },
-      "path_end": {
-        "name": "Stislutt"
-      },
-      "path_tile": {
-        "name": "Stiflis"
       },
       "water": {
         "name": "Vann"
@@ -694,9 +762,6 @@
       "tree_pine_snow": {
         "name": "Snødekt furu"
       },
-      "tent_small": {
-        "name": "Lite telt"
-      },
       "pot": {
         "name": "Leirkrukke"
       },
@@ -705,6 +770,18 @@
       },
       "palm_tall": {
         "name": "Høy palme"
+      },
+      "camp_tent": {
+        "name": "Leirtelt"
+      },
+      "anvil": {
+        "name": "Ambolt"
+      },
+      "firewood": {
+        "name": "Ved"
+      },
+      "palisade": {
+        "name": "Palisade"
       }
     },
     "fantasy": {
@@ -779,6 +856,24 @@
       },
       "stone_tower": {
         "name": "Steintårn"
+      },
+      "potion": {
+        "name": "Trylledrikk"
+      },
+      "banner": {
+        "name": "Banner"
+      },
+      "statue": {
+        "name": "Heltestatue"
+      },
+      "trophy": {
+        "name": "Pokal"
+      },
+      "weapon_rack": {
+        "name": "Våpenstativ"
+      },
+      "archery_target": {
+        "name": "Blink"
       }
     },
     "creatures": {
@@ -930,6 +1025,21 @@
       },
       "archer": {
         "name": "Bueskytter"
+      },
+      "gamer": {
+        "name": "Gamer"
+      },
+      "shopkeeper": {
+        "name": "Butikkansatt"
+      },
+      "orc": {
+        "name": "Ork"
+      },
+      "hero": {
+        "name": "Helt"
+      },
+      "guard": {
+        "name": "Vakt"
       }
     },
     "city": {
@@ -947,6 +1057,57 @@
       },
       "tree_small": {
         "name": "Gatetre"
+      },
+      "arcade_machine": {
+        "name": "Spilleautomat"
+      },
+      "claw_machine": {
+        "name": "Klokran"
+      },
+      "air_hockey": {
+        "name": "Airhockeybord"
+      },
+      "basketball_game": {
+        "name": "Basketballspill"
+      },
+      "dance_machine": {
+        "name": "Dansemaskin"
+      },
+      "pinball": {
+        "name": "Flipperspill"
+      },
+      "prize_wheel": {
+        "name": "Lykkehjul"
+      },
+      "vending_machine": {
+        "name": "Brusautomat"
+      },
+      "shopping_cart": {
+        "name": "Handlevogn"
+      },
+      "fruit_stand": {
+        "name": "Fruktdisk"
+      },
+      "flower_stand": {
+        "name": "Blomsterdisk"
+      },
+      "bread_stand": {
+        "name": "Brøddisk"
+      },
+      "gacha_machine": {
+        "name": "Lekeautomat"
+      },
+      "cash_register": {
+        "name": "Kasse"
+      },
+      "grandstand": {
+        "name": "Tribune"
+      },
+      "flag_checkered": {
+        "name": "Målflagg"
+      },
+      "banner_tower": {
+        "name": "Bannertårn"
       }
     },
     "tech": {
@@ -1051,6 +1212,21 @@
       },
       "buoy": {
         "name": "Bøye"
+      },
+      "robot_arm": {
+        "name": "Robotarm"
+      },
+      "hopper": {
+        "name": "Trakt"
+      },
+      "cog": {
+        "name": "Tannhjul"
+      },
+      "crate_large": {
+        "name": "Stor kasse"
+      },
+      "conveyor": {
+        "name": "Transportbånd"
       }
     },
     "winter": {
@@ -1140,9 +1316,6 @@
       "craft_speeder": {
         "name": "Stjernejager"
       },
-      "ground": {
-        "name": "Månegrunn"
-      },
       "road_straight": {
         "name": "Månevei"
       },
@@ -1184,6 +1357,21 @@
       },
       "barrels": {
         "name": "Drivstofftønner"
+      },
+      "ufo": {
+        "name": "UFO"
+      },
+      "ufo_saucer": {
+        "name": "Flygende tallerken"
+      },
+      "computer": {
+        "name": "Romdatamaskin"
+      },
+      "container": {
+        "name": "Romcontainer"
+      },
+      "planet_table": {
+        "name": "Planethologram"
       }
     },
     "spooky": {
@@ -1252,6 +1440,80 @@
       },
       "bench": {
         "name": "Parkbenk"
+      }
+    },
+    "home": {
+      "bed_double": {
+        "name": "Dobbeltseng"
+      },
+      "bunk_bed": {
+        "name": "Køyeseng"
+      },
+      "sofa": {
+        "name": "Sofa"
+      },
+      "armchair": {
+        "name": "Lenestol"
+      },
+      "table_round": {
+        "name": "Rundt bord"
+      },
+      "fridge": {
+        "name": "Kjøleskap"
+      },
+      "stove": {
+        "name": "Komfyr"
+      },
+      "bathtub": {
+        "name": "Badekar"
+      },
+      "toilet": {
+        "name": "Toalett"
+      },
+      "tv": {
+        "name": "TV"
+      },
+      "bookcase": {
+        "name": "Bokhylle"
+      },
+      "floor_lamp": {
+        "name": "Stålampe"
+      },
+      "potted_plant": {
+        "name": "Potteplante"
+      },
+      "rug_round": {
+        "name": "Rundt teppe"
+      },
+      "wood_floor": {
+        "name": "Tregulv"
+      },
+      "wall": {
+        "name": "Husvegg"
+      },
+      "wall_window": {
+        "name": "Vegg med vindu"
+      },
+      "wall_door": {
+        "name": "Vegg med døråpning"
+      },
+      "giant_burger": {
+        "name": "Kjempeostburger"
+      },
+      "giant_donut": {
+        "name": "Kjempesmultring"
+      },
+      "giant_cake": {
+        "name": "Kjempebursdagskake"
+      },
+      "giant_ice_cream": {
+        "name": "Kjempeis"
+      },
+      "giant_watermelon": {
+        "name": "Kjempevannmelon"
+      },
+      "giant_cupcake": {
+        "name": "Kjempemuffins"
       }
     }
   },

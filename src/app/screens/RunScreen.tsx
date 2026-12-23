@@ -7,7 +7,7 @@ import { gameById, type RoundReport } from "../../games/registry";
 import { applyRound, type RoundOutcome } from "../../games/shared/progress";
 import { applyGoals } from "../../games/daily/progress";
 import { localDate } from "../../games/daily/logic";
-import { formatPercent, t } from "../../i18n";
+import { formatPercent, has, t } from "../../i18n";
 import { BONUS } from "../../loot/odds";
 import { defaultRng } from "../../loot/rng";
 import { updateSave } from "../../storage/save";
@@ -117,6 +117,7 @@ export function RunScreen({ game, difficulty }: { game: string; difficulty: numb
         <div class="panel run-card stack">
           <p>{t(`games.${def.id}.rules.d${difficulty}`)}</p>
           <p class="muted">{t(`games.${def.id}.howTo`)}</p>
+          <ReadyTip game={def.id} key={round} />
           <div class="row" style={{ justifyContent: "center" }}>
             <button class="btn primary big" onClick={start} autoFocus>
               {t("game.start")}
@@ -226,6 +227,22 @@ function Results(props: {
         </p>
       )}
       {!report.cleared && <p class="muted">{t("results.noLoot")}</p>}
+      {(report.practice?.length || report.tip) && (
+        <section class="practice" aria-labelledby="practice-title">
+          <h3 id="practice-title">{t("results.practice")}</h3>
+          {report.practice?.length ? (
+            <ul>
+              {report.practice.map((p, i) => (
+                <li key={i}>
+                  <b>{p.text}</b>
+                  {p.how && <span class="practice-how">{p.how}</span>}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {report.tip && <p class="practice-tip">{report.tip}</p>}
+        </section>
+      )}
       {report.cleared && !opened && (
         <p class="muted" style={{ fontSize: "var(--fs-s)" }}>
           {t("boxes.later")}
@@ -266,5 +283,23 @@ function Results(props: {
         </button>
       </div>
     </div>
+  );
+}
+
+/**
+ * One tip on the ready screen (DESIGN.md §8.7), a new one each round: from
+ * games.<id>.tips.t1, t2, … in the language files.
+ */
+function ReadyTip({ game }: { game: GameId }) {
+  const [n] = useState(() => {
+    let count = 0;
+    while (has(`games.${game}.tips.t${count + 1}`)) count++;
+    return count ? 1 + Math.floor(Math.random() * count) : 0;
+  });
+  if (!n) return null;
+  return (
+    <p class="ready-tip">
+      <b>{t("game.tip")}</b> {t(`games.${game}.tips.t${n}`)}
+    </p>
   );
 }

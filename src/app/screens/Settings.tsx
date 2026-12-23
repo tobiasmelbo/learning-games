@@ -14,6 +14,14 @@ import { Modal } from "../../ui/components";
 import { devEnabled, disableDev, giveAllItems } from "../dev";
 import { useSave } from "../state";
 
+type Animations = "system" | "on" | "off";
+/** The setting as shown: animations on or off, or as the device says. */
+const ANIMATIONS: Record<Save["settings"]["reducedMotion"], Animations> = {
+  system: "system",
+  on: "off",
+  off: "on",
+};
+
 export function Settings() {
   const save = useSave();
   const s = save.settings;
@@ -80,21 +88,22 @@ export function Settings() {
             ))}
           </select>
         </label>
+        {/* Saved as reducedMotion: animations "off" is reduced motion "on" (WCAG 2.3.3). */}
         <label class="row">
-          <span class="grow">{t("settings.motion")}</span>
+          <span class="grow">
+            {t("settings.animations")}
+            <small class="muted settings-help">{t("settings.animationsHelp")}</small>
+          </span>
           <select
-            value={s.reducedMotion}
-            onChange={(e) =>
-              set(
-                (d) =>
-                  void (d.reducedMotion = (e.target as HTMLSelectElement)
-                    .value as Save["settings"]["reducedMotion"]),
-              )
-            }
+            value={ANIMATIONS[s.reducedMotion]}
+            onChange={(e) => {
+              const v = (e.target as HTMLSelectElement).value as Animations;
+              set((d) => void (d.reducedMotion = v === "on" ? "off" : v === "off" ? "on" : "system"));
+            }}
           >
             {(["system", "on", "off"] as const).map((v) => (
               <option key={v} value={v}>
-                {t(`settings.motionOptions.${v}`)}
+                {t(`settings.animationsOptions.${v}`)}
               </option>
             ))}
           </select>

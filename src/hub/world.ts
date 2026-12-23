@@ -3,7 +3,8 @@
 // A cell can hold, at the same time: one floor (thin, at the bottom), one
 // volume piece (block, slope, prop, passage, vehicle, creature, character)
 // standing on that floor, or one decor; and walls on its edges.
-// Level 0 stands on the world's base plate.
+// Level 0 stands on the world's base plate. A raised floor (a conveyor,
+// catalog `top`) shares its cell only with movers.
 
 import type { Item } from "../catalog/schema";
 import type { Piece, World } from "../storage/schema";
@@ -174,6 +175,14 @@ export function canPlace(index: WorldIndex, piece: Piece): PlaceError | null {
     if (slot === "volume" && here.volume !== undefined) return "occupied";
     if (slot === "volume" && here.decor !== undefined) return "decor"; // TODO(design): [OPEN] or return the decor
     if (slot === "decor" && (here.decor !== undefined || here.volume !== undefined)) return "occupied";
+    // A raised floor (a conveyor) carries movers; anything else in its cell would sink into it.
+    if (slot === "floor" && item.top)
+      for (const s of ["volume", "decor"] as const) {
+        const other = index.pieceAt(c.x, c.y, c.z, s);
+        if (other && !isMover(other.item)) return "occupied";
+      }
+    if (slot !== "floor" && !isMover(item) && index.pieceAt(c.x, c.y, c.z, "floor")?.item.top)
+      return "occupied";
     // A level-0 floor turns water into land for what stands there: not under a boat or a swimmer.
     if (slot === "floor" && c.y === 0)
       for (const s of ["volume", "decor"] as const) {
@@ -263,6 +272,14 @@ export function canRemove(world: World, lookup: ItemLookup, i: number): boolean 
         : without.standable(c.x, c.y, c.z),
     );
   });
+}
+
+/** Characters, creatures and vehicles: pieces that move about once placed. */
+export const isMover = (item: Item) => ["creature", "character", "vehicle"].includes(item.shape);
+
+/** World direction a conveyor carries things, or null if it isn't one. */
+export function beltDir(item: Item, rot: number): Dir | null {
+  return item.belt ? turn(item.belt, rot) : null;
 }
 
 /** World uphill direction of a slope piece, or null if it isn't walkable. */

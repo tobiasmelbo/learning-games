@@ -7,6 +7,7 @@
   place-items: center;
   padding: 24px;
   background: radial-gradient(ellipse at center, rgb(16 24 40 / 0.35), rgb(16 24 40 / 0.65));
+  /* Cheap: the world stops drawing behind a window, so this is blurred once (DESIGN.md §10.7). */
   backdrop-filter: blur(3px);
   animation: win-fade 160ms ease-out;
 }
@@ -23,7 +24,17 @@
     0 8px 0 var(--frame),
     0 24px 60px rgb(0 0 0 / 0.35);
   overflow: hidden;
-  animation: win-pop 220ms cubic-bezier(0.2, 1.4, 0.4, 1);
+  animation: win-in 300ms cubic-bezier(0.2, 1.25, 0.4, 1);
+  /* Going between pages of different widths (the menu, then the worlds). */
+  transition: width 220ms ease;
+}
+/* Closing: back into the button it came from, else down a little. */
+.win-back.leaving {
+  animation: win-fade-out 200ms ease-in forwards;
+  pointer-events: none;
+}
+.win.leaving {
+  animation: win-out 200ms cubic-bezier(0.5, 0, 0.75, 0) forwards;
 }
 .win-s {
   --win-w: 460px;
@@ -35,6 +46,7 @@
   --win-w: 1080px;
 }
 .win-bar {
+  transition: background-color 220ms ease;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -103,9 +115,43 @@
     opacity: 0;
   }
 }
-@keyframes win-pop {
+@keyframes win-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+/* --from-*: where it grows out of (Window.tsx); without them, a small pop. */
+@keyframes win-in {
   from {
-    transform: scale(0.88) translateY(12px);
+    transform: translate(var(--from-x, 0px), var(--from-y, 12px)) scale(var(--from-s, 0.88));
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes win-out {
+  to {
+    transform: translate(var(--from-x, 0px), var(--from-y, 12px)) scale(var(--from-s, 0.9));
+    opacity: 0;
+  }
+}
+/* A new page inside the window. */
+.win-body.swap-fwd {
+  animation: win-swap-fwd 220ms ease-out;
+}
+.win-body.swap-back {
+  animation: win-swap-back 220ms ease-out;
+}
+@keyframes win-swap-fwd {
+  from {
+    transform: translateX(36px);
+    opacity: 0;
+  }
+}
+@keyframes win-swap-back {
+  from {
+    transform: translateX(-36px);
     opacity: 0;
   }
 }

@@ -6,6 +6,19 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
+    files: ["src/sw/**/*.js"],
+    languageOptions: {
+      globals: {
+        __BUILD__: "readonly",
+        self: "readonly",
+        caches: "readonly",
+        fetch: "readonly",
+        Request: "readonly",
+        setTimeout: "readonly",
+      },
+    },
+  },
+  {
     files: ["scripts/**/*.mjs", "scripts/**/*.js"],
     languageOptions: {
       globals: {

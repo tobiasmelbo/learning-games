@@ -1,6 +1,6 @@
 {
   "game": "typing",
-  "families": ["basic", "tech", "characters", "space"],
+  "families": ["basic", "tech", "characters", "space", "home"],
   "include": [],
   "pity": {
     "rarity": "rare",
@@ -46,7 +46,7 @@
       "minScore": 80,
       "weights": {
         "common": 35,
-        "uncommon": 33,
+        "uncommon": 31.9,
         "rare": 20,
         "epic": 7,
         "legendary": 2

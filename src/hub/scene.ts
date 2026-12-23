@@ -33,6 +33,28 @@ const GHOST_BAD = new THREE.MeshBasicMaterial({
 /** Items that give light at night (§10.9): a warm halo and a pool of light. */
 const GLOWS = /light_post|lamp|lantern|candles|campfire/;
 
+/**
+ * What the world does behind a window (§10.7): "live" with no window;
+ * "behind" a menu it goes on (movers move, heard muffled) 15 times a second
+ * but isn't drawn: the window's blurred backdrop would have to be blurred
+ * again for every frame, the dearest thing on a weak graphics card. "still"
+ * during a round: nothing moves. Either way a frame asked for (a resize, the
+ * clock) is still drawn.
+ */
+export type Backdrop = "live" | "behind" | "still";
+const BEHIND_MS = 1000 / 15;
+
+/**
+ * Resolution steps for a slow graphics card (§10.7): the share of the full
+ * pixel ratio. A step down when the world can't keep 36 frames a second while
+ * the graphics, not the code, are what's slow. Never back up in a session:
+ * with vsync, frame times can't show the room to.
+ */
+export const QUALITY_STEPS = [1, 0.75, 0.6];
+const SLOW_FRAME_MS = 28;
+const SAMPLE_FRAMES = 90;
+const SAMPLE_MS = 3000;
+
 export class HubScene {
   readonly renderer: THREE.WebGLRenderer;
   readonly scene = new THREE.Scene();
@@ -92,6 +114,18 @@ export class HubScene {
   /** For the ?debug overlay: frame times of the last second, last frame's draw stats. */
   readonly stats = { frames: [] as number[], calls: 0, triangles: 0, ms: 0 };
   private last = 0;
+  private backdrop: Backdrop = "live";
+  /** A frame was asked for from outside the loop: draw it even behind a window. */
+  private asked = false;
+  /** The movers' tick has thrown (told once in the console). */
+  private tickFailed = false;
+  /** Index into QUALITY_STEPS; adaptive unless localStorage "lg.fullres" is "1" (the test harness). */
+  quality = 0;
+  private adaptive = true;
+  /** Frame gaps and code times of continuous live frames, to judge the step. */
+  private gaps: number[] = [];
+  private codeMs: number[] = [];
+  private since = 0;
 
   constructor(
     private host: HTMLElement,
@@ -99,7 +133,12 @@ export class HubScene {
     shadows: boolean,
   ) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    try {
+      this.adaptive = localStorage.getItem("lg.fullres") !== "1";
+    } catch {
+      /* storage blocked: stay adaptive */
+    }
+    this.applyPixelRatio();
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.shadowMap.enabled = shadows;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -397,8 +436,8 @@ export class HubScene {
   /** Shows a see-through preview of `item` at `piece`, green if valid. */
   async setGhost(item: Item | null, piece?: Piece, valid = true) {
     this.ghost.clear();
-    // A road tile being placed: show how it would join up.
-    const road = !!(item?.exits && piece && valid);
+    // A road tile being placed: show how it would join up; a conveyor, which way it runs.
+    const road = !!((item?.exits || item?.belt) && piece && valid);
     if (this.world && (road || this.ghostRoad)) this.roads.update(this.world, road ? piece : undefined);
     this.ghostRoad = road;
     if (item && piece) {
@@ -425,30 +464,101 @@ export class HubScene {
     else this.render();
   }
 
+  /** Asks for a frame (drawn on the next animation frame). */
   render = () => {
+    this.asked = true;
+    this.schedule();
+  };
+
+  private schedule() {
     if (this.frame) return;
     this.frame = requestAnimationFrame((now) => {
       this.frame = 0;
-      const dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 0;
+      // Behind a menu: wait for the next of 15 steps a second.
+      if (this.backdrop === "behind" && !this.asked && this.last && now - this.last < BEHIND_MS - 2) {
+        this.schedule();
+        return;
+      }
+      const gap = this.last ? now - this.last : 0;
+      const dt = Math.min(0.1, gap / 1000);
       this.last = now;
       const t0 = performance.now();
-      let more = this.onTick?.(dt) ?? false;
+      // During a round nothing moves: a frame is drawn only when asked (a resize).
+      const moving = this.backdrop !== "still";
+      let more: boolean;
+      // An error in the movers mustn't end the loop: the world would freeze
+      // with the menus still working. Told once; the frame goes on.
+      try {
+        more = (moving && this.onTick?.(dt)) || false;
+      } catch (e) {
+        if (!this.tickFailed) console.error("The world's tick failed:", e);
+        this.tickFailed = true;
+        more = moving;
+      }
       // Water moves: keep animating while there is any.
-      if (this.terrain.hasWater) {
+      if (moving && this.terrain.hasWater) {
         this.terrain.tick(now / 1000);
         more = true;
       }
-      this.renderer.render(this.scene, this.camera);
+      const draw = this.backdrop === "live" || this.asked;
+      this.asked = false;
       const st = this.stats;
-      st.ms = performance.now() - t0;
-      st.calls = this.renderer.info.render.calls;
-      st.triangles = this.renderer.info.render.triangles;
-      st.frames.push(now);
+      if (draw) {
+        this.renderer.render(this.scene, this.camera);
+        st.ms = performance.now() - t0;
+        st.calls = this.renderer.info.render.calls;
+        st.triangles = this.renderer.info.render.triangles;
+        st.frames.push(now);
+      }
       while (st.frames.length && st.frames[0]! < now - 1000) st.frames.shift();
-      if (more) this.render();
+      if (gap && this.backdrop === "live") this.judge(now, gap, st.ms);
+      if (more) this.schedule();
       else this.last = 0;
     });
-  };
+  }
+
+  /** Sets what the world does behind a window (see Backdrop). */
+  setBackdrop(b: Backdrop) {
+    if (b === this.backdrop) return;
+    this.backdrop = b;
+    this.last = 0;
+    this.gaps = [];
+    this.codeMs = [];
+    // Going behind: the frame on screen stays. Coming back: draw and move on.
+    if (b === "live") this.render();
+    else this.schedule();
+  }
+
+  private applyPixelRatio() {
+    const r = Math.min(devicePixelRatio, 1.5) * QUALITY_STEPS[this.quality]!;
+    if (Math.abs(this.renderer.getPixelRatio() - r) < 1e-3) return;
+    this.renderer.setPixelRatio(r);
+    const w = this.host.clientWidth || 1;
+    const h = this.host.clientHeight || 1;
+    this.renderer.setSize(w, h);
+  }
+
+  /**
+   * One continuous live frame: its gap since the last and the code's share.
+   * Judged every 90 frames or 3 seconds. Long gaps (a model loading, the tab
+   * coming back) aren't the graphics.
+   */
+  private judge(now: number, gap: number, codeMs: number) {
+    if (!this.adaptive || this.quality >= QUALITY_STEPS.length - 1 || gap > 250) return;
+    if (!this.gaps.length) this.since = now;
+    this.gaps.push(gap);
+    this.codeMs.push(codeMs);
+    if (this.gaps.length < SAMPLE_FRAMES && (now - this.since < SAMPLE_MS || this.gaps.length < 10)) return;
+    const g = median(this.gaps),
+      c = median(this.codeMs);
+    this.gaps = [];
+    this.codeMs = [];
+    // Slow, and most of the frame isn't our code: fewer pixels will help.
+    if (g > SLOW_FRAME_MS && c < g * 0.6) {
+      this.quality++;
+      this.applyPixelRatio();
+    }
+  }
 
   resize() {
     const w = this.host.clientWidth || 1;
@@ -639,4 +749,9 @@ function glowTexture(): THREE.Texture {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
+}
+
+function median(xs: number[]): number {
+  const s = [...xs].sort((a, b) => a - b);
+  return s[s.length >> 1] ?? 0;
 }

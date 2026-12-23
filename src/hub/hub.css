@@ -57,7 +57,7 @@
   box-shadow: 0 4px 0 rgb(0 0 0 / 0.3);
   cursor: pointer;
   font-weight: 800;
-  backdrop-filter: blur(4px);
+  /* No backdrop blur over the 3D view: it would be redone every frame (DESIGN.md §10.7). */
 }
 /* Sound off: the speaker button dims, so it's clear at a glance. */
 .hud-btn.off {
@@ -233,7 +233,6 @@
   border: 3px solid var(--hud-line);
   border-radius: 18px;
   box-shadow: 0 5px 0 rgb(0 0 0 / 0.3);
-  backdrop-filter: blur(4px);
 }
 .hud-tools {
   display: grid;
@@ -339,8 +338,32 @@
     opacity: 0;
   }
 }
+.hud-bag.leaving {
+  animation: bag-down 160ms ease-in forwards;
+  pointer-events: none;
+}
+@keyframes bag-down {
+  to {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
 .hub-tabs {
   gap: 6px;
+  flex-wrap: wrap;
+}
+.hub-search {
+  min-width: 120px;
+  max-width: 220px;
+  padding: 5px 10px;
+  border: 3px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+}
+.hub-search:focus {
+  outline: none;
+  border-color: #4fa8ff;
 }
 .hub-items {
   display: grid;

@@ -112,13 +112,17 @@ for (const [key, id, category, shapeIn, rarity, en, nb, extra = {}] of PICKS) {
     family: id.split(".")[0],
     category,
     shape,
-    size: m.size,
+    size: extra.size ?? m.size, // a pick may fix the size (walls squeezed to one level with "fill")
     rarity,
     model: `models/${key}.glb`,
     kit,
     stack: stackFor(shape, rarity),
     ...(extra.movement ? { movement: extra.movement } : {}),
     ...(extra.terrain ? { terrain: extra.terrain } : {}),
+    // Catalog flags a pick can set by hand (DECISIONS.md 40, 62, 63).
+    ...(extra.standOn === false ? { standOn: false } : {}),
+    ...(extra.forward ? { forward: extra.forward } : {}),
+    ...(extra.fill ? { fill: true } : {}),
     ...(shape === "slope" && m.uphill ? { uphill: m.uphill } : {}),
     ...(shape === "passage" ? { through: m.through, clearance: m.clearance } : {}),
     ...(shape === "wall" && m.clearance ? { clearance: m.clearance } : {}),

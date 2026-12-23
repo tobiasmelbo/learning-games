@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 
+/**
+ * How often the round redraws for the clock: the seconds and the bar (which
+ * glides between steps by itself, TimerBar). Not every frame: on a weak PC
+ * that would take time from the typing (DESIGN.md §10.7).
+ */
+export const TIMER_STEP_MS = 250;
+
 /** Counts down from `limitMs` once started. Calls onTimeout once at zero. */
 export function useTimer(limitMs: number, onTimeout: () => void) {
   const start = useRef(performance.now());
@@ -8,19 +15,21 @@ export function useTimer(limitMs: number, onTimeout: () => void) {
   const cb = useRef(onTimeout);
   cb.current = onTimeout;
   useEffect(() => {
-    let raf = 0;
-    const tick = () => {
-      const n = performance.now();
-      setNow(n);
-      if (n - start.current >= limitMs && !done.current) {
+    const step = setInterval(() => setNow(performance.now()), TIMER_STEP_MS);
+    const end = setTimeout(
+      () => {
+        clearInterval(step);
+        setNow(performance.now());
+        if (done.current) return;
         done.current = true;
         cb.current();
-        return;
-      }
-      raf = requestAnimationFrame(tick);
+      },
+      Math.max(0, start.current + limitMs - performance.now()),
+    );
+    return () => {
+      clearInterval(step);
+      clearTimeout(end);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
   }, [limitMs]);
   const elapsed = Math.min(limitMs, now - start.current);
   return {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { sfx } from "../../audio/sfx";
 import { itemById } from "../../catalog";
 import { openBox, type BoxDrop } from "../../loot/boxes";
@@ -11,6 +11,8 @@ import { go } from "../router";
 import { useSave } from "../state";
 import "./box.css";
 import { tierColour } from "../../ui/tiers";
+import { reduceMotion } from "../../ui/motion";
+import type { Rarity } from "../../catalog/schema";
 
 const RUSH_MS = 1500;
 
@@ -37,9 +39,7 @@ export function BoxOpening({
   const [openAt, setOpenAt] = useState(-1);
   const open = openAt === i;
   const setOpen = () => setOpenAt(i);
-  const reduce =
-    save.settings.reducedMotion === "on" ||
-    (save.settings.reducedMotion === "system" && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const reduce = reduceMotion(save.settings.reducedMotion);
   const box = drops[i];
   // The opened box (with "new to you"), once its lid is off.
   const [opened, setOpened] = useState<Record<string, BoxDrop>>({});
@@ -55,10 +55,12 @@ export function BoxOpening({
   }, [open, i]);
 
   // Clicking on quickly (within RUSH_MS of a reveal) opens the next box at
-  // once, with no shake: going through a pile of boxes stays snappy.
+  // once, with no shake: going through a pile of boxes stays snappy. Timed
+  // from when the click or key happened, not when it's handled: a slow PC
+  // can be busy drawing the new model for a while after a reveal.
   const revealedAt = useRef(-Infinity);
-  const next = () => {
-    const rush = performance.now() - revealedAt.current < RUSH_MS;
+  const next = (e?: Event) => {
+    const rush = (e?.timeStamp ?? performance.now()) - revealedAt.current < RUSH_MS;
     setI(i + 1);
     if (rush) setOpenAt(i + 1);
   };
@@ -75,7 +77,7 @@ export function BoxOpening({
       if (!open) return setOpen();
       if (e.key !== "Enter") return;
       e.preventDefault();
-      if (i + 1 < drops.length) next();
+      if (i + 1 < drops.length) next(e);
       else if (single) onDone();
       else onAgain();
     };
@@ -83,10 +85,13 @@ export function BoxOpening({
     return () => removeEventListener("keydown", k);
   });
 
+  // As soon as the reveal is in the page: an effect waits for the next frame,
+  // and on a slow PC a quick click can come first.
+  useLayoutEffect(() => {
+    if (open && drop) revealedAt.current = performance.now();
+  }, [open, i]);
   useEffect(() => {
-    if (!open || !drop) return;
-    revealedAt.current = performance.now();
-    sfx.reveal(drop.rarity);
+    if (open && drop) sfx.reveal(drop.rarity);
   }, [open, i]);
 
   if (!drop) return null;
@@ -101,6 +106,7 @@ export function BoxOpening({
       )}
       {!open ? (
         <div
+          key={i}
           class={`box ${reduce ? "" : "shake"}`}
           style={{ background: tierColour(drop.tierId) }}
           aria-label={t("box.opening")}
@@ -109,15 +115,17 @@ export function BoxOpening({
         </div>
       ) : (
         item && (
-          <div class={`reveal rarity ${drop.rarity}`}>
+          <div key={`r${i}`} class={`reveal rarity ${drop.rarity}`}>
+            <div class="rays" />
             <div class="glow" />
+            {!reduce && <Burst rarity={drop.rarity} box={tierColour(drop.tierId)} />}
             <Turntable item={item} spin={!reduce} />
-            <div class="row" style={{ justifyContent: "center" }}>
+            <div class="row reveal-tags" style={{ justifyContent: "center" }}>
               {drop.isNew && <span class="tag new">{t("box.new")}</span>}
               <RarityTag rarity={drop.rarity} />
               {drop.pity && <span class="tag">{t("box.pity")}</span>}
             </div>
-            <h2>
+            <h2 class="reveal-name">
               {itemName(item.id)} {drop.qty > 1 && <span class="muted">× {drop.qty}</span>}
             </h2>
           </div>
@@ -142,12 +150,49 @@ export function BoxOpening({
               </button>
             </>
           ) : (
-            <button class="btn good big" onClick={next} autoFocus>
+            <button class="btn good big" onClick={(e) => next(e)} autoFocus>
               {t("box.next")}
             </button>
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+/** Confetti pieces by rarity: none for the everyday, a shower for the legendary. */
+const CONFETTI: Record<Rarity, number> = { common: 0, uncommon: 6, rare: 12, epic: 18, legendary: 28 };
+
+/**
+ * The moment a box opens: a flash, its lid flying off and, for the rarer
+ * finds, confetti in the rarity's colour. Decoration only (left out when
+ * animations are off).
+ */
+function Burst({ rarity, box }: { rarity: Rarity; box: string }) {
+  const n = CONFETTI[rarity];
+  return (
+    <div class="burst" aria-hidden="true">
+      <div class="flash" />
+      <div class="lid-fly" style={{ background: box }} />
+      {Array.from({ length: n }, (_, k) => {
+        // Spread evenly round a circle, each a little off, steady per piece.
+        const a = (k / n) * Math.PI * 2 + Math.sin(k * 12.9) * 0.3;
+        const d = 130 + ((k * 37) % 70);
+        return (
+          <i
+            key={k}
+            style={
+              {
+                "--dx": `${Math.round(Math.cos(a) * d)}px`,
+                "--dy": `${Math.round(Math.sin(a) * d * 0.8 - 40)}px`,
+                "--rot": `${(k * 97) % 360}deg`,
+                "--delay": `${(k % 5) * 25}ms`,
+                background: k % 3 === 2 ? "#fff" : k % 3 === 1 ? box : "var(--rc)",
+              } as Record<string, string>
+            }
+          />
+        );
+      })}
     </div>
   );
 }

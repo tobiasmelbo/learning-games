@@ -13,9 +13,11 @@ export interface Element {
   number: number;
   symbol: string;
   level: number;
+  /** Where a symbol that doesn't follow the name comes from: Fe from Latin ferrum. */
+  origin?: { word: string; lang: "la" | "el" | "de" };
 }
 
-export const ELEMENTS: Element[] = shared;
+export const ELEMENTS = shared as Element[];
 export const ROUND_SIZE = 12;
 export const CLEAR_AT = 10;
 export const TIME_LIMIT_MS = 60_000;
@@ -45,6 +47,19 @@ export function matches(typed: string, entry: ElementName): boolean {
 /** Could `typed` still become a right answer? (Lets the field stay calm while typing.) */
 export const isPrefix = (typed: string, entry: ElementName): boolean =>
   [entry.name, ...(entry.variants ?? [])].some((n) => normalise(n).startsWith(normalise(typed)));
+
+/**
+ * Does the symbol follow the name: its first letter, then its others in
+ * order (Mg in magnesium)? If not (Fe in jern), its origin is worth a tip.
+ */
+export function follows(symbol: string, name: string): boolean {
+  const s = symbol.toLocaleLowerCase(),
+    n = name.toLocaleLowerCase();
+  if (n[0] !== s[0]) return false;
+  let i = 1;
+  for (const c of n.slice(1)) if (c === s[i]) i++;
+  return i >= s.length;
+}
 
 export const pool = (difficulty: number): Element[] => ELEMENTS.filter((e) => e.level <= difficulty);
 

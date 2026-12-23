@@ -15,7 +15,9 @@
     "picker": "node scripts/picker/server.mjs",
     "shots": "node scripts/shots.mjs",
     "balance-tables": "node scripts/balance-tables.mjs",
-    "facing": "node scripts/facing.mjs"
+    "facing": "node scripts/facing.mjs",
+    "slim-models": "node scripts/slim-models.mjs",
+    "thumbs": "node scripts/thumbs.mjs"
   },
   "engines": {
     "node": ">=20"

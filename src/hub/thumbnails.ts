@@ -1,5 +1,6 @@
-// Item thumbnails rendered at runtime from the GLB and cached (DESIGN.md §9.2).
-// TODO(design): [OPEN] pre-rendered PNGs from a build script instead.
+// Item thumbnails rendered from the GLB (DESIGN.md §9.2). Most come ready-made
+// from public/thumbs (npm run thumbs draws them with renderThumbnail); this
+// draws the rest at runtime, one at a time, and keeps them for the session.
 
 import * as THREE from "three";
 import type { Item } from "../catalog/schema";
@@ -10,7 +11,46 @@ let renderer: THREE.WebGLRenderer | null = null;
 let scene: THREE.Scene;
 let camera: THREE.PerspectiveCamera;
 const cache = new Map<string, Promise<string>>();
-let queue: Promise<unknown> = Promise.resolve();
+
+/**
+ * Renders waiting to be drawn, one at a time. The newest batch goes first (a
+ * bag tab or a search just shown), in the order its cards asked; a card that
+ * asks again comes forward too. A batch is the requests of one moment.
+ */
+interface Job {
+  item: Item;
+  batch: number;
+  seq: number;
+  resolve: (url: string) => void;
+  reject: (e: unknown) => void;
+}
+const waiting: Job[] = [];
+let seq = 0;
+let busy = false;
+const batchNow = () => Math.floor(performance.now() / 50);
+
+function next(): Job | undefined {
+  let best = -1;
+  for (let i = 0; i < waiting.length; i++) {
+    const j = waiting[i]!,
+      b = best < 0 ? undefined : waiting[best]!;
+    if (!b || j.batch > b.batch || (j.batch === b.batch && j.seq < b.seq)) best = i;
+  }
+  return best < 0 ? undefined : waiting.splice(best, 1)[0];
+}
+
+async function pump() {
+  if (busy) return;
+  busy = true;
+  for (let job = next(); job; job = next()) {
+    try {
+      job.resolve(await renderThumbnail(job.item));
+    } catch (e) {
+      job.reject(e);
+    }
+  }
+  busy = false;
+}
 const restoreListeners = new Set<() => void>();
 
 /** Called when thumbnails have to be drawn again (the WebGL context came back). */
@@ -37,7 +77,8 @@ function init() {
   camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
 }
 
-async function render(item: Item): Promise<string> {
+/** Draws one item's picture: a data URL (PNG, or `type`, e.g. image/webp). */
+export async function renderThumbnail(item: Item, type = "image/png", quality?: number): Promise<string> {
   if (!renderer) init();
   const prep = await loadPrepared(item);
   if (renderer!.getContext().isContextLost()) throw new Error("WebGL context lost");
@@ -57,18 +98,24 @@ async function render(item: Item): Promise<string> {
   scene.add(group);
   renderer!.render(scene, camera);
   scene.remove(group);
-  return renderer!.domElement.toDataURL("image/png");
+  return renderer!.domElement.toDataURL(type, quality);
 }
 
-/** Data URL of an item's thumbnail. Renders one at a time. */
+/** Data URL of an item's thumbnail. Renders one at a time, newest requests first. */
 export function thumbnail(item: Item): Promise<string> {
-  let p = cache.get(item.id);
-  if (!p) {
-    p = queue.then(() => render(item));
-    queue = p.catch(() => undefined);
-    cache.set(item.id, p);
-    // A failed render isn't cached, so the next request tries again.
-    p.catch(() => cache.get(item.id) === p && cache.delete(item.id));
+  const p = cache.get(item.id);
+  if (p) {
+    // Asked for again while still waiting (its card came into view): sooner.
+    const job = waiting.find((j) => j.item.id === item.id);
+    if (job) job.batch = batchNow();
+    return p;
   }
-  return p;
+  const made = new Promise<string>((resolve, reject) =>
+    waiting.push({ item, batch: batchNow(), seq: seq++, resolve, reject }),
+  );
+  cache.set(item.id, made);
+  // A failed render isn't cached, so the next request tries again.
+  made.catch(() => cache.get(item.id) === made && cache.delete(item.id));
+  void pump();
+  return made;
 }

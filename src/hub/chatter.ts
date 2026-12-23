@@ -37,7 +37,7 @@ const MOODS = ["❤️", "❓", "❗", "🎵", "😄", "💤", "✨"];
 
 /** Figures by role: the key under `hub.chatter` in the locale files. */
 const ROLES: [RegExp, string][] = [
-  [/knight|archer|nutcracker/, "knight"],
+  [/knight|archer|nutcracker|hero/, "knight"],
   [/astronaut/, "astronaut"],
   [/alien/, "alien"],
   [/pirate/, "pirate"],
@@ -45,10 +45,10 @@ const ROLES: [RegExp, string][] = [
   [/doctor/, "doctor"],
   [/police/, "police"],
   [/scientist/, "scientist"],
-  [/soldier/, "soldier"],
+  [/soldier|guard/, "soldier"],
   [/adventurer/, "adventurer"],
   [/worker/, "worker"],
-  [/ghost|skeleton|zombie|vampire|keeper/, "spooky"],
+  [/ghost|skeleton|zombie|vampire|^keeper/, "spooky"], // not the shopkeeper
   [/gingerbread/, "gingerbread"],
 ];
 

@@ -68,8 +68,21 @@ export const ItemSchema = z.object({
   clearance: z.number().int().min(1).optional(),
   /** False for props nothing should stand on (trees, lamps, gravestones); default true. */
   standOn: z.boolean().optional(),
+  /** Times the kit's scale, for one model drawn bigger or smaller than its kit (the planet table). */
+  scale: z.number().positive().optional(),
   /** Stretch the model to its cells' full height, so pieces stack flush (the rocket fins). */
   fill: z.boolean().optional(),
+  /**
+   * A floor raised above its cell's bottom, in cells (the conveyor's belt is
+   * 0.4 high): movers stand on it, and nothing else goes in its cell, as it
+   * would sink in.
+   */
+  top: z.number().gt(0).lt(1).optional(),
+  /**
+   * Conveyors: the way the belt carries what stands on it, at rot 0 (turned
+   * with the piece). Walkers and hoppers on it move slowly along.
+   */
+  belt: Dir.optional(),
   retired: z.boolean().optional(),
 });
 export type Item = z.infer<typeof ItemSchema>;

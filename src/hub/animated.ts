@@ -26,6 +26,11 @@ export interface AnimatedModel {
 
 const FIGURE = ["idle", "walk", "sprint", "jump", "fall"];
 const PET = ["idle", "walk", "run"];
+/**
+ * Every clip chooseClip can ask for. Models keep only these (npm run
+ * slim-models, whose KEEP list a test holds equal to this).
+ */
+export const USED_CLIPS = [...FIGURE, "emote-yes", "run", "eat", "dance", "gesture-positive"];
 
 const models = new Map<string, Promise<AnimatedModel | null>>();
 

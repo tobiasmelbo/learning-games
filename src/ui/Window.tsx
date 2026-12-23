@@ -1,7 +1,18 @@
-import type { ComponentChildren } from "preact";
-import { useEffect } from "preact/hooks";
+import { createContext, type ComponentChildren } from "preact";
+import { useContext, useEffect, useRef, useState } from "preact/hooks";
 import { t } from "../i18n";
+import { takeOrigin } from "./motion";
 import "./window.css";
+
+/** How long a closing window takes to shrink away (window.css `win-out`). */
+export const WINDOW_EXIT_MS = 200;
+
+/**
+ * Which page the window shows (its route), how deep it is, and whether it is
+ * closing. App provides it: a window keeps its frame between pages and only
+ * its inside slides.
+ */
+export const WindowPage = createContext({ key: "", depth: 1, leaving: false });
 
 /**
  * A game window over the 3D world: dimmed backdrop, coloured title ribbon,
@@ -19,8 +30,28 @@ export function Window(props: {
   escape?: boolean;
 }) {
   const { onClose, onBack, escape = true } = props;
+  const page = useContext(WindowPage);
+  // Opened from a button (Play, the boxes): it grows out of it, and shrinks back into it.
+  const [from] = useState(() => {
+    const o = takeOrigin();
+    return o
+      ? ({
+          "--from-x": `${Math.round(o.x - innerWidth / 2)}px`,
+          "--from-y": `${Math.round(o.y - innerHeight / 2)}px`,
+          "--from-s": "0.1",
+        } as Record<string, string>)
+      : {};
+  });
+  // A new page slides in: from the right going deeper, from the left going back.
+  const seen = useRef({ key: page.key, depth: page.depth, dir: "" });
+  if (page.key !== seen.current.key)
+    seen.current = {
+      key: page.key,
+      depth: page.depth,
+      dir: page.depth >= seen.current.depth ? "fwd" : "back",
+    };
   useEffect(() => {
-    if (!escape) return;
+    if (!escape || page.leaving) return;
     const k = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || e.defaultPrevented) return;
       e.preventDefault();
@@ -28,15 +59,19 @@ export function Window(props: {
     };
     addEventListener("keydown", k);
     return () => removeEventListener("keydown", k);
-  }, [escape, onBack, onClose]);
+  }, [escape, onBack, onClose, page.leaving]);
 
   return (
-    <div class="win-back" onClick={(e) => e.target === e.currentTarget && onClose?.()}>
+    <div
+      class={`win-back ${page.leaving ? "leaving" : ""}`}
+      onClick={(e) => e.target === e.currentTarget && onClose?.()}
+    >
       <section
-        class={`win win-${props.size ?? "m"}`}
+        class={`win win-${props.size ?? "m"} ${page.leaving ? "leaving" : ""}`}
         role="dialog"
         aria-modal="true"
-        style={props.accent ? ({ "--win-accent": props.accent } as Record<string, string>) : undefined}
+        inert={page.leaving}
+        style={{ ...from, ...(props.accent ? { "--win-accent": props.accent } : {}) }}
       >
         <header class="win-bar">
           {onBack ? (
@@ -65,7 +100,9 @@ export function Window(props: {
             <span class="win-icon-space" />
           )}
         </header>
-        <div class="win-body">{props.children}</div>
+        <div key={page.key} class={`win-body ${seen.current.dir && `swap-${seen.current.dir}`}`}>
+          {props.children}
+        </div>
       </section>
     </div>
   );

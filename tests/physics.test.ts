@@ -34,6 +34,7 @@ const ITEMS = new Map<string, Item>([
   ["f.gate", mk("f.gate", "wall", [1, 1, 1], { clearance: 1 })],
   ["f.crate", mk("f.crate", "prop")],
   ["f.grave", mk("f.grave", "prop", [1, 1, 1], { standOn: false })],
+  ["f.belt", mk("f.belt", "floor", [1, 1, 1], { top: 0.4, belt: "s" })],
 ]);
 const lookup = (id: string) => ITEMS.get(id);
 const P = (
@@ -104,5 +105,29 @@ describe("props nothing stands on (standOn false)", () => {
     const c = col(P("f.grave", 6, 0, 7));
     expect(freeAir(c, body(6.5, 1.3, 7.5))).toBe(false);
     expect(freeAir(c, body(6.5, 2.1, 7.5))).toBe(true);
+  });
+});
+
+describe("conveyors", () => {
+  it("are low solids: walkers step up onto the belt without jumping", () => {
+    const c = col(P("f.belt", 6, 0, 5));
+    expect(c.support(body(6.5, 0, 5.5))).toBeCloseTo(0.4);
+    expect(tryGround(c, body(5.5, 0, 5.5), body(5.8, 0, 5.5), "walk", true)).toBe(true);
+  });
+  it("are stepped onto as a walker's nose reaches them, before its body box does", () => {
+    const c = col(P("f.belt", 6, 0, 5), P("f.crate", 6, 0, 8));
+    // Body box at 5.5..5.9 in x, the nose at 6.1: over the belt.
+    expect(c.support(body(5.6, 0, 5.5))).toBe(0);
+    expect(c.support(body(5.6, 0, 5.5), undefined, [[6.1, 5.5]])).toBeCloseTo(0.4);
+    // Only raised floors: a nose over a crate doesn't lift anything.
+    expect(c.support(body(5.6, 0, 8.5), undefined, [[6.1, 8.5]])).toBe(0);
+  });
+  it("tell which way they carry what stands on them, turned with the piece", () => {
+    const c = col(P("f.belt", 6, 0, 5), P("f.belt", 8, 0, 5, 1));
+    expect(c.belt(body(6.5, 0.4, 5.5))).toBe("s");
+    expect(c.belt(body(8.5, 0.4, 5.5))).toBe("w");
+    // Not when beside it, or in the air above it.
+    expect(c.belt(body(7.5, 0, 5.5))).toBeNull();
+    expect(c.belt(body(6.5, 1.2, 5.5))).toBeNull();
   });
 });

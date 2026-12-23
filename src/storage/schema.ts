@@ -157,7 +157,7 @@ export function newWorld(name: string, now = new Date().toISOString()): World {
 export const STARTER_KIT: Record<string, number> = {
   "basic.block_grass": 12,
   "nature.rock_block": 6,
-  "nature.path_straight": 4,
+  "nature.fence": 4,
   "nature.tree": 2,
   "nature.flower_red": 3,
 };

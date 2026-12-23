@@ -32,6 +32,12 @@ describe("who says what", () => {
       role: "astronaut",
     });
     expect(voiceOf(item("spooky.ghost", "character", "fly"))).toEqual({ kind: "line", role: "spooky" });
+    expect(voiceOf(item("spooky.keeper", "character", "walk"))).toEqual({ kind: "line", role: "spooky" });
+    expect(voiceOf(item("characters.shopkeeper", "character", "walk"))).toEqual({
+      kind: "line",
+      role: "villager",
+    });
+    expect(voiceOf(item("characters.guard", "character", "walk"))).toEqual({ kind: "line", role: "soldier" });
     expect(voiceOf(item("characters.villager_c", "character", "walk"))).toEqual({
       kind: "line",
       role: "villager",

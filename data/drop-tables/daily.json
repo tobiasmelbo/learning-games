@@ -10,7 +10,8 @@
     "characters",
     "winter",
     "space",
-    "spooky"
+    "spooky",
+    "home"
   ],
   "include": [],
   "tiers": [
@@ -18,9 +19,9 @@
       "id": "daily.crate",
       "weights": {
         "uncommon": 45,
-        "rare": 34,
-        "epic": 14.4,
-        "legendary": 5
+        "rare": 26.7,
+        "epic": 12.1,
+        "legendary": 4.5
       }
     }
   ]

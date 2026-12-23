@@ -5,12 +5,13 @@
 // props and the closed part of passages fill their cell, a slope fills the
 // space under its ramp. Walls and the sides of passage openings are thin
 // boxes on cell edges. Movers step up small heights by themselves, jump up
-// one block, and fall under gravity. Pure, tested.
+// one block, and fall under gravity. Raised floors (a conveyor's belt) are
+// low solids; `belt` tells which way one carries what stands on it. Pure, tested.
 
 import type { Movement } from "./movement";
 import { terrainAt } from "./movement";
 import { groundAt } from "./ground";
-import { footprint, passageThrough, slopeUphill, type WorldIndex } from "./world";
+import { beltDir, footprint, passageThrough, slopeUphill, type Dir, type WorldIndex } from "./world";
 
 export interface Body {
   x: number;
@@ -33,6 +34,8 @@ interface Solid {
   top: (x: number, z: number) => number;
   /** Not to be stood on (trees, lamps, gravestones: catalog standOn false). */
   noStand?: boolean;
+  /** A raised floor (a conveyor): also stepped onto by a mover's nose (`support`'s `ahead`). */
+  raised?: boolean;
 }
 
 /** Above a no-standing solid, this much more height is kept clear, so nothing perches or drops onto it. */
@@ -51,6 +54,8 @@ const WALL = 0.06; // half thickness of a wall
 export class Collision {
   private columns = new Map<string, Solid[]>();
   private walls: Box[] = [];
+  /** Conveyor belts per cell column: the height of the belt and the way it runs. */
+  private belts = new Map<string, { y: number; dir: Dir }[]>();
 
   constructor(readonly index: WorldIndex) {
     const { world, lookup } = index;
@@ -72,6 +77,20 @@ export class Collision {
       const item = lookup(p.item);
       if (!item) continue;
       const shape = item.shape;
+      if (shape === "floor" && item.top) {
+        const [w, , d] = footprint(item, p.rot);
+        const top = p.y + item.top;
+        const dir = beltDir(item, p.rot);
+        for (let dx = 0; dx < w; dx++)
+          for (let dz = 0; dz < d; dz++) {
+            addSolid(p.x + dx, p.z + dz, { bottom: p.y, top: () => top, raised: true });
+            if (dir) {
+              const k = `${p.x + dx},${p.z + dz}`;
+              this.belts.set(k, [...(this.belts.get(k) ?? []), { y: top, dir }]);
+            }
+          }
+        continue;
+      }
       if (shape === "wall") {
         const open = item.clearance ?? 0;
         if (item.size[1] > open)
@@ -145,14 +164,24 @@ export class Collision {
     return this.columns.get(`${Math.floor(x)},${Math.floor(z)}`) ?? [];
   }
 
-  /** Highest surface at or below `maxY` under the body (the base plate is 0). */
-  support(b: Body, maxY = b.y + STEP): number {
+  /**
+   * Highest surface at or below `maxY` under the body (the base plate is 0).
+   * `ahead`: more points (a walking mover's nose, which can reach past its
+   * body box) that count for raised floors only, so a long animal steps up
+   * onto a conveyor when its head gets there, not once it is half inside.
+   */
+  support(b: Body, maxY = b.y + STEP, ahead: readonly [number, number][] = []): number {
     let best = 0;
     for (const [x, z] of this.points(b))
       for (const s of this.solidsAt(x, z)) {
         if (s.noStand) continue;
         const t = s.top(x, z);
         if (t <= maxY && t > best) best = t;
+      }
+    for (const [x, z] of ahead)
+      for (const s of this.solidsAt(x, z)) {
+        const t = s.top(x, z);
+        if (s.raised && t <= maxY && t > best) best = t;
       }
     return best;
   }
@@ -186,6 +215,13 @@ export class Collision {
       )
         return Infinity;
     return worst;
+  }
+
+  /** The way the belt the body stands on carries it (its middle on a conveyor's top), or null. */
+  belt(b: Body): Dir | null {
+    for (const s of this.belts.get(`${Math.floor(b.x)},${Math.floor(b.z)}`) ?? [])
+      if (Math.abs(b.y - s.y) < 0.02) return s.dir;
+    return null;
   }
 
   /** Inside the world, with ground under the whole body: the painted ground is the local boundary (§10.8). */

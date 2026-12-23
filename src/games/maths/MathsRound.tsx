@@ -8,9 +8,20 @@ import type { RoundProps } from "../registry";
 import { TimerBar } from "../shared/TimerBar";
 import { useTimer } from "../shared/useTimer";
 import { ROUND_TASKS, TIME_LIMIT_MS, checkAnswer, generateRound, type MathTask } from "./generators";
+import { hintFor, showAnswer, stepsFor, toPractise } from "./tips";
 
 const show = (task: MathTask) =>
   typeof task.text === "string" ? task.text : t(task.text.key, task.text.params);
+
+/** Misses on one task before its hint shows (DESIGN.md §8.7). */
+const HINT_AFTER = 2;
+
+/** A practice line: the task and its answer, and the steps to it (or the check for ÷ and √). */
+function practiceLine(task: MathTask): { text: string; how?: string } {
+  const s = stepsFor(task);
+  const how = s?.check ?? (s && s.chain.length > 1 ? [show(task), ...s.chain].join(" = ") : undefined);
+  return { text: `${show(task)} = ${showAnswer(task.answer)}`, how };
+}
 
 export function MathsRound({ difficulty, onFinish }: RoundProps) {
   const limit = TIME_LIMIT_MS[difficulty] ?? 60_000;
@@ -21,6 +32,7 @@ export function MathsRound({ difficulty, onFinish }: RoundProps) {
   const [i, setI] = useState(0);
   const [typed, setTyped] = useState("");
   const [wrongFlash, setWrongFlash] = useState(false);
+  const [hint, setHint] = useState<string | null>(null);
   const mistakes = useRef(0);
   const taskStart = useRef(performance.now());
   const log = useRef<{ tag: string; wrong: number; ms: number }[]>([]);
@@ -41,6 +53,10 @@ export function MathsRound({ difficulty, onFinish }: RoundProps) {
       }
     });
     const solved = log.current.length;
+    // Not reached in time: the task on screen, with the misses made on it so far.
+    const attempts = log.current.map((l) => ({ wrong: l.wrong, ms: l.ms }));
+    const unsolved = cleared || solved >= ROUND_TASKS ? null : solved;
+    if (unsolved !== null) attempts.push({ wrong: wrongHere.current, ms: 0 });
     onFinish({
       cleared,
       accuracy: solved / Math.max(1, solved + mistakes.current),
@@ -57,6 +73,7 @@ export function MathsRound({ difficulty, onFinish }: RoundProps) {
         answer: String(task.answer),
         ok: k < solved,
       })),
+      practice: toPractise(attempts, unsolved).map((k) => practiceLine(tasks[k]!)),
     });
   };
 
@@ -82,6 +99,7 @@ export function MathsRound({ difficulty, onFinish }: RoundProps) {
       log.current.push({ tag: task.tag, wrong: wrongHere.current, ms: now - taskStart.current });
       taskStart.current = now;
       wrongHere.current = 0;
+      setHint(null);
       clear();
       if (i + 1 >= ROUND_TASKS) finish(true, timer.stop());
       else setI(i + 1);
@@ -91,6 +109,7 @@ export function MathsRound({ difficulty, onFinish }: RoundProps) {
       sfx.wrong();
       mistakes.current += 1;
       wrongHere.current += 1;
+      if (wrongHere.current >= HINT_AFTER) setHint(hintFor(task));
       setWrongFlash(true);
       setTimeout(() => setWrongFlash(false), 300);
       clear();
@@ -121,6 +140,11 @@ export function MathsRound({ difficulty, onFinish }: RoundProps) {
         value={typed}
         onInput={(e) => onInput((e.target as HTMLInputElement).value)}
       />
+      {hint && (
+        <p class="round-hint" aria-live="polite">
+          {t("game.tip")} {hint}
+        </p>
+      )}
     </div>
   );
 }

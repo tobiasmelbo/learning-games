@@ -1,6 +1,6 @@
 {
   "game": "target",
-  "families": ["basic", "city", "tech", "space"],
+  "families": ["basic", "city", "tech", "space", "home"],
   "include": [],
   "pity": {
     "rarity": "rare",
@@ -35,9 +35,9 @@
       "id": "target.d4",
       "weights": {
         "common": 35,
-        "uncommon": 33,
+        "uncommon": 30.6,
         "rare": 20,
-        "epic": 7.4,
+        "epic": 6.8,
         "legendary": 2
       }
     }

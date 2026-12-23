@@ -3,6 +3,7 @@
 // gradually toward a goal and walks forward; the world pushes back
 // (physics.ts): it slides along walls, steps up small rises, jumps up one
 // block, falls off ledges under gravity and is nudged apart from other movers.
+// A conveyor carries whatever walks or hops on it slowly along its belt.
 // Walkers and hoppers wander to random spots near home; cars and boats steer
 // along road or water cells; flyers fly to random free spots in the air.
 // Only the placement is saved.
@@ -15,9 +16,9 @@ import { facingYaw, loadPrepared, type Prepared } from "./models";
 import { Animator, chooseClip, loadAnimated } from "./animated";
 import { pickLine, voiceOf } from "./chatter";
 import { t } from "../i18n";
-import { sfx } from "../audio/sfx";
-import { LANE, driveRoute, lanePoint, reachable, type Movement, type RouteStep } from "./movement";
-import { Collision, GRAVITY, freeAir, tryGround, type Body } from "./physics";
+import { WorldSound, type Emitter } from "../audio/world";
+import { LANE, STEP, driveRoute, lanePoint, reachable, type Movement, type RouteStep } from "./movement";
+import { Collision, GRAVITY, STEP as STEP_UP, freeAir, tryGround, type Body } from "./physics";
 import type { HubScene } from "./scene";
 import { WorldIndex, footprint, type Cell, type Dir } from "./world";
 
@@ -26,6 +27,8 @@ const SPEED: Record<Movement, number> = { walk: 1.1, hop: 1.3, fly: 1.6, drive: 
 /** Turning speed, radians per second. */
 const TURN: Record<Movement, number> = { walk: 6, hop: 6, fly: 3, drive: 2.2, sail: 1.2, swim: 3 };
 const ACCEL = 3;
+/** How fast a conveyor carries what stands on it, cells per second (walking is 1.1). */
+const BELT_SPEED = 0.6;
 /** How far from home a mover wanders. */
 const RADIUS = 5;
 /** Give up on a goal after this long without getting closer. */
@@ -45,6 +48,10 @@ interface Mover {
   group: THREE.Group;
   home: Cell;
   body: Body;
+  /** How far its nose reaches ahead of the body's middle (long animals reach past the box). */
+  front: number;
+  /** Height it is drawn at: eases up a step (onto a conveyor) instead of popping. */
+  shownY: number;
   vy: number;
   onGround: boolean;
   /** Forward speed. */
@@ -92,11 +99,16 @@ export class Creatures {
   private homes = new THREE.Group();
   /** Bumped by every sync and by dispose. */
   private gen = 0;
+  /** What they sound like, heard from the camera (§10.10). */
+  readonly sound: WorldSound;
+  /** The first sync is done: movers added after it were just placed. */
+  private synced = false;
 
   constructor(
     private scene: HubScene,
     private lookup: (id: string) => Item | undefined,
   ) {
+    this.sound = new WorldSound(scene.camera);
     scene.scene.add(this.root);
     this.homes.visible = false;
     scene.scene.add(this.homes);
@@ -117,6 +129,7 @@ export class Creatures {
     const col = new Collision(new WorldIndex(world, this.lookup));
     this.col = col;
     const seen = new Set<string>();
+    const fresh: Mover[] = [];
     await Promise.all(
       world.pieces.map(async (p, i) => {
         const item = this.lookup(p.item);
@@ -183,6 +196,8 @@ export class Creatures {
           group,
           home: { x: p.x, y: p.y, z: p.z },
           body,
+          front: clamp(size.z / 2, body.r, 0.6),
+          shownY: body.y,
           vy: 0,
           onGround: true,
           v: 0,
@@ -206,9 +221,14 @@ export class Creatures {
         this.place(mover, 0, 0);
         this.root.add(group);
         this.movers.set(pk, mover);
+        fresh.push(mover);
       }),
     );
     if (gen !== this.gen) return;
+    // Just placed: it says hello, so you hear what it sounds like (not a
+    // whole world's worth at once, as when another world opens).
+    if (this.synced && fresh.length <= 2) for (const m of fresh) this.sound.talk(this.emitter(m), "Hello!");
+    this.synced = true;
     for (const [pk, m] of this.movers)
       if (!seen.has(pk)) {
         m.anim?.dispose();
@@ -339,7 +359,10 @@ export class Creatures {
   // --- simulation ---
 
   private tick(dt: number): boolean {
-    if (!this.movers.size || !this.col) return false;
+    if (!this.movers.size || !this.col) {
+      this.sound.update([], dt);
+      return false;
+    }
     // Small fixed-ish steps keep collisions honest after a slow frame.
     const steps = Math.min(4, Math.ceil(dt / 0.034));
     for (let i = 0; i < steps; i++) {
@@ -351,12 +374,32 @@ export class Creatures {
       const bob = m.movement === "fly" || m.movement === "swim" ? Math.sin(now / 300 + m.phase) * 0.06 : 0;
       const wiggle =
         m.movement === "swim" && !m.anim ? Math.sin(now / 160 + m.phase) * 0.15 * (m.v / SPEED.swim) : 0;
+      // Ease up a step rather than pop (slopes and falls are followed as they are).
+      const rise = m.body.y - m.shownY;
+      m.shownY = m.onGround && rise > 0.08 ? m.shownY + rise * Math.min(1, dt * 18) : m.body.y;
       this.place(m, bob, wiggle);
       if (m.anim) this.animate(m, dt);
       if (this.homes.visible) this.tether(m);
       this.bubbles(m, dt);
     }
+    this.sound.update(
+      [...this.movers.values()].map((m) => this.emitter(m)),
+      dt,
+    );
     return true;
+  }
+
+  /** A mover as the sound system hears it: its middle, and how hard it's going. */
+  private emitter(m: Mover): Emitter {
+    const box = m.prep.box;
+    return {
+      id: m.pieceKey,
+      item: m.item,
+      x: m.body.x,
+      y: m.body.y + (box.max.y - box.min.y) / 2,
+      z: m.body.z,
+      speed: clamp(m.v / SPEED[m.movement], 0, 1),
+    };
   }
 
   private step(m: Mover, dt: number) {
@@ -452,13 +495,31 @@ export class Creatures {
       if (ok === true) b[ax] = to[ax];
       else if (ok !== "no" && (mv === "walk" || mv === "hop")) jump = Math.max(jump, ok.climb - b.y);
     }
+    // On a conveyor: carried along its belt, as far as the world lets it (a
+    // wall stops it; off the end it drops to the ground).
+    const belt = m.onGround ? col.belt(b) : null;
+    if (belt) {
+      const [bx, bz] = STEP[belt];
+      for (const [ax, d] of [
+        ["x", bx * BELT_SPEED * dt],
+        ["z", bz * BELT_SPEED * dt],
+      ] as const) {
+        if (!d) continue;
+        const to = { ...b, [ax]: b[ax] + d };
+        if (tryGround(col, b, to, mv, true) === true) b[ax] = to[ax];
+      }
+    }
     if (m.onGround) {
       if (jump > 0) m.vy = Math.sqrt(2 * GRAVITY * (jump + 0.15));
       else if (mv === "hop" && m.v > 0.3) m.vy = Math.sqrt(2 * GRAVITY * 0.25);
     }
 
-    // Vertical: ground, steps, slopes, gravity.
-    const ground = col.support(b);
+    // Vertical: ground, steps, slopes, gravity. Walking or hopping along, the
+    // nose counts too for raised floors: it steps onto a conveyor as its head
+    // gets there.
+    const ahead: [number, number][] =
+      m.v > 0.05 ? [[b.x + Math.sin(m.yaw) * m.front, b.z + Math.cos(m.yaw) * m.front]] : [];
+    const ground = col.support(b, b.y + STEP_UP, ahead);
     if (m.vy > 0) m.onGround = false;
     if (m.onGround) {
       if (ground >= b.y - 0.3)
@@ -466,12 +527,16 @@ export class Creatures {
       else m.onGround = false; // walked off a ledge
     }
     if (!m.onGround) {
+      // Hopped into the side of something low (a conveyor): onto it, not inside.
+      if (ground > b.y) b.y = ground;
       m.vy -= GRAVITY * dt;
       const ny = b.y + m.vy * dt;
-      if (m.vy > 0 && col.obstacle({ ...b, y: ny }, 0) !== null)
+      if (m.vy > 0 && col.obstacle({ ...b, y: ny }, STEP_UP) !== null)
         m.vy = 0; // bumped its head
-      else if (m.vy <= 0 && ny <= col.support(b, b.y + 1e-3)) {
-        b.y = col.support(b, b.y + 1e-3);
+      else if (m.vy <= 0 && ny <= col.support(b, b.y + 1e-3, ahead)) {
+        b.y = col.support(b, b.y + 1e-3, ahead);
+        // A hopper lands: thump (animals) or boing (figures).
+        if (mv === "hop" && m.vy < -1.5) this.sound.step(this.emitter(m));
         m.vy = 0;
         m.onGround = true;
       } else b.y = ny;
@@ -589,7 +654,7 @@ export class Creatures {
       s.el.className = `bubble ${voiceOf(m.item).kind}`;
       s.el.textContent = s.text;
       this.layer.append(s.el);
-      sfx.blip(m.item.category === "creature");
+      this.sound.talk(this.emitter(m), s.text);
     }
     s.left -= dt;
     if (s.left <= 0) {
@@ -633,7 +698,7 @@ export class Creatures {
     // Boats ride the water surface, fish swim just under it (water sits below level 0, §10.8).
     if (b.y < 0.01 && (m.movement === "sail" || m.movement === "swim"))
       lift += m.movement === "sail" ? WATER_Y - 0.08 : WATER_Y - 0.12;
-    m.group.position.set(b.x - c.x, b.y - m.prep.box.min.y + lift, b.z - c.z).add(offset);
+    m.group.position.set(b.x - c.x, m.shownY - m.prep.box.min.y + lift, b.z - c.z).add(offset);
     m.group.quaternion.copy(q);
   }
 
@@ -669,6 +734,7 @@ export class Creatures {
     this.scene.scene.remove(this.homes);
     this.scene.scene.remove(this.root);
     this.scene.onTick = null;
+    this.sound.dispose();
   }
 }
 

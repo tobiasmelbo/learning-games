@@ -555,6 +555,8 @@
       let kits = {}; // data/kits.json "kits": kit -> { scale, ... }
       let review = new Set(); // ids tagged automatically that still need a look (data/review.json)
       const kitScale = (kit) => kits[kit]?.scale ?? 1;
+      /** The kit's scale times the item's own (catalog `scale`). */
+      const itemScale = (it) => kitScale(it.kit) * (it.scale ?? 1);
       const selection = new Set(); // models
       let anchor = null; // for shift-click ranges
       let kitFilter = null;
@@ -834,7 +836,7 @@
           const b = all[m];
           if (!b) continue;
           const it = items.get(m);
-          it.size = fitCells([0, 1, 2].map((k) => (b.max[k] - b.min[k]) * kitScale(it.kit)));
+          it.size = fitCells([0, 1, 2].map((k) => (b.max[k] - b.min[k]) * itemScale(it)));
           paintCard(m);
         }
         setDirty(true);
@@ -866,7 +868,7 @@
         if (!todo.length) return;
         for (const m of todo) {
           const it = items.get(m);
-          const info = await fetchOpening(m, kitScale(it.kit));
+          const info = await fetchOpening(m, itemScale(it));
           if (!items.has(m) || info.error) continue;
           if (it.shape === "passage") {
             if (info.through) {
@@ -1124,7 +1126,7 @@
         const det = $("#detect-opening");
         if (det) det.onclick = () => detectOpenings([...selection], true);
         if ($("#opening-info") && picked.length === 1)
-          fetchOpening(picked[0].model, kitScale(picked[0].kit)).then((info) => {
+          fetchOpening(picked[0].model, itemScale(picked[0])).then((info) => {
             if ($("#opening-info") && items.get([...selection][0]) === picked[0])
               $("#opening-info").textContent = openingText(info);
           });
@@ -1135,7 +1137,7 @@
             showPreview($("#preview3d"), {
               url: `/raw/${encodeURI(a.glb)}`,
               size: it.size,
-              scale: kitScale(it.kit),
+              scale: itemScale(it),
               uphill: it.uphill,
               shape: it.shape,
               through: it.through,

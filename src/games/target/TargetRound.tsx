@@ -68,6 +68,11 @@ export function TargetRound({ difficulty, onFinish }: RoundProps) {
         answer: p.solution.expr,
         ok: k < n,
       })),
+      // Not reached: one way there, in the open (DESIGN.md §8.7).
+      practice: puzzles
+        .slice(n)
+        .map((p) => ({ text: `${p.solution.expr} = ${p.targetLabel}`, how: t("games.target.oneWay") })),
+      tip: cleared ? undefined : t("games.target.tipNear"),
     });
   };
   const timer = useTimer(TIME_LIMIT_MS, () => finish(false, TIME_LIMIT_MS));

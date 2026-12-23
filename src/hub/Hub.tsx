@@ -19,6 +19,8 @@ import type { Piece } from "../storage/schema";
 import { useSave } from "../app/state";
 import { go } from "../app/router";
 import { TerrainBadge, itemName } from "../ui/components";
+import { matches } from "../ui/search";
+import { openFrom, useExit } from "../ui/motion";
 import { Thumb } from "../ui/Thumb";
 import { Icon } from "../ui/icons";
 import { HubScene } from "./scene";
@@ -71,8 +73,19 @@ const inverse = (a: Action): Action =>
     : { kind: a.kind === "place" ? "remove" : "place", piece: a.piece };
 const UNDO_MAX = 50;
 
-/** The 3D builder and its HUD. `paused` while a window is open over it. */
-export function Hub({ worldId, paused = false }: { worldId: string; paused?: boolean }) {
+/**
+ * The 3D builder and its HUD. `paused` while a window is open over it, `still`
+ * too during a round (the world stops drawing: the round gets the computer).
+ */
+export function Hub({
+  worldId,
+  paused = false,
+  still = false,
+}: {
+  worldId: string;
+  paused?: boolean;
+  still?: boolean;
+}) {
   const save = useSave();
   const world =
     save.worlds.find((w) => w.id === worldId) ??
@@ -97,6 +110,14 @@ export function Hub({ worldId, paused = false }: { worldId: string; paused?: boo
   } | null>(null);
   const [tab, setTab] = useState<Category | "all">("all");
   const [bag, setBag] = useState(false);
+  // Bag search (§5): a name typed here filters across every tab.
+  const [query, setQuery] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
+  // Cleared as it opens: closing, it slides away as it was.
+  useEffect(() => {
+    if (bag) setQuery("");
+  }, [bag]);
+  const bagView = useExit(bag, 160);
   const [help, setHelp] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   /** Items pinned to the hotbar, in slot order; free slots fill from the inventory. */
@@ -164,6 +185,11 @@ export function Hub({ worldId, paused = false }: { worldId: string; paused?: boo
     }
     wasPaused.current = paused;
   }, [paused]);
+  // After the thumbnail above: behind a window the world draws less (§10.7).
+  useEffect(
+    () => sceneRef.current?.setBackdrop(still ? "still" : paused ? "behind" : "live"),
+    [paused, still],
+  );
 
   useEffect(() => sceneRef.current?.setShadows(save.settings.shadows), [save.settings.shadows]);
   useEffect(() => refreshGhost(), [selected, rot, removeMode, paint]);
@@ -446,16 +472,29 @@ export function Hub({ worldId, paused = false }: { worldId: string; paused?: boo
           setSelected(null);
           setRemoveMode(false);
           setPaint(null);
-        } else go("#/menu");
+        } else {
+          openFrom(document.querySelector(".hud-menu"));
+          go("#/menu");
+        }
       } else if (key === "x" || key === "delete") {
         setRemoveMode((m) => !m);
         setPaint(null);
       } else if (key === "g") toggleGround();
       else if (key === "i" || key === "b" || key === "e") setBag((o) => !o);
-      else if (key === "p") go("#/play");
-      else if (key === "c") go("#/collection");
-      else if (key === "o" && save.boxes.length) go("#/boxes");
-      else if (key === "h") setHelp((o) => !o);
+      else if (key === "/") {
+        // Search the bag: open it and type.
+        e.preventDefault();
+        setBag(true);
+        requestAnimationFrame(() => searchRef.current?.focus());
+      } else if (key === "p") {
+        // The window grows out of the Play button, as if it was clicked.
+        openFrom(document.querySelector(".hud-play"));
+        go("#/play");
+      } else if (key === "c") go("#/collection");
+      else if (key === "o" && save.boxes.length) {
+        openFrom(document.querySelector(".hud-boxes"));
+        go("#/boxes");
+      } else if (key === "h") setHelp((o) => !o);
       else if (key === "m") toggleSound();
       else if (/^[1-9]$/.test(key)) {
         const id = hotbar[Number(key) - 1];
@@ -515,7 +554,9 @@ export function Hub({ worldId, paused = false }: { worldId: string; paused?: boo
     [save.inventory],
   );
   const tabs = CATEGORIES.filter((c) => owned.some((o) => o.item.category === c));
-  const shown = owned.filter((o) => tab === "all" || o.item.category === tab);
+  const shown = owned.filter((o) =>
+    query.trim() ? matches(itemName(o.item.id), query) : tab === "all" || o.item.category === tab,
+  );
   const pins = pinned.filter((id) => (save.inventory[id] ?? 0) > 0);
   const hotbar = [...pins, ...owned.map((o) => o.item.id).filter((id) => !pins.includes(id))].slice(0, 9);
 
@@ -566,7 +607,7 @@ export function Hub({ worldId, paused = false }: { worldId: string; paused?: boo
 
       <div class="hud hud-tl">
         <button
-          class="hud-btn"
+          class="hud-btn hud-menu"
           onClick={() => go("#/menu")}
           title={`${t("menu.title")} (Esc)`}
           aria-label={t("menu.title")}
@@ -660,21 +701,52 @@ export function Hub({ worldId, paused = false }: { worldId: string; paused?: boo
       )}
 
       <div class="hud-bottom">
-        {bag && (
-          <div class="hud-bag">
+        {bagView.render && (
+          <div class={`hud-bag ${bagView.leaving ? "leaving" : ""}`} inert={bagView.leaving}>
             <div class="row hub-tabs">
-              <b class="grow">{t("hub.inventory")}</b>
-              <button class={`btn small ${tab === "all" ? "primary" : ""}`} onClick={() => setTab("all")}>
+              <b>{t("hub.inventory")}</b>
+              <input
+                ref={searchRef}
+                type="search"
+                class="hub-search grow"
+                placeholder={t("hub.search.placeholder")}
+                aria-label={t("hub.search.label")}
+                value={query}
+                onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
+                onKeyDown={(e) => {
+                  // Enter takes the first match into your hand; Esc clears, then leaves the field.
+                  if (e.key === "Enter" && shown[0]) {
+                    choose(shown[0].item.id);
+                    (e.target as HTMLInputElement).blur();
+                  } else if (e.key === "Escape") {
+                    e.preventDefault();
+                    if (query) setQuery("");
+                    else (e.target as HTMLInputElement).blur();
+                  }
+                }}
+              />
+              <button
+                class={`btn small ${tab === "all" && !query.trim() ? "primary" : ""}`}
+                onClick={() => (setTab("all"), setQuery(""))}
+              >
                 {t("hub.all")}
               </button>
               {tabs.map((c) => (
-                <button key={c} class={`btn small ${tab === c ? "primary" : ""}`} onClick={() => setTab(c)}>
+                <button
+                  key={c}
+                  class={`btn small ${tab === c && !query.trim() ? "primary" : ""}`}
+                  onClick={() => (setTab(c), setQuery(""))}
+                >
                   {t(`categories.${c}`)}
                 </button>
               ))}
             </div>
             <div class="hub-items">
-              {shown.length === 0 && <p class="muted">{t("hub.empty")}</p>}
+              {shown.length === 0 && (
+                <p class="muted">
+                  {query.trim() ? t("hub.search.none", { query: query.trim() }) : t("hub.empty")}
+                </p>
+              )}
               {shown.map(({ item, n }) => (
                 <button
                   key={item.id}

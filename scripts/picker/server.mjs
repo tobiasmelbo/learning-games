@@ -15,6 +15,7 @@ import fsp from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readTriangles, detectUphill, detectOpening, bounds } from "./geometry.mjs";
+import { slimGlb } from "../slim-models.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..", "..");
@@ -275,10 +276,15 @@ async function save(body) {
     }
     for (const [s, d] of jobs) {
       wanted.add(d);
-      const fresh = fs.existsSync(d) && fs.statSync(d).size === fs.statSync(s).size;
+      // Models go in slimmed: without the clips the game never plays (slim-models.mjs).
+      const bytes = d.toLowerCase().endsWith(".glb") ? await fsp.readFile(s) : null;
+      const slim = bytes && (slimGlb(bytes) ?? bytes);
+      const size = slim ? slim.length : fs.statSync(s).size;
+      const fresh = fs.existsSync(d) && fs.statSync(d).size === size;
       if (fresh) continue;
       await fsp.mkdir(path.dirname(d), { recursive: true });
-      await fsp.copyFile(s, d);
+      if (slim) await fsp.writeFile(d, slim);
+      else await fsp.copyFile(s, d);
       copied.push(toPosix(path.relative(ROOT, d)));
     }
   }

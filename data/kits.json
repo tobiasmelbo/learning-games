@@ -7,8 +7,23 @@
     "cube-pets": {
       "scale": 0.4
     },
+    "factory": {
+      "scale": 1
+    },
+    "food": {
+      "scale": 2
+    },
+    "furniture": {
+      "scale": 1
+    },
     "pirate": {
       "scale": 0.4
+    },
+    "survival": {
+      "scale": 2
+    },
+    "tower-defense": {
+      "scale": 0.7
     },
     "watercraft": {
       "scale": 0.4

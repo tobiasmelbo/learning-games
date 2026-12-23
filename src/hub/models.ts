@@ -7,7 +7,7 @@
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { kitScale, modelUrl } from "../catalog";
+import { itemScale, modelUrl } from "../catalog";
 import type { Item } from "../catalog/schema";
 import type { Piece } from "../storage/schema";
 import { footprint, wallEdge } from "./world";
@@ -30,7 +30,6 @@ const loader = new GLTFLoader();
 const cache = new Map<string, Promise<Prepared>>();
 const gltfs = new Map<string, Promise<GLTF>>();
 
-/** The item's GLB, loaded once, its scene scaled by the kit scale (shared: clone before adding to a scene). */
 /**
  * Greens that fit the game's grass (DECISIONS.md 47): the nature kit's
  * leaves and grass are a blue-ish teal. Keyed by kit, then material name;
@@ -44,15 +43,11 @@ const RECOLOUR: Record<string, Record<string, number>> = {
 };
 
 /**
- * Per item, after the kit's. The space kit's Mars ground tile was a
- * washed-out pink: it takes the painted Mars ground's rust (terrain.ts).
- * (The kit's rocks share the "rock" material name and keep their colour.)
- * Mars roads use the city roads' tiles (the racing kit) in Mars colours: a
- * dark rust-brown surface with pale dust kerbs.
+ * Per item, after the kit's. Mars roads use the city roads' tiles (the
+ * racing kit) in Mars colours: a dark rust-brown surface with pale dust kerbs.
  */
 const MARS_ROAD = { road: 0x7a4532, grey: 0xe2b48f };
 const RECOLOUR_ITEM: Record<string, Record<string, number>> = {
-  "space.ground": { rock: 0xc96a3f },
   "space.road_straight": MARS_ROAD,
   "space.road_corner": MARS_ROAD,
   "space.road_cross": MARS_ROAD,
@@ -71,12 +66,13 @@ function recolour(root: THREE.Object3D, item: Item) {
   });
 }
 
+/** The item's GLB, loaded once, its scene scaled by the kit scale (shared: clone before adding to a scene). */
 export function loadGltf(item: Item): Promise<GLTF> {
   let p = gltfs.get(item.id);
   if (!p) {
     p = loader.loadAsync(modelUrl(item)).then((gltf) => {
       recolour(gltf.scene, item);
-      gltf.scene.scale.setScalar(kitScale(item.kit));
+      gltf.scene.scale.setScalar(itemScale(item));
       gltf.scene.updateMatrixWorld(true);
       return gltf;
     });
@@ -107,12 +103,90 @@ export function loadPrepared(item: Item): Promise<Prepared> {
         if (item.terrain && !Array.isArray(m.material) && /^grass/i.test(m.material.name)) return;
         parts.push({ geometry: m.geometry, material: m.material, local: m.matrixWorld.clone() });
       });
-      return { item, parts: mergeParts(parts), box: new THREE.Box3().setFromObject(root) };
+      return { item, parts: mergeParts(bakeFlatColours(parts)), box: new THREE.Box3().setFromObject(root) };
     });
     p.catch(() => cache.delete(item.id));
     cache.set(item.id, p);
   }
   return p;
+}
+
+const MAPS = [
+  "map",
+  "emissiveMap",
+  "normalMap",
+  "bumpMap",
+  "roughnessMap",
+  "metalnessMap",
+  "aoMap",
+  "alphaMap",
+  "lightMap",
+  "displacementMap",
+] as const;
+
+function plain(m: THREE.Material | THREE.Material[]): m is THREE.MeshStandardMaterial {
+  const s = m as THREE.MeshStandardMaterial;
+  return (
+    !Array.isArray(m) &&
+    !!s.isMeshStandardMaterial &&
+    !s.transparent &&
+    s.opacity === 1 &&
+    !s.vertexColors &&
+    MAPS.every((k) => !s[k])
+  );
+}
+
+/**
+ * Some kits (furniture, racing) colour a model with one plain material per
+ * colour: a stove has five, and each is a draw of its own, twice with
+ * shadows. Bakes those colours into the geometry (a `color` attribute)
+ * under one shared white material with vertex colours, so mergeParts makes
+ * them a single draw (DECISIONS.md 67). Only parts whose materials differ
+ * in colour alone are joined; textured, see-through or already
+ * vertex-coloured parts stay as they are.
+ */
+export function bakeFlatColours(parts: Part[]): Part[] {
+  const out: Part[] = [];
+  const groups = new Map<string, Part[]>();
+  for (const p of parts) {
+    if (!plain(p.material) || p.geometry.getAttribute("color")) {
+      out.push(p);
+      continue;
+    }
+    const s = p.material;
+    const key = [
+      s.metalness,
+      s.roughness,
+      s.emissive.getHex(),
+      s.emissiveIntensity,
+      s.side,
+      s.flatShading,
+    ].join();
+    groups.set(key, [...(groups.get(key) ?? []), p]);
+  }
+  for (const list of groups.values()) {
+    if (new Set(list.map((p) => p.material)).size < 2) {
+      out.push(...list);
+      continue;
+    }
+    const shared = (list[0]!.material as THREE.MeshStandardMaterial).clone();
+    shared.name = "baked";
+    shared.color.set(0xffffff);
+    shared.vertexColors = true;
+    for (const p of list) {
+      const { r, g, b } = (p.material as THREE.MeshStandardMaterial).color;
+      const geometry = p.geometry.clone();
+      // A plain material reads no UVs; dropping them lets more parts merge.
+      for (const name of Object.keys(geometry.attributes))
+        if (name !== "position" && name !== "normal") geometry.deleteAttribute(name);
+      const n = geometry.getAttribute("position").count;
+      const colour = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) colour.set([r, g, b], i * 3);
+      geometry.setAttribute("color", new THREE.BufferAttribute(colour, 3));
+      out.push({ geometry, material: shared, local: p.local });
+    }
+  }
+  return out;
 }
 
 /**

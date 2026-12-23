@@ -10,14 +10,26 @@ import { useTimer } from "../shared/useTimer";
 import {
   CLEAR_AT,
   ROUND_SIZE,
+  follows,
   TIME_LIMIT_MS,
   isPrefix,
   loadNames,
   matches,
   nextBox,
   pickRound,
+  type Element,
   type ElementNames,
 } from "./logic";
+
+/** Where the symbol comes from, when it doesn't follow the name (DESIGN.md §8.7): "Fe comes from Latin ferrum." */
+function originTip(el: Element, name: string): string | undefined {
+  if (!el.origin || follows(el.symbol, name)) return undefined;
+  return t("games.elements.origin", {
+    symbol: el.symbol,
+    lang: t(`games.elements.lang.${el.origin.lang}`),
+    word: el.origin.word,
+  });
+}
 
 export function ElementsRound(props: RoundProps) {
   const [names, setNames] = useState<{ names: ElementNames; fallback: boolean } | null>(null);
@@ -70,6 +82,14 @@ function Round({
         answer: names[e.symbol]?.name ?? "?",
         ok: results.current[k] === true,
       })),
+      // The ones missed, at most three, with where an odd symbol comes from.
+      practice: tasks
+        .filter((_, k) => results.current[k] === false)
+        .slice(0, 3)
+        .map((e) => {
+          const name = names[e.symbol]?.name ?? "?";
+          return { text: `${e.symbol} = ${name}`, how: originTip(e, name) };
+        }),
     });
   };
 
@@ -121,7 +141,10 @@ function Round({
         <span class="element-symbol">{el.symbol}</span>
       </div>
       {showing ? (
-        <div class="answer-shown">{showing}</div>
+        <div class="answer-shown">
+          {showing}
+          {originTip(el, showing) && <small class="answer-origin">{originTip(el, showing)}</small>}
+        </div>
       ) : (
         <input
           ref={input}

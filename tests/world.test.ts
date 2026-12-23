@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Item } from "../src/catalog/schema";
 import {
   WorldIndex,
+  beltDir,
   buildLevel,
   canPlace,
   canRemove,
@@ -41,6 +42,8 @@ const ITEMS = new Map<string, Item>([
   ["f.fence", mk("f.fence", "wall")],
   ["f.slope", mk("f.slope", "slope", [1, 1, 1], { uphill: "n" })],
   ["f.arch", mk("f.arch", "passage", [1, 2, 1], { through: "ns", clearance: 1 })],
+  ["f.belt", mk("f.belt", "floor", [1, 1, 1], { top: 0.4, belt: "s" })],
+  ["f.kid", mk("f.kid", "character", [1, 1, 1], { movement: "walk" })],
 ]);
 const lookup = (id: string) => ITEMS.get(id);
 const P = (item: string, x: number, y: number, z: number, rot: Piece["rot"] = 0): Piece => ({
@@ -150,5 +153,24 @@ describe("build level under the pointer", () => {
     expect(buildLevel(w, lookup, 0.5, 0, 0)).toBe(0); // the block's side
     expect(buildLevel(w, lookup, 0.02, null, 1)).toBe(0); // the ground
     expect(buildLevel(w, lookup, 1.3, 1, 1)).toBe(1); // a prop isn't built on
+  });
+});
+
+describe("conveyors (raised floors with a belt)", () => {
+  it("carry the way the belt runs, turned with the piece", () => {
+    const belt = ITEMS.get("f.belt")!;
+    expect(beltDir(belt, 0)).toBe("s");
+    expect(beltDir(belt, 1)).toBe("w");
+    expect(beltDir(ITEMS.get("f.floor")!, 0)).toBeNull();
+  });
+  it("share their cell with movers only: anything else would sink into the belt", () => {
+    const w = world(P("f.belt", 3, 0, 3));
+    expect(check(w, P("f.kid", 3, 0, 3))).toBeNull();
+    expect(check(w, P("f.tree", 3, 0, 3))).toBe("occupied");
+    expect(check(w, P("f.flower", 3, 0, 3))).toBe("occupied");
+    expect(check(world(P("f.tree", 3, 0, 3)), P("f.belt", 3, 0, 3))).toBe("occupied");
+    expect(check(world(P("f.kid", 3, 0, 3)), P("f.belt", 3, 0, 3))).toBeNull();
+    // A plain floor still takes a tree.
+    expect(check(world(P("f.floor", 3, 0, 3)), P("f.tree", 3, 0, 3))).toBeNull();
   });
 });

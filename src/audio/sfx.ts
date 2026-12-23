@@ -2,23 +2,7 @@
 // license (DESIGN.md §10.7 budget, §16). Off when settings.sound is off.
 
 import type { Rarity } from "../catalog/schema";
-import { getSave } from "../storage/save";
-
-let ctx: AudioContext | null = null;
-let master: GainNode | null = null;
-
-function audio(): AudioContext | null {
-  if (!getSave().settings.sound || typeof AudioContext === "undefined") return null;
-  if (!ctx) {
-    ctx = new AudioContext();
-    master = ctx.createGain();
-    master.gain.value = 0.35;
-    master.connect(ctx.destination);
-  }
-  // Browsers start the context suspended until a user gesture; sounds follow gestures.
-  if (ctx.state === "suspended") void ctx.resume();
-  return ctx;
-}
+import { audio } from "./context";
 
 interface Tone {
   freq: number;
@@ -31,8 +15,9 @@ interface Tone {
 }
 
 function tones(list: Tone[]): void {
-  const a = audio();
-  if (!a || !master) return;
+  const out = audio();
+  if (!out) return;
+  const a = out.ctx;
   const t0 = a.currentTime + 0.005;
   for (const n of list) {
     const start = t0 + (n.at ?? 0);
@@ -45,7 +30,7 @@ function tones(list: Tone[]): void {
     gain.gain.setValueAtTime(0.0001, start);
     gain.gain.exponentialRampToValueAtTime(v, start + 0.008);
     gain.gain.exponentialRampToValueAtTime(0.0001, start + n.dur);
-    osc.connect(gain).connect(master);
+    osc.connect(gain).connect(out.ui);
     osc.start(start);
     osc.stop(start + n.dur + 0.02);
   }
@@ -53,8 +38,9 @@ function tones(list: Tone[]): void {
 
 /** Short noise burst (thuds, rattles). */
 function noise(dur: number, at = 0, vol = 0.4, lowpass = 900): void {
-  const a = audio();
-  if (!a || !master) return;
+  const out = audio();
+  if (!out) return;
+  const a = out.ctx;
   const buf = a.createBuffer(1, Math.ceil(a.sampleRate * dur), a.sampleRate);
   const d = buf.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2;
@@ -65,7 +51,7 @@ function noise(dur: number, at = 0, vol = 0.4, lowpass = 900): void {
   f.frequency.value = lowpass;
   const g = a.createGain();
   g.gain.value = vol;
-  src.connect(f).connect(g).connect(master);
+  src.connect(f).connect(g).connect(out.ui);
   src.start(a.currentTime + 0.005 + at);
 }
 
@@ -127,9 +113,6 @@ export const sfx = {
     if (rarity === "epic" || rarity === "legendary")
       tones(s.map((freq, i) => ({ freq: freq * 2, at: 0.05 + i * 0.07, dur: 0.1, type: "sine", vol: 0.15 })));
   },
-  /** A speech bubble pops up: higher for animals. */
-  blip: (high = false) =>
-    tones([{ freq: high ? 1180 : 820, to: high ? 1500 : 1000, dur: 0.07, type: "sine", vol: 0.18 }]),
   /** Ground painted on one cell: a soft brush, water splashes higher. */
   paint: (water = false) => noise(0.07, 0, 0.3, water ? 2400 : 600),
   /** A new ring of land to build on. */

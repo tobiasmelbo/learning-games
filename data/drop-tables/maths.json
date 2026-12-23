@@ -33,7 +33,7 @@
       "weights": {
         "common": 45,
         "uncommon": 33,
-        "rare": 17.8,
+        "rare": 11.5,
         "epic": 5
       }
     },
@@ -42,8 +42,8 @@
       "weights": {
         "common": 35.5,
         "uncommon": 31.5,
-        "rare": 17,
-        "epic": 7.1,
+        "rare": 11,
+        "epic": 4.9,
         "legendary": 2
       }
     }

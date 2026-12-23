@@ -34,7 +34,7 @@ export function Play() {
       </p>
       <DailyCard />
       <div class="game-tiles">
-        {ALL.map((id) => {
+        {ALL.map((id, i) => {
           const def = GAMES.find((g) => g.id === id);
           const g = save.games[id];
           const n = playable.indexOf(id);
@@ -42,7 +42,8 @@ export function Play() {
             <button
               key={id}
               class="game-tile"
-              style={{ "--g": `var(--g-${id})` } as Record<string, string>}
+              // --i: tiles pop in one after the other as the window opens.
+              style={{ "--g": `var(--g-${id})`, "--i": String(i) } as Record<string, string>}
               disabled={!def}
               onClick={() => go(`#/play/${id}`)}
             >

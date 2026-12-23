@@ -216,3 +216,92 @@ While building, movers' home cells show as coloured dashed outlines with a line 
 - `data/items.json` (`space.road_*`: racing models, exits, size), `src/hub/models.ts` (`RECOLOUR_ITEM`),
   `scripts/shots.mjs` (Mars loop corners turned)
 
+
+### Tagger round 2: 69 items from the untouched kits — done
+- `scripts/picker/picks/2026-12-23b.mjs`; `scripts/picker/autotag.mjs` (`standOn`, `forward`, `fill`, `size` from
+  `extra`); `data/items.json`, `data/kits.json`, `data/families.json` (`home`), `data/review.json`,
+  `data/drop-tables/*.json` (rebalanced), locales; `public/models/` (new kit folders)
+- `src/hub/chatter.ts` (`^keeper`, guard, hero); `tests/chatter.test.ts`; `CREDITS.md` (kits in use)
+- `scripts/shots.mjs`: `GALLERY_PICKS` (gallery of one round), `PERF_ITEMS` (perf scene from another catalog), new
+  movers in the test world, a room with furniture walls (`ground-room`)
+
+### Flat colours baked into one draw — done
+- `src/hub/models.ts` (`bakeFlatColours`, before `mergeParts`); `tests/models.test.ts`
+
+### Bag thumbnails: visible cards first — done
+- `src/ui/Thumb.tsx` asks only once a card is on screen (`IntersectionObserver`); `src/hub/thumbnails.ts` draws
+  the newest batch first. A search's cards show in about 0.3 s in the harness (was about 28 s).
+
+### Conveyors carry movers — done
+- `src/catalog/schema.ts` (`top`, `belt`), `src/hub/world.ts` (`beltDir`, `isMover`, raised-floor rule in
+  `canPlace`), `src/hub/physics.ts` (raised floors as low solids, `belt`), `src/hub/creatures.ts` (`BELT_SPEED`),
+  `src/hub/roadmarks.ts` (belt arrows), `src/hub/scene.ts` (arrow on the preview), `data/items.json`
+  (`tech.conveyor`)
+- `tests/physics.test.ts`, `tests/world.test.ts`; `scripts/shots.mjs` (`conveyor` check, `move-conveyor`,
+  `ground-belt-marks`)
+
+### The user's list of 2026-12-23: removals, sizes, rarities, bag search — done
+- `data/items.json` (12 items removed, per-item `scale`, the planet table at 2×2, a smaller robot arm, rarities),
+  `data/review.json`, locales, picks files, `public/models/`; `src/catalog/schema.ts` and `src/catalog/index.ts`
+  (`scale`, `itemScale`); `scripts/picker/index.html`; `src/storage/schema.ts` (starter kit: fences);
+  `data/drop-tables/*.json` (rebalanced)
+- `src/ui/search.ts`, `src/hub/Hub.tsx` (search field, `/`), `src/hub/hub.css`; `tests/search.test.ts`;
+  `scripts/shots.mjs` (`bag search` check, `bag-search` shot)
+
+### Sound in the world — done
+- `src/audio/context.ts` (one AudioContext, UI and world buses, limiter, hidden-tab pause), `recipes.ts` (every
+  sound as data), `synth.ts` (plays recipes and loops), `mix.ts` (distance, pan, choosing loops), `voices.ts` (who
+  sounds like what), `world.ts` (`WorldSound`); `src/audio/sfx.ts` on the shared context; `src/hub/creatures.ts`
+  (emitters, hop landings, bubbles, hello on placing)
+- `tests/audio.test.ts`; `scripts/shots.mjs --only sounds` (recipes to `shots/sounds/*.wav` with levels; live,
+  calls and distance checks)
+
+### Sound: next steps — ideas
+- A volume of its own for world sounds in Settings (and maybe on the HUD's sound button: a long press).
+- Ambience at the listener: birds by day and crickets at night (from `daylight.ts`), lapping water near water
+  cells, wind high up.
+- Things that don't move: a crackling campfire, a splashing fountain, beeping arcade machines (static emitters
+  from the world's pieces, through the same loop budget).
+- Footsteps for walking figures when zoomed in close.
+- Music (`settings.music` exists, off by default, nothing plays yet).
+
+### Menu and box animations, with an Animations setting — done
+- `src/ui/motion.ts` (`reduceMotion`, `useReduceMotion`, `useExit`, `openFrom`), `src/ui/Window.tsx`
+  (`WindowPage`, grow from the button, slide between pages), `src/ui/window.css`, `src/app/App.tsx` (closing
+  window, the `reduce-motion` class), `src/ui/base.css` (no `@media` override; dialogs pop),
+  `src/app/screens/Play.tsx` and `app.css` (tiles), `src/games/daily/daily.css`, `src/app/screens/BoxOpening.tsx`
+  and `box.css` (drop, flash, lid, rays, confetti), `src/hub/Hub.tsx` and `hub.css` (bag out, keys open from
+  their button), `src/app/screens/Settings.tsx` (Animations), locales
+- `tests/motion.test.ts`; `scripts/shots.mjs --only motion` (`gui motion`, `anim-*.png`)
+
+### Optimisation and offline (service worker) — done
+- Behind windows: `src/hub/scene.ts` (`Backdrop`, `setBackdrop`, resolution steps `QUALITY_STEPS`, `judge`),
+  `src/hub/Hub.tsx` (`still`), `src/app/App.tsx`, `src/hub/DebugOverlay.tsx`, `src/hub/hub.css` (no HUD blur),
+  `src/ui/window.css`
+- Rounds' clock: `src/games/shared/useTimer.ts` (`TIMER_STEP_MS`), `TimerBar.tsx`, `game.css`
+- Turntables share one renderer: `src/ui/Turntable.tsx`; quick opening timed from the click and the reveal
+  (`src/app/screens/BoxOpening.tsx`)
+- Slim models: `scripts/slim-models.mjs`, `scripts/picker/server.mjs`, `src/hub/animated.ts` (`USED_CLIPS`),
+  `public/models` (233 files)
+- Ready-made pictures: `scripts/thumbs.mjs`, `public/thumbs/*.webp`, `data/thumbs.json`, `src/hub/thumbnails.ts`
+  (`renderThumbnail`), `src/ui/Thumb.tsx`
+- Service worker: `src/sw/worker.js`, `vite.config.ts`, `src/main.tsx`, `eslint.config.js`
+- `package.json` (`slim-models`, `thumbs`); `tests/assets.test.ts`; `scripts/shots.mjs` (`--prod`, `--only cost`,
+  `--only offline`)
+
+### What to practise, and tips — done
+- Maths: `src/games/maths/tips.ts` (`stepsFor`, `hintFor`, `toPractise`), `generators.ts` (`MathTask.calc`),
+  `MathsRound.tsx` (hint after two misses), `WeakSpots.tsx` ("Practise more" on the game page)
+- Elements: `content/shared/elements.json` (`origin`), `src/games/elements/logic.ts` (`follows`),
+  `ElementsRound.tsx`
+- Typing: `src/games/typing/fingers.ts`, `TypingRound.tsx`; Target: `src/games/target/TargetRound.tsx`
+- Shared: `src/games/registry.ts` (`RoundReport.practice`, `tip`), `src/app/screens/RunScreen.tsx` (results box,
+  `ReadyTip`), `src/app/screens/GameHome.tsx`, `src/games/shared/game.css`, `src/i18n/locales/*.json`
+- `tests/tips.test.ts`, `tests/practice.test.ts`; `scripts/shots.mjs --only practice`
+- Ideas: weak spots for Number target; a ready-screen tip picked from the player's own weak spots
+
+### Firefox: the world froze at the first click — done
+- `src/audio/synth.ts` (`lfo` with no stop time for loops), `src/audio/world.ts` (`guard`: sounds go quiet on an
+  error), `src/hub/scene.ts` (a failing tick is reported once; the loop goes on)
+- `scripts/shots.mjs --only clicks` (Firefox-strict sound times, sounds broken on purpose); `REAL_GPU=1`
+- Idea: run the harness in Firefox too (`npx playwright install firefox`, then a `BROWSER=firefox` option)

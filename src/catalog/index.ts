@@ -18,6 +18,9 @@ export const families: readonly string[] = familiesJson.families;
 const kits = KitsSchema.parse(kitsJson).kits;
 /** Model units per cell for a kit (DESIGN.md §6.2); 1 when not set. */
 export const kitScale = (kit: string): number => kits[kit]?.scale ?? 1;
+/** An item's model scale: its kit's, times its own `scale`. */
+export const itemScale = (item: Pick<Item, "kit" | "scale">): number =>
+  kitScale(item.kit) * (item.scale ?? 1);
 
 export const dropTables: Readonly<Record<string, DropTable>> = Object.fromEntries(
   [maths, elements, typing, target, daily].map((t) => {

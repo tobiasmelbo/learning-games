@@ -10,6 +10,7 @@ import { TimerBar } from "../shared/TimerBar";
 import { useTimer } from "../shared/useTimer";
 import { BoxMeter } from "./BoxMeter";
 import { CLEAR_ACCURACY, MULTIPLIER, ROUND_MS, buildText, points, score, tierFor } from "./logic";
+import { fingerFor, missedKeys } from "./fingers";
 
 export function TypingRound(props: RoundProps) {
   const [topics, setTopics] = useState<Topic[] | null>(null);
@@ -48,6 +49,16 @@ function Round({ difficulty, onFinish, topics }: RoundProps & { topics: Topic[] 
       }
     });
     const mult = MULTIPLIER[difficulty] ?? 1;
+    // The letters missed most, and the finger that should take each (DESIGN.md §8.7).
+    const practice = missedKeys(perKey.current).map(({ key, wrong }) => {
+      const finger = fingerFor(key);
+      return {
+        text: t("games.typing.missedKey", { key, n: wrong }),
+        how: finger
+          ? t("games.typing.useFinger", { finger: t(`games.typing.fingers.${finger}`) })
+          : undefined,
+      };
+    });
     onFinish({
       cleared,
       accuracy: st.accuracy,
@@ -56,6 +67,8 @@ function Round({ difficulty, onFinish, topics }: RoundProps & { topics: Topic[] 
       durationMs: elapsedMs,
       flawless: cleared && st.accuracy === 1,
       tierId,
+      practice,
+      tip: st.correctChars > 0 && st.accuracy < CLEAR_ACCURACY ? t("games.typing.tipSlow") : undefined,
       details: [
         { label: t("games.typing.wpm"), value: formatNumber(Math.round(st.wpm)) },
         { label: t("games.typing.accuracy"), value: formatPercent(st.accuracy) },

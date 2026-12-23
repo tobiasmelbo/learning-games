@@ -17,6 +17,14 @@ export interface RoundReport {
   details: { label: string; value: string }[];
   /** Something to learn from after the round (solutions, corrections). */
   review?: { prompt: string; answer: string; ok: boolean }[];
+  /**
+   * What to practise, from this round's misses (DESIGN.md §8.7): a line each
+   * ("9 × 7 = 63") and how to get there ("10 × 7 − 7 = 70 − 7 = 63"),
+   * already translated. At most three.
+   */
+  practice?: { text: string; how?: string }[];
+  /** Advice for next time, already translated ("Slow down a little…"). */
+  tip?: string;
 }
 
 export interface RoundProps {

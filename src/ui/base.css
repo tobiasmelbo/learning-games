@@ -199,19 +199,17 @@ table.odds td.num {
   display: grid;
   place-items: center;
   z-index: 50;
+  animation: win-fade 160ms ease-out;
 }
 .modal {
   max-width: min(560px, 92vw);
   max-height: 88vh;
   overflow: auto;
+  /* Pops up like a window (window.css). */
+  animation: win-in 260ms cubic-bezier(0.2, 1.25, 0.4, 1);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-  }
-}
+/* Animations off (settings, or the device's setting when it follows that): App sets the class (WCAG 2.3.3). */
 .reduce-motion * {
   animation: none !important;
   transition: none !important;

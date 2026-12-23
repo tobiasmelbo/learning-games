@@ -1,9 +1,11 @@
 import { lazy, Suspense } from "preact/compat";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { gameById } from "../games/registry";
 import { t } from "../i18n";
 import { loadNotice } from "../storage/save";
-import { Window } from "../ui/Window";
+import { useExit, useReduceMotion } from "../ui/motion";
+import { setWorldMix } from "../audio/context";
+import { WINDOW_EXIT_MS, Window, WindowPage } from "../ui/Window";
 import { go, useRoute, type Route } from "./router";
 import { useLocale, useSave } from "./state";
 import { Welcome } from "./screens/Welcome";
@@ -28,6 +30,22 @@ const Hub = lazy(() => import("../hub/Hub").then((m) => ({ default: m.Hub })));
 
 const home = () => go("#/");
 
+/** How deep a window is: going deeper slides the next page in from the right, back from the left. */
+const DEPTH: Partial<Record<Route["name"], number>> = {
+  worlds: 2,
+  game: 2,
+  daily: 2,
+  collection: 2,
+  stats: 2,
+  settings: 2,
+  about: 2,
+  run: 3,
+};
+const pageOf = (r: Route) => ({
+  key: r.name + ("id" in r ? r.id : "") + ("game" in r ? r.game : ""),
+  depth: DEPTH[r.name] ?? 1,
+});
+
 /**
  * The 3D world is always the game screen. Every other route opens as a window
  * over it, so the site feels like one game rather than a set of pages.
@@ -38,12 +56,24 @@ export function App() {
   const save = useSave();
   const [welcome, setWelcome] = useState(() => loadNotice() === "new");
   const [corrupt, setCorrupt] = useState(() => loadNotice() === "corrupt");
-  const reduce = save.settings.reducedMotion;
+  // The setting, or the device's "reduce motion" when it follows that (WCAG 2.3.3).
+  const reduce = useReduceMotion(save.settings.reducedMotion);
   const overlay = route.name !== "home" && route.name !== "world";
+  // A closing window stays a moment to shrink away: the route it showed.
+  const last = useRef<Route | null>(null);
+  if (overlay) last.current = route;
+  const exit = useExit(overlay, WINDOW_EXIT_MS);
+  const shown = overlay ? route : exit.leaving ? last.current : null;
 
   useEffect(() => {
-    document.documentElement.classList.toggle("reduce-motion", reduce === "on");
+    document.documentElement.classList.toggle("reduce-motion", reduce);
   }, [reduce]);
+  // The world keeps going behind windows: heard muffled behind a menu, not at all during a round.
+  const playing = route.name === "run" || route.name === "daily";
+  useEffect(
+    () => setWorldMix(!overlay && !welcome ? "open" : playing ? "off" : "muffled"),
+    [overlay, playing, welcome],
+  );
 
   return (
     <div class="game">
@@ -51,9 +81,16 @@ export function App() {
         <Hub
           worldId={route.name === "world" ? route.id : save.activeWorldId}
           paused={overlay || welcome || corrupt}
+          still={playing}
         />
       </Suspense>
-      {welcome ? <Welcome onDone={() => setWelcome(false)} /> : overlay && <Screen route={route} />}
+      {welcome ? (
+        <Welcome onDone={() => setWelcome(false)} />
+      ) : (
+        <WindowPage.Provider value={{ ...pageOf(shown ?? route), leaving: exit.leaving }}>
+          {shown && <Screen route={shown} />}
+        </WindowPage.Provider>
+      )}
       {corrupt && <CorruptNotice onClose={() => setCorrupt(false)} />}
     </div>
   );

@@ -11,6 +11,7 @@ import { lazy, Suspense } from "preact/compat";
 const KeyHeatmap = lazy(() =>
   import("../../games/typing/KeyHeatmap").then((m) => ({ default: m.KeyHeatmap })),
 );
+const WeakSpots = lazy(() => import("../../games/maths/WeakSpots").then((m) => ({ default: m.WeakSpots })));
 const MasteryTable = lazy(() =>
   import("../../games/elements/MasteryTable").then((m) => ({ default: m.MasteryTable })),
 );
@@ -81,6 +82,14 @@ export function GameHome({ game }: { game: string }) {
         </button>
         <span class="muted">{t("game.enterHint")}</span>
       </div>
+      {def.id === "maths" && (
+        <div class="panel">
+          <h2>{t("games.maths.weakTitle")}</h2>
+          <Suspense fallback={null}>
+            <WeakSpots mastery={save.games.maths.mastery} />
+          </Suspense>
+        </div>
+      )}
       {def.id === "elements" && (
         <div class="panel">
           <h2>{t("games.elements.tableTitle")}</h2>

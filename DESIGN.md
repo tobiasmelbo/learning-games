@@ -525,8 +525,14 @@ The reward moment. A short (1–2 s, skippable with any key) animation: a box
 in the tier's colour shakes and opens, a glow in the item's rarity colour,
 the item model spins on a turntable, "NEW!" if it's the first one, with a
 sound. Then "Play again" (`Enter`) or "Go build". Rarity colours: common
-grey, uncommon green, rare blue, epic purple, legendary gold. Respect
-`prefers-reduced-motion`.
+grey, uncommon green, rare blue, epic purple, legendary gold. Respect the
+Animations setting ([§14](#14-visual-style)).
+
+The box drops in and lands with a squash, then shakes harder and harder. As
+it opens, a white flash goes off and the lid flies away. Rays in the rarity's
+colour turn slowly behind the find, and confetti bursts out: none for a
+common item, 6 to 28 from uncommon up to legendary. The tags and the name
+rise in just after.
 
 **The box pile.** Earned boxes are kept in the save (`boxes`), unopened,
 oldest first. What's inside is rolled when the box is earned, so odds,
@@ -871,6 +877,55 @@ symbols without a mistake". The daily card and today's goals sit at the top of
 the Play window (key D); route `#/daily`. Stats track days played and puzzles solved, but there is no
 streak counter that resets.
 
+### 8.7 What to practise, and tips
+
+Each round ends with what's worth practising, and each game gives tips:
+short, concrete, and never the answer before it's earned.
+
+- **Results screen:** a "Practise these" box (open, above the collapsed
+  answer review) with at most three lines, and sometimes one piece of
+  advice. Rounds fill `RoundReport.practice` (`{text, how?}`, already
+  translated) and `tip`.
+  - **Maths:** the tasks missed (most misses first), then the one the
+    clock ran out on, then one clearly slow task (over 5 s and twice the
+    round's median) if there's room. Each shows its answer and the worked
+    steps: "9 × 7 = 10 × 7 − 7 = 70 − 7 = 63". For ÷ and √ the check
+    instead: "8 × 7 = 56".
+  - **Element symbols:** the symbols missed, with where the symbol comes
+    from when it doesn't follow the name in the player's language ("Fe
+    kommer fra latin «ferrum»."). A symbol "follows" when its first letter
+    starts the name and its other letters come in order (Mg in magnesium).
+    21 elements have an `origin` in `content/shared/elements.json`: exactly
+    those whose symbol doesn't follow the English or the Norwegian name (a
+    test keeps it so).
+  - **Typing:** the letters missed twice or more (most first, at most
+    three), with the finger that should take each in touch typing
+    (`src/games/typing/fingers.ts`); below 90% accuracy, advice to slow down.
+  - **Number target:** a target not reached gets one way there, in the
+    open, and advice to get near first.
+- **In the round (maths):** after two misses on one task, a hint shows under
+  the answer field: the first step of the way there ("10 × 7 − 7"), or for
+  ÷ the question turned round ("? × 7 = 56"). Never the answer itself.
+  `src/games/maths/tips.ts` works out the steps from `MathTask.calc`, with
+  one mental strategy per kind:
+  - **+ and −:** make a ten, or split into tens and ones.
+  - **Times tables:** a near ten, a double or a half (×9 = ×10 − once, ×5 =
+    half of ×10, ×4 = double twice).
+  - **Bigger products:** split one factor (23 × 4 = 20 × 4 + 3 × 4).
+  - **÷:** split off a multiple of ten times the divisor.
+  - **Squares, powers, percent and roots:** their own rules.
+
+  Each step is checked to come out at the answer, in whole numbers, for
+  thousands of generated tasks (`tests/tips.test.ts`).
+- **Ready screen:** one tip from the game's list (`games.<id>.tips.t1…`),
+  a new one each round.
+- **Maths game page:** "Practise more" lists the three weakest skills
+  overall (error rate plus slowness, the same score as the mastery bias,
+  from 0.3 up), with their level. Rounds at that level already give more of
+  them. Elements and Typing have their table and keyboard there already.
+- **Harness:** `npm run shots -- --only practice` plays each game badly on
+  purpose, in Norwegian, and checks every part above.
+
 ---
 
 ## 9. Inventory, collection and stats
@@ -893,8 +948,20 @@ streak counter that resets.
 - Discovered items also show how many you own (in inventory + placed) and the
   date first found.
 - Progress per family ("City 14/32") and overall.
-- Thumbnails rendered at runtime from the GLB to an offscreen canvas and
-  cached. **[OPEN]** or pre-render PNGs with a build script.
+- **Ready-made thumbnails** (`public/thumbs/<id>.webp`, 128 px, about 2 KB
+  each, 0.7 MB for all): `npm run thumbs` draws them in headless Chrome with
+  the game's own code (`renderThumbnail` in `src/hub/thumbnails.ts`).
+  `data/thumbs.json` lists each with a hash of what it was drawn from: the
+  catalog entry (less fields that don't change the look: rarity, family,
+  movement and the like), the kit's entry, the model and its textures, and
+  `models.ts` and `thumbnails.ts`. The hash is also the picture's version in
+  its URL (`?v=`), so a browser keeps it until it changes. A test fails on a
+  stale picture; the script redraws only new and stale ones (`--all` for
+  every one).
+- An item with no ready-made picture yet (new from the picker), or whose file
+  doesn't load, is drawn at runtime as before: the model in an offscreen
+  canvas, one at a time, cards on screen first. The drawing code (three.js)
+  loads only then, so the collection and the bag need no models at all.
 
 ### 9.3 Stats page
 
@@ -1070,6 +1137,12 @@ moves forward, slowing for sharp turns.
 - **Terrain:** the cell under a mover's centre must suit it (walkers off
   water, cars on road, boats on water).
 - **Other movers:** overlapping movers are nudged apart, as in Minecraft.
+- **Conveyors:** a conveyor is a raised floor (catalog `top`, the belt at
+  0.4) with a direction (`belt`, turned with the piece). Walkers and hoppers
+  standing on it are carried along at 0.6 cells/s, slower than walking, on
+  top of their own steps; walls stop them, and off the end they drop to the
+  ground. Only movers can share its cell. While building, a yellow arrow on
+  each belt shows the way it runs.
 - **Wandering:** walkers and hoppers head straight for a random spot within a
   few cells of home; if they stop getting closer for about a second (a wall,
   water), they give up and pick another. Cars and boats get their way from
@@ -1144,7 +1217,59 @@ once. Bubbles are HTML over the canvas, with a soft blip.
 | Weak school PC | 30 fps, < 300 draw calls |
 | First load | < 3 MB before the hub is usable (lazy-load games and models) |
 
-A hidden debug overlay (`?debug`) shows fps and draw calls.
+A hidden debug overlay (`?debug`) shows fps, draw calls and the resolution
+step.
+
+**Behind a window** (`Backdrop` in `scene.ts`): the window's backdrop blurs
+the world, and a blur over a moving picture is worked out again for every
+frame: on a weak graphics card the dearest thing on screen. So the world is
+not drawn behind a window; the last frame stays, blurred once.
+- **Behind a menu** (any window but a round) the world goes on 15 times a
+  second without drawing: movers move and are heard muffled (§10.10), and
+  are where they'd be when the window closes.
+- **During a round** and the daily word nothing moves: the round gets the
+  computer.
+- A frame asked for (a resize, the clock) is still drawn.
+
+The HUD has no backdrop blur either (its panels are 82% opaque).
+
+**One WebGL context for turntables** (box opening): the
+renderer moves to the turntable on screen instead of a new context per box.
+
+**Rounds redraw 4 times a second** for the clock (`TIMER_STEP_MS`), not every
+frame; the time bar glides between steps on the compositor (a `transform`
+transition, no layout).
+
+**Resolution steps** for a slow graphics card: 100%, 75% and 60% of the
+pixel ratio. A step down when the live world runs under 36 fps (the median
+frame gap over 90 frames or 3 seconds) while our code takes under 60% of
+the frame, so fewer pixels will help. Never back up in a session: with
+vsync, frame times can't show the room to. localStorage `lg.fullres` = `1`
+turns this off (the test harness, whose software drawing is slow).
+
+**Slim models** (`npm run slim-models`, also run by the picker on what it
+copies): the clips the game never plays (figures carry 35, it plays 6;
+`USED_CLIPS` in `animated.ts`) and tangents (only normal maps use them; no
+model has one) are dropped with the data only they used; everything else is
+copied byte for byte. 22 MB of models became 14 MB. A test fails on a model
+with something left to drop.
+
+**Offline and fast on a slow network** (`src/sw/worker.js`, built by the
+plugin in `vite.config.ts`):
+- The app's files are stored when the worker installs.
+- Pages come from the network if it answers within 3 s (a new version shows
+  at once), else from the store.
+- Models and pictures are stored the first time they're used. Their stores
+  are named by a hash of all of `public/models` or `public/thumbs`, so a new
+  set starts a new store.
+- A new version's worker waits until no tab has the old one, so a page never
+  loses the files it was built with; old stores go when it takes over.
+- Only in the build: the dev server removes any worker.
+
+`npm run shots -- --prod --only cost` measures a first visit (bytes for the
+hub and the collection) and CPU time with the hub alone, behind the menu and
+during a round; `--prod --only offline` checks the hub, the menu and a round
+with the network gone.
 
 ### 10.8 Ground
 
@@ -1197,6 +1322,60 @@ tile is drawn as if placed.
 - Lamps, lanterns, candles and campfires glow at night: a warm halo and a
   pool of light on the ground (two draw calls in all, no real lights).
 - Dev: `?dev&time=18.5` shows an hour without saving it.
+
+### 10.10 Sound in the world
+
+Movers make sound from where they are, and **the camera is the listener**:
+zoom in on a cow to hear it moo; from the usual building view the whole world
+murmurs.
+
+- **Who sounds like what** (`src/audio/voices.ts`, pure):
+  - Animals call now and then, each every 10–28 s, with one call in the world
+    at a time (at most one every 1.2 s): meow, woof, moo, oink, roar, the
+    elephant's trumpet, the reindeer's sleigh bells, the fish's bubbles…
+    Hopping animals thump as they land, and the bee buzzes.
+  - Vehicles have engines that follow their speed: a car, a lower truck, a
+    putt-putt tractor, a buzzy kart, a whining racer, a hum for electric ones,
+    a motorboat, waves along a sailing ship's hull, a UFO's warble, a
+    spaceship's rush. Rowing boats splash a paddle stroke. Police cars,
+    ambulances and fire engines sound a short siren now and then while
+    driving.
+  - Speech bubbles sound too:
+    - Figures babble, a syllable per few letters, rising at a question. Each
+      villager has a voice of their own, higher or lower.
+    - Astronauts talk over a radio.
+    - The robot beeps, the ghost goes "wooo", the skeleton rattles, the
+      zombie groans, and the Oobis and the gingerbread man chirp and boing as
+      they hop.
+    - Animals answer with their call; cars honk, ships ring a bell, tugboats
+      blow a foghorn.
+  - A mover you place says hello at once.
+- **Made, not recorded** (`src/audio/recipes.ts`): every sound is a small
+  recipe of oscillators, noise and filters, written as data. There are no
+  audio files to download or license. `npm run shots -- --only sounds`
+  renders them all to `shots/sounds/*.wav` to listen to, with their levels.
+- **Distance** (`src/audio/mix.ts`):
+  - Full loudness within 10 of the camera.
+  - Then fading a little gentler than 1/d: each doubling of the distance
+    keeps 0.57 of it.
+  - Silent from 90 (the camera zooms out to 70).
+  - Left and right follow the screen; nothing is ever fully on one side.
+- **Budget:** at most 6 loops at once (the loudest; one already playing has a
+  head start, so they don't swap back and forth), and at most 8 one-shots at
+  once.
+- **Mixing** (`src/audio/context.ts`):
+  - One AudioContext with a bus for the UI and one for the world, the world
+    a little lower (0.6).
+  - A limiter, so a busy world and a box opening together don't clip.
+  - The world keeps going behind windows, so it is heard by where you are
+    (`setWorldMix`, from App):
+    - in the world: open;
+    - behind a menu window: muffled, quieter and dull, like the blurred
+      backdrop;
+    - during a round and the daily word: silent, nothing to distract.
+  - The sound toggle (M) silences both.
+  - Sound waits for the page's first click or key (the browser's rule) and
+    pauses while the tab is hidden.
 
 ---
 
@@ -1469,6 +1648,28 @@ Not built now, but not blocked:
 - Games use the same tokens so they feel like one product, each with an
   accent colour (maths blue, elements green, typing orange, number target purple **[OPEN]**).
 - Accessible contrast, visible focus rings, everything reachable by keyboard.
+
+**Motion** (`src/ui/motion.ts`, `src/ui/Window.tsx`, `window.css`):
+- **Windows** grow out of the button that opened them (Play, the box pile,
+  the menu; by key too) and shrink back into it as they close. The backdrop
+  fades. Other windows pop up from the middle.
+- **Pages inside a window** slide: from the right going deeper (Play → a
+  game → a round), from the left going back. The frame stays; it only
+  changes width and colour, smoothly.
+- **The Play menu:** the daily card and the game tiles pop in one after
+  another.
+- **The bag** slides away as it closes, as it slides in when it opens.
+- **The box opening:** see [§7.6](#76-box-opening).
+- **The Animations setting** ("Follow my computer", "On" or "Off";
+  `settings.reducedMotion` in the save). WCAG 2.3.3, Animation from
+  Interactions: motion that comes from using the page can be turned off.
+  - "Follow my computer" uses the device's "reduce motion" setting.
+  - Off, App puts `reduce-motion` on `<html>` and CSS stops every animation
+    and transition. Windows and the bag go at once rather than staying to
+    animate out, the box neither shakes nor bursts, and the turntable stands
+    still.
+  - Nothing here flashes more than 3 times a second (WCAG 2.3.1). The box's
+    flash is one soft white glow.
 
 ---
 

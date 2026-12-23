@@ -9,6 +9,12 @@ export interface MathTask {
   answer: number;
   /** Skill tag for mastery, e.g. "mul.tables". */
   tag: string;
+  /**
+   * The sum itself, for the worked steps (tips.ts): a op b. "−" with a < b
+   * is a negative answer; "²" squares a; "^" is a to the power b; "%" is a
+   * percent of b; "√" is the root of a.
+   */
+  calc: { op: "+" | "−" | "×" | "÷" | "²" | "^" | "%" | "√"; a: number; b: number };
 }
 
 type Gen = (rng: Rng) => MathTask;
@@ -21,57 +27,63 @@ const add =
   (rng) => {
     const a = randInt(rng, 1, max - 1);
     const b = randInt(rng, 1, max - a);
-    return { text: `${a} + ${b}`, answer: a + b, tag };
+    return { text: `${a} + ${b}`, answer: a + b, tag, calc: { op: "+", a, b } };
   };
 const sub =
   (max: number, tag: string): Gen =>
   (rng) => {
     const a = randInt(rng, 2, max);
     const b = randInt(rng, 1, a);
-    return { text: `${a} ${MINUS} ${b}`, answer: a - b, tag };
+    return { text: `${a} ${MINUS} ${b}`, answer: a - b, tag, calc: { op: "−", a, b } };
   };
 const mul =
   (aMin: number, aMax: number, bMin: number, bMax: number, tag: string): Gen =>
   (rng) => {
     const a = randInt(rng, aMin, aMax);
     const b = randInt(rng, bMin, bMax);
-    return { text: `${a} × ${b}`, answer: a * b, tag };
+    return { text: `${a} × ${b}`, answer: a * b, tag, calc: { op: "×", a, b } };
   };
 const div =
   (qMin: number, qMax: number, dMin: number, dMax: number, tag: string): Gen =>
   (rng) => {
     const d = randInt(rng, dMin, dMax);
     const q = randInt(rng, qMin, qMax);
-    return { text: `${q * d} ÷ ${d}`, answer: q, tag };
+    return { text: `${q * d} ÷ ${d}`, answer: q, tag, calc: { op: "÷", a: q * d, b: d } };
   };
 const square =
   (max: number, tag: string): Gen =>
   (rng) => {
     const a = randInt(rng, 1, max);
-    return { text: `${a}${sup(2)}`, answer: a * a, tag };
+    return { text: `${a}${sup(2)}`, answer: a * a, tag, calc: { op: "²", a, b: 2 } };
   };
 const power =
   (pairs: [number, number][], tag: string): Gen =>
   (rng) => {
     const [b, e] = pick(rng, pairs);
-    return { text: `${b}${sup(e)}`, answer: b ** e, tag };
+    return { text: `${b}${sup(e)}`, answer: b ** e, tag, calc: { op: "^", a: b, b: e } };
   };
 const negatives: Gen = (rng) => {
   const a = randInt(rng, 1, 30);
   const b = randInt(rng, a + 1, a + 40);
+  const calc = { op: "−" as const, a, b };
   return rng.next() < 0.5
-    ? { text: `${a} ${MINUS} ${b}`, answer: a - b, tag: "neg" }
-    : { text: `${MINUS}${b} + ${a}`, answer: a - b, tag: "neg" };
+    ? { text: `${a} ${MINUS} ${b}`, answer: a - b, tag: "neg", calc }
+    : { text: `${MINUS}${b} + ${a}`, answer: a - b, tag: "neg", calc };
 };
 const percent: Gen = (rng) => {
   const p = pick(rng, [10, 20, 25, 50, 75, 5, 15, 30, 40, 60]);
   const step = 100 / gcd(p, 100);
   const n = step * randInt(rng, 1, Math.max(1, Math.floor(400 / step)));
-  return { text: { key: "games.maths.percentOf", params: { p, n } }, answer: (p * n) / 100, tag: "pct" };
+  return {
+    text: { key: "games.maths.percentOf", params: { p, n } },
+    answer: (p * n) / 100,
+    tag: "pct",
+    calc: { op: "%", a: p, b: n },
+  };
 };
 const root: Gen = (rng) => {
   const a = randInt(rng, 2, 20);
-  return { text: `√${a * a}`, answer: a, tag: "sqrt" };
+  return { text: `√${a * a}`, answer: a, tag: "sqrt", calc: { op: "√", a: a * a, b: 2 } };
 };
 function gcd(a: number, b: number): number {
   return b ? gcd(b, a % b) : a;

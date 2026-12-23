@@ -2,16 +2,18 @@
 // way it runs: a line from its middle to each side it opens to. Blue where
 // the next tile's road meets it, orange with a bar where the road just ends
 // (cars turn around there). The placement preview of a road tile shows its
-// own lines and how they join, before it's placed.
+// own lines and how they join, before it's placed. Conveyors get a yellow
+// arrow on the belt, the way it carries things (also on the preview).
 
 import * as THREE from "three";
 import type { Item } from "../catalog/schema";
 import type { Piece, World } from "../storage/schema";
 import { STEP, roadMarks } from "./movement";
-import { WorldIndex } from "./world";
+import { WorldIndex, beltDir } from "./world";
 
 const LINKED = new THREE.Color(0x35c8ff);
 const OPEN = new THREE.Color(0xff8a2a);
+const BELT = new THREE.Color(0xffd23f);
 const HALF = 0.045; // half a line's width
 const LIFT = 0.05; // above the road surface
 
@@ -23,6 +25,7 @@ export class RoadMarks {
       transparent: true,
       opacity: 0.9,
       depthWrite: false,
+      side: THREE.DoubleSide,
       polygonOffset: true,
       polygonOffsetFactor: -2,
       polygonOffsetUnits: -4,
@@ -70,6 +73,36 @@ export class RoadMarks {
             c,
           );
       }
+    }
+    // Conveyors: a shaft and a head pointing the way the belt runs.
+    for (const p of index.world.pieces) {
+      const item = this.lookup(p.item);
+      const d = item?.top ? beltDir(item, p.rot) : null;
+      if (!d) continue;
+      const [dx, dz] = STEP[d];
+      const cx = p.x + 0.5,
+        cz = p.z + 0.5,
+        y = p.y + item!.top! + 0.02;
+      rect(
+        cx - dx * 0.3 - dz * 0.06,
+        cz - dz * 0.3 - dx * 0.06,
+        cx + dx * 0.06 + dz * 0.06,
+        cz + dz * 0.06 + dx * 0.06,
+        y,
+        BELT,
+      );
+      pos.push(
+        cx + dx * 0.36,
+        y,
+        cz + dz * 0.36,
+        cx + dx * 0.04 - dz * 0.2,
+        y,
+        cz + dz * 0.04 - dx * 0.2,
+        cx + dx * 0.04 + dz * 0.2,
+        y,
+        cz + dz * 0.04 + dx * 0.2,
+      );
+      for (let i = 0; i < 3; i++) col.push(BELT.r, BELT.g, BELT.b);
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
