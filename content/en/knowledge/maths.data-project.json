@@ -1,0 +1,43 @@
+{
+  "id": "maths.data-project",
+  "subject": "maths",
+  "course": "matematikk-r1",
+  "title": "A project with real data",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 MAT03-02, R1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "In a data project we choose a question from science or society, for example how the CO2 content of the air has changed. We fetch data from a reliable source and write down where it comes from."
+    },
+    {
+      "id": "p2",
+      "text": "We plot the data, try different models with regression and judge which fits best. The derivative of the model shows how fast the quantity changes and can be compared with the change between measurements."
+    },
+    {
+      "id": "p3",
+      "text": "Finally we present the findings: what the model shows, how well it fits, and what it cannot tell us. Predicting far into the future beyond the data is uncertain, and we must say so clearly."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "source",
+      "explanation": "Where information comes from.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "plot",
+      "explanation": "To draw measurements as points in a diagram.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "findings",
+      "explanation": "What we have found out.",
+      "paragraph": "p3"
+    }
+  ]
+}

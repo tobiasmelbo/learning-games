@@ -1,0 +1,48 @@
+{
+  "id": "biology.classification",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Classification",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "In the 1700s Linnaeus introduced the system of two Latin names, genus and species, as in Homo sapiens. He sorted organisms by how they looked. Today they are ordered by kinship, and DNA analyses have moved many species."
+    },
+    {
+      "id": "p2",
+      "text": "All life is divided into three domains: bacteria, archaea and eukaryotes. Archaea look like bacteria, but DNA shows that they are more closely related to the eukaryotes than to the bacteria. Eukaryotes have a cell nucleus."
+    },
+    {
+      "id": "p3",
+      "text": "A family tree, or phylogenetic tree, shows how species have evolved from common ancestors. Birds, for example, are more closely related to crocodiles than to lizards, because they share a more recent common ancestor."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "genus",
+      "explanation": "A group of closely related species, such as Homo.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "domains",
+      "explanation": "The three largest groups of life.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "eukaryotes",
+      "explanation": "Organisms with a cell nucleus, such as animals, plants and fungi.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "ancestor",
+      "explanation": "A relative that later ones descend from.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

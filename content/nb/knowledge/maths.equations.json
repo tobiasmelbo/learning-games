@@ -1,0 +1,49 @@
+{
+  "id": "maths.equations",
+  "subject": "maths",
+  "course": "matematikk-1t",
+  "title": "Uttrykk, ligninger og funksjoner",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 MAT09-02, 1T)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Et algebraisk uttrykk, som 2x + 3, er en regneoppskrift uten likhetstegn. En ligning, som 2x + 3 = 11, er sann bare for noen verdier av x. Her er løsningen x = 4."
+    },
+    {
+      "id": "p2",
+      "text": "En identitet er sann for alle verdier av variabelen. Et eksempel er (a + b)^2 = a^2 + 2ab + b^2. Når vi forenkler et uttrykk, bruker vi identiteter uten å endre verdien."
+    },
+    {
+      "id": "p3",
+      "text": "En funksjon kobler hver verdi av x til nøyaktig en verdi av y, for eksempel f(x) = 2x + 3. Grafen viser alle slike par. Løsningen av ligningen f(x) = 11 er x-verdien der grafen har y-verdien 11."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "uttrykk",
+      "explanation": "En regneoppskrift med tall og bokstaver, uten likhetstegn.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "ligning",
+      "explanation": "Et likhetstegn mellom to uttrykk, sant bare for noen verdier.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "identitet",
+      "explanation": "En likhet som er sann for alle verdier av variabelen.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "funksjon",
+      "explanation": "En regel som gir nøyaktig en y-verdi for hver x-verdi.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

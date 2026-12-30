@@ -1,0 +1,43 @@
+{
+  "id": "history.vikings",
+  "subject": "history",
+  "title": "The Viking Age",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The Viking Age lasted from about the year 800 to about 1050. People from Scandinavia sailed far away to trade, raid and settle."
+    },
+    {
+      "id": "p2",
+      "text": "The Vikings built fast longships that could sail both on the open sea and up shallow rivers."
+    },
+    {
+      "id": "p3",
+      "text": "Vikings settled in Iceland, Greenland and parts of Britain. Around the year 1000, Leif Erikson reached North America."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "Scandinavia",
+      "explanation": "Norway, Sweden and Denmark.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "longships",
+      "explanation": "Long, narrow Viking ships.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "Iceland",
+      "explanation": "An island in the North Atlantic settled by Vikings.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

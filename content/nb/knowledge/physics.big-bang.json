@@ -1,0 +1,42 @@
+{
+  "id": "physics.big-bang",
+  "subject": "physics",
+  "course": "naturfag-sf",
+  "title": "Big Bang",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Ifølge Big Bang-teorien var hele universet svært varmt og tett for omtrent 13,8 milliarder år siden. Siden har det utvidet seg og kjølt seg ned. Teorien sier ikke hva som var før, men beskriver hvordan universet har utviklet seg."
+    },
+    {
+      "id": "p2",
+      "text": "Lyset fra fjerne galakser er forskjøvet mot rødt. Rødforskyvningen viser at galaksene fjerner seg fra oss, og jo lenger unna de er, desto fortere. Det er det vi venter hvis rommet selv utvider seg."
+    },
+    {
+      "id": "p3",
+      "text": "Den kosmiske bakgrunnsstrålingen er mikrobølger fra hele himmelen, et ekko av den varme starten, nå avkjølt til under tre kelvin. Også mengden hydrogen og helium i universet stemmer med det teorien forutsier."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "galakse",
+      "explanation": "En samling av milliarder stjerner, som Melkeveien.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "rødforskyvningen",
+      "explanation": "At lyset fra noe som fjerner seg, får lengre bølgelengde.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "bakgrunnsstrålingen",
+      "explanation": "Mikrobølger fra hele himmelen, igjen fra det varme unge universet.",
+      "paragraph": "p3"
+    }
+  ]
+}

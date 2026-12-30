@@ -1,0 +1,42 @@
+{
+  "id": "technology.wireless",
+  "subject": "technology",
+  "course": "naturfag-sf",
+  "title": "Wireless communication",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Wireless communication uses electromagnetic waves, such as radio waves and microwaves, to send information through the air. The waves travel at the speed of light, about 300 000 km per second."
+    },
+    {
+      "id": "p2",
+      "text": "The information is put into the wave by changing it, for example its strength, frequency or phase. This is called modulation. Today most of it is sent digitally, as ones and zeros."
+    },
+    {
+      "id": "p3",
+      "text": "The mobile network divides the country into cells, each with its own base station. Wi-Fi and Bluetooth have a short range, while a GPS receiver finds its position by timing signals from several satellites."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "modulation",
+      "explanation": "Changing a wave to put information into it.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "digital",
+      "explanation": "As numbers, ones and zeros.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "base station",
+      "explanation": "The transmitter and receiver for phones in one cell of the mobile network.",
+      "paragraph": "p3"
+    }
+  ]
+}

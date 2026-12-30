@@ -1,0 +1,48 @@
+{
+  "id": "science.sources",
+  "subject": "science",
+  "course": "naturfag-sf",
+  "title": "Health and judging sources",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Many claims about health spread on social media. Before trusting a claim we can ask: who is behind it, what do they want, and what evidence do they have? Someone selling a product has an interest of their own."
+    },
+    {
+      "id": "p2",
+      "text": "A single study is rarely enough. Strongest are review articles that bring many studies together. And two things happening at the same time does not mean that one causes the other: correlation is not causation."
+    },
+    {
+      "id": "p3",
+      "text": "Sleep, physical activity and a varied diet are well documented as important for health. The Norwegian Directorate of Health recommends that children and young people are physically active for at least 60 minutes every day."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "evidence",
+      "explanation": "What supports a claim.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "correlation",
+      "explanation": "Two things varying together.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "causation",
+      "explanation": "One thing causing another.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "sleep",
+      "explanation": "Rest that the body and brain need every night.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

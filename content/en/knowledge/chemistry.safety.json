@@ -1,0 +1,47 @@
+{
+  "id": "chemistry.safety",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Safety in the laboratory",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Before using a chemical we read its safety data sheet. It has 16 sections, covering hazards, first aid, handling, protective equipment and disposal, among other things. The supplier is required to provide it."
+    },
+    {
+      "id": "p2",
+      "text": "Hazard pictograms are black symbols in diamonds with a red border. They show, for example, whether a substance is flammable, corrosive, toxic or harmful to the environment. H statements describe the hazard, and P statements say how to protect ourselves."
+    },
+    {
+      "id": "p3",
+      "text": "In the laboratory we wear safety goggles and a lab coat, work in a fume cupboard with volatile substances and know where the eye wash and fire blanket are. When diluting concentrated acid, we add the acid to the water, never the other way round."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "safety data sheet",
+      "explanation": "A document with the hazards of a chemical and advice on it.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "pictograms",
+      "explanation": "Symbols that show hazards.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "corrosive",
+      "explanation": "Damaging skin, eyes and materials on contact.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "goggles",
+      "explanation": "Glasses that protect the eyes.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

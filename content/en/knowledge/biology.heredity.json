@@ -1,0 +1,47 @@
+{
+  "id": "biology.heredity",
+  "subject": "biology",
+  "course": "naturfag-sf",
+  "title": "DNA and heredity",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "DNA is a long molecule with four bases, A, T, C and G. The order of the bases is a code. A gene is a piece of DNA that holds the recipe for a protein, and human DNA has about 20 000 such genes."
+    },
+    {
+      "id": "p2",
+      "text": "We have two copies of each gene, one from each parent. The copies are called alleles. A dominant allele shows even if there is only one of it, while a recessive allele only shows when both copies are the same."
+    },
+    {
+      "id": "p3",
+      "text": "In sexual reproduction genes are mixed in new ways, and mutations give new variants. This inherited variation is what evolution needs: those best suited to their environment have the most offspring, and their traits become more common."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "gene",
+      "explanation": "A piece of DNA with the recipe for a protein.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "allele",
+      "explanation": "One of the versions of a gene.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "recessive",
+      "explanation": "Of an allele that only shows when both copies are the same.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "mutations",
+      "explanation": "Changes in DNA.",
+      "paragraph": "p3"
+    }
+  ]
+}

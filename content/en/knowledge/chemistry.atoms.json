@@ -1,0 +1,43 @@
+{
+  "id": "chemistry.atoms",
+  "subject": "chemistry",
+  "title": "Atoms",
+  "level": 2,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Everything around us is made of atoms. An atom has a tiny nucleus of protons and neutrons, with electrons moving around it."
+    },
+    {
+      "id": "p2",
+      "text": "The number of protons decides which element an atom is. Hydrogen has one proton, carbon has six and oxygen has eight."
+    },
+    {
+      "id": "p3",
+      "text": "Atoms can join together and form molecules. A water molecule is made of two hydrogen atoms and one oxygen atom."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "atoms",
+      "explanation": "The tiny building blocks of everything around us.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "protons",
+      "explanation": "Positive particles in the nucleus of an atom.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "molecules",
+      "explanation": "Groups of atoms joined together.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

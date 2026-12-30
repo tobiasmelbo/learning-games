@@ -1,0 +1,47 @@
+{
+  "id": "chemistry.safety",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Sikkerhet på laboratoriet",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Før vi bruker et kjemikalie, leser vi sikkerhetsdatabladet. Det har 16 punkter, blant annet om farer, førstehjelp, håndtering, verneutstyr og avfall. Leverandøren har plikt til å lage det."
+    },
+    {
+      "id": "p2",
+      "text": "Farepiktogrammene er svarte symboler i ruter med rød kant. De viser for eksempel om et stoff er brannfarlig, etsende, giftig eller miljøskadelig. H-setninger beskriver faren, og P-setninger forteller hvordan vi beskytter oss."
+    },
+    {
+      "id": "p3",
+      "text": "På laboratoriet bruker vi vernebriller og frakk, arbeider i avtrekksskap med flyktige stoffer og vet hvor øyedusj og brannteppe er. Fortynner vi konsentrert syre, heller vi syra i vannet, ikke omvendt."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "sikkerhetsdatabladet",
+      "explanation": "Et dokument med farer og råd for et kjemikalie.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "farepiktogrammene",
+      "explanation": "Svarte symboler i ruter med rød kant, som viser farer.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "etsende",
+      "explanation": "Som skader hud, øyne og materialer ved kontakt.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "avtrekksskap",
+      "explanation": "Et skap med vifte som suger ut farlige gasser.",
+      "paragraph": "p3"
+    }
+  ]
+}

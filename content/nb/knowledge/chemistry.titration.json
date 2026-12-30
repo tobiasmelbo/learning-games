@@ -1,0 +1,47 @@
+{
+  "id": "chemistry.titration",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Titrering og gravimetri",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Ved en titrering tilsetter vi en løsning med kjent konsentrasjon fra en byrette til en prøve, til reaksjonen er fullført. Ekvivalenspunktet er når stoffene har reagert i nøyaktig riktig forhold."
+    },
+    {
+      "id": "p2",
+      "text": "En indikator skifter farge nær ekvivalenspunktet. Ved syre-base-titrering kan vi bruke fenolftalein, som blir rosa i basisk løsning. Fra volumet vi brukte, regner vi ut stoffmengden i prøven."
+    },
+    {
+      "id": "p3",
+      "text": "I gravimetrisk analyse felles stoffet vi vil måle, ut som et tungtløselig salt. Bunnfallet filtreres, tørkes og veies. Slik kan vi for eksempel finne mengden klorid i en vannprøve ved å felle ut sølvklorid."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "byrette",
+      "explanation": "Et langt glassrør med skala og kran, som vi titrerer fra.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "ekvivalenspunktet",
+      "explanation": "Punktet der stoffene har reagert i nøyaktig riktig forhold.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "indikator",
+      "explanation": "Et stoff som skifter farge, for eksempel med pH.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "bunnfallet",
+      "explanation": "Det faste stoffet som felles ut.",
+      "paragraph": "p3"
+    }
+  ]
+}

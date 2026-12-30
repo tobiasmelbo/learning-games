@@ -1,0 +1,48 @@
+{
+  "id": "chemistry.moles",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Moles and chemical equations",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "A mole is 6.022 * 10^23 particles. The molar mass tells how many grams one mole weighs: water, H2O, has 18.0 g/mol. We find the amount of substance with n = m/M, so 36 grams of water is 2.0 mol."
+    },
+    {
+      "id": "p2",
+      "text": "A chemical equation must be balanced, with the same number of each kind of atom on both sides: 2H2 + O2 -> 2H2O. The coefficients give the ratio between the amounts, here 2 mol of hydrogen for each mole of oxygen."
+    },
+    {
+      "id": "p3",
+      "text": "Important reaction types are acid-base reactions, redox reactions, in which electrons are transferred, and precipitation reactions, in which a poorly soluble salt comes out of solution. The substance used up first is called the limiting reactant."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "mole",
+      "explanation": "6.022 * 10^23 particles.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "molar mass",
+      "explanation": "The mass of one mole of a substance, in g/mol.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "redox",
+      "explanation": "Of reactions in which electrons are transferred.",
+      "paragraph": "p3",
+      "daily": true
+    },
+    {
+      "word": "limiting reactant",
+      "explanation": "The substance used up first in a reaction.",
+      "paragraph": "p3"
+    }
+  ]
+}

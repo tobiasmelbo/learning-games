@@ -1,0 +1,52 @@
+{
+  "id": "biology.land-use",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Land use and nature management",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The greatest threat to biodiversity in Norway and the world is that habitats are built on or changed, for example into roads, cabins, housing and farmland. Bogs, old forest and coastal nature are especially at risk."
+    },
+    {
+      "id": "p2",
+      "text": "The Norwegian Red List for species, made by the Norwegian Biodiversity Information Centre, shows which species are at risk of dying out in Norway. Alien species, such as the Spanish slug and the garden lupin, can crowd out species that belong here."
+    },
+    {
+      "id": "p3",
+      "text": "Measures for sustainable management include protected areas, restoring bogs and better planning of where we build. The Nature Diversity Act says that decisions must be based on knowledge and the precautionary principle."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "habitat",
+      "explanation": "The place where a species finds food, shelter and mates.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "Red List",
+      "explanation": "A list of species at risk of dying out.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "alien species",
+      "explanation": "Species that people have brought to a new area.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "protected areas",
+      "explanation": "Areas where nature is protected by law.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "precautionary principle",
+      "explanation": "Being careful when we do not know enough about the effects.",
+      "paragraph": "p3"
+    }
+  ]
+}

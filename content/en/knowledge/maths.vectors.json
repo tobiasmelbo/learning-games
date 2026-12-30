@@ -1,0 +1,47 @@
+{
+  "id": "maths.vectors",
+  "subject": "maths",
+  "course": "matematikk-r1",
+  "title": "Vectors",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 MAT03-02, R1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "A vector has both length and direction, like a displacement or a force. In the plane we write it as [3, 4], and its length is the square root of 3^2 + 4^2, which is 5. Vectors are added coordinate by coordinate."
+    },
+    {
+      "id": "p2",
+      "text": "The scalar product of [a, b] and [c, d] is a * c + b * d. It also equals the product of the lengths times the cosine of the angle between the vectors. If the scalar product is zero, the vectors are perpendicular."
+    },
+    {
+      "id": "p3",
+      "text": "A straight line can be written in parametric form: (x, y) = (1, 2) + t * [3, -1]. Each value of the parameter t gives one point. If t is time, the expression describes an object moving at constant speed."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "vector",
+      "explanation": "A quantity with both length and direction.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "scalar product",
+      "explanation": "a * c + b * d for the vectors [a, b] and [c, d].",
+      "paragraph": "p2"
+    },
+    {
+      "word": "perpendicular",
+      "explanation": "At a right angle.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "parametric form",
+      "explanation": "A line written as a starting point plus a direction vector times t.",
+      "paragraph": "p3"
+    }
+  ]
+}

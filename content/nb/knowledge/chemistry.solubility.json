@@ -1,0 +1,46 @@
+{
+  "id": "chemistry.solubility",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Løselighet",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Likt løser likt: polare stoffer løses godt i polare løsemidler som vann, mens upolare stoffer som fett løses i upolare løsemidler som bensin. Derfor blander ikke olje og vann seg."
+    },
+    {
+      "id": "p2",
+      "text": "Når et salt løses i vann, trekkes ionene ut av krystallen og omgis av vannmolekyler, med den negative enden av vannmolekylet mot de positive ionene. Ioner med stor ladning sitter ofte så hardt at saltet er tungtløselig."
+    },
+    {
+      "id": "p3",
+      "text": "De fleste faste stoffer løses bedre i varmt vann, men gasser løses dårligere. Varmt vann holder derfor på mindre oksygen, og det kan bli vanskelig for fisk å puste i varme somre."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "løsemidler",
+      "explanation": "Væsker som andre stoffer løses i.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "krystallen",
+      "explanation": "Det faste stoffet med ionene i et fast mønster.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "tungtløselig",
+      "explanation": "Som løses svært lite.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "oksygen",
+      "explanation": "Gassen O2, som fisk tar opp fra vannet.",
+      "paragraph": "p3"
+    }
+  ]
+}

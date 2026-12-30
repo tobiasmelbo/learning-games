@@ -1,0 +1,42 @@
+{
+  "id": "technology.wireless",
+  "subject": "technology",
+  "course": "naturfag-sf",
+  "title": "Trådløs kommunikasjon",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Trådløs kommunikasjon bruker elektromagnetiske bølger, som radiobølger og mikrobølger, til å sende informasjon gjennom lufta. Bølgene beveger seg med lysfarten, omtrent 300 000 km i sekundet."
+    },
+    {
+      "id": "p2",
+      "text": "Informasjonen legges inn i bølgen ved å endre den, for eksempel styrken, frekvensen eller fasen. Det kalles modulasjon. I dag sendes det meste digitalt, som enere og nuller."
+    },
+    {
+      "id": "p3",
+      "text": "Mobilnettet deler landet i celler med hver sin basestasjon. Wi-Fi og Bluetooth har kort rekkevidde, mens en GPS-mottaker finner posisjonen ved å måle hvor lang tid signaler fra flere satellitter bruker."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "modulasjon",
+      "explanation": "Å endre en bølge for å legge informasjon inn i den.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "digitalt",
+      "explanation": "Som tall, enere og nuller.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "basestasjon",
+      "explanation": "Sender og mottaker for mobiler i en celle av mobilnettet.",
+      "paragraph": "p3"
+    }
+  ]
+}

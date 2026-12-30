@@ -1,0 +1,48 @@
+{
+  "id": "biology.structure-function",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Structure and function",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "In biology, structure and function go together. The lungs have about 300 million alveoli. Together they give a surface of 50 to 100 square metres, so oxygen and carbon dioxide are exchanged quickly."
+    },
+    {
+      "id": "p2",
+      "text": "The small intestine has villi that give a large surface for taking up nutrients. The heart's thickest muscle wall is in the left ventricle, which pumps blood out to the whole body. The stomata of plants regulate gas exchange and evaporation."
+    },
+    {
+      "id": "p3",
+      "text": "In the cells, cellular respiration takes place: glucose and oxygen become carbon dioxide and water, and the energy is stored in ATP. Photosynthesis in green plants goes the other way and builds glucose from carbon dioxide and water with energy from light."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "alveoli",
+      "explanation": "Tiny air sacs in the lungs where gases are exchanged.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "villi",
+      "explanation": "Small fingers in the small intestine that give a large surface.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "stomata",
+      "explanation": "Small openings in leaves that let gases in and out.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "cellular respiration",
+      "explanation": "The process that gets energy from glucose with the help of oxygen.",
+      "paragraph": "p3"
+    }
+  ]
+}

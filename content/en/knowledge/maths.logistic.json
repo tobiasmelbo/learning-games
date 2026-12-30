@@ -1,0 +1,42 @@
+{
+  "id": "maths.logistic",
+  "subject": "maths",
+  "course": "matematikk-r1",
+  "title": "Logistic growth",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 MAT03-02, R1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Exponential growth cannot last for ever. A culture of bacteria or a population of animals sooner or later runs short of food and space. Then growth slows, and the population approaches an upper limit, the carrying capacity."
+    },
+    {
+      "id": "p2",
+      "text": "A logistic model has the form N(t) = B/(1 + a * e^(-kt)), where B is the carrying capacity. The graph is S-shaped: almost exponential at first, nearly straight around half the carrying capacity, and finally levelling off."
+    },
+    {
+      "id": "p3",
+      "text": "Growth is fastest when the population is half the carrying capacity. Logistic models are used for animal populations, the spread of disease and how fast new technology is taken up. With regression we can fit the model to data."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "carrying capacity",
+      "explanation": "The largest population an environment can support over time.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "logistic",
+      "explanation": "Of growth that levels off towards an upper limit.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "population",
+      "explanation": "The number of individuals of a species in an area.",
+      "paragraph": "p3"
+    }
+  ]
+}

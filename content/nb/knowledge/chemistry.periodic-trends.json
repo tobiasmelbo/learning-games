@@ -1,0 +1,52 @@
+{
+  "id": "chemistry.periodic-trends",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Trender i periodesystemet",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Periodesystemet er ordnet etter atomnummer, antall protoner. Grunnstoffer i samme gruppe har like mange valenselektroner og ligner derfor hverandre kjemisk. Elektronkonfigurasjonen for natrium er 2, 8, 1."
+    },
+    {
+      "id": "p2",
+      "text": "Bortover en periode øker kjerneladningen, mens elektronene havner i samme skall. Elektronene trekkes da sterkere inn, så atomradien minker og ioniseringsenergien øker. Nedover en gruppe blir atomene større."
+    },
+    {
+      "id": "p3",
+      "text": "Elektronegativitet er hvor sterkt et atom trekker på elektronene i en binding. Fluor har høyest elektronegativitet. Metallene til venstre gir lett fra seg elektroner, mens halogenene til høyre lett tar opp ett."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "gruppe",
+      "explanation": "En loddrett kolonne i periodesystemet.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "valenselektroner",
+      "explanation": "Elektronene i det ytterste skallet.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "kjerneladningen",
+      "explanation": "Den positive ladningen i atomkjernen.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "ioniseringsenergien",
+      "explanation": "Energien som trengs for å fjerne et elektron.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "halogenene",
+      "explanation": "Grunnstoffene i gruppe 17, som fluor og klor.",
+      "paragraph": "p3"
+    }
+  ]
+}

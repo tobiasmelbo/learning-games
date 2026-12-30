@@ -1,0 +1,47 @@
+{
+  "id": "physics.numerical",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Numerical methods",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "When the acceleration is not constant, the equations of motion no longer apply. A skydiver is slowed by air resistance that grows with speed, roughly as k * v^2. We can then work our way forward numerically in a program."
+    },
+    {
+      "id": "p2",
+      "text": "Euler's method divides time into small steps dt. In each step we calculate the net force and the acceleration, and then update the velocity with v = v + a * dt and the position with s = s + v * dt."
+    },
+    {
+      "id": "p3",
+      "text": "The program shows the skydiver approaching a terminal velocity, where the air resistance equals the weight and the acceleration is zero. With the parachute open, the terminal velocity is only a few metres per second."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "air resistance",
+      "explanation": "The force from the air that slows something moving.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "skydiver",
+      "explanation": "Someone who jumps from a plane with a parachute.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "Euler's method",
+      "explanation": "Working forward in small time steps.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "terminal velocity",
+      "explanation": "The velocity at which air resistance equals the weight.",
+      "paragraph": "p3"
+    }
+  ]
+}

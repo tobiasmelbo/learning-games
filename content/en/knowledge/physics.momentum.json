@@ -1,0 +1,49 @@
+{
+  "id": "physics.momentum",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Momentum",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The momentum of a body is its mass times its velocity: p = m * v. Like velocity, it has a direction. A lorry moving slowly can have as much momentum as a small car moving fast."
+    },
+    {
+      "id": "p2",
+      "text": "When bodies collide with no outside forces, the total momentum is conserved. When a cannon fires a ball forwards, the cannon gets an equal momentum backwards. This is called recoil."
+    },
+    {
+      "id": "p3",
+      "text": "In an elastic collision the kinetic energy is conserved too, very nearly as when billiard balls strike each other. In an inelastic collision some of the energy turns into heat and deformation, for example when two cars crash."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "momentum",
+      "explanation": "Mass times velocity.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "recoil",
+      "explanation": "Something that shoots something forwards moving backwards itself.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "elastic",
+      "explanation": "Of a collision in which kinetic energy is conserved.",
+      "paragraph": "p3",
+      "daily": true
+    },
+    {
+      "word": "inelastic",
+      "explanation": "Of a collision in which some kinetic energy is lost.",
+      "paragraph": "p3"
+    }
+  ]
+}

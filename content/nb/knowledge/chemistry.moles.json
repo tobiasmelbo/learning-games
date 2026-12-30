@@ -1,0 +1,52 @@
+{
+  "id": "chemistry.moles",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Mol og reaksjonslikninger",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Et mol er 6,022 * 10^23 partikler. Molar masse forteller hvor mange gram ett mol veier: vann, H2O, har 18,0 g/mol. Stoffmengden finner vi med n = m/M, så 36 gram vann er 2,0 mol."
+    },
+    {
+      "id": "p2",
+      "text": "En reaksjonslikning må være balansert, med like mange atomer av hvert slag på hver side: 2H2 + O2 -> 2H2O. Koeffisientene viser forholdet mellom stoffmengdene, her 2 mol hydrogen for hvert mol oksygen."
+    },
+    {
+      "id": "p3",
+      "text": "Viktige reaksjonstyper er syre-base-reaksjoner, redoksreaksjoner, der elektroner overføres, og fellingsreaksjoner, der et tungtløselig salt felles ut. Stoffet som brukes opp først, kalles den begrensende reaktanten."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "molar masse",
+      "explanation": "Massen av ett mol av et stoff, i g/mol.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "stoffmengden",
+      "explanation": "Antall mol.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "redoksreaksjoner",
+      "explanation": "Reaksjoner der elektroner overføres.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "felling",
+      "explanation": "At et tungtløselig stoff dannes og skilles ut fra en løsning.",
+      "paragraph": "p3",
+      "daily": true
+    },
+    {
+      "word": "begrensende reaktanten",
+      "explanation": "Stoffet som brukes opp først i en reaksjon.",
+      "paragraph": "p3"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "physics.circuits",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Elektriske kretser",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Elektrisk ladning måles i coulomb. Strømmen er ladning per tid, I = Q/t, målt i ampere. Spenningen er energien hver ladning får eller gir fra seg, målt i volt: 1 V er 1 joule per coulomb."
+    },
+    {
+      "id": "p2",
+      "text": "Ohms lov sier at U = R * I for mange ledere, der R er resistansen i ohm. Effekten, energien per tid, er P = U * I. En vannkoker på 2000 W koblet til 230 V trekker nesten 9 ampere."
+    },
+    {
+      "id": "p3",
+      "text": "I en seriekobling går den samme strømmen gjennom alle komponentene, og spenningene legges sammen. I en parallellkobling har alle greinene samme spenning, og strømmene legges sammen. Stikkontaktene i et hus er parallellkoblet."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "ladning",
+      "explanation": "Egenskap ved partikler som gir elektriske krefter, målt i coulomb.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "spenning",
+      "explanation": "Energi per ladning, målt i volt.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "resistansen",
+      "explanation": "Hvor mye en leder hindrer strømmen, målt i ohm.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "seriekobling",
+      "explanation": "Komponenter etter hverandre i samme strømvei.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "parallellkobling",
+      "explanation": "Komponenter i hver sin grein med samme spenning.",
+      "paragraph": "p3"
+    }
+  ]
+}

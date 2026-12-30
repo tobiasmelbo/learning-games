@@ -1,0 +1,48 @@
+{
+  "id": "chemistry.carbon",
+  "subject": "chemistry",
+  "course": "naturfag-sf",
+  "title": "Karbonforbindelser",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Karbon danner fire bindinger og kan lage lange kjeder og ringer. Derfor finnes det millioner av organiske forbindelser. De enkleste er hydrokarboner, som metan, CH4, og oktan, som finnes i bensin."
+    },
+    {
+      "id": "p2",
+      "text": "En funksjonell gruppe gir et stoff egenskapene sine. Etanol har en OH-gruppe og er en alkohol, mens eddiksyre har en karboksylgruppe. Proteiner, fett og karbohydrater i kroppen er også organiske stoffer."
+    },
+    {
+      "id": "p3",
+      "text": "Uorganiske karbonforbindelser er blant annet karbondioksid og kalkstein, CaCO3. Fotosyntesen binder CO2 i sukker, og forbrenning og celleånding gir CO2 tilbake. Slik går karbonet i et kretsløp."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "hydrokarboner",
+      "explanation": "Stoffer som bare består av karbon og hydrogen.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "metan",
+      "explanation": "Det enkleste hydrokarbonet, CH4.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "funksjonell gruppe",
+      "explanation": "En gruppe atomer som gir et organisk stoff egenskapene sine.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "kretsløp",
+      "explanation": "En vei der stoffet til slutt kommer tilbake dit det startet.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

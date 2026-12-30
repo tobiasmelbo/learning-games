@@ -1,0 +1,48 @@
+{
+  "id": "maths.function-analysis",
+  "subject": "maths",
+  "course": "matematikk-r1",
+  "title": "Analysing functions",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 MAT03-02, R1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The sign of the derivative shows where a function increases and decreases. Where f'(x) > 0 the graph rises, and where f'(x) < 0 it falls. Where f'(x) changes sign, the graph has a maximum or a minimum."
+    },
+    {
+      "id": "p2",
+      "text": "The second derivative f''(x) shows the curvature. If f''(x) > 0 the graph curves upwards, and if f''(x) < 0 it curves downwards. Where the curvature changes, there is a point of inflection."
+    },
+    {
+      "id": "p3",
+      "text": "One example is f(x) = x^3 - 3x. Then f'(x) = 3x^2 - 3, which is zero for x = -1 and x = 1. The graph has a maximum at (-1, 2) and a minimum at (1, -2), and f''(x) = 6x gives a point of inflection at the origin."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "maximum",
+      "explanation": "A point where the graph is higher than just around it.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "curvature",
+      "explanation": "Which way the graph bends.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "point of inflection",
+      "explanation": "A point where the curvature changes.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "origin",
+      "explanation": "The point (0, 0).",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

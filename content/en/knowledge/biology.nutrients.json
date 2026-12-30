@@ -1,0 +1,48 @@
+{
+  "id": "biology.nutrients",
+  "subject": "biology",
+  "course": "naturfag-sf",
+  "title": "Nutrients",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Carbohydrates and fats are the body's main sources of energy. Fat gives about twice as much energy per gram as carbohydrates and proteins. Dietary fibre from whole grains, fruit and vegetables is good for the gut."
+    },
+    {
+      "id": "p2",
+      "text": "Proteins are built from amino acids and are needed for muscles, enzymes and hormones. The body cannot make all the amino acids itself; the essential ones must come from food."
+    },
+    {
+      "id": "p3",
+      "text": "Vitamins and minerals are needed in small amounts. Iron is needed for the haemoglobin in blood, and in Norway many people get too little vitamin D in winter. More plant-based food and less food waste make a diet more sustainable."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "dietary fibre",
+      "explanation": "Parts of plant food that we do not digest, and that are good for the gut.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "protein",
+      "explanation": "A nutrient built from amino acids.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "amino acids",
+      "explanation": "The building blocks of proteins.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "iron",
+      "explanation": "A mineral needed for the haemoglobin in blood.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

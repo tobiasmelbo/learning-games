@@ -1,0 +1,2380 @@
+{
+  "app": {
+    "name": "Kubium"
+  },
+  "nav": {
+    "label": "Hovedmeny",
+    "build": "Bygg",
+    "play": "Spill",
+    "worlds": "Verdener",
+    "collection": "Samling",
+    "stats": "Statistikk",
+    "settings": "Innstillinger",
+    "about": "Om"
+  },
+  "menu": {
+    "title": "Meny",
+    "resume": "Tilbake til byggingen"
+  },
+  "common": {
+    "loading": "Laster …",
+    "notFound": "Denne siden finnes ikke.",
+    "back": "Tilbake",
+    "ok": "OK",
+    "cancel": "Avbryt",
+    "close": "Lukk"
+  },
+  "rarity": {
+    "common": "Vanlig",
+    "uncommon": "Uvanlig",
+    "rare": "Sjelden",
+    "epic": "Episk",
+    "legendary": "Legendarisk"
+  },
+  "menuTabs": {
+    "ground": "Bakke",
+    "walls": "Vegger og gjerder",
+    "castle": "Borg",
+    "buildings": "Bygninger",
+    "furniture": "Møbler",
+    "fun": "Spill og moro",
+    "things": "Ting",
+    "nature": "Natur",
+    "figures": "Figurer",
+    "animals": "Dyr",
+    "vehicles": "Kjøretøy"
+  },
+  "families": {
+    "basic": "Grunnleggende",
+    "city": "By",
+    "tech": "Teknologi",
+    "nature": "Natur",
+    "fantasy": "Fantasi",
+    "creatures": "Dyr",
+    "characters": "Figurer",
+    "winter": "Vinter",
+    "space": "Verdensrommet",
+    "spooky": "Skummelt",
+    "home": "Hjem"
+  },
+  "welcome": {
+    "title": "Velkommen til {name}",
+    "intro": "Spill korte læringsspill. Hver runde du klarer, åpner en boks med noe nytt å bygge med. Så bygger du din egen 3D-verden.",
+    "language": "Velg språk",
+    "privacy": "Fremgangen din lagres bare i denne nettleseren. Ingen kontoer, ingen sporing. Du kan ta sikkerhetskopi under Innstillinger.",
+    "start": "Begynn å bygge"
+  },
+  "corrupt": {
+    "title": "Lagringen kunne ikke leses",
+    "text": "Vi har startet en ny lagring. De gamle dataene er tatt vare på, så du kan laste dem ned i tilfelle de kan repareres.",
+    "download": "Last ned gamle data"
+  },
+  "subjects": {
+    "maths": {
+      "name": "Matematikk",
+      "blurb": "Regning, gangetabeller og tallgåter"
+    },
+    "computing": {
+      "name": "Teknologi",
+      "blurb": "Tastatur og programmering"
+    },
+    "science": {
+      "name": "Naturfag",
+      "blurb": "Verden rundt oss"
+    }
+  },
+  "play": {
+    "title": "Spill",
+    "intro": "Klar en runde for å åpne en boks. Vanskeligere nivåer gir bedre sjanse for sjeldne ting.",
+    "progress": "Nivå {d} av {total} åpent · {cleared} klart",
+    "soon": "Kommer snart"
+  },
+  "games": {
+    "maths": {
+      "title": "Hoderegning",
+      "blurb": "Ti regnestykker mot klokka. Skriv svaret – neste kommer så snart du har rett.",
+      "howTo": "Skriv svaret ditt. Et feil svar blinker rødt – bare prøv igjen.",
+      "rules": {
+        "d1": "Pluss og minus opp til 20, 2-, 5- og 10-gangen · 50 s",
+        "d2": "Pluss og minus opp til 100, hele gangetabellen, kvadrattall til 10² · 60 s",
+        "d3": "Tresifrede tall, de vanskeligste gangestykkene og 11- og 12-gangen, deling, kvadrattall til 15², kvadratrøtter · 60 s",
+        "d4": "Tosifret ganger ensifret, deling, negative tall, kvadrattall og røtter til 20, kubikktall, toerpotenser · 60 s",
+        "d5": "Tosifret ganger tosifret, prosent, potenser, store kvadrattall og røtter · 75 s"
+      },
+      "percentOf": "{p} % av {n}",
+      "solved": "Løst",
+      "progress": "Oppgave {n} av {total}",
+      "answer": "Svaret ditt",
+      "tips": {
+        "t1": "9 ganger et tall? Ta 10 ganger og trekk fra tallet én gang: 9 × 7 = 70 − 7.",
+        "t2": "Pluss med 8 eller 9? Fyll opp til ti først: 8 + 5 = 8 + 2 + 3.",
+        "t3": "Deling er ganging baklengs: 56 ÷ 7 spør ? × 7 = 56.",
+        "t4": "5 ganger et tall er halvparten av 10 ganger: 5 × 14 = 140 ÷ 2.",
+        "t5": "Bommer du to ganger, kommer et tips under svaret."
+      },
+      "weakTitle": "Øv mer på",
+      "weakStat": "{pct} feil · {s} s per oppgave",
+      "weakHelp": "Runder på det nivået gir deg flere av disse, til de går bra.",
+      "weakEmpty": "Spill noen runder, så ser du her hva du synes er vanskeligst.",
+      "weakNone": "Ingenting skiller seg ut – bra jobba!",
+      "tags": {
+        "add": {
+          "20": "Pluss opp til 20",
+          "100": "Pluss opp til 100",
+          "999": "Pluss med tresifrede tall"
+        },
+        "sub": {
+          "20": "Minus opp til 20",
+          "100": "Minus opp til 100",
+          "999": "Minus med tresifrede tall"
+        },
+        "mul": {
+          "easy": "2-, 5- og 10-gangen",
+          "tables": "Gangetabellen",
+          "hard": "De vanskeligste gangestykkene (6–9 × 6–9, 11, 12)",
+          "2x1": "Tosifret ganger ensifret",
+          "2x2": "Tosifret ganger tosifret"
+        },
+        "div": {
+          "12": "Deling i gangetabellen",
+          "3x1": "Deling med ensifret tall"
+        },
+        "sq": {
+          "10": "Kvadrattall opp til 10²",
+          "15": "Kvadrattall opp til 15²",
+          "20": "Kvadrattall opp til 20²",
+          "big": "Kvadrattall av større tall"
+        },
+        "root": {
+          "12": "Kvadratrøtter opp til √144",
+          "20": "Kvadratrøtter opp til √400"
+        },
+        "neg": "Negative tall",
+        "cube": "Kubikktall",
+        "pow2": "Toerpotenser",
+        "pct": "Prosent",
+        "pow": "Potenser",
+        "sqrt": "Kvadratrøtter av større tall"
+      }
+    },
+    "elements": {
+      "title": "Grunnstoffsymboler",
+      "blurb": "Se et kjemisk symbol og skriv navnet på grunnstoffet.",
+      "howTo": "Skriv navnet på grunnstoffet. Neste symbol kommer så snart det er riktig. Trykk Enter for å hoppe over – da ser du svaret.",
+      "rules": {
+        "d1": "15 hverdagslige grunnstoffer · 12 symboler · 60 s",
+        "d2": "30 grunnstoffer fra skolekjemien · 60 s",
+        "d3": "Rundt 50 kjente grunnstoffer · 60 s",
+        "d4": "Rundt 80 grunnstoffer · 60 s",
+        "d5": "Alle 118 grunnstoffene · 60 s"
+      },
+      "correct": "Riktige",
+      "answer": "Navn på grunnstoffet",
+      "enterHint": "Enter: hopp over og se svaret. Klar med 10 av 12.",
+      "fallback": "(Navn på engelsk: ingen liste for ditt språk ennå.)",
+      "tableTitle": "Hvor godt du kan dem",
+      "tableLabel": "Periodesystemet farget etter hvor godt du kan hvert grunnstoff",
+      "box": "Boks {n}",
+      "unseen": "Ikke sett",
+      "tips": {
+        "t1": "De fleste symbolene starter med første bokstav i navnet: Mg er magnesium, Cl er klor.",
+        "t2": "Noen kommer fra latin: Fe ferrum (jern), Au aurum (gull), Ag argentum (sølv).",
+        "t3": "Usikker? Trykk Enter for å se svaret – da får du det oftere til du kan det."
+      },
+      "origin": "{symbol} kommer fra {lang} «{word}».",
+      "lang": {
+        "la": "latin",
+        "el": "gresk",
+        "de": "tysk"
+      }
+    },
+    "typing": {
+      "title": "Tastatur",
+      "blurb": "En skrivetest på 30 sekunder med ekte fakta. Raskere og mer nøyaktig gir bedre premier.",
+      "howTo": "Skriv teksten så raskt og nøyaktig du kan. 30 sekunder. Klar med minst 90 % nøyaktighet (95 % fra nivå 4).",
+      "rules": {
+        "d1": "Korte ord, ingen store bokstaver · poeng × 0,8",
+        "d2": "Ord av alle lengder · poeng × 1,0",
+        "d3": "Ekte setninger med store bokstaver og tegn · poeng × 1,2",
+        "d4": "De vanskeligste setningene: tall, tegn, lange ord. 95 % nøyaktighet for å klare den · poeng × 1,4"
+      },
+      "wpm": "Ord/min",
+      "accuracy": "Nøyaktighet",
+      "raw": "Rå ord/min",
+      "calc": "Poeng",
+      "calcValue": "{wpm} ord/min × {mult} = {pts} poeng → boks {tier}",
+      "input": "Skriv her",
+      "hint": "Skrivefeil blir røde; Backspace retter dem. Faktaene kommer fra kunnskapsbasen.",
+      "scoreHelp": "Poengene dine er ord per minutt × nivåets faktor. Flere poeng åpner en bedre boks.",
+      "heatmapTitle": "Tastene dine",
+      "heatmapLabel": "Tastatur farget etter hvor ofte hver bokstav blir feil",
+      "heatmapHelp": "Grønn: sjelden feil. Rød: ofte feil. Grå: ikke nok data ennå.",
+      "errors": "feil",
+      "meter": {
+        "box": "Boks {tier}",
+        "next": {
+          "one": "{count} poeng til for {tier}",
+          "other": "{count} poeng til for {tier}"
+        },
+        "top": "Den beste boksen!",
+        "needAccuracy": "Hold nøyaktigheten på {pct} eller mer for å få en boks"
+      },
+      "tips": {
+        "t1": "Hold pekefingrene på F og J – de små kulene hjelper deg å finne dem uten å se.",
+        "t2": "Nøyaktighet først: et jevnt tempo med få feil slår å stresse.",
+        "t3": "Se på skjermen, ikke på tastene."
+      },
+      "missedKey": "{key}: {n} feil",
+      "useFinger": "Skriv den med {finger}.",
+      "fingers": {
+        "lp": "venstre lillefinger",
+        "lr": "venstre ringfinger",
+        "lm": "venstre langfinger",
+        "li": "venstre pekefinger",
+        "ri": "høyre pekefinger",
+        "rm": "høyre langfinger",
+        "rr": "høyre ringfinger",
+        "rp": "høyre lillefinger"
+      },
+      "tipSlow": "Senk farten litt: få tastene riktig først, så kommer farten."
+    },
+    "target": {
+      "title": "Tallmål",
+      "blurb": "Nå måltallet med + − × ÷ og tallene du får.",
+      "howTo": "Skriv et tall for å bruke en brikke, og + − × ÷ ( ) for å sette dem sammen. Hver brikke én gang; du trenger ikke bruke alle. Deling må gå opp.",
+      "rules": {
+        "d1": "4 små tall · 1 mål · svaret sjekkes av seg selv · 30 s",
+        "d2": "5 tall · 1 mål · svaret sjekkes av seg selv · 30 s",
+        "d3": "6 tall, også store · 1 mål opp til 999 · svaret sjekkes av seg selv · 45 s",
+        "d4": "Algebra: lag et polynom av uttrykk · 1 mål · 45 s"
+      },
+      "solved": "Mål nådd",
+      "typeNumbers": "Skriv tall og + − × ÷",
+      "typeLetters": "Trykk a–e for brikker, så + − × ÷",
+      "liveHint": "Nå målet for å vinne. ) setter parentes rundt det du har skrevet. Backspace: angre · Esc: tøm",
+      "submitHint": "Enter: sjekk. Feil svar avslutter runden, så vær sikker! ) setter parentes rundt det du har skrevet. Backspace: angre · Esc: tøm",
+      "check": "Sjekk (Enter)",
+      "undo": "Angre",
+      "tips": {
+        "t1": "Start nær målet: finn et produkt som ligger nær, og juster med resten.",
+        "t2": "Du trenger ikke bruke alle tallene.",
+        "t3": "Stort mål? Gang de største tallene først."
+      },
+      "oneWay": "Én måte å komme dit på.",
+      "tipNear": "Nær er en god start: kom nær målet først, og fiks så differansen."
+    },
+    "magic": {
+      "title": "Magiske kvadrater",
+      "blurb": "Fyll ut kvadratet så hver rad, kolonne og diagonal blir like mye.",
+      "howTo": "Klikk på en rute (eller bruk piltastene), og skriv et tall eller klikk på et under. Hvert tall én gang; dobbeltklikk på en rute for å tømme den. Summene i enden blir grønne når en linje er riktig.",
+      "rules": {
+        "d1": "3 × 3 · tallene 1–9 · 3 ruter å fylle · 60 s",
+        "d2": "3 × 3 · tallene 1–9 · 5 ruter å fylle · 90 s",
+        "d3": "3 × 3 · andre tall · 6 ruter å fylle · 120 s",
+        "d4": "4 × 4 · tallene 1–16 · 7 ruter å fylle · 180 s",
+        "d5": "4 × 4 · tallene 1–16 · 10 ruter å fylle · 240 s"
+      },
+      "goal": "Hver linje blir {sum}",
+      "cell": "Rad {r}, kolonne {c}",
+      "hint": "Piltaster: flytt · skriv et tall · Backspace: tøm",
+      "filled": "Riktige ruter",
+      "solution": "Kvadratet (sum {sum})",
+      "tipMiddle": "I et 3 × 3 magisk kvadrat er midten alltid summen ÷ 3. Begynn med linjene som bare mangler én.",
+      "tipLines": "Se etter en linje som bare mangler ett tall: det er summen minus de andre.",
+      "tips": {
+        "t1": "En linje som mangler ett tall, forteller deg tallet: summen minus de to andre.",
+        "t2": "I et 3 × 3-kvadrat er tallet i midten summen ÷ 3.",
+        "t3": "Hvert tall brukes én gang: knappene under viser hvilke som er igjen."
+      }
+    },
+    "griblo": {
+      "title": "Grådige Griblo",
+      "blurb": "Programmer Griblo til å plukke opp alt gullet. Først med blokker, så med ekte Python.",
+      "howTo": "Bygg et program av blokker, og trykk Kjør. Hvert steg koster Griblo 1 mana. Går han i en vegg eller går tom for mana, stopper han: endre programmet og prøv igjen.",
+      "rules": {
+        "d1": "Steg · plukk opp alt gullet · 120 s",
+        "d2": "Gjenta-blokker · et tak på antall blokker · 180 s",
+        "d3": "Så lenge-løkker · ett program, to kart · 180 s",
+        "d4": "Trylleformler (funksjoner) · et tak på antall blokker · 240 s",
+        "d5": "Python · skriv programmet selv · 300 s"
+      },
+      "goal": "Plukk opp alt gullet 🪙",
+      "goalTwo": "Ett program for begge kartene: plukk opp gullet på hvert 🪙",
+      "mapN": "Kart {n}",
+      "mana": "Mana",
+      "manaHelp": "Hvert steg koster 1 mana. Når den er brukt opp, stopper Griblo.",
+      "blocks": "Blokker: {n} / {max}",
+      "run": "Kjør",
+      "reset": "Tilbake til start",
+      "step": "Steg",
+      "stepHelp": "Ett steg om gangen (S)",
+      "stop": "Stopp",
+      "speedSlow": "Vanlig fart (klikk: fort)",
+      "speedFast": "Fort (klikk: vanlig fart)",
+      "running": "Griblo er på vei …",
+      "undo": "Angre",
+      "clear": "Tøm",
+      "keys": {
+        "arrows": "gå",
+        "repeat": "gjenta",
+        "times": "antall ganger",
+        "while": "så lenge",
+        "spell": "bruk formelen",
+        "tab": "formel / program",
+        "esc": "ut av løkka",
+        "back": "fjern",
+        "undo": "angre",
+        "run": "kjør",
+        "step": "ett steg",
+        "indent": "rykk inn"
+      },
+      "mainTitle": "Program",
+      "spellTitle": "Trylleformelen «zap»",
+      "empty": "(tom)",
+      "inPython": "Programmet ditt i Python",
+      "tries": "Forsøk",
+      "blocksUsed": "Blokker brukt",
+      "oneWay": "Én måte",
+      "tipD1": "Tell rutene: hvor mange steg til høyre, og hvor mange opp?",
+      "tipD2": "Se etter et mønster som kommer igjen, som en trapp. Legg det i en gjenta-blokk én gang.",
+      "tipD3": "Kartene er ulikt lange, så tell med veggene: «så lenge ledig →» går til høyre til en vegg.",
+      "tipD4": "Legg et mønster som kommer igjen i trylleformelen, og bruk den så ofte du trenger.",
+      "tipD5": "Skriv det som med blokker: for i in range(3):, while free(\"right\"):, def zap():.",
+      "b": {
+        "move": "Gå {dir}",
+        "repeat": "Gjenta",
+        "while": "Så lenge ledig",
+        "whileShort": "så lenge {dir}",
+        "turn": "Bytt retning",
+        "call": "Bruk zap",
+        "remove": "Fjern"
+      },
+      "out": {
+        "win": "Alt gullet! 🎉",
+        "wall": "Bonk! Griblo gikk i en vegg.",
+        "mana": "Tom for mana: programmet tar for mange steg.",
+        "gold": "Programmet er ferdig, men det ligger gull igjen.",
+        "loop": "Programmet slutter aldri: en løkke går rundt uten å flytte Griblo.",
+        "limit": "For mange blokker: finn et kortere program."
+      },
+      "py": {
+        "starter": "# Griblos program. Du kan bruke:\n#   move(\"up\")  move(\"down\")  move(\"left\")  move(\"right\")\n#   for i in range(3):      while free(\"right\"):\n#   if free(\"up\"):  else:   def zap():\n\n",
+        "line": "Linje {n}:",
+        "badDir": "en retning er \"up\", \"down\", \"left\" eller \"right\", i anførselstegn (ikke {got}).",
+        "badCond": "jeg kan sjekke free(\"right\") eller not free(\"right\"), ikke {got}.",
+        "indent": "denne linjen er rykket inn, men ingenting over slutter med «:».",
+        "noBody": "etter en linje som slutter med «:», må de neste linjene rykkes inn.",
+        "colon": "denne linjen skal slutte med «:».",
+        "defTop": "skriv def først på en linje, ikke inni noe annet.",
+        "reserved": "{name} er allerede tatt: gi formelen et annet navn.",
+        "tooMany": "høyst 100 runder i en løkke.",
+        "elseAlone": "else og elif kommer rett etter en if.",
+        "noSpell": "det finnes ingen formel som heter {name}. Skriv def {name}(): først.",
+        "unknown": "jeg kjenner ikke «{got}»."
+      },
+      "tips": {
+        "t1": "Hvert steg koster mana: den korteste veien er den tryggeste.",
+        "t2": "En gjenta-blokk kjører det som er inni flere ganger: færre blokker for samme tur.",
+        "t3": "Kjør så ofte du vil: en bonk koster bare litt tid."
+      }
+    },
+    "binary": {
+      "title": "Binære tall",
+      "blurb": "Gjør om tall til totallsystemet og tilbake, og videre til heksadesimalt.",
+      "howTo": "Skriv svaret: du går videre så snart det er riktig. Mellomrom i binære tall går fint. Enter gir opp et spørsmål og viser hvordan det gjøres. Klart med 8 av 10.",
+      "rules": {
+        "d1": "Tall 2–15 (4 bit) · begge veier · 10 spørsmål · 150 s",
+        "d2": "Tall opp til 63 (6 bit) · hvor mye bit kan romme · 180 s",
+        "d3": "Tall opp til 255 (8 bit) · addisjon i totallsystemet · 210 s",
+        "d4": "Heksadesimalt: til og fra titallsystemet og binært · 210 s",
+        "d5": "Tall opp til 1023 · heks opp til FFF · alt blandet · 240 s"
+      },
+      "toBin": "Skriv tallet binært",
+      "toDec": "Hva er dette binære tallet i titallsystemet?",
+      "howMany": "Hvor mange forskjellige tall kan {k} bit romme?",
+      "largest": "Hva er det største tallet {k} bit kan romme?",
+      "add": "Legg sammen binært (svar binært)",
+      "hexToDec": "Hva er dette heksadesimale tallet i titallsystemet?",
+      "decToHex": "Skriv tallet heksadesimalt",
+      "binToHex": "Skriv det binære tallet heksadesimalt",
+      "hexToBin": "Skriv det heksadesimale tallet binært",
+      "howToBin": "{n} = {sum}. Sett 1 for hver av disse toerpotensene og 0 for resten: {bin}.",
+      "howToDec": "Hver 1 er en toerpotens (1, 2, 4, 8, 16 … fra høyre): {bin} = {sum} = {n}.",
+      "howHowMany": "Hver bit dobler: 2 × 2 × … ({k} ganger) = 2^{k} = {all}.",
+      "howLargest": "Alle {k} bit er 1: {ones} = 2^{k} − 1 = {all} − 1 = {max}.",
+      "howAdd": "{a} + {b} = {s}, og {s} binært er {bin}. Eller legg sammen fra høyre: 1 + 1 = 10, skriv 0 og ha 1 i mente.",
+      "howHex": "{hex} = {sum} = {n}. Sifrene A–F er 10–15.",
+      "howNibbles": "Fire bit blir ett heks-siffer: {bin} → {a} og {b} → {hex}.",
+      "tipMiss": "Lær toerpotensene utenat: 1, 2, 4, 8, 16, 32, 64, 128. Hvert binært tall er en sum av noen av dem.",
+      "tips": {
+        "t1": "Binære sifre er verdt 1, 2, 4, 8, 16 … fra høyre, hvert dobbelt så mye som det før.",
+        "t2": "For å skrive et tall binært: trekk fra den største toerpotensen som får plass, igjen og igjen.",
+        "t3": "Ett heks-siffer er nøyaktig fire bit: 1111 = F = 15."
+      }
+    },
+    "astronomy": {
+      "title": "Astronomi",
+      "blurb": "Planetene, Månen og Sola, stjerner og stjernebilder.",
+      "howTo": "Klikk et svar (eller trykk 1–4); noen skriver du. Bom viser svaret og hvorfor. Klart med 8 av 10.",
+      "rules": {
+        "d1": "Planetene og hjemmet vårt i rommet · 10 spørsmål · 150 s",
+        "d2": "Planetrekkefølge, år, Månen, dvergplaneter · 150 s",
+        "d3": "Måner, døgn og år, rare planeter, avstander · 150 s",
+        "d4": "Stjerner og stjernebilder: hvilket er dette? · 150 s",
+        "d5": "Lys, galakser, formørkelser, årstider, Sola · 150 s"
+      },
+      "tipMiss": "Planetene fra Sola: Merkur, Venus, Jorda, Mars, Jupiter, Saturn, Uranus, Neptun.",
+      "tips": {
+        "t1": "Planetene fra Sola: Merkur, Venus, Jorda, Mars, Jupiter, Saturn, Uranus, Neptun.",
+        "t2": "De fire indre planetene er små og av stein; de fire ytre er kjemper av gass og is.",
+        "t3": "Orion er lett å finne om vinteren: se etter tre klare stjerner på rad, beltet hans."
+      },
+      "planets": {
+        "mercury": "Merkur",
+        "venus": "Venus",
+        "earth": "Jorda",
+        "mars": "Mars",
+        "jupiter": "Jupiter",
+        "saturn": "Saturn",
+        "uranus": "Uranus",
+        "neptune": "Neptun"
+      },
+      "days": "{n} dager",
+      "years": "{n} år",
+      "nth": "Hvilken planet er nummer {n} fra Sola?",
+      "nearest": "Hvilken av disse er nærmest Sola?",
+      "furthest": "Hvilken av disse er lengst fra Sola?",
+      "after": "Utover fra Sola, hvilken planet kommer rett etter {p}?",
+      "place": "Hvilket nummer fra Sola er {p}? (Merkur er 1.)",
+      "giant": "Hvilken av disse er en kjempeplanet?",
+      "year": "Hvor langt er et år på {p} (én tur rundt Sola)?",
+      "picture": "Hvilket stjernebilde er dette?",
+      "starIn": "Hvilket stjernebilde er stjernen {star} i?",
+      "zodiac": "Sola ser ut til å gå gjennom noen stjernebilder i løpet av året (dyrekretsen). Hvilket av disse er ett av dem?",
+      "howOrder": "Fra Sola: {order}.",
+      "howGiant": "Jupiter og Saturn er gasskjemper, Uranus og Neptun iskjemper. Merkur, Venus, Jorda og Mars er små og av stein.",
+      "howYear": "Jo lenger fra Sola, jo lengre tur: Merkur 88 dager, Jorda 365 dager, Mars 1,9 år, Jupiter 11,9, Saturn 29,5, Uranus 84, Neptun 165 år.",
+      "howZodiac": "Dyrekretsen har blant annet Løven, Skorpionen og Tyren. Orion, Kassiopeia, Bjørnene, Svanen, Lyren, Sydkorset og Store hund er ikke med.",
+      "cons": {
+        "orion": {
+          "name": "Orion",
+          "how": "Orion jegeren: tre stjerner på rad er beltet, røde Betelgeuse skulderen, blåhvite Rigel foten."
+        },
+        "umaj": {
+          "name": "Store bjørn",
+          "how": "De sju stjernene i Karlsvogna er en del av Store bjørn."
+        },
+        "umin": {
+          "name": "Lille bjørn",
+          "how": "Lille bjørn: stjernen ytterst på hanken er Polaris, Nordstjerna."
+        },
+        "cas": {
+          "name": "Kassiopeia",
+          "how": "Kassiopeia ser ut som en W (eller M), på andre siden av Polaris fra Karlsvogna."
+        },
+        "crux": {
+          "name": "Sydkorset",
+          "how": "Sydkorset: et lite kors som sees fra den sørlige halvdelen av Jorda, på flaggene til Australia og New Zealand."
+        },
+        "cygnus": {
+          "name": "Svanen",
+          "how": "Svanen, også kalt Nordkorset: den klare Deneb er halen."
+        },
+        "leo": {
+          "name": "Løven",
+          "how": "Løven: et baklengs spørsmålstegn er hodet og manen, med Regulus nederst."
+        },
+        "scorpius": {
+          "name": "Skorpionen",
+          "how": "Skorpionen: en lang, buet hale med brodd, og røde Antares som hjertet."
+        },
+        "lyra": {
+          "name": "Lyren",
+          "how": "Lyren: en liten boks av stjerner som henger fra Vega, en av de klareste stjernene."
+        },
+        "taurus": {
+          "name": "Tyren",
+          "how": "Tyren: en V av stjerner er ansiktet, med røde Aldebaran som øyet; Pleiadene er på ryggen."
+        },
+        "cmaj": {
+          "name": "Store hund",
+          "how": "Store hund følger etter Orion. Sirius, nattens klareste stjerne, er i den."
+        }
+      },
+      "facts": {
+        "closest": {
+          "q": "Hvilken planet er nærmest Sola?",
+          "how": "Merkur er nærmest, så Venus, Jorda og Mars."
+        },
+        "furthest": {
+          "q": "Hvilken planet er lengst fra Sola?",
+          "how": "Neptun er den åttende og ytterste planeten. (Pluto er en dvergplanet nå.)"
+        },
+        "red": {
+          "q": "Hvilken planet kalles den røde planeten?",
+          "how": "Mars er rød på grunn av rustent jern i støvet."
+        },
+        "rings": {
+          "q": "Hvilken planet er kjent for de store, lyse ringene sine?",
+          "how": "Saturns ringer er is og stein. Jupiter, Uranus og Neptun har tynne, mørke ringer."
+        },
+        "biggest": {
+          "q": "Hvilken planet er størst?",
+          "how": "Jupiter: mer enn 1300 jorder ville fått plass inni den."
+        },
+        "smallest": {
+          "q": "Hvilken planet er minst?",
+          "how": "Merkur er minst, bare litt større enn Månen vår."
+        },
+        "hottest": {
+          "q": "Hvilken planet er varmest?",
+          "how": "Venus: de tykke skyene holder på varmen (rundt 465 °C), så den er varmere enn Merkur."
+        },
+        "home": {
+          "q": "Hvilken planet bor vi på?",
+          "how": "Jorda, den tredje planeten fra Sola."
+        },
+        "sunIs": {
+          "q": "Hva er Sola?",
+          "a": "En stjerne",
+          "w": "En planet|En måne|En komet",
+          "how": "Sola er en stjerne: en enorm kule av varm gass. Stjernene om natta er soler langt borte."
+        },
+        "earthYear": {
+          "q": "Hvor lang tid bruker Jorda på én tur rundt Sola?",
+          "a": "Omtrent 365 dager",
+          "w": "24 timer|Omtrent 30 dager|Omtrent 10 år",
+          "how": "Én tur rundt Sola er et år: 365 dager (og en kvart, derfor har hvert fjerde år 29. februar)."
+        },
+        "earthDay": {
+          "q": "Hvor lang tid bruker Jorda på å snu seg én gang rundt seg selv?",
+          "a": "24 timer",
+          "w": "12 timer|7 dager|365 dager",
+          "how": "Én runde er en dag og en natt: 24 timer."
+        },
+        "moonGoes": {
+          "q": "Hva går rundt Jorda?",
+          "a": "Månen",
+          "w": "Sola|Mars|Jupiter",
+          "how": "Månen går rundt Jorda, og Jorda går rundt Sola."
+        },
+        "count": {
+          "q": "Hvor mange planeter er det i solsystemet?",
+          "how": "Åtte: Merkur, Venus, Jorda, Mars, Jupiter, Saturn, Uranus og Neptun."
+        },
+        "shortestYear": {
+          "q": "Hvilken planet har kortest år?",
+          "how": "Merkur er nærmest Sola, så turen rundt er kortest: 88 dager."
+        },
+        "longestYear": {
+          "q": "Hvilken planet har lengst år?",
+          "how": "Neptun er lengst ute: én tur rundt Sola tar 165 jordår."
+        },
+        "spot": {
+          "q": "Hvilken planet har Den store røde flekken, en storm større enn Jorda?",
+          "how": "Jupiters store røde flekk er en storm som har vart i hundrevis av år."
+        },
+        "moonMonth": {
+          "q": "Omtrent hvor lang tid bruker Månen på én tur rundt Jorda?",
+          "a": "Omtrent en måned",
+          "w": "En dag|En uke|Et år",
+          "how": "Omtrent 27 dager, og 29,5 dager fra fullmåne til fullmåne: derfor heter det «måned»."
+        },
+        "belt": {
+          "q": "Hvor er asteroidebeltet?",
+          "a": "Mellom Mars og Jupiter",
+          "w": "Mellom Jorda og Mars|Mellom Venus og Jorda|Utenfor Neptun",
+          "how": "Millioner av steiner går rundt Sola mellom Mars og Jupiter."
+        },
+        "pluto": {
+          "q": "Hva kalles Pluto i dag?",
+          "a": "En dvergplanet",
+          "w": "Den niende planeten|En måne til Neptun|En stjerne",
+          "how": "Siden 2006 er Pluto en dvergplanet: den er liten og deler banen med mange andre isklumper."
+        },
+        "rocky": {
+          "q": "Hvor mange av de åtte planetene er små og av stein?",
+          "how": "Fire: Merkur, Venus, Jorda og Mars. De fire andre er kjemper."
+        },
+        "titan": {
+          "q": "Titan er en måne til hvilken planet?",
+          "how": "Titan er Saturns største måne, med en tykk, oransje himmel."
+        },
+        "ganymede": {
+          "q": "Ganymedes, den største månen i solsystemet, går rundt hvilken planet?",
+          "how": "Ganymedes går rundt Jupiter, som Io, Europa og Callisto."
+        },
+        "triton": {
+          "q": "Triton er en måne til hvilken planet?",
+          "how": "Triton går rundt Neptun, motsatt vei."
+        },
+        "phobos": {
+          "q": "Phobos og Deimos er de to månene til hvilken planet?",
+          "how": "Mars har to små måner, Phobos og Deimos."
+        },
+        "noMoons": {
+          "q": "Hvilke to planeter har ingen måner?",
+          "a": "Merkur og Venus",
+          "w": "Mars og Venus|Merkur og Mars|Uranus og Neptun",
+          "how": "Merkur og Venus har ingen måner; Jorda har én og Mars to."
+        },
+        "tilted": {
+          "q": "Hvilken planet snurrer liggende på siden?",
+          "how": "Uranus er veltet: aksen ligger nesten flatt langs banen rundt Sola."
+        },
+        "backwards": {
+          "q": "Hvilken planet snurrer motsatt vei, så Sola står opp i vest?",
+          "how": "Venus snurrer baklengs, og veldig sakte."
+        },
+        "olympus": {
+          "q": "Olympus Mons, den største vulkanen i solsystemet, er på hvilken planet?",
+          "how": "Olympus Mons på Mars er rundt 22 km høy, mer enn dobbelt så høy som Mount Everest."
+        },
+        "float": {
+          "q": "Hvilken planet er så lett for størrelsen at den ville fløtt i et stort nok badekar?",
+          "how": "Saturn er mest hydrogen og helium: lettere enn vann."
+        },
+        "shortDay": {
+          "q": "Hvilken planet har kortest døgn (snur seg på rundt 10 timer)?",
+          "how": "Jupiter snurrer raskest: et døgn der varer under 10 timer."
+        },
+        "longDay": {
+          "q": "På hvilken planet er et døgn (én runde) lengre enn året?",
+          "how": "Venus bruker 243 jorddager på å snu seg én gang, men bare 225 dager rundt Sola."
+        },
+        "au": {
+          "q": "Hva er én astronomisk enhet (AU)?",
+          "a": "Avstanden fra Jorda til Sola",
+          "w": "Avstanden fra Jorda til Månen|Bredden på Sola|Hvor langt lyset går på et år",
+          "how": "1 AU er omtrent 150 millioner km, avstanden fra Jorda til Sola."
+        },
+        "jupiterAu": {
+          "q": "Omtrent hvor langt fra Sola er Jupiter?",
+          "a": "Omtrent 5 AU",
+          "w": "Omtrent 1 AU|Omtrent 30 AU|Omtrent 100 AU",
+          "how": "Jupiter er omtrent 5,2 AU fra Sola (Jorda er 1 AU, Neptun rundt 30)."
+        },
+        "polaris": {
+          "q": "Hvilken stjerne står nesten stille hele natta og viser hvor nord er?",
+          "a": "Polaris (Nordstjerna)",
+          "w": "Sirius|Vega|Betelgeuse",
+          "how": "Polaris står nesten rett over Nordpolen, så himmelen ser ut til å dreie rundt den."
+        },
+        "sirius": {
+          "q": "Hva er den klareste stjernen på nattehimmelen?",
+          "a": "Sirius",
+          "w": "Polaris|Betelgeuse|Vega",
+          "how": "Sirius i Store hund. (Venus og Jupiter kan være klarere, men de er planeter.)"
+        },
+        "nearestStar": {
+          "q": "Hvilken stjerne er nærmest Jorda?",
+          "a": "Sola",
+          "w": "Proxima Centauri|Sirius|Polaris",
+          "how": "Sola er en stjerne! Den neste, Proxima Centauri, er rundt 4,2 lysår unna."
+        },
+        "proxima": {
+          "q": "Hvilken stjerne er nærmest etter Sola?",
+          "a": "Proxima Centauri",
+          "w": "Sirius|Polaris|Betelgeuse",
+          "how": "Proxima Centauri er rundt 4,2 lysår unna: lyset bruker over fire år hit."
+        },
+        "lightYear": {
+          "q": "Hva er et lysår?",
+          "a": "Hvor langt lyset går på et år",
+          "w": "Hvor lenge en stjerne lever|Et år på en annen planet|Hvor lang tid lyset bruker hit",
+          "how": "Et lysår er en avstand: rundt 9,5 millioner millioner km."
+        },
+        "sunLight": {
+          "q": "Omtrent hvor lang tid bruker lyset fra Sola til Jorda?",
+          "a": "Omtrent 8 minutter",
+          "w": "Omtrent 1 sekund|Omtrent 1 døgn|Omtrent 1 år",
+          "how": "Rundt 8 minutter og 20 sekunder: vi ser alltid Sola slik den var for 8 minutter siden."
+        },
+        "dipper": {
+          "q": "Karlsvogna er en del av hvilket stjernebilde?",
+          "how": "De sju stjernene i Karlsvogna er en del av Store bjørn."
+        },
+        "southern": {
+          "q": "Hvilket stjernebilde er på flaggene til Australia og New Zealand?",
+          "how": "Sydkorset, som sees fra den sørlige halvdelen av Jorda."
+        },
+        "galaxy": {
+          "q": "Hva heter galaksen vår?",
+          "a": "Melkeveien",
+          "w": "Andromeda|Karlsvogna|Orion",
+          "how": "Melkeveien: hundrevis av milliarder stjerner, og Sola er én av dem."
+        },
+        "andromeda": {
+          "q": "Hvilken stor galakse er nærmest vår?",
+          "a": "Andromeda",
+          "w": "Melkeveien|Orion|Proxima Centauri",
+          "how": "Andromeda er rundt 2,5 millioner lysår unna, og du kan så vidt se den uten kikkert."
+        },
+        "lightSpeed": {
+          "q": "Omtrent hvor fort går lyset?",
+          "a": "300 000 km i sekundet",
+          "w": "300 km i sekundet|300 000 km i timen|3 000 km i sekundet",
+          "how": "Rundt 300 000 km hvert sekund: sju og en halv gang rundt Jorda."
+        },
+        "seasons": {
+          "q": "Hvorfor har Jorda sommer og vinter?",
+          "a": "Aksen er skrå",
+          "w": "Den går nærmere og lenger fra Sola|Sola blir varmere og kaldere|Månen skygger for Sola",
+          "how": "Jorda heller rundt 23°: om sommeren heller vår halvdel mot Sola og får mer direkte sollys."
+        },
+        "solarEclipse": {
+          "q": "Ved en solformørkelse, hva er i midten?",
+          "a": "Månen, mellom Sola og Jorda",
+          "w": "Jorda, mellom Sola og Månen|Sola, mellom Jorda og Månen|Mars, mellom Sola og Jorda",
+          "how": "Månen går foran Sola, og skyggen faller på Jorda."
+        },
+        "lunarEclipse": {
+          "q": "Ved en måneformørkelse, hva er i midten?",
+          "a": "Jorda, mellom Sola og Månen",
+          "w": "Månen, mellom Sola og Jorda|Sola, mellom Jorda og Månen|Venus, mellom Jorda og Månen",
+          "how": "Jordas skygge faller på Månen, som kan bli rødlig."
+        },
+        "fullMoon": {
+          "q": "Ved fullmåne, hvor er Månen?",
+          "a": "På motsatt side av Jorda fra Sola",
+          "w": "Mellom Sola og Jorda|Bak Sola|Rett ved siden av Sola på himmelen",
+          "how": "Vi ser hele den solbelyste siden når Månen er motsatt av Sola. Ved nymåne er den mellom Sola og oss."
+        },
+        "sunAge": {
+          "q": "Omtrent hvor gammel er Sola?",
+          "a": "4,6 milliarder år",
+          "w": "4 600 år|4,6 millioner år|46 milliarder år",
+          "how": "Rundt 4,6 milliarder år, og den skal skinne i rundt 5 milliarder år til."
+        },
+        "sunMade": {
+          "q": "Hva består Sola mest av?",
+          "a": "Hydrogen",
+          "w": "Jern|Oksygen|Stein",
+          "how": "Mest hydrogen, så helium. I kjernen smelter hydrogen sammen til helium, og det lager lyset."
+        },
+        "sunSize": {
+          "q": "Omtrent hvor mange jorder får plass side om side tvers over Sola?",
+          "a": "Omtrent 109",
+          "w": "Omtrent 10|Omtrent 1 000|Omtrent 3",
+          "how": "Sola er rundt 109 ganger så bred som Jorda."
+        },
+        "moonLight": {
+          "q": "Omtrent hvor lang tid bruker lyset fra Månen til Jorda?",
+          "a": "Omtrent 1 sekund",
+          "w": "Omtrent 8 minutter|Omtrent 1 time|Omtrent 1 døgn",
+          "how": "Rundt 1,3 sekunder: Månen er rundt 384 000 km unna."
+        }
+      }
+    },
+    "advmath": {
+      "title": "Logaritmer og trigonometri",
+      "blurb": "Logaritmer (lg, ln, log₂ …) og eksakte trigonometriske verdier, i grader og radianer.",
+      "howTo": "Skriv logaritmene (brøk som 3/2 eller desimaltall går begge) og velg de eksakte verdiene (eller trykk 1–4). Bom viser hvordan. Klart med 8 av 10.",
+      "rules": {
+        "d1": "Logaritmer av hele potenser · sin, cos, tan for 0°–90° · 180 s",
+        "d2": "Negative logaritmer og brøker, ln · alle vinkler i grader · 180 s",
+        "d3": "Logaritmeregler, andre grunntall · radianer · 210 s",
+        "d4": "Løs for x · radianer hele veien rundt · arcsin, arccos, arctan · 210 s",
+        "d5": "Grader ↔ radianer, sin² + cos² = 1, lg fra lg 2 og lg 3, alt blandet · 240 s"
+      },
+      "calc": "Regn ut",
+      "findX": "Finn x",
+      "exact": "Eksakt verdi?",
+      "undefined": "ikke definert",
+      "positive": "positiv",
+      "negative": "negativ",
+      "toRad": "Skriv vinkelen i radianer",
+      "toDeg": "Skriv vinkelen i grader",
+      "pythag": "x er mellom 0° og 90°. Hva er {f} x?",
+      "approx": "lg 2 ≈ 0,301 og lg 3 ≈ 0,477. Regn ut (3 desimaler)",
+      "range": {
+        "arcsin": "mellom −π/2 og π/2",
+        "arccos": "mellom 0 og π",
+        "arctan": "mellom −π/2 og π/2"
+      },
+      "howPower": "{b} ganget med seg selv {k} ganger: {n}.",
+      "howLog": "{log} x spør: {b} opphøyd i hva er x? {b} opphøyd i {k} er {x}, så svaret er {k}.",
+      "howRoot": "{r}{b} er {b} opphøyd i {k}, så {log} {r}{b} = {k}.",
+      "howLn": "ln er logaritmen med grunntall e: ln {x} spør «e opphøyd i hva er {x}?», så ln {x} = {k}.",
+      "howBack": "e^(ln n) = n og 10^(lg n) = n: potensen og logaritmen opphever hverandre. Altså {n}.",
+      "howAdd": "Å legge sammen logaritmer ganger inni: {log} {x} + {log} {y} = {log} {xy} = {k}.",
+      "howSub": "Å trekke fra logaritmer deler inni: {log} {x} − {log} {y} = {log} {q} = {k}.",
+      "howMul": "Et tall foran blir en eksponent: {n} · {log} {x} = {n} · {k} = {nk}.",
+      "howBase": "{base} = {root}^{m} og {x} = {root}^{n}, så logaritmen til {x} med grunntall {base} er {nm}.",
+      "howQ1": "{f} {a} = {v}. sin for 0°, 30°, 45°, 60°, 90° er 0, 1/2, √2/2, √3/2, 1; cos er det samme baklengs; tan = sin/cos.",
+      "howQuadrant": "{a} er i kvadrant {q}, med referansevinkel {r}. {f} er {sign} der, så {f} {a} = {v}.",
+      "howSolveExp": "Ta {log} på begge sider: x = {log} {rhs} = {k}.",
+      "howSolveLog": "{log} x = {k} betyr x = {b} opphøyd i {k} = {x}.",
+      "howSolveShift": "{n} = {b}^{k}, så x + {s} = {k} og x = {x}.",
+      "howInverse": "{fn} gir vinkelen {range} som har {base} lik {v}: {a}.",
+      "howToRad": "180° = π, så gang med π/180: {d}° = {r}.",
+      "howToDeg": "π = 180°: {r} = {d}°.",
+      "howPythag": "Tegn en rettvinklet trekant: motstående {a}, hypotenus {c}, så hosliggende er √({c}² − {a}²) = {b}. Det gir {v}.",
+      "howApprox": "{rule}: lg {x} ≈ {v}.",
+      "tipMiss": "Lær tabellen: sin for 0°, 30°, 45°, 60°, 90° er √0/2, √1/2, √2/2, √3/2, √4/2. Og logaritmen spør «opphøyd i hva?».",
+      "tips": {
+        "t1": "log₂ 8 spør: 2 opphøyd i hva gir 8? 2³ = 8, så 3.",
+        "t2": "sin for 0°, 30°, 45°, 60°, 90°: √0/2, √1/2, √2/2, √3/2, √4/2. cos går motsatt vei.",
+        "t3": "I kvadrant 1 er alle positive, i 2 bare sin, i 3 bare tan, i 4 bare cos."
+      }
+    },
+    "units": {
+      "title": "Enheter og prefikser",
+      "blurb": "Kilo, milli, mikro … og å gjøre om mellom enheter, fra meter til kilowattimer.",
+      "howTo": "Skriv tallet (enheten trengs ikke; desimalkomma eller -punktum går begge) eller velg et svar. Bom viser hvordan. Klart med 8 av 10.",
+      "rules": {
+        "d1": "km, m, cm, mm, kg, g, L, mL · hele tall · kilo, centi, milli · 150 s",
+        "d2": "Desimaltall, begge veier · timer, minutter, sekunder · flere prefikser · 180 s",
+        "d3": "Areal, volum (m³, dm³, cm³), fart km/h ↔ m/s · hva er mest? · 180 s",
+        "d4": "Mikro og nano, mg, ms · energi (kWh, MJ) og effekt (kW, MW) · 210 s",
+        "d5": "Alt blandet · 210 s"
+      },
+      "convert": "Gjør om til {to}",
+      "prefix": "Hva betyr prefikset {name} ({p})?",
+      "prefixName": "Hvilket prefiks betyr {n}?",
+      "most": "Hva er mest?",
+      "howMul": "1 {from} = {k} {to}, så gang: {v} × {k} = {r} {to}.",
+      "howDiv": "1 {to} = {k} {from}, så del: {v} : {k} = {r} {to}.",
+      "howSpeed": "1 m/s = 3,6 km/h (3 600 sekunder i en time, 1 000 m i en km): {v} {from} = {r} {to}.",
+      "howArea": "Areal kvadrerer steget: 1 m = 100 cm, så 1 m² = 100 · 100 = 10 000 cm².",
+      "howVolume": "1 L = 1 dm³ og 1 mL = 1 cm³; volum tar steget i tredje: 1 dm³ = 10 · 10 · 10 = 1 000 cm³.",
+      "howPrefix": "{name} ({p}) betyr {n}: {ex}.",
+      "howMost": "I samme enhet: {list}.",
+      "tipMiss": "Stor enhet til liten: gang. Liten til stor: del. Og lær prefiksene: k 1 000, c 1/100, m 1/1 000, µ en milliontedel.",
+      "tips": {
+        "t1": "Til en mindre enhet gir et større tall: 3 km = 3 000 m.",
+        "t2": "kilo = 1 000, centi = 1/100, milli = 1/1 000, mikro = en milliontedel, mega = en million.",
+        "t3": "1 m/s = 3,6 km/h: fra m/s til km/h gang med 3,6, tilbake del på 3,6."
+      }
+    },
+    "cloze": {
+      "title": "Faktahull",
+      "blurb": "Fyll inn ordet som mangler i tekster fra naturfag, matematikk og fagene på videregående: naturfag, 1T, R1, fysikk 1, kjemi 1 og biologi 1.",
+      "howTo": "Les teksten, og velg ordet som mangler (eller trykk 1–4), eller skriv det. Bom viser ordet og hva det betyr. Klart med 8 av 10.",
+      "rules": {
+        "d1": "Velg ordet · allmenne tekster · 240 s",
+        "d2": "Velg blant ord fra samme fag · tekster til og med Vg1 · 240 s",
+        "d3": "Skriv ordet · første bokstav og lengden vises · 300 s",
+        "d4": "Skriv ordet · bare lengden vises · 300 s",
+        "d5": "Hvilket ord forklares? Skriv det · alle tekster · 240 s"
+      },
+      "pick": "Hvilket ord mangler? ({where})",
+      "type": "Skriv ordet som mangler ({where})",
+      "which": "Hvilket ord forklares her? ({where})",
+      "how": "{word}: {explanation}",
+      "howText": "Fra teksten: {text}",
+      "tipMiss": "Les hele setningen og den neste: teksten forklarer ofte ordet som mangler.",
+      "tips": {
+        "t1": "Ordet som mangler, er et nøkkelord i teksten, oftest det teksten forklarer.",
+        "t2": "På nivå 3 og 4 viser hullet hvor mange bokstaver ordet har.",
+        "t3": "Velg et fag på spillsiden for å øve bare på tekstene i det faget."
+      }
+    },
+    "graphs": {
+      "title": "Grafdetektiv",
+      "blurb": "Les av funksjoner fra grafen: linjer, parabler, tredjegradsfunksjoner, eksponentialfunksjoner, hyperbler og den deriverte.",
+      "howTo": "Les svaret av grafen og skriv det (hele tall, desimaltall eller brøk som 1/2), eller velg det (eller trykk 1–4). Bom viser hvordan du leser det av. Klart med 8 av 10.",
+      "rules": {
+        "d1": "Linjer: stigningstall, hvor de skjærer aksene, funksjonsuttrykket · 180 s",
+        "d2": "Parabler: nullpunkter, topp- eller bunnpunkt, symmetrilinje, hvor f < 0 · 210 s",
+        "d3": "Tredjegradsfunksjoner: topp- og bunnpunkter, hvor f synker, fortegnet til f′, nullpunkter · 240 s",
+        "d4": "Eksponentialfunksjoner og hyperbler: startverdi, vekstfaktor, asymptoter · 240 s",
+        "d5": "Den deriverte: tangenter, gjennomsnittlig vekstfart, f′ til en parabel, alt blandet · 270 s"
+      },
+      "slope": "Hva er stigningstallet til linja?",
+      "intercept": "Hvor skjærer grafen y-aksen? y = ?",
+      "zero": "Hvor skjærer grafen x-aksen? x = ?",
+      "rule": "Hvilket funksjonsuttrykk passer til grafen?",
+      "value": "Les av grafen: hva er f({x})?",
+      "howSlope": "To rutepunkter på linja: {p} og {q}. Stigningstall = endring i y ÷ endring i x = {dy} ÷ {dx} = {a}.",
+      "howIntercept": "Linja skjærer y-aksen i {p}, så y = {b}.",
+      "howZero": "Linja skjærer x-aksen i {p}: f(x) = {rule} er 0 når x = {z}.",
+      "howRule": "Den skjærer y-aksen i y = {b} og går {a} opp for hvert steg mot høyre (ned hvis tallet er negativt): f(x) = {rule}.",
+      "howValue": "Gå til x = {x}, så rett opp eller ned til grafen: punktet er {p}, så f({x}) = {y}.",
+      "zeros": "Hva er nullpunktene til f?",
+      "zerosOf": "x = {a} og x = {b}",
+      "zeroOne": "bare x = {a}",
+      "howZeros": "Nullpunktene er der grafen skjærer x-aksen: i x = {a} og x = {b}.",
+      "minValue": "Hva er den minste verdien til f?",
+      "maxValue": "Hva er den største verdien til f?",
+      "howMin": "Bunnpunktet er {p}, så den minste verdien er {k}.",
+      "howMax": "Toppunktet er {p}, så den største verdien er {k}.",
+      "axis": "Grafen er symmetrisk om en loddrett linje. x = ?",
+      "howAxis": "Symmetrilinja går gjennom toppunktet eller bunnpunktet {p}: x = {h}.",
+      "opensUp": "den åpner seg oppover, så det er ikke minus foran",
+      "opensDown": "den åpner seg nedover, så det er minus foran",
+      "howRuleZeros": "Nullpunkter i x = {a} og x = {b} gir faktorene {fa} og {fb}, og {sign}: {rule}.",
+      "howRuleVertex": "Toppunktet eller bunnpunktet er {p}, og {sign}: {rule}.",
+      "negative": "For hvilke x er f(x) < 0?",
+      "outside": "x < {a} eller x > {b}",
+      "howNegInside": "f(x) < 0 der grafen ligger under x-aksen: mellom nullpunktene, {a} < x < {b}.",
+      "howNegOutside": "f(x) < 0 der grafen ligger under x-aksen: utenfor nullpunktene, x < {a} eller x > {b}.",
+      "maxPoint": "Hvor er toppunktet (lokalt maksimum)?",
+      "minPoint": "Hvor er bunnpunktet (lokalt minimum)?",
+      "howTop": "Grafen stiger opp til toppunktet og synker etter det: {p}.",
+      "howBottom": "Grafen synker ned til bunnpunktet og stiger etter det: {p}.",
+      "decreasing": "Hvor er f synkende?",
+      "howDecreasing": "Les fra venstre mot høyre. Med toppunktet i {top} og bunnpunktet i {bottom} går grafen nedover for {ans}.",
+      "slopeSign": "For hvilken x er f′(x) {sign} 0?",
+      "howFalls": "f′(x) < 0 der grafen synker: mellom x = {a} og x = {b}, så x = {x}.",
+      "howRises": "f′(x) > 0 der grafen stiger: mellom x = {a} og x = {b}, så x = {x}.",
+      "zeroCount": "Hvor mange nullpunkter har f?",
+      "howZeroCount": "Tell stedene der grafen skjærer x-aksen: {n}.",
+      "howStart": "f(0) er der grafen skjærer y-aksen: {p}, så f(0) = {y}.",
+      "factor": "Grafen er f(x) = a · bˣ. Hva er vekstfaktoren b?",
+      "howFactor": "f(0) = {y0} og f(1) = {y1}: hvert steg mot høyre ganger med {y1} ÷ {y0} = {b}.",
+      "asymptote": "Grafen kommer nærmere og nærmere en vannrett linje {dir}. y = ?",
+      "toLeft": "langt til venstre",
+      "toRight": "langt til høyre",
+      "howAsymptote": "Når du går {dir}, blir bˣ nesten 0, så f(x) kommer nær y = {c}.",
+      "howRuleExp": "f(0) = {y0}, grafen nærmer seg y = {c}, og hvert steg mot høyre ganger med {b}: {rule}.",
+      "vertical": "Grafen har en loddrett asymptote. x = ?",
+      "howVertical": "Grafen skyter opp og ned på hver side av x = {p}: f er ikke definert der (vi ville delt på 0).",
+      "horizontal": "Grafen har en vannrett asymptote. y = ?",
+      "howHorizontal": "Langt til venstre og langt til høyre kommer grafen nær y = {q}.",
+      "howRuleRat": "Asymptotene er x = {p} og y = {q}, og grenen til høyre ligger {up}: {rule}.",
+      "rightUp": "over (positivt tall i telleren)",
+      "rightDown": "under (negativt tall i telleren)",
+      "tangent": "Den stiplede linja er tangenten i x = {x}. Hva er f′({x})?",
+      "howTangent": "Tangenten går gjennom {p} og {q}: ett steg mot høyre, {m} opp (ned hvis tallet er negativt). f′({x}) = {m}.",
+      "average": "Hva er den gjennomsnittlige vekstfarten til f fra x = {a} til x = {b}?",
+      "howAverage": "Fra A {p} til B {q}: endring i y ÷ endring i x = {dy} ÷ {dx} = {r}.",
+      "derivRule": "Hvilken er den deriverte f′(x)?",
+      "howDeriv": "Toppunktet eller bunnpunktet er {p}, så {rule}. Da er {d}.",
+      "tipMiss": "Se etter punkter der grafen går nøyaktig gjennom et hjørne i rutenettet, og tell ruter derfra.",
+      "tips": {
+        "t1": "Stigningstall = endring i y ÷ endring i x, mellom to rutepunkter på linja.",
+        "t2": "f′(x) er stigningstallet til tangenten: positivt der grafen stiger, negativt der den synker, 0 i topp- og bunnpunkter.",
+        "t3": "En eksponentialfunksjon ganges med det samme tallet for hvert steg mot høyre."
+      }
+    }
+  },
+  "game": {
+    "locked": "Klar nivå {d} for å låse opp",
+    "difficulty": "Nivå {d}",
+    "start": "Start (Enter)",
+    "keys": "Enter: start · Esc: gå ut",
+    "best": "Best: {v}",
+    "firstClearBonus": "Første gang du klarer det, får du en bonusboks",
+    "playDifficulty": "Spill nivå {d}",
+    "enterHint": "eller trykk Enter",
+    "tip": "Tips:",
+    "keypad": "Talltaster",
+    "backspace": "Slett siste tegn"
+  },
+  "results": {
+    "time": "Tid",
+    "seconds": "{s} s",
+    "mistakes": "Feil",
+    "cleared": "Klart!",
+    "lost": "Ikke denne gangen",
+    "firstClear": "Første gang! Bonusboks",
+    "personalBest": "Personlig rekord ×{x}",
+    "flawless": "Feilfritt ×{x}",
+    "unlocked": "Nivå {d} er låst opp",
+    "odds": "Sjanser i boksen:",
+    "noLoot": "Bare runder du klarer, gir boks. Prøv en gang til!",
+    "review": "Gå gjennom svarene",
+    "openBox": {
+      "one": "Åpne boksen (Enter)",
+      "other": "Åpne {count} bokser (Enter)"
+    },
+    "again": "Spill igjen (Enter)",
+    "gameHome": "Velg nivå",
+    "build": "Gå og bygg",
+    "practice": "Øv på dette"
+  },
+  "box": {
+    "opening": "Åpner boksen",
+    "new": "NY!",
+    "pity": "Garantert",
+    "back": "Tilbake til resultatet",
+    "next": "Neste boks (Enter)",
+    "openAll": "Åpne alle {n} (A)",
+    "tier": "Boks på nivå {n}",
+    "finds": {
+      "one": "{count} boks åpnet",
+      "other": "{count} bokser åpnet"
+    },
+    "done": "Ferdig (Enter)"
+  },
+  "odds": {
+    "title": "Hva nivå {d} kan gi",
+    "items": {
+      "one": "{count} ting",
+      "other": "{count} ting"
+    },
+    "allItems": "Sjansen for hver ting",
+    "byScore": "Bokser etter poeng",
+    "tierAt": "Boks {tier}: fra {n} poeng"
+  },
+  "loot": {
+    "pityHint": {
+      "one": "Garantert {rarity} eller bedre neste gang du klarer en runde",
+      "other": "Garantert {rarity} eller bedre innen {count} klarte runder"
+    }
+  },
+  "collection": {
+    "title": "Samling",
+    "progress": "Funnet {n} av {total}",
+    "owned": {
+      "one": "Du har {count} · først funnet {date}",
+      "other": "Du har {count} · først funnet {date}"
+    },
+    "sources": "Hvor du kan få den",
+    "noSource": "Ikke tilgjengelig ennå.",
+    "roadHint": "Biler kan kjøre på denne",
+    "moves": {
+      "road": "Kjører på veier",
+      "water": "Beveger seg i vann",
+      "air": "Flyr gjennom lufta",
+      "land": "Går på land"
+    }
+  },
+  "stats": {
+    "title": "Statistikk",
+    "boxes": {
+      "one": "{count} boks åpnet",
+      "other": "{count} bokser åpnet"
+    },
+    "discovered": "{n} av {total} ting funnet",
+    "rarest": "Sjeldneste:",
+    "played": "Runder spilt",
+    "cleared": "Runder klart",
+    "time": "Spilletid",
+    "minutes": "{m} min",
+    "boxesByTier": "Bokser",
+    "rarities": "Premier etter sjeldenhet",
+    "best": "Best på nivå {d}",
+    "daily": "Dagens ord: {days} dager, {solved} løst"
+  },
+  "about": {
+    "title": "Om",
+    "intro": "{name} er en gratis nettside med korte læringsspill. Når du klarer en runde, får du blokker, bygninger, figurer og dyr som du kan bygge dine egne 3D-verdener med.",
+    "privacy": "Ingen kontoer, ingen reklame, ingen sporing. Fremgangen din lagres bare i nettleseren din.",
+    "roles": {
+      "assets": "Grafikk og modeller",
+      "tech": "Laget med",
+      "content": "Innhold"
+    }
+  },
+  "worlds": {
+    "title": "Verdener",
+    "create": "Ny verden",
+    "intro": "Du kan ha opptil {max} verdener. De deler samme inventar.",
+    "defaultName": "Verden {n}",
+    "name": "Navn på verden",
+    "pieces": {
+      "one": "{count} del",
+      "other": "{count} deler"
+    },
+    "open": "Åpne",
+    "delete": "Slett",
+    "deleteTitle": "Slette denne verdenen?",
+    "deleteText": {
+      "one": "«{name}» blir slettet. Den {count} delen går tilbake til inventaret ditt.",
+      "other": "«{name}» blir slettet. De {count} delene går tilbake til inventaret ditt."
+    }
+  },
+  "settings": {
+    "title": "Innstillinger",
+    "general": "Generelt",
+    "language": "Språk",
+    "animations": "Animasjoner",
+    "animationsHelp": "I menyer og vinduer, og når bokser åpnes. Av er roligere.",
+    "animationsOptions": {
+      "system": "Følg datamaskinen",
+      "on": "På",
+      "off": "Av"
+    },
+    "shadows": "Skygger i byggeren",
+    "sound": "Lyd",
+    "volume": "Lydstyrke",
+    "backup": "Ta sikkerhetskopi",
+    "lastExport": "Siste sikkerhetskopi: {date}.",
+    "neverExported": "Du har ikke tatt sikkerhetskopi ennå.",
+    "backupReminder": "Skole-PC-er kan slette nettleserdata. Ta sikkerhetskopi innimellom!",
+    "exportFile": "Last ned sikkerhetskopi",
+    "importFile": "Hent sikkerhetskopi",
+    "transfer": "Flytt til en annen enhet",
+    "transferHelp": "Lag en kode her og lim den inn på den andre enheten. Koden inneholder all fremgangen din.",
+    "makeCode": "Lag overføringskode",
+    "copy": "Kopier",
+    "pasteCode": "Lim inn en overføringskode her",
+    "useCode": "Hent fra kode",
+    "danger": "Begynn på nytt",
+    "reset": "Nullstill all fremgang",
+    "importTitle": "Erstatte fremgangen din?",
+    "summary": {
+      "worlds": {
+        "one": "{count} verden, {pieces} deler plassert",
+        "other": "{count} verdener, {pieces} deler plassert"
+      },
+      "items": {
+        "one": "{count} ting i inventaret",
+        "other": "{count} ting i inventaret"
+      },
+      "discovered": {
+        "one": "{count} ting oppdaget",
+        "other": "{count} ting oppdaget"
+      },
+      "lastPlayed": "Sist spilt {date}",
+      "neverPlayed": "Ingen runder spilt"
+    },
+    "importWarning": "Fremgangen din i denne nettleseren blir erstattet.",
+    "importConfirm": "Erstatt",
+    "resetWarning": "Alle verdener, ting og all statistikk i denne nettleseren blir slettet. Last ned en sikkerhetskopi først hvis du kanskje vil ha dem tilbake.",
+    "resetConfirm": "Slett alt",
+    "importErrors": {
+      "notJson": "Det er ikke en sikkerhetskopi.",
+      "notOurs": "Den fila er ikke en sikkerhetskopi fra denne nettsiden.",
+      "newerFormat": "Sikkerhetskopien er fra en nyere versjon av nettsiden.",
+      "badCode": "Koden virket ikke. Sjekk at du kopierte hele.",
+      "invalid": "Sikkerhetskopien er skadet og kan ikke lastes inn."
+    },
+    "dev": {
+      "title": "Utviklermodus",
+      "help": "Juks for testing. Slå på med ?dev i adressen, av med ?dev=0.",
+      "giveAll": "Gi {count} av hver ting",
+      "given": "Ferdig: alle ting ligger i inventaret (minst 20 av hver).",
+      "off": "Slå av utviklermodus"
+    },
+    "fighting": "Figurer slåss",
+    "fightingHelp": "Riddere, bueskyttere og trollmenn mot skjeletter, orker og pirater. Av: alle holder fred, og kanoner bare dytter figurene."
+  },
+  "hub": {
+    "play": "Spill",
+    "remove": "Fjern (X)",
+    "removeHint": "Eller Shift+klikk på en del",
+    "rotate": "Roter (R)",
+    "undo": "Angre",
+    "redo": "Gjør om",
+    "resetView": "Tilbakestill visning",
+    "help": "Klikk: plasser · Shift+klikk: fjern · Midtklikk: ta samme ting · R: roter · G: bakke · Høyredra: snu · Hjul: zoom · WASD: flytt · I: sekk · /: søk · M: lyd · O: åpne bokser · P: spill · Esc: meny",
+    "inventory": "Inventar",
+    "all": "Alle",
+    "empty": "Inventaret ditt er tomt. Spill et spill for å vinne noe å bygge med!",
+    "errors": {
+      "unknown": "Ukjent ting.",
+      "bounds": "Det er utenfor verdenen.",
+      "occupied": "Det er allerede noe der.",
+      "edge": "Det står allerede en vegg der.",
+      "support": "Den trenger noe å stå på.",
+      "decor": "Fjern pynten først.",
+      "none": "Du har ingen igjen av dem.",
+      "supports": "Noe hviler på denne delen. Fjern det først.",
+      "ground": "Den trenger bakke under seg. Mal litt med bakkeverktøyet (G).",
+      "water": "Den kan ikke stå i vann. Bruer og båter kan!",
+      "land": "Båter og fisk trenger vann.",
+      "locked": "Du kan ikke bygge her ute ennå. Spill for å låse opp mer land!",
+      "used": "Noe står her. Flytt det først.",
+      "waterUnder": "Noe her kan ikke stå i vann.",
+      "landUnder": "En båt eller en fisk trenger dette vannet."
+    },
+    "controls": "Kontroller",
+    "removing": "Fjerner: klikk på en del for å ta den tilbake",
+    "rotateHint": "R for å rotere",
+    "pickHint": "Velg noe fra verktøylinja (1–9) eller sekken (I)",
+    "dailyOpen": "Dagens ord venter",
+    "ground": {
+      "tool": "Bakke",
+      "painting": "Maler bakke: klikk eller dra",
+      "remove": "Fjern",
+      "types": {
+        "grass": "Gress",
+        "sand": "Sand",
+        "water": "Vann",
+        "mars": "Marsstøv",
+        "snow": "Snø",
+        "rock": "Stein"
+      },
+      "next": {
+        "one": "1 runde til låser opp {size}×{size}",
+        "other": "{count} runder til låser opp {size}×{size}"
+      },
+      "all": "Alt landet er låst opp!",
+      "unlocked": "Nytt land! Nå kan du bygge på {size}×{size}."
+    },
+    "clock": {
+      "title": "Tid på døgnet",
+      "dawn": "Soloppgang",
+      "noon": "Midt på dagen",
+      "dusk": "Solnedgang",
+      "night": "Natt",
+      "auto": "Følg den ekte klokka"
+    },
+    "chatter": {
+      "knight": "Stopp! Hvem der?|For kongeriket!|Har du sett en drage?|Rustningen min skinner! // En edel dag til deg!|Vel møtt, venn!|Jeg vokter denne plassen.",
+      "astronaut": "Hallo, Houston!|Hei, jordboer!|Stjernene lyser i dag|Verdensrommet er stort! // Mottatt!|Over og ut!|Klar for oppskyting!",
+      "alien": "Ta meg til lederen din!|Blipp blopp!|Er dette planeten Jorda? // Zorp! Hallo!|Fin planet!|Pip... venn?",
+      "pirate": "Ohoi, kamerat!|Arr, hvor er skatten min?|Tusen tønner! // Jo ho ho!|Ja vel!|Gå planken? Nei takk!",
+      "robot": "Pip pip. Hallo.|Skanner... venn funnet!|Batteri: 100 % // Beregner ikke!|Pip pip!|Hallo, menneske.",
+      "doctor": "Si aaah!|Husk å drikke vann!|Hvordan har du det? // Kjempebra, takk!|Et eple om dagen!",
+      "police": "Alt i orden her?|Kjør forsiktig!|Hold deg unna bråk! // Alt klart!|Takk, betjent!|Ha en trygg dag!",
+      "scientist": "Eureka!|Vitenskap er gøy!|Jeg har en hypotese ... // Spennende!|La oss teste det!|Mer data, takk!",
+      "soldier": "Givakt!|Melder meg til tjeneste!|Alt rolig her. // Hvil!|Ja, sjef!|Mottatt!",
+      "adventurer": "Eventyret venter!|Har du et kart?|Til fjells! // Gå først!|Jeg fant et spor!|Fremover!",
+      "worker": "Mye å gjøre!|Tid for pause?|Fin dag å jobbe! // Hjelmen på!|Snart ferdig!|Kaffetid!",
+      "spooky": "Bø!|Uuuh, skummelt!|God spøking! // Eek!|Du skremte meg!|Bø på deg også!",
+      "gingerbread": "Løp, løp, så fort du kan!|Jeg lukter kaker!|Søt dag! // Nam!|Smuler!|Du tar meg ikke!",
+      "villager": "Hei!|Fin dag!|Hei på deg!|Hvordan går det?|Nydelig vær! // Hei!|Bra, takk!|Hei, hei!|For en fin dag!",
+      "time": {
+        "morning": "God morgen!|Morn! Sovet godt?|Opp og hopp! // God morgen!|Morn!|Gjesp ... morn!",
+        "evening": "God kveld!|Se på solnedgangen!|Snart middag! // God kveld!|Så fint!|Jeg begynner å bli sulten!",
+        "night": "God natt!|Se på alle stjernene!|Det er sent! // Sov godt!|Natta!|Gjesp ... 🥱"
+      },
+      "pairs": {
+        "astronautAlien": "Hei, romvesen!|Er du fra Mars? // Ta meg til lederen din!|Zorp! En romvenn!",
+        "knightSpooky": "Stopp, spøkelse!|Jeg er ikke redd deg! // Bø!|Uuuh ... en skinnende ridder!",
+        "policePirate": "Stopp der, pirat!|Er det din skatt? // Arr, jeg er uskyldig!|Jo ho ... løp!",
+        "pirates": "Ohoi, skipskamerat!|Sett noen skatter? // Arr, ohoi!|Bare gullmynter, kamerat!",
+        "robots": "Pip. Robotvenn funnet.|Pip pipp? // Pipp pip!|Hallo, enhet.",
+        "knights": "For kongeriket!|Skal vi øve? // For kongeriket!|En garde!",
+        "scientistRobot": "For en fin maskin!|Får jeg sjekke kretsene dine? // Pip! Takk!|Alle systemer OK!",
+        "spookyNight": "Natten er vår!|Uuuh, fullmåne! // For en skummel natt!|Hu hu!"
+      },
+      "pet": "Hei, lille {animal}!|Hvem er en flink {animal}?|Åå, en {animal}!|Kan jeg klappe deg?",
+      "carry": {
+        "sword": "Fint sverd!|Er sverdet skarpt?",
+        "spear": "For et langt spyd!|Forsiktig med spydet!",
+        "reply": "Takk!|Jeg setter det tilbake snart.|Det skal i stativet!"
+      },
+      "bye": "Ha det!|Vi ses!|Ha det gøy!|Ha det bra!"
+    },
+    "soundOn": "Slå på lyd",
+    "soundOff": "Slå av lyd",
+    "search": {
+      "placeholder": "Søk…",
+      "label": "Søk i sekken",
+      "none": "Ingenting i sekken heter «{query}»."
+    }
+  },
+  "items": {
+    "basic": {
+      "block_grass": {
+        "name": "Gressblokk"
+      },
+      "block_snow": {
+        "name": "Snøblokk"
+      },
+      "block_grass_large": {
+        "name": "Stor gressblokk"
+      },
+      "grass_hill": {
+        "name": "Gressbakke"
+      },
+      "grass_steps": {
+        "name": "Gresstrapp"
+      },
+      "crate": {
+        "name": "Kasse"
+      },
+      "barrel": {
+        "name": "Tønne"
+      },
+      "chest": {
+        "name": "Skattekiste"
+      },
+      "block_grass_long": {
+        "name": "Lang gressblokk"
+      },
+      "block_grass_tall": {
+        "name": "Høy gressblokk"
+      },
+      "block_snow_large": {
+        "name": "Stor snøblokk"
+      },
+      "block_snow_long": {
+        "name": "Lang snøblokk"
+      },
+      "snow_hill": {
+        "name": "Snøbakke"
+      },
+      "crate_strong": {
+        "name": "Solid kasse"
+      },
+      "crate_item": {
+        "name": "Tingkasse"
+      },
+      "hedge": {
+        "name": "Hekk"
+      },
+      "fence_low": {
+        "name": "Lavt gjerde"
+      },
+      "sign": {
+        "name": "Skilt"
+      },
+      "signpost": {
+        "name": "Veiviser"
+      },
+      "platform_wood": {
+        "name": "Treplattform"
+      },
+      "spring": {
+        "name": "Fjær"
+      },
+      "jewel": {
+        "name": "Juvel"
+      },
+      "star": {
+        "name": "Stjerne"
+      },
+      "flag_red": {
+        "name": "Rødt flagg"
+      },
+      "arch": {
+        "name": "Bue"
+      },
+      "snow_steps": {
+        "name": "Snøtrapp"
+      }
+    },
+    "nature": {
+      "river_straight": {
+        "name": "Elv"
+      },
+      "river_corner": {
+        "name": "Elvesving"
+      },
+      "bridge_wood": {
+        "name": "Trebro"
+      },
+      "rock_block": {
+        "name": "Steinblokk"
+      },
+      "rock_slope": {
+        "name": "Steinskråning"
+      },
+      "tree": {
+        "name": "Tre"
+      },
+      "tree_oak": {
+        "name": "Eik"
+      },
+      "tree_pine": {
+        "name": "Furu"
+      },
+      "rock_large": {
+        "name": "Kampestein"
+      },
+      "log": {
+        "name": "Tømmerstokk"
+      },
+      "flower_red": {
+        "name": "Røde blomster"
+      },
+      "flower_yellow": {
+        "name": "Gule blomster"
+      },
+      "grass_tuft": {
+        "name": "Gresstust"
+      },
+      "mushroom": {
+        "name": "Sopp"
+      },
+      "fence": {
+        "name": "Gjerde"
+      },
+      "fence_gate": {
+        "name": "Grind"
+      },
+      "campfire": {
+        "name": "Leirbål"
+      },
+      "tent": {
+        "name": "Telt"
+      },
+      "stone_block": {
+        "name": "Steinblokk"
+      },
+      "stone_slope": {
+        "name": "Steinskråning"
+      },
+      "rock_steps": {
+        "name": "Steintrapp"
+      },
+      "rock_arch": {
+        "name": "Steinbue"
+      },
+      "water": {
+        "name": "Vann"
+      },
+      "river_cross": {
+        "name": "Elvekryss"
+      },
+      "river_split": {
+        "name": "Elvedele"
+      },
+      "river_end": {
+        "name": "Elveende"
+      },
+      "flower_purple": {
+        "name": "Lilla blomst"
+      },
+      "grass_large": {
+        "name": "Høyt gress"
+      },
+      "bush_large": {
+        "name": "Busk"
+      },
+      "mushrooms": {
+        "name": "Sopper"
+      },
+      "lily": {
+        "name": "Vannlilje"
+      },
+      "cactus": {
+        "name": "Kaktus"
+      },
+      "pumpkin": {
+        "name": "Gresskar"
+      },
+      "carrot": {
+        "name": "Gulrot"
+      },
+      "corn": {
+        "name": "Mais"
+      },
+      "wheat": {
+        "name": "Hvete"
+      },
+      "log_stack": {
+        "name": "Vedstabel"
+      },
+      "stump": {
+        "name": "Stubbe"
+      },
+      "rock_tall": {
+        "name": "Høy stein"
+      },
+      "stone_tall": {
+        "name": "Lys stein"
+      },
+      "column": {
+        "name": "Søyle"
+      },
+      "obelisk": {
+        "name": "Obelisk"
+      },
+      "stone_head": {
+        "name": "Steinhode"
+      },
+      "tree_palm": {
+        "name": "Palme"
+      },
+      "tree_blocky": {
+        "name": "Kantete tre"
+      },
+      "tree_cone": {
+        "name": "Kjegletre"
+      },
+      "tree_pine_round": {
+        "name": "Rund furu"
+      },
+      "tree_autumn": {
+        "name": "Høsttre"
+      },
+      "tree_autumn_large": {
+        "name": "Stort høsttre"
+      },
+      "tree_plateau": {
+        "name": "Flattoppet tre"
+      },
+      "tree_snow": {
+        "name": "Snødekt tre"
+      },
+      "tree_pine_snow": {
+        "name": "Snødekt furu"
+      },
+      "hay_bale": {
+        "name": "Høyball"
+      },
+      "palm_tall": {
+        "name": "Høy palme"
+      },
+      "camp_tent": {
+        "name": "Leirtelt"
+      },
+      "anvil": {
+        "name": "Ambolt"
+      },
+      "palisade": {
+        "name": "Plankegjerde"
+      }
+    },
+    "fantasy": {
+      "castle_wall": {
+        "name": "Slottsmur"
+      },
+      "tower_arch": {
+        "name": "Slottsport"
+      },
+      "flag": {
+        "name": "Flagg"
+      },
+      "catapult": {
+        "name": "Katapult"
+      },
+      "tree_large": {
+        "name": "Kjempetre"
+      },
+      "tower_base": {
+        "name": "Tårnfot"
+      },
+      "tower_window": {
+        "name": "Tårnvinduer"
+      },
+      "tower_door": {
+        "name": "Tårndør"
+      },
+      "tower_battlement": {
+        "name": "Murtinde"
+      },
+      "tower_roof": {
+        "name": "Tårntak"
+      },
+      "castle_bridge": {
+        "name": "Steinbro"
+      },
+      "ballista": {
+        "name": "Ballista"
+      },
+      "trebuchet": {
+        "name": "Blide"
+      },
+      "tree_small": {
+        "name": "Lite grantre"
+      },
+      "rocks": {
+        "name": "Kampesteiner"
+      },
+      "pirate_ship": {
+        "name": "Piratskip"
+      },
+      "sailing_ship": {
+        "name": "Seilskute"
+      },
+      "cannon": {
+        "name": "Kanon"
+      },
+      "treasure_chest": {
+        "name": "Skattekiste"
+      },
+      "pirate_barrel": {
+        "name": "Piratfat"
+      },
+      "bottle_crate": {
+        "name": "Flaskekasse"
+      },
+      "stone_tower": {
+        "name": "Steintårn"
+      },
+      "potion": {
+        "name": "Trylledrikk"
+      },
+      "banner": {
+        "name": "Banner"
+      },
+      "statue": {
+        "name": "Heltestatue"
+      },
+      "trophy": {
+        "name": "Pokal"
+      },
+      "weapon_rack": {
+        "name": "Våpenstativ"
+      },
+      "archery_target": {
+        "name": "Blink"
+      },
+      "castle_wall_corner": {
+        "name": "Murhjørne"
+      },
+      "castle_stairs": {
+        "name": "Murtrapp"
+      },
+      "tower_mid": {
+        "name": "Tårnmur"
+      },
+      "castle_gate": {
+        "name": "Borgport"
+      },
+      "wall_torch": {
+        "name": "Veggfakkel"
+      }
+    },
+    "creatures": {
+      "cat": {
+        "name": "Katt"
+      },
+      "dog": {
+        "name": "Hund"
+      },
+      "pig": {
+        "name": "Gris"
+      },
+      "bunny": {
+        "name": "Kanin"
+      },
+      "bee": {
+        "name": "Bie"
+      },
+      "parrot": {
+        "name": "Papegøye"
+      },
+      "fish": {
+        "name": "Fisk"
+      },
+      "elephant": {
+        "name": "Elefant"
+      },
+      "beaver": {
+        "name": "Bever"
+      },
+      "caterpillar": {
+        "name": "Larve"
+      },
+      "chick": {
+        "name": "Kylling"
+      },
+      "cow": {
+        "name": "Ku"
+      },
+      "hog": {
+        "name": "Villsvin"
+      },
+      "crab": {
+        "name": "Krabbe"
+      },
+      "deer": {
+        "name": "Hjort"
+      },
+      "fox": {
+        "name": "Rev"
+      },
+      "penguin": {
+        "name": "Pingvin"
+      },
+      "giraffe": {
+        "name": "Sjiraff"
+      },
+      "koala": {
+        "name": "Koala"
+      },
+      "monkey": {
+        "name": "Ape"
+      },
+      "polar_bear": {
+        "name": "Isbjørn"
+      },
+      "lion": {
+        "name": "Løve"
+      },
+      "panda": {
+        "name": "Panda"
+      },
+      "tiger": {
+        "name": "Tiger"
+      }
+    },
+    "characters": {
+      "villager_a": {
+        "name": "Landsbyboer"
+      },
+      "villager_b": {
+        "name": "Landsbyboer"
+      },
+      "worker": {
+        "name": "Arbeider"
+      },
+      "knight": {
+        "name": "Ridder"
+      },
+      "robot": {
+        "name": "Robot"
+      },
+      "alien": {
+        "name": "Romvesen"
+      },
+      "oobi": {
+        "name": "Oobi"
+      },
+      "ooli": {
+        "name": "Ooli"
+      },
+      "oopi": {
+        "name": "Oopi"
+      },
+      "oozi": {
+        "name": "Oozi"
+      },
+      "oodi": {
+        "name": "Oodi"
+      },
+      "villager_c": {
+        "name": "Landsbyboer"
+      },
+      "villager_d": {
+        "name": "Landsbyboer"
+      },
+      "villager_e": {
+        "name": "Landsbyboer"
+      },
+      "villager_f": {
+        "name": "Landsbyboer"
+      },
+      "villager_g": {
+        "name": "Landsbyboer"
+      },
+      "villager_h": {
+        "name": "Landsbyboer"
+      },
+      "doctor": {
+        "name": "Lege"
+      },
+      "police_officer": {
+        "name": "Politibetjent"
+      },
+      "office_worker": {
+        "name": "Kontorarbeider"
+      },
+      "scientist": {
+        "name": "Forsker"
+      },
+      "pirate": {
+        "name": "Pirat"
+      },
+      "adventurer": {
+        "name": "Eventyrer"
+      },
+      "soldier": {
+        "name": "Soldat"
+      },
+      "archer": {
+        "name": "Bueskytter"
+      },
+      "gamer": {
+        "name": "Gamer"
+      },
+      "shopkeeper": {
+        "name": "Butikkansatt"
+      },
+      "orc": {
+        "name": "Ork"
+      },
+      "hero": {
+        "name": "Helt"
+      },
+      "guard": {
+        "name": "Vakt"
+      },
+      "wizard_blue": {
+        "name": "Blå trollmann"
+      },
+      "wizard_purple": {
+        "name": "Lilla trollmann"
+      },
+      "griblo": {
+        "name": "Griblo"
+      }
+    },
+    "city": {
+      "road_straight": {
+        "name": "Vei"
+      },
+      "road_corner": {
+        "name": "Veisving"
+      },
+      "road_crossing": {
+        "name": "Veikryss"
+      },
+      "light_post": {
+        "name": "Gatelykt"
+      },
+      "tree_small": {
+        "name": "Gatetre"
+      },
+      "arcade_machine": {
+        "name": "Spilleautomat"
+      },
+      "claw_machine": {
+        "name": "Klokran"
+      },
+      "air_hockey": {
+        "name": "Airhockeybord"
+      },
+      "basketball_game": {
+        "name": "Basketballspill"
+      },
+      "dance_machine": {
+        "name": "Dansemaskin"
+      },
+      "pinball": {
+        "name": "Flipperspill"
+      },
+      "prize_wheel": {
+        "name": "Lykkehjul"
+      },
+      "vending_machine": {
+        "name": "Brusautomat"
+      },
+      "shopping_cart": {
+        "name": "Handlevogn"
+      },
+      "fruit_stand": {
+        "name": "Fruktdisk"
+      },
+      "flower_stand": {
+        "name": "Blomsterdisk"
+      },
+      "bread_stand": {
+        "name": "Brøddisk"
+      },
+      "gacha_machine": {
+        "name": "Lekeautomat"
+      },
+      "cash_register": {
+        "name": "Kasseapparat"
+      },
+      "grandstand": {
+        "name": "Tribune"
+      },
+      "flag_checkered": {
+        "name": "Målflagg"
+      }
+    },
+    "tech": {
+      "rowboat": {
+        "name": "Robåt"
+      },
+      "ambulance": {
+        "name": "Ambulanse"
+      },
+      "delivery": {
+        "name": "Varebil"
+      },
+      "delivery_flat": {
+        "name": "Lasteplanbil"
+      },
+      "firetruck": {
+        "name": "Brannbil"
+      },
+      "garbage_truck": {
+        "name": "Søppelbil"
+      },
+      "hatchback_sports": {
+        "name": "Sporty kombi"
+      },
+      "kart_oobi": {
+        "name": "Gokart (Oobi)"
+      },
+      "kart_oodi": {
+        "name": "Gokart (Oodi)"
+      },
+      "kart_ooli": {
+        "name": "Gokart (Ooli)"
+      },
+      "kart_oopi": {
+        "name": "Gokart (Oopi)"
+      },
+      "kart_oozi": {
+        "name": "Gokart (Oozi)"
+      },
+      "police": {
+        "name": "Politibil"
+      },
+      "race": {
+        "name": "Racerbil"
+      },
+      "race_future": {
+        "name": "Fremtidsracer"
+      },
+      "sedan": {
+        "name": "Sedan"
+      },
+      "sedan_sports": {
+        "name": "Sportsbil"
+      },
+      "suv": {
+        "name": "SUV"
+      },
+      "suv_luxury": {
+        "name": "Luksus-SUV"
+      },
+      "taxi": {
+        "name": "Drosje"
+      },
+      "tractor": {
+        "name": "Traktor"
+      },
+      "tractor_police": {
+        "name": "Polititraktor"
+      },
+      "tractor_shovel": {
+        "name": "Gravemaskin"
+      },
+      "truck": {
+        "name": "Lastebil"
+      },
+      "truck_flat": {
+        "name": "Planbil"
+      },
+      "van": {
+        "name": "Minibuss"
+      },
+      "rowboat_large": {
+        "name": "Stor robåt"
+      },
+      "canoe": {
+        "name": "Kano"
+      },
+      "fishing_boat": {
+        "name": "Fiskebåt"
+      },
+      "tugboat": {
+        "name": "Slepebåt"
+      },
+      "speedboat": {
+        "name": "Speedbåt"
+      },
+      "sailboat": {
+        "name": "Seilbåt"
+      },
+      "houseboat": {
+        "name": "Husbåt"
+      },
+      "buoy": {
+        "name": "Bøye"
+      },
+      "robot_arm": {
+        "name": "Robotarm"
+      },
+      "cog": {
+        "name": "Tannhjul"
+      },
+      "crate_large": {
+        "name": "Stor kasse"
+      },
+      "conveyor": {
+        "name": "Transportbånd"
+      },
+      "solar_panel": {
+        "name": "Solcellepanel"
+      }
+    },
+    "winter": {
+      "snowman": {
+        "name": "Snømann"
+      },
+      "snowman_hat": {
+        "name": "Snømann med hatt"
+      },
+      "reindeer": {
+        "name": "Reinsdyr"
+      },
+      "gingerbread": {
+        "name": "Pepperkakemann"
+      },
+      "nutcracker": {
+        "name": "Nøtteknekker"
+      },
+      "christmas_tree": {
+        "name": "Juletre"
+      },
+      "tree_snowy": {
+        "name": "Snødekt gran"
+      },
+      "present_red": {
+        "name": "Rød gave"
+      },
+      "present_green": {
+        "name": "Grønn gave"
+      },
+      "candy_cane": {
+        "name": "Polkagris"
+      },
+      "snow_pile": {
+        "name": "Snøhaug"
+      },
+      "sled": {
+        "name": "Kjelke"
+      },
+      "lantern": {
+        "name": "Gatelykt"
+      },
+      "cabin_wall": {
+        "name": "Tømmervegg"
+      },
+      "cabin_window": {
+        "name": "Tømmervindu"
+      },
+      "cabin_door": {
+        "name": "Tømmerdør"
+      },
+      "cabin_wall_wreath": {
+        "name": "Tømmervegg med krans"
+      },
+      "floor_wood": {
+        "name": "Tregulv"
+      },
+      "floor_stone": {
+        "name": "Steingulv"
+      }
+    },
+    "space": {
+      "astronaut": {
+        "name": "Astronaut"
+      },
+      "astronaut_b": {
+        "name": "Astronaut"
+      },
+      "alien": {
+        "name": "Grønt romvesen"
+      },
+      "rover": {
+        "name": "Månebil"
+      },
+      "craft_racer": {
+        "name": "Romracer"
+      },
+      "craft_cargo": {
+        "name": "Lasteskip"
+      },
+      "craft_speeder": {
+        "name": "Stjernejager"
+      },
+      "road_straight": {
+        "name": "Månevei"
+      },
+      "road_corner": {
+        "name": "Månesving"
+      },
+      "road_cross": {
+        "name": "Månekryss"
+      },
+      "rocket_base": {
+        "name": "Rakettfot"
+      },
+      "rocket_fuel": {
+        "name": "Rakettank"
+      },
+      "rocket_middle": {
+        "name": "Rakettmidtdel"
+      },
+      "rocket_top": {
+        "name": "Rakettspiss"
+      },
+      "module": {
+        "name": "Rommodul"
+      },
+      "corridor": {
+        "name": "Korridor"
+      },
+      "hangar": {
+        "name": "Hangar"
+      },
+      "satellite_dish": {
+        "name": "Parabol"
+      },
+      "crystals": {
+        "name": "Krystaller"
+      },
+      "crater": {
+        "name": "Krater"
+      },
+      "barrels": {
+        "name": "Drivstofftønner"
+      },
+      "ufo": {
+        "name": "UFO"
+      },
+      "ufo_saucer": {
+        "name": "Flygende tallerken"
+      },
+      "computer": {
+        "name": "Romdatamaskin"
+      },
+      "container": {
+        "name": "Romcontainer"
+      },
+      "planet_table": {
+        "name": "Planethologram"
+      }
+    },
+    "spooky": {
+      "ghost": {
+        "name": "Spøkelse"
+      },
+      "skeleton": {
+        "name": "Skjelett"
+      },
+      "zombie": {
+        "name": "Zombie"
+      },
+      "vampire": {
+        "name": "Vampyr"
+      },
+      "keeper": {
+        "name": "Graver"
+      },
+      "gravestone": {
+        "name": "Gravstein"
+      },
+      "gravestone_cross": {
+        "name": "Gravkors"
+      },
+      "gravestone_fancy": {
+        "name": "Pyntet gravstein"
+      },
+      "coffin": {
+        "name": "Likkiste"
+      },
+      "crypt": {
+        "name": "Krypt"
+      },
+      "crypt_large": {
+        "name": "Mausoleum"
+      },
+      "altar": {
+        "name": "Steinalter"
+      },
+      "jack_o_lantern": {
+        "name": "Gresskarlykt"
+      },
+      "candles": {
+        "name": "Stearinlys"
+      },
+      "lantern": {
+        "name": "Lykt"
+      },
+      "iron_fence": {
+        "name": "Jerngjerde"
+      },
+      "stone_wall": {
+        "name": "Lav steinmur"
+      },
+      "lamp": {
+        "name": "Gammel lyktestolpe"
+      },
+      "tree_crooked": {
+        "name": "Skjev furu"
+      },
+      "tree_crooked_autumn": {
+        "name": "Skjev høstfuru"
+      },
+      "bench": {
+        "name": "Benk"
+      }
+    },
+    "home": {
+      "bed_double": {
+        "name": "Dobbeltseng"
+      },
+      "sofa": {
+        "name": "Sofa"
+      },
+      "armchair": {
+        "name": "Lenestol"
+      },
+      "table_round": {
+        "name": "Rundt bord"
+      },
+      "fridge": {
+        "name": "Kjøleskap"
+      },
+      "stove": {
+        "name": "Komfyr"
+      },
+      "bathtub": {
+        "name": "Badekar"
+      },
+      "toilet": {
+        "name": "Toalett"
+      },
+      "tv": {
+        "name": "TV"
+      },
+      "bookcase": {
+        "name": "Bokhylle"
+      },
+      "floor_lamp": {
+        "name": "Stålampe"
+      },
+      "potted_plant": {
+        "name": "Potteplante"
+      },
+      "rug_round": {
+        "name": "Rundt teppe"
+      },
+      "wood_floor": {
+        "name": "Tregulv"
+      },
+      "wall": {
+        "name": "Husvegg"
+      },
+      "wall_window": {
+        "name": "Vegg med vindu"
+      },
+      "wall_door": {
+        "name": "Vegg med døråpning"
+      },
+      "giant_burger": {
+        "name": "Kjempeostburger"
+      },
+      "giant_donut": {
+        "name": "Kjempesmultring"
+      },
+      "giant_cake": {
+        "name": "Kjempebursdagskake"
+      },
+      "giant_ice_cream": {
+        "name": "Kjempeis"
+      },
+      "giant_watermelon": {
+        "name": "Kjempevannmelon"
+      },
+      "giant_cupcake": {
+        "name": "Kjempemuffins"
+      },
+      "bed": {
+        "name": "Seng"
+      }
+    }
+  },
+  "daily": {
+    "title": "Dagens ord",
+    "hint": "Dagens ord er fra {subject}: {n} bokstaver.",
+    "board": "Gjetninger",
+    "keyboard": "Tastatur",
+    "enter": "Enter",
+    "back": "Slett bokstav",
+    "solved": "Løst på {n}!",
+    "missed": "Ikke i dag. Ordet var:",
+    "share": "Kopier resultat",
+    "copied": "Kopiert!",
+    "toGames": "Spill et spill",
+    "tomorrow": "Et nytt ord kommer i morgen.",
+    "noWords": "Ingen dagens ord på dette språket ennå.",
+    "cardNew": "Et nytt ord å gjette. Løs det for en dagskasse!",
+    "cardGoing": "{n} gjetninger igjen",
+    "cardSolved": "Løst på {n}. Kom tilbake i morgen!",
+    "cardMissed": "Ikke i dag. Kom tilbake i morgen!",
+    "goalDone": "Dagens mål nådd!",
+    "crate": "Dagskasse",
+    "subjects": {
+      "biology": "biologi",
+      "chemistry": "kjemi",
+      "physics": "fysikk",
+      "maths": "matematikk",
+      "geography": "geografi",
+      "history": "historie",
+      "society": "samfunnsfag",
+      "technology": "teknologi",
+      "science": "naturfag"
+    },
+    "goals": {
+      "title": "Dagens mål",
+      "none": "Åpne dagens ord for å få dagens mål.",
+      "clear": "Klar {n} runder med {game}",
+      "any": "Klar {n} runder i et hvilket som helst spill",
+      "wpm": "Skriv {n} ord i minuttet",
+      "perfect": "Klar {game} uten feil",
+      "reward": "Hvert mål gir en kasse. Alle tre gir en dagskasse i tillegg."
+    }
+  },
+  "boxes": {
+    "title": "Bokser",
+    "open": {
+      "one": "Åpne {count} boks",
+      "other": "Åpne {count} bokser"
+    },
+    "none": "Ingen bokser venter. Klar et spill for å få en!",
+    "later": "Ikke nå? Boksene venter på deg: åpne dem senere med gaveknappen i verdenen din.",
+    "again": "Spill igjen"
+  },
+  "quiz": {
+    "correct": "Riktige",
+    "answer": "Svaret ditt",
+    "next": "Neste (Enter)",
+    "typeHint": "Du går videre så snart svaret er riktig. Enter: gi opp denne og se svaret.",
+    "pickHint": "Klikk et svar eller trykk 1–4.",
+    "sky": "Stjerner på nattehimmelen",
+    "graph": "En graf i et koordinatsystem",
+    "weakTitle": "Øv mer på",
+    "weakHelp": "Rundene gir deg flere av de spørsmålene du bommer på, til de går bra. Det siste bommet ditt på hver:",
+    "weakEmpty": "Spill noen runder, så ser du her hva du synes er vanskeligst.",
+    "weakNone": "Ingenting skiller seg ut: bra jobba!",
+    "weakStat": "{pct} feil",
+    "giveUp": "Vis svaret"
+  },
+  "courses": {
+    "title": "Tekster fra",
+    "typing": "Nivå 1 og 2 henter ordene sine fra disse tekstene, og på nivå 3 og 4 skriver du tekstene.",
+    "cloze": "Når du har valgt et fag, henter alle nivåene hullene sine fra det faget.",
+    "all": "Alle tekster",
+    "general": "Allmenne tekster",
+    "naturfag-sf": "Naturfag Vg1",
+    "matematikk-1t": "Matematikk 1T",
+    "matematikk-r1": "Matematikk R1",
+    "fysikk-1": "Fysikk 1",
+    "kjemi-1": "Kjemi 1",
+    "biologi-1": "Biologi 1"
+  },
+  "touch": {
+    "hub": {
+      "help": "Trykk: plasser · Fjern-verktøyet, så trykk: fjern · Hold på en del: ta samme ting · Én finger: snu · To fingre: flytt og zoom · ⟳: roter · Sekken: alt du eier",
+      "removeHint": "Så trykk på en del",
+      "removing": "Fjerner: trykk på en del for å ta den tilbake",
+      "rotateHint": "⟳ for å rotere",
+      "pickHint": "Velg noe fra verktøylinja eller sekken",
+      "ground": {
+        "painting": "Maler bakke: trykk eller dra · to fingre flytter utsikten"
+      }
+    },
+    "games": {
+      "target": {
+        "typeNumbers": "Trykk på tall og + − × ÷",
+        "typeLetters": "Trykk på brikker, så + − × ÷",
+        "liveHint": "Nå målet for å vinne. ) setter parentes rundt det du har bygd. ⌫: angre",
+        "submitHint": "Feil svar avslutter runden, så vær sikker! ) setter parentes rundt det du har bygd. ⌫: angre"
+      },
+      "magic": {
+        "howTo": "Trykk på en rute, og trykk på et tall under. Hvert tall én gang; dobbelttrykk på en rute for å tømme den. Summene i enden blir grønne når en linje er riktig.",
+        "hint": "Trykk på en rute, så et tall · dobbelttrykk: tøm"
+      },
+      "griblo": {
+        "speedSlow": "Vanlig fart (trykk: fort)",
+        "speedFast": "Fort (trykk: vanlig fart)"
+      },
+      "astronomy": {
+        "howTo": "Trykk på et svar; noen skriver du. Bom viser svaret og hvorfor. Klart med 8 av 10."
+      },
+      "advmath": {
+        "howTo": "Skriv logaritmene (brøk som 3/2 eller desimaltall går begge) og velg de eksakte verdiene. Bom viser hvordan. Klart med 8 av 10."
+      },
+      "cloze": {
+        "howTo": "Les teksten, og velg ordet som mangler, eller skriv det. Bom viser ordet og hva det betyr. Klart med 8 av 10."
+      },
+      "graphs": {
+        "howTo": "Les svaret av grafen og skriv det (hele tall, desimaltall eller brøk som 1/2), eller velg det. Bom viser hvordan du leser det av. Klart med 8 av 10."
+      },
+      "binary": {
+        "howTo": "Skriv svaret: du går videre så snart det er riktig. Mellomrom i binære tall går fint. «Vis svaret» gir opp et spørsmål og viser hvordan det gjøres. Klart med 8 av 10."
+      },
+      "elements": {
+        "enterHint": "«Vis svaret»: hopp over og se navnet. Klar med 10 av 12."
+      },
+      "typing": {
+        "hint": "Trykk på teksten hvis tastaturet ikke vises. Skrivefeil blir røde; ⌫ retter dem. Faktaene kommer fra kunnskapsbasen."
+      }
+    },
+    "quiz": {
+      "pickHint": "Trykk på et svar.",
+      "typeHint": "Du går videre så snart svaret er riktig. Står du fast? Trykk «Vis svaret»."
+    },
+    "box": {
+      "openAll": "Åpne alle {n}"
+    }
+  }
+}

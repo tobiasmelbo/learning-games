@@ -1,0 +1,48 @@
+{
+  "id": "science.method",
+  "subject": "science",
+  "course": "naturfag-sf",
+  "title": "Hypoteser, modeller og teorier",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "En hypotese er en antakelse som kan testes, for eksempel med et forsøk. Gir forsøket et annet resultat enn ventet, må hypotesen endres eller forkastes. Et godt forsøk endrer bare en faktor om gangen."
+    },
+    {
+      "id": "p2",
+      "text": "En modell er en forenkling av virkeligheten, som atommodellen eller en klimamodell. Modeller hjelper oss å forklare og forutsi, men alle har begrensninger. En teori er en godt underbygd forklaring som binder mange observasjoner sammen."
+    },
+    {
+      "id": "p3",
+      "text": "Før et forsøk gjør vi en risikovurdering: Hvilke stoffer er farlige, og hvordan beskytter vi oss? Sikkerhetsdatabladet forteller om farer og verneutstyr, og kjemikalieavfall skal samles inn, ikke helles i vasken."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "hypotese",
+      "explanation": "En antakelse som kan testes.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "modell",
+      "explanation": "En forenkling av virkeligheten.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "teori",
+      "explanation": "En godt underbygd forklaring på mange observasjoner.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "risikovurdering",
+      "explanation": "En vurdering av hva som kan gå galt, og hvordan vi hindrer det.",
+      "paragraph": "p3"
+    }
+  ]
+}

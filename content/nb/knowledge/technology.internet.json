@@ -1,0 +1,48 @@
+{
+  "id": "technology.internet",
+  "subject": "technology",
+  "title": "Internett",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Internett er et enormt nettverk som kobler sammen datamaskiner over hele verden. Data går gjennom kabler, fiber og radiosignaler."
+    },
+    {
+      "id": "p2",
+      "text": "Informasjon deles opp i små pakker. Hver pakke finner sin egen vei gjennom nettverket og settes sammen igjen når den kommer fram."
+    },
+    {
+      "id": "p3",
+      "text": "Verdensveven er den delen av internett som består av lenkede sider. Tim Berners-Lee fant den opp i 1989."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "nettverk",
+      "explanation": "Datamaskiner som er koblet sammen så de kan dele data.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "kabler",
+      "explanation": "Ledninger som frakter data, noen ganger under havet.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "pakker",
+      "explanation": "Små biter av data som sendes gjennom et nettverk.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "Verdensveven",
+      "explanation": "Den delen av internett som består av lenkede sider.",
+      "paragraph": "p3"
+    }
+  ]
+}

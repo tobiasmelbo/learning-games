@@ -1,0 +1,48 @@
+{
+  "id": "biology.infections",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Smittsomme sykdommer",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Bakterier er levende celler som kan formere seg selv, og noen av dem gir sykdom. Virus er mye mindre og har ikke eget stoffskifte. De må bruke cellene våre for å lage nye virus, og cellene kan bli ødelagt."
+    },
+    {
+      "id": "p2",
+      "text": "Smitte spres gjennom dråper og luft, ved direkte kontakt, via mat og vann eller med smittebærere som flått og mygg. Reproduksjonstallet R forteller hvor mange en syk person smitter i snitt. Er R under 1, dør utbruddet ut."
+    },
+    {
+      "id": "p3",
+      "text": "Vi bremser smitte med håndvask, ved å holde oss hjemme når vi er syke, med rent drikkevann og med vaksiner. Folkehelseinstituttet overvåker smittsomme sykdommer i Norge og gir råd ved utbrudd."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "virus",
+      "explanation": "En smittepartikkel som bare kan formere seg inne i celler.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "stoffskifte",
+      "explanation": "Alle de kjemiske prosessene i en levende celle.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "flått",
+      "explanation": "Et lite dyr som suger blod og kan spre sykdom.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "reproduksjonstallet",
+      "explanation": "Hvor mange en syk smitter i snitt.",
+      "paragraph": "p2"
+    }
+  ]
+}

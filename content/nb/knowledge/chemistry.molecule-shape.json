@@ -1,0 +1,47 @@
+{
+  "id": "chemistry.molecule-shape",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Molekylform og polaritet",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Elektronparene rundt et sentralatom frastøter hverandre og legger seg så langt fra hverandre som mulig. Det kalles VSEPR-modellen. Metan, CH4, blir derfor tetraedrisk, med vinkler på omtrent 109,5 grader."
+    },
+    {
+      "id": "p2",
+      "text": "I vann har oksygen to bindende elektronpar og to ledige elektronpar. Molekylet blir vinklet, med en vinkel på om lag 104,5 grader. Fordi oksygen trekker mer på elektronene enn hydrogen, blir vann et polart molekyl."
+    },
+    {
+      "id": "p3",
+      "text": "Krefter mellom molekyler bestemmer smelte- og kokepunkt. Hydrogenbindinger er sterkest, så kommer dipolkrefter, og svakest er londonkrefter. Store molekyler har sterkere londonkrefter, så kokepunktet øker med størrelsen."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "tetraedrisk",
+      "explanation": "Formet som en pyramide med fire trekantede sider.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "ledige elektronpar",
+      "explanation": "Elektronpar som ikke er med i en binding.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "polart",
+      "explanation": "Med en positiv og en negativ ende.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "londonkrefter",
+      "explanation": "Svake krefter mellom alle molekyler.",
+      "paragraph": "p3"
+    }
+  ]
+}

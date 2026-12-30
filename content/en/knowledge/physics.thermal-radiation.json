@@ -1,0 +1,47 @@
+{
+  "id": "physics.thermal-radiation",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Thermal radiation",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "All bodies give off electromagnetic radiation, and the hotter they are, the more they radiate. The Stefan-Boltzmann law says that the power radiated per area rises with the temperature in kelvin to the fourth power, so double the temperature gives 16 times the radiation."
+    },
+    {
+      "id": "p2",
+      "text": "Wien's displacement law says that the wavelength with the most radiation is inversely proportional to the temperature. The Sun, with a surface of about 5800 K, radiates mostly visible light, while the Earth and our bodies radiate mostly infrared."
+    },
+    {
+      "id": "p3",
+      "text": "The surface matters too. A dark, matt surface absorbs and radiates well, while a shiny surface reflects much of the radiation. Emissivity is a number between 0 and 1 telling how well a surface radiates compared with an ideal black body."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "Stefan-Boltzmann law",
+      "explanation": "Power radiated per area is proportional to T^4.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "infrared",
+      "explanation": "Radiation with wavelengths a little longer than red light.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "emissivity",
+      "explanation": "How well a surface radiates, between 0 and 1.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "black body",
+      "explanation": "An imagined body that absorbs all radiation that hits it.",
+      "paragraph": "p3"
+    }
+  ]
+}

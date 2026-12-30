@@ -1,0 +1,42 @@
+{
+  "id": "chemistry.bonds",
+  "subject": "chemistry",
+  "course": "naturfag-sf",
+  "title": "Bindinger og egenskaper",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "I en ionebinding gir et metallatom fra seg elektroner til et ikke-metallatom, og ionene med motsatt ladning holder sammen. Salter som natriumklorid har høyt smeltepunkt og leder strøm når de er smeltet eller løst i vann."
+    },
+    {
+      "id": "p2",
+      "text": "I en kovalent binding deler atomene elektronpar. Vann er et polart molekyl, og hydrogenbindinger mellom vannmolekylene gir vann et uvanlig høyt kokepunkt for et så lite molekyl."
+    },
+    {
+      "id": "p3",
+      "text": "I metaller deler alle atomene på de ytterste elektronene, som et hav av elektroner rundt positive ioner. Derfor leder metaller strøm og varme godt, og de kan bøyes og formes uten å sprekke."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "ionebinding",
+      "explanation": "Binding mellom ioner med motsatt ladning.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "kovalent",
+      "explanation": "Om en binding der atomene deler elektronpar.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "hydrogenbindinger",
+      "explanation": "Sterke krefter mellom molekyler som har H bundet til O, N eller F.",
+      "paragraph": "p2"
+    }
+  ]
+}

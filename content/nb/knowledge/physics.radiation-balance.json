@@ -1,0 +1,43 @@
+{
+  "id": "physics.radiation-balance",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Jordas strålingsbalanse",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Jorda mottar omtrent 1361 watt per kvadratmeter fra sola utenfor atmosfæren. Siden jorda er en kule som roterer, blir gjennomsnittet over hele overflaten en firedel av dette, rundt 340 W/m^2."
+    },
+    {
+      "id": "p2",
+      "text": "Omtrent 30 prosent av sollyset reflekteres. Denne andelen kalles albedo. Uten atmosfære ville jorda stråle ut like mye som den tar opp ved om lag -18 grader celsius, men gjennomsnittet er rundt 15 grader."
+    },
+    {
+      "id": "p3",
+      "text": "Forskjellen skyldes drivhuseffekten: vanndamp, CO2 og metan tar opp infrarød stråling og sender noe tilbake mot bakken. Når is og snø smelter, synker albedoen, jorda tar opp mer energi, og oppvarmingen forsterkes."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "albedo",
+      "explanation": "Andelen av sollyset som reflekteres.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "drivhuseffekten",
+      "explanation": "At gasser i lufta holder på varmen ved å ta opp infrarød stråling.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "vanndamp",
+      "explanation": "Vann i gassform, den viktigste drivhusgassen.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

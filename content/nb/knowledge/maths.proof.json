@@ -1,0 +1,54 @@
+{
+  "id": "maths.proof",
+  "subject": "maths",
+  "course": "matematikk-1t",
+  "title": "Matematiske bevis",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 MAT09-02, 1T)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Et bevis viser at en påstand alltid er sann, ikke bare i eksemplene vi har prøvd. Et oddetall kan skrives 2n + 1. Summen av to oddetall er (2n + 1) + (2m + 1) = 2(n + m + 1), som er et partall."
+    },
+    {
+      "id": "p2",
+      "text": "For å vise at en påstand er usann holder det med ett moteksempel. Påstanden at n^2 + n + 41 alltid er et primtall, stemmer for n = 0 til 39, men n = 40 gir 41^2, som ikke er et primtall."
+    },
+    {
+      "id": "p3",
+      "text": "I et motsigelsesbevis antar vi det motsatte av det vi vil vise, og fører det fram til noe umulig. Slik viste grekerne at kvadratroten av 2 ikke kan skrives som en brøk av to hele tall."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "bevis",
+      "explanation": "En argumentasjon som viser at en påstand alltid er sann.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "partall",
+      "explanation": "Et helt tall som kan deles på 2.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "moteksempel",
+      "explanation": "Ett eksempel som viser at en påstand ikke alltid stemmer.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "primtall",
+      "explanation": "Et tall større enn 1 som bare kan deles på 1 og seg selv.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "motsigelsesbevis",
+      "explanation": "Bevis der det motsatte fører til noe umulig.",
+      "paragraph": "p3"
+    }
+  ]
+}

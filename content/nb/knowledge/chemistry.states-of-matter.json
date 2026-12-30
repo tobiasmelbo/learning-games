@@ -1,0 +1,49 @@
+{
+  "id": "chemistry.states-of-matter",
+  "subject": "chemistry",
+  "title": "Fast stoff, væske og gass",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Stoff kan være fast, flytende eller i gassform. I et fast stoff sitter partiklene tett og vibrerer bare, så stoffet beholder formen sin."
+    },
+    {
+      "id": "p2",
+      "text": "I en væske glir partiklene forbi hverandre, så den renner og tar formen til beholderen. I en gass beveger partiklene seg fritt og sprer seg."
+    },
+    {
+      "id": "p3",
+      "text": "Når is varmes opp, smelter den til vann, og når vann koker, blir det til damp. Når dampen avkjøles, blir den til vann igjen."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "fast",
+      "explanation": "Et fast stoff beholder formen sin.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "væske",
+      "explanation": "Stoff som renner og tar formen til beholderen.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "smelter",
+      "explanation": "Går fra fast stoff til væske når det varmes opp.",
+      "paragraph": "p3",
+      "daily": true
+    },
+    {
+      "word": "damp",
+      "explanation": "Vann i gassform.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

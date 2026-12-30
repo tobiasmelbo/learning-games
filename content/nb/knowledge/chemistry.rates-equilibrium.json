@@ -1,0 +1,47 @@
+{
+  "id": "chemistry.rates-equilibrium",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Reaksjonsfart og likevekt",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Ifølge kollisjonsteorien må partikler støte sammen med nok energi og i riktig retning for å reagere. Den minste energien som trengs, kalles aktiveringsenergien. Høyere temperatur gir flere slike støt."
+    },
+    {
+      "id": "p2",
+      "text": "Reaksjonsfarten øker også med høyere konsentrasjon og større overflate. Derfor brenner fin stålull, mens en spiker ikke gjør det. En katalysator gir en annen reaksjonsvei med lavere aktiveringsenergi og brukes ikke opp."
+    },
+    {
+      "id": "p3",
+      "text": "Mange reaksjoner går begge veier. Ved likevekt går de like fort hver vei, så mengdene endrer seg ikke. Le Châteliers prinsipp sier at systemet motvirker en endring, for eksempel ved at likevekten forskyves når vi tilsetter mer av et stoff."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "kollisjonsteorien",
+      "explanation": "Teorien om at partikler må støte sammen for å reagere.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "aktiveringsenergien",
+      "explanation": "Den minste energien som trengs for at en reaksjon skal skje.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "katalysator",
+      "explanation": "Et stoff som gjør en reaksjon raskere uten å brukes opp.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "likevekt",
+      "explanation": "Når en reaksjon går like fort begge veier.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

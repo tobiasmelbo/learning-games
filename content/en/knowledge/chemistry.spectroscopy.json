@@ -1,0 +1,48 @@
+{
+  "id": "chemistry.spectroscopy",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Atoms and spectroscopy",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The electrons in an atom can only have certain energies. When an electron falls from a higher to a lower energy level, light of a particular wavelength is given off. Each element therefore has its own line spectrum."
+    },
+    {
+      "id": "p2",
+      "text": "We can see this in a flame test: sodium gives a yellow flame, lithium red and copper green or blue-green. By studying the spectrum of light from stars, astronomers can tell which elements the stars contain."
+    },
+    {
+      "id": "p3",
+      "text": "Molecules absorb infrared radiation at particular wavelengths because their bonds vibrate. In an IR spectrum, for example, a C=O bond gives a clear peak. In this way we can tell which functional groups a substance has."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "energy level",
+      "explanation": "A particular energy an electron can have.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "sodium",
+      "explanation": "The element Na, which gives a yellow flame.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "flame test",
+      "explanation": "Holding a substance in a flame and looking at the colour.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "vibrate",
+      "explanation": "To swing quickly back and forth.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

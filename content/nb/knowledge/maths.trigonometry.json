@@ -1,0 +1,47 @@
+{
+  "id": "maths.trigonometry",
+  "subject": "maths",
+  "course": "matematikk-1t",
+  "title": "Trigonometri",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 MAT09-02, 1T)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "I en rettvinklet trekant er sinus til en vinkel motstående katet delt på hypotenusen, cosinus er hosliggende katet delt på hypotenusen, og tangens er motstående delt på hosliggende katet."
+    },
+    {
+      "id": "p2",
+      "text": "Sinussetningen sier at a/sin A = b/sin B = c/sin C i enhver trekant. Cosinussetningen, a^2 = b^2 + c^2 - 2bc * cos A, er en utvidelse av Pytagoras. Arealet er 1/2 * b * c * sin A."
+    },
+    {
+      "id": "p3",
+      "text": "Med disse setningene kan vi finne ukjente sider og vinkler i alle trekanter, for eksempel høyden på et tre, avstanden over et vann eller vinkelen på et tak. Husk at en vinkel funnet fra sinus kan ha to løsninger."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "katet",
+      "explanation": "En av de to korteste sidene i en rettvinklet trekant.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "hypotenusen",
+      "explanation": "Den lengste siden i en rettvinklet trekant, motsatt den rette vinkelen.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "sinussetningen",
+      "explanation": "a/sin A = b/sin B = c/sin C.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "cosinussetningen",
+      "explanation": "a^2 = b^2 + c^2 - 2bc * cos A.",
+      "paragraph": "p2"
+    }
+  ]
+}

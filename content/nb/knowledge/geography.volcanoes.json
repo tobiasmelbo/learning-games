@@ -1,0 +1,49 @@
+{
+  "id": "geography.volcanoes",
+  "subject": "geography",
+  "title": "Vulkaner",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "En vulkan er en åpning i jordskorpa der varm, smeltet stein kommer ut. Under bakken kalles den smeltede steinen magma."
+    },
+    {
+      "id": "p2",
+      "text": "Når magmaen kommer opp til overflaten, kalles den lava. Lavaen kjøles ned og blir til ny stein, så vulkaner kan bygge fjell og øyer."
+    },
+    {
+      "id": "p3",
+      "text": "Mange vulkaner ligger der kontinentalplater møtes eller glir fra hverandre. Island har mange vulkaner fordi to plater sakte trekker seg fra hverandre der."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "vulkan",
+      "explanation": "En åpning i jordskorpa der smeltet stein kommer ut.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "magma",
+      "explanation": "Smeltet stein under bakken.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "lava",
+      "explanation": "Smeltet stein som har kommet ut av en vulkan.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "plater",
+      "explanation": "Store biter av jordskorpa som beveger seg sakte.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

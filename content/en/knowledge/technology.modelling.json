@@ -1,0 +1,42 @@
+{
+  "id": "technology.modelling",
+  "subject": "technology",
+  "course": "naturfag-sf",
+  "title": "Programs that model",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Many natural phenomena can be modelled by a program that works its way forward in small time steps. The program starts with a value, for example the temperature of a cup of coffee, and works out the change in each step inside a loop."
+    },
+    {
+      "id": "p2",
+      "text": "Coffee cools faster the hotter it is compared with the room. In each step the program subtracts a small part of the temperature difference. In this way it draws a curve that levels off towards room temperature."
+    },
+    {
+      "id": "p3",
+      "text": "The smaller the time step, the more accurate the result, but the program has to calculate more times. A model should be compared with measurements; if it does not match, we must find out what the model has left out."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "time step",
+      "explanation": "The short time a program moves forward for each calculation.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "loop",
+      "explanation": "A part of a program that repeats.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "room temperature",
+      "explanation": "The temperature of the room.",
+      "paragraph": "p2"
+    }
+  ]
+}

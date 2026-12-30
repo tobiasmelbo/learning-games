@@ -1,0 +1,48 @@
+{
+  "id": "maths.proof",
+  "subject": "maths",
+  "course": "matematikk-1t",
+  "title": "Mathematical proof",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 MAT09-02, 1T)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "A proof shows that a statement is always true, not just in the examples we have tried. An odd number can be written 2n + 1. The sum of two odd numbers is (2n + 1) + (2m + 1) = 2(n + m + 1), which is even."
+    },
+    {
+      "id": "p2",
+      "text": "To show that a statement is false, one counterexample is enough. The claim that n^2 + n + 41 is always a prime holds for n = 0 to 39, but n = 40 gives 41^2, which is not a prime."
+    },
+    {
+      "id": "p3",
+      "text": "In a proof by contradiction we assume the opposite of what we want to show and lead it to something impossible. In this way the Greeks showed that the square root of 2 cannot be written as a fraction of two whole numbers."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "proof",
+      "explanation": "An argument that shows a statement is always true.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "counterexample",
+      "explanation": "One example showing that a statement does not always hold.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "prime",
+      "explanation": "A number greater than 1 that can only be divided by 1 and itself.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "proof by contradiction",
+      "explanation": "A proof in which the opposite leads to something impossible.",
+      "paragraph": "p3"
+    }
+  ]
+}

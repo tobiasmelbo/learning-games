@@ -1,0 +1,2380 @@
+{
+  "app": {
+    "name": "Kubium"
+  },
+  "nav": {
+    "label": "Main menu",
+    "build": "Build",
+    "play": "Play",
+    "worlds": "Worlds",
+    "collection": "Collection",
+    "stats": "Stats",
+    "settings": "Settings",
+    "about": "About"
+  },
+  "menu": {
+    "title": "Menu",
+    "resume": "Back to building"
+  },
+  "common": {
+    "loading": "Loading…",
+    "notFound": "This page doesn't exist.",
+    "back": "Back",
+    "ok": "OK",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "rarity": {
+    "common": "Common",
+    "uncommon": "Uncommon",
+    "rare": "Rare",
+    "epic": "Epic",
+    "legendary": "Legendary"
+  },
+  "menuTabs": {
+    "ground": "Ground",
+    "walls": "Walls & fences",
+    "castle": "Castle",
+    "buildings": "Buildings",
+    "furniture": "Furniture",
+    "fun": "Games & fun",
+    "things": "Things",
+    "nature": "Nature",
+    "figures": "Figures",
+    "animals": "Animals",
+    "vehicles": "Vehicles"
+  },
+  "families": {
+    "basic": "Basics",
+    "city": "City",
+    "tech": "Tech",
+    "nature": "Nature",
+    "fantasy": "Fantasy",
+    "creatures": "Creatures",
+    "characters": "Characters",
+    "winter": "Winter",
+    "space": "Space",
+    "spooky": "Spooky",
+    "home": "Home"
+  },
+  "welcome": {
+    "title": "Welcome to {name}",
+    "intro": "Play short learning games. Every round you clear opens a box with something new to build with. Then build your own 3D world.",
+    "language": "Choose your language",
+    "privacy": "Your progress stays in this browser. No accounts, no tracking. You can back it up in Settings.",
+    "start": "Start building"
+  },
+  "corrupt": {
+    "title": "Your save couldn't be read",
+    "text": "We started a fresh save. Your old data has been kept aside; you can download it in case it can be repaired.",
+    "download": "Download old data"
+  },
+  "subjects": {
+    "maths": {
+      "name": "Maths",
+      "blurb": "Sums, tables and number puzzles"
+    },
+    "computing": {
+      "name": "Computing",
+      "blurb": "Typing and programming"
+    },
+    "science": {
+      "name": "Science",
+      "blurb": "The world around us"
+    }
+  },
+  "play": {
+    "title": "Play",
+    "intro": "Clear a round to open a box. Harder levels give better odds at rare items.",
+    "progress": "Level {d} of {total} open · {cleared} clears",
+    "soon": "Coming soon"
+  },
+  "games": {
+    "maths": {
+      "title": "Mental maths",
+      "blurb": "Ten sums against the clock. Type the answer; the next one appears as soon as you're right.",
+      "howTo": "Type your answer. A wrong answer flashes red: just try again.",
+      "rules": {
+        "d1": "Plus and minus within 20, the 2, 5 and 10 times tables · 50 s",
+        "d2": "Plus and minus within 100, all the times tables, squares to 10² · 60 s",
+        "d3": "Three-digit sums, the hardest table facts and 11 and 12, division, squares to 15², square roots · 60 s",
+        "d4": "Two-digit × one-digit, division, negatives, squares and roots to 20, cubes, powers of 2 · 60 s",
+        "d5": "Two-digit products, percentages, powers, big squares and roots · 75 s"
+      },
+      "percentOf": "{p} % of {n}",
+      "solved": "Solved",
+      "progress": "Task {n} of {total}",
+      "answer": "Your answer",
+      "tips": {
+        "t1": "9 × a number? Take 10 × it and subtract it once: 9 × 7 = 70 − 7.",
+        "t2": "Adding to 8 or 9? Make a ten first: 8 + 5 = 8 + 2 + 3.",
+        "t3": "Division is multiplication backwards: 56 ÷ 7 asks ? × 7 = 56.",
+        "t4": "5 × a number is half of 10 × it: 5 × 14 = 140 ÷ 2.",
+        "t5": "Miss twice and a tip shows under the answer."
+      },
+      "weakTitle": "Practise more",
+      "weakStat": "{pct} wrong · {s} s per task",
+      "weakHelp": "Rounds at that level give you more of these, until they go well.",
+      "weakEmpty": "Play a few rounds, and what you find hardest shows here.",
+      "weakNone": "Nothing stands out: well done!",
+      "tags": {
+        "add": {
+          "20": "Addition up to 20",
+          "100": "Addition up to 100",
+          "999": "Adding three-digit numbers"
+        },
+        "sub": {
+          "20": "Subtraction up to 20",
+          "100": "Subtraction up to 100",
+          "999": "Subtracting three-digit numbers"
+        },
+        "mul": {
+          "easy": "The 2, 5 and 10 times tables",
+          "tables": "Times tables",
+          "hard": "The hardest table facts (6–9 × 6–9, 11, 12)",
+          "2x1": "Two-digit × one-digit",
+          "2x2": "Two-digit × two-digit"
+        },
+        "div": {
+          "12": "Division in the times tables",
+          "3x1": "Dividing by a one-digit number"
+        },
+        "sq": {
+          "10": "Squares up to 10²",
+          "15": "Squares up to 15²",
+          "20": "Squares up to 20²",
+          "big": "Squares of bigger numbers"
+        },
+        "root": {
+          "12": "Square roots up to √144",
+          "20": "Square roots up to √400"
+        },
+        "neg": "Negative numbers",
+        "cube": "Cubes",
+        "pow2": "Powers of two",
+        "pct": "Percent",
+        "pow": "Powers",
+        "sqrt": "Square roots of bigger numbers"
+      }
+    },
+    "elements": {
+      "title": "Element symbols",
+      "blurb": "See a chemical symbol, type the element's name.",
+      "howTo": "Type the element's name. The next symbol appears as soon as it's right. Press Enter to skip: you'll see the answer.",
+      "rules": {
+        "d1": "15 everyday elements · 12 symbols · 60 s",
+        "d2": "30 school-chemistry elements · 60 s",
+        "d3": "About 50 well-known elements · 60 s",
+        "d4": "About 80 elements · 60 s",
+        "d5": "All 118 elements · 60 s"
+      },
+      "correct": "Correct",
+      "answer": "Element name",
+      "enterHint": "Enter: skip and see the answer. Clear with 10 of 12.",
+      "fallback": "(Names in English: no list for your language yet.)",
+      "tableTitle": "How well you know them",
+      "tableLabel": "Periodic table coloured by how well you know each element",
+      "box": "Box {n}",
+      "unseen": "Not seen",
+      "tips": {
+        "t1": "Most symbols start with the name's first letter: Mg is magnesium, Cl is chlorine.",
+        "t2": "Some come from Latin: Fe ferrum (iron), Au aurum (gold), Ag argentum (silver).",
+        "t3": "Not sure? Press Enter to see the answer: you'll get that one more often until you know it."
+      },
+      "origin": "{symbol} comes from {lang} «{word}».",
+      "lang": {
+        "la": "Latin",
+        "el": "Greek",
+        "de": "German"
+      }
+    },
+    "typing": {
+      "title": "Typing",
+      "blurb": "A 30-second typing test with real facts. Faster and more accurate means better loot.",
+      "howTo": "Type the text as fast and accurately as you can. 30 seconds. Clear with at least 90% accuracy (95% from level 4).",
+      "rules": {
+        "d1": "Short words, no capitals · score × 0.8",
+        "d2": "Words of any length · score × 1.0",
+        "d3": "Real sentences with capitals and punctuation · score × 1.2",
+        "d4": "The hardest sentences: numbers, symbols, long words. 95% accuracy to clear · score × 1.4"
+      },
+      "wpm": "WPM",
+      "accuracy": "Accuracy",
+      "raw": "Raw WPM",
+      "calc": "Score",
+      "calcValue": "{wpm} WPM × {mult} = {pts} points → box {tier}",
+      "input": "Type here",
+      "hint": "Typos stay red; Backspace fixes them. Facts come from the knowledge base.",
+      "scoreHelp": "Your score is WPM × the level's multiplier. A higher score opens a better box.",
+      "heatmapTitle": "Your keys",
+      "heatmapLabel": "Keyboard coloured by how often each letter is mistyped",
+      "heatmapHelp": "Green: rarely wrong. Red: often wrong. Grey: not enough data yet.",
+      "errors": "wrong",
+      "meter": {
+        "box": "Box {tier}",
+        "next": {
+          "one": "{count} more point for {tier}",
+          "other": "{count} more points for {tier}"
+        },
+        "top": "The best box!",
+        "needAccuracy": "Keep accuracy at {pct} or more to get a box"
+      },
+      "tips": {
+        "t1": "Rest your index fingers on F and J: the small bumps help you find them without looking.",
+        "t2": "Accuracy first: a steady pace with few mistakes beats rushing.",
+        "t3": "Look at the screen, not at the keys."
+      },
+      "missedKey": "{key}: {n} wrong",
+      "useFinger": "Type it with your {finger}.",
+      "fingers": {
+        "lp": "left little finger",
+        "lr": "left ring finger",
+        "lm": "left middle finger",
+        "li": "left index finger",
+        "ri": "right index finger",
+        "rm": "right middle finger",
+        "rr": "right ring finger",
+        "rp": "right little finger"
+      },
+      "tipSlow": "Slow down a little: get the keys right first, and the speed will follow."
+    },
+    "target": {
+      "title": "Number target",
+      "blurb": "Reach the target number with + − × ÷ and the numbers you're given.",
+      "howTo": "Type a number to use a tile, and + − × ÷ ( ) to combine them. Each tile once; you don't need them all. Division must come out whole.",
+      "rules": {
+        "d1": "4 small numbers · 1 target · the answer checks itself · 30 s",
+        "d2": "5 numbers · 1 target · the answer checks itself · 30 s",
+        "d3": "6 numbers with big ones · 1 target up to 999 · the answer checks itself · 45 s",
+        "d4": "Algebra: build a polynomial from expressions · 1 target · 45 s"
+      },
+      "solved": "Targets reached",
+      "typeNumbers": "Type numbers and + − × ÷",
+      "typeLetters": "Press a–e for tiles, then + − × ÷",
+      "liveHint": "Reach the target to win. ) puts brackets round what you've typed. Backspace: undo · Esc: clear",
+      "submitHint": "Enter: check. A wrong answer ends the round, so be sure! ) puts brackets round what you've typed. Backspace: undo · Esc: clear",
+      "check": "Check (Enter)",
+      "undo": "Undo",
+      "tips": {
+        "t1": "Start near the target: find a product close to it, then adjust with what's left.",
+        "t2": "You don't have to use every number.",
+        "t3": "A big target? Multiply the biggest numbers first."
+      },
+      "oneWay": "One way to get there.",
+      "tipNear": "Close is a good start: get near the target first, then fix the difference."
+    },
+    "magic": {
+      "title": "Magic squares",
+      "blurb": "Fill the square so every row, column and diagonal adds up to the same number.",
+      "howTo": "Click a square (or use the arrow keys), then type a number or click one below. Each number once; double-click a square to empty it. The sums at the ends turn green when a line is right.",
+      "rules": {
+        "d1": "3 × 3 · numbers 1–9 · 3 squares to fill · 60 s",
+        "d2": "3 × 3 · numbers 1–9 · 5 squares to fill · 90 s",
+        "d3": "3 × 3 · other numbers · 6 squares to fill · 120 s",
+        "d4": "4 × 4 · numbers 1–16 · 7 squares to fill · 180 s",
+        "d5": "4 × 4 · numbers 1–16 · 10 squares to fill · 240 s"
+      },
+      "goal": "Every line adds up to {sum}",
+      "cell": "Row {r}, column {c}",
+      "hint": "Arrow keys: move · type a number · Backspace: clear",
+      "filled": "Squares right",
+      "solution": "The square (sum {sum})",
+      "tipMiddle": "In a 3 × 3 magic square the middle is always the sum ÷ 3. Start with the lines that have only one gap.",
+      "tipLines": "Look for a line with only one gap: the missing number is the sum minus the others.",
+      "tips": {
+        "t1": "A line with one gap tells you the missing number: the sum minus the other two.",
+        "t2": "In a 3 × 3 square the middle number is the sum ÷ 3.",
+        "t3": "Each number is used once: the buttons below show which ones are left."
+      }
+    },
+    "griblo": {
+      "title": "Griblo's Greed",
+      "blurb": "Program Griblo to grab all the gold. Blocks first, then real Python.",
+      "howTo": "Build a program from blocks, then press Run. Every step costs Griblo 1 mana. Bumping into a wall or running out of mana stops him: change the program and try again.",
+      "rules": {
+        "d1": "Moves · collect all the gold · 120 s",
+        "d2": "Repeat blocks · a block limit · 180 s",
+        "d3": "While loops · one program, two maps · 180 s",
+        "d4": "Spells (functions) · a block limit · 240 s",
+        "d5": "Python · write the program yourself · 300 s"
+      },
+      "goal": "Collect all the gold 🪙",
+      "goalTwo": "One program for both maps: collect the gold on each 🪙",
+      "mapN": "Map {n}",
+      "mana": "Mana",
+      "manaHelp": "Each step costs 1 mana. When it's gone, Griblo stops.",
+      "blocks": "Blocks: {n} / {max}",
+      "run": "Run",
+      "reset": "Back to start",
+      "step": "Step",
+      "stepHelp": "One step at a time (S)",
+      "stop": "Stop",
+      "speedSlow": "Normal speed (click: fast)",
+      "speedFast": "Fast (click: normal speed)",
+      "running": "Griblo is on his way…",
+      "undo": "Undo",
+      "clear": "Clear",
+      "keys": {
+        "arrows": "move",
+        "repeat": "repeat",
+        "times": "how many times",
+        "while": "while",
+        "spell": "cast",
+        "tab": "spell / program",
+        "esc": "out of a loop",
+        "back": "remove",
+        "undo": "undo",
+        "run": "run",
+        "step": "one step",
+        "indent": "indent"
+      },
+      "mainTitle": "Program",
+      "spellTitle": "Spell \"zap\"",
+      "empty": "(empty)",
+      "inPython": "Your program in Python",
+      "tries": "Tries",
+      "blocksUsed": "Blocks used",
+      "oneWay": "One way",
+      "tipD1": "Count the squares: how many steps right, then how many up?",
+      "tipD2": "Look for a pattern that comes back, like a staircase. Put it in a repeat block once.",
+      "tipD3": "The maps are different lengths, so count with the walls: \"while free →\" goes right until a wall.",
+      "tipD4": "Put a pattern that comes back into the spell, then cast it as often as you need.",
+      "tipD5": "Write it as you would with blocks: for i in range(3):, while free(\"right\"):, def zap():.",
+      "b": {
+        "move": "Move {dir}",
+        "repeat": "Repeat",
+        "while": "While free",
+        "whileShort": "while {dir}",
+        "turn": "Change direction",
+        "call": "Cast zap",
+        "remove": "Remove"
+      },
+      "out": {
+        "win": "All the gold! 🎉",
+        "wall": "Bonk! Griblo walked into a wall.",
+        "mana": "Out of mana: the program takes too many steps.",
+        "gold": "The program ended, but there is gold left.",
+        "loop": "The program never ends: a loop goes round without moving Griblo.",
+        "limit": "Too many blocks: find a shorter program."
+      },
+      "py": {
+        "starter": "# Griblo's program. You can use:\n#   move(\"up\")  move(\"down\")  move(\"left\")  move(\"right\")\n#   for i in range(3):      while free(\"right\"):\n#   if free(\"up\"):  else:   def zap():\n\n",
+        "line": "Line {n}:",
+        "badDir": "a direction is \"up\", \"down\", \"left\" or \"right\", in quotes (not {got}).",
+        "badCond": "I can check free(\"right\") or not free(\"right\"), not {got}.",
+        "indent": "this line is indented, but nothing above it ends with \":\".",
+        "noBody": "after a line ending in \":\", the next lines must be indented.",
+        "colon": "this line should end with \":\".",
+        "defTop": "write def at the start of a line, not inside something else.",
+        "reserved": "{name} is already taken: give the spell another name.",
+        "tooMany": "at most 100 turns in a loop.",
+        "elseAlone": "else and elif come right after an if.",
+        "noSpell": "there is no spell called {name}. Write def {name}(): first.",
+        "unknown": "I don't know \"{got}\"."
+      },
+      "tips": {
+        "t1": "Every step costs mana: the shortest way is the safest.",
+        "t2": "A repeat block runs what is inside it several times: fewer blocks for the same walk.",
+        "t3": "Run as often as you like: a bump only costs a little time."
+      }
+    },
+    "binary": {
+      "title": "Binary numbers",
+      "blurb": "Turn numbers into binary and back again, then on to hexadecimal.",
+      "howTo": "Type the answer: it moves on as soon as it's right. Spaces in binary are fine. Enter gives up on a question and shows how it's done. Clear with 8 of 10.",
+      "rules": {
+        "d1": "Numbers 2–15 (4 bits) · both ways · 10 questions · 150 s",
+        "d2": "Numbers up to 63 (6 bits) · how much bits can hold · 180 s",
+        "d3": "Numbers up to 255 (8 bits) · adding in binary · 210 s",
+        "d4": "Hexadecimal: to and from decimal and binary · 210 s",
+        "d5": "Numbers up to 1023 · hex up to FFF · everything mixed · 240 s"
+      },
+      "toBin": "Write this number in binary",
+      "toDec": "What is this binary number in decimal?",
+      "howMany": "How many different numbers can {k} bits hold?",
+      "largest": "What is the largest number {k} bits can hold?",
+      "add": "Add in binary (answer in binary)",
+      "hexToDec": "What is this hexadecimal number in decimal?",
+      "decToHex": "Write this number in hexadecimal",
+      "binToHex": "Write this binary number in hexadecimal",
+      "hexToBin": "Write this hexadecimal number in binary",
+      "howToBin": "{n} = {sum}. Put a 1 for each of those powers of two and 0 for the rest: {bin}.",
+      "howToDec": "Each 1 is a power of two (1, 2, 4, 8, 16 … from the right): {bin} = {sum} = {n}.",
+      "howHowMany": "Each bit doubles it: 2 × 2 × … ({k} times) = 2^{k} = {all}.",
+      "howLargest": "All {k} bits set: {ones} = 2^{k} − 1 = {all} − 1 = {max}.",
+      "howAdd": "{a} + {b} = {s}, and {s} in binary is {bin}. Or add from the right: 1 + 1 = 10, write 0 and carry 1.",
+      "howHex": "{hex} = {sum} = {n}. The digits A–F are 10–15.",
+      "howNibbles": "Four bits make one hex digit: {bin} → {a} and {b} → {hex}.",
+      "tipMiss": "Learn the powers of two by heart: 1, 2, 4, 8, 16, 32, 64, 128. Every binary number is a sum of some of them.",
+      "tips": {
+        "t1": "Binary digits are worth 1, 2, 4, 8, 16 … from the right, each twice the one before.",
+        "t2": "To write a number in binary, take away the biggest power of two that fits, again and again.",
+        "t3": "One hex digit is exactly four bits: 1111 = F = 15."
+      }
+    },
+    "astronomy": {
+      "title": "Astronomy",
+      "blurb": "Planets, the Moon and the Sun, stars and constellations.",
+      "howTo": "Click an answer (or press 1–4); a few you type. A miss shows the answer and why. Clear with 8 of 10.",
+      "rules": {
+        "d1": "The planets and our home in space · 10 questions · 150 s",
+        "d2": "Planet order, years, the Moon, dwarf planets · 150 s",
+        "d3": "Moons, days and years, odd planets, distances · 150 s",
+        "d4": "Stars and constellations: which one is this? · 150 s",
+        "d5": "Light, galaxies, eclipses, seasons, the Sun · 150 s"
+      },
+      "tipMiss": "The planets from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. “My Very Easy Method Just Speeds Up Naming.”",
+      "tips": {
+        "t1": "“My Very Easy Method Just Speeds Up Naming”: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+        "t2": "The four inner planets are small and rocky; the four outer ones are giants of gas and ice.",
+        "t3": "Orion is easy to find in winter: look for three bright stars in a row, his belt."
+      },
+      "planets": {
+        "mercury": "Mercury",
+        "venus": "Venus",
+        "earth": "Earth",
+        "mars": "Mars",
+        "jupiter": "Jupiter",
+        "saturn": "Saturn",
+        "uranus": "Uranus",
+        "neptune": "Neptune"
+      },
+      "days": "{n} days",
+      "years": "{n} years",
+      "nth": "Which planet is number {n} from the Sun?",
+      "nearest": "Which of these is closest to the Sun?",
+      "furthest": "Which of these is furthest from the Sun?",
+      "after": "Going out from the Sun, which planet comes right after {p}?",
+      "place": "What number from the Sun is {p}? (Mercury is 1.)",
+      "giant": "Which of these is a giant planet?",
+      "year": "How long is a year on {p} (one trip around the Sun)?",
+      "picture": "Which constellation is this?",
+      "starIn": "Which constellation is the star {star} in?",
+      "zodiac": "The Sun seems to pass through some constellations during the year (the zodiac). Which of these is one?",
+      "howOrder": "From the Sun: {order}.",
+      "howGiant": "Jupiter and Saturn are gas giants, Uranus and Neptune ice giants. Mercury, Venus, Earth and Mars are small and rocky.",
+      "howYear": "The further from the Sun, the longer the trip: Mercury 88 days, Earth 365 days, Mars 1.9 years, Jupiter 11.9, Saturn 29.5, Uranus 84, Neptune 165 years.",
+      "howZodiac": "The zodiac includes Leo, Scorpius and Taurus. Orion, Cassiopeia, the Bears, Cygnus, Lyra, Crux and Canis Major are not in it.",
+      "cons": {
+        "orion": {
+          "name": "Orion",
+          "how": "Orion the hunter: three stars in a row are his belt, red Betelgeuse his shoulder, blue-white Rigel his foot."
+        },
+        "umaj": {
+          "name": "Ursa Major (Great Bear)",
+          "how": "The seven stars of the Big Dipper are part of Ursa Major, the Great Bear."
+        },
+        "umin": {
+          "name": "Ursa Minor (Little Bear)",
+          "how": "The Little Dipper in Ursa Minor: the star at the end of its handle is Polaris, the North Star."
+        },
+        "cas": {
+          "name": "Cassiopeia",
+          "how": "Cassiopeia looks like a W (or an M), on the other side of Polaris from the Big Dipper."
+        },
+        "crux": {
+          "name": "Crux (Southern Cross)",
+          "how": "Crux, the Southern Cross: a small cross seen from the southern half of Earth, on the flags of Australia and New Zealand."
+        },
+        "cygnus": {
+          "name": "Cygnus (Swan)",
+          "how": "Cygnus the swan, also called the Northern Cross: bright Deneb is its tail."
+        },
+        "leo": {
+          "name": "Leo (Lion)",
+          "how": "Leo the lion: a backwards question mark is its head and mane, with Regulus at the bottom."
+        },
+        "scorpius": {
+          "name": "Scorpius (Scorpion)",
+          "how": "Scorpius: a long curved tail with a sting, and red Antares as its heart."
+        },
+        "lyra": {
+          "name": "Lyra (Lyre)",
+          "how": "Lyra, the lyre: a small box of stars hanging from Vega, one of the brightest stars."
+        },
+        "taurus": {
+          "name": "Taurus (Bull)",
+          "how": "Taurus the bull: a V of stars is its face, with red Aldebaran as its eye; the Pleiades are on its back."
+        },
+        "cmaj": {
+          "name": "Canis Major (Great Dog)",
+          "how": "Canis Major, the great dog, follows Orion. Sirius, the brightest star of the night, is in it."
+        }
+      },
+      "facts": {
+        "closest": {
+          "q": "Which planet is closest to the Sun?",
+          "how": "Mercury is closest, then Venus, Earth and Mars."
+        },
+        "furthest": {
+          "q": "Which planet is furthest from the Sun?",
+          "how": "Neptune is the eighth and furthest planet. (Pluto is a dwarf planet now.)"
+        },
+        "red": {
+          "q": "Which planet is called the red planet?",
+          "how": "Mars is red because of rusty iron in its dust."
+        },
+        "rings": {
+          "q": "Which planet is famous for its big, bright rings?",
+          "how": "Saturn's rings are ice and rock. Jupiter, Uranus and Neptune have thin, dark rings."
+        },
+        "biggest": {
+          "q": "Which is the biggest planet?",
+          "how": "Jupiter: more than 1300 Earths would fit inside it."
+        },
+        "smallest": {
+          "q": "Which is the smallest planet?",
+          "how": "Mercury is the smallest, only a bit bigger than our Moon."
+        },
+        "hottest": {
+          "q": "Which is the hottest planet?",
+          "how": "Venus: its thick clouds trap the heat (about 465 °C), so it is hotter than Mercury."
+        },
+        "home": {
+          "q": "Which planet do we live on?",
+          "how": "Earth, the third planet from the Sun."
+        },
+        "sunIs": {
+          "q": "What is the Sun?",
+          "a": "A star",
+          "w": "A planet|A moon|A comet",
+          "how": "The Sun is a star: a huge ball of hot gas. The stars at night are suns far away."
+        },
+        "earthYear": {
+          "q": "How long does Earth take to go once around the Sun?",
+          "a": "About 365 days",
+          "w": "24 hours|About 30 days|About 10 years",
+          "how": "One trip around the Sun is a year: 365 days (and a quarter, so every fourth year has a 29 February)."
+        },
+        "earthDay": {
+          "q": "How long does Earth take to turn once around itself?",
+          "a": "24 hours",
+          "w": "12 hours|7 days|365 days",
+          "how": "One turn is a day and a night: 24 hours."
+        },
+        "moonGoes": {
+          "q": "What goes around the Earth?",
+          "a": "The Moon",
+          "w": "The Sun|Mars|Jupiter",
+          "how": "The Moon goes around Earth, and Earth goes around the Sun."
+        },
+        "count": {
+          "q": "How many planets are there in the Solar System?",
+          "how": "Eight: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune."
+        },
+        "shortestYear": {
+          "q": "Which planet has the shortest year?",
+          "how": "Mercury is closest to the Sun, so its trip around it is shortest: 88 days."
+        },
+        "longestYear": {
+          "q": "Which planet has the longest year?",
+          "how": "Neptune is furthest out: one trip around the Sun takes 165 Earth years."
+        },
+        "spot": {
+          "q": "Which planet has the Great Red Spot, a storm bigger than Earth?",
+          "how": "Jupiter's Great Red Spot is a storm that has gone on for hundreds of years."
+        },
+        "moonMonth": {
+          "q": "About how long does the Moon take to go once around Earth?",
+          "a": "About a month",
+          "w": "A day|A week|A year",
+          "how": "About 27 days, and 29.5 days from one full moon to the next: that is where the word “month” comes from."
+        },
+        "belt": {
+          "q": "Where is the asteroid belt?",
+          "a": "Between Mars and Jupiter",
+          "w": "Between Earth and Mars|Between Venus and Earth|Beyond Neptune",
+          "how": "Millions of rocks go around the Sun between Mars and Jupiter."
+        },
+        "pluto": {
+          "q": "What is Pluto called today?",
+          "a": "A dwarf planet",
+          "w": "The ninth planet|A moon of Neptune|A star",
+          "how": "Since 2006 Pluto is a dwarf planet: it is small and shares its path with many other icy bodies."
+        },
+        "rocky": {
+          "q": "How many of the eight planets are small and rocky?",
+          "how": "Four: Mercury, Venus, Earth and Mars. The other four are giants."
+        },
+        "titan": {
+          "q": "Titan is a moon of which planet?",
+          "how": "Titan is Saturn's biggest moon, with a thick orange sky."
+        },
+        "ganymede": {
+          "q": "Ganymede, the biggest moon in the Solar System, goes around which planet?",
+          "how": "Ganymede goes around Jupiter, like Io, Europa and Callisto."
+        },
+        "triton": {
+          "q": "Triton is a moon of which planet?",
+          "how": "Triton goes around Neptune, the wrong way round."
+        },
+        "phobos": {
+          "q": "Phobos and Deimos are the two moons of which planet?",
+          "how": "Mars has two small moons, Phobos and Deimos."
+        },
+        "noMoons": {
+          "q": "Which two planets have no moons?",
+          "a": "Mercury and Venus",
+          "w": "Mars and Venus|Mercury and Mars|Uranus and Neptune",
+          "how": "Mercury and Venus have no moons; Earth has one and Mars two."
+        },
+        "tilted": {
+          "q": "Which planet spins lying on its side?",
+          "how": "Uranus is tipped over: its axis is almost flat to its path around the Sun."
+        },
+        "backwards": {
+          "q": "Which planet spins the other way round, so the Sun rises in the west?",
+          "how": "Venus turns backwards, and very slowly."
+        },
+        "olympus": {
+          "q": "Olympus Mons, the biggest volcano in the Solar System, is on which planet?",
+          "how": "Olympus Mons on Mars is about 22 km high, more than twice Mount Everest."
+        },
+        "float": {
+          "q": "Which planet is so light for its size that it would float in a big enough bath?",
+          "how": "Saturn is mostly hydrogen and helium: less dense than water."
+        },
+        "shortDay": {
+          "q": "Which planet has the shortest day (it turns in about 10 hours)?",
+          "how": "Jupiter spins fastest: a day there lasts under 10 hours."
+        },
+        "longDay": {
+          "q": "On which planet is a day (one turn) longer than its year?",
+          "how": "Venus takes 243 Earth days to turn once, but only 225 days to go around the Sun."
+        },
+        "au": {
+          "q": "What is one astronomical unit (AU)?",
+          "a": "Earth's distance from the Sun",
+          "w": "The Moon's distance from Earth|The width of the Sun|How far light goes in a year",
+          "how": "1 AU is about 150 million km, the distance from Earth to the Sun."
+        },
+        "jupiterAu": {
+          "q": "About how far from the Sun is Jupiter?",
+          "a": "About 5 AU",
+          "w": "About 1 AU|About 30 AU|About 100 AU",
+          "how": "Jupiter is about 5.2 AU from the Sun (Earth is 1 AU, Neptune about 30)."
+        },
+        "polaris": {
+          "q": "Which star stays almost still all night and shows where north is?",
+          "a": "Polaris (the North Star)",
+          "w": "Sirius|Vega|Betelgeuse",
+          "how": "Polaris sits almost straight above Earth's North Pole, so the sky seems to turn around it."
+        },
+        "sirius": {
+          "q": "What is the brightest star in the night sky?",
+          "a": "Sirius",
+          "w": "Polaris|Betelgeuse|Vega",
+          "how": "Sirius in Canis Major. (Venus and Jupiter can be brighter, but they are planets.)"
+        },
+        "nearestStar": {
+          "q": "Which star is closest to Earth?",
+          "a": "The Sun",
+          "w": "Proxima Centauri|Sirius|Polaris",
+          "how": "The Sun is a star! The next one, Proxima Centauri, is about 4.2 light-years away."
+        },
+        "proxima": {
+          "q": "Which star is the nearest after the Sun?",
+          "a": "Proxima Centauri",
+          "w": "Sirius|Polaris|Betelgeuse",
+          "how": "Proxima Centauri is about 4.2 light-years away: its light takes over four years to get here."
+        },
+        "lightYear": {
+          "q": "What is a light-year?",
+          "a": "How far light goes in a year",
+          "w": "How long a star lives|A year on another planet|How long light takes to reach us",
+          "how": "A light-year is a distance: about 9.5 million million km."
+        },
+        "sunLight": {
+          "q": "About how long does light from the Sun take to reach Earth?",
+          "a": "About 8 minutes",
+          "w": "About 1 second|About 1 day|About 1 year",
+          "how": "About 8 minutes 20 seconds: we always see the Sun as it was 8 minutes ago."
+        },
+        "dipper": {
+          "q": "The Big Dipper is part of which constellation?",
+          "how": "The seven stars of the Big Dipper are part of Ursa Major, the Great Bear."
+        },
+        "southern": {
+          "q": "Which constellation is on the flags of Australia and New Zealand?",
+          "how": "Crux, the Southern Cross, seen from the southern half of Earth."
+        },
+        "galaxy": {
+          "q": "What is our galaxy called?",
+          "a": "The Milky Way",
+          "w": "Andromeda|The Big Dipper|Orion",
+          "how": "The Milky Way: some hundred billion stars, and the Sun is one of them."
+        },
+        "andromeda": {
+          "q": "Which is the nearest big galaxy to ours?",
+          "a": "Andromeda",
+          "w": "The Milky Way|Orion|Proxima Centauri",
+          "how": "Andromeda is about 2.5 million light-years away, and you can just see it without a telescope."
+        },
+        "lightSpeed": {
+          "q": "About how fast does light travel?",
+          "a": "300 000 km per second",
+          "w": "300 km per second|300 000 km per hour|3 000 km per second",
+          "how": "About 300 000 km every second: seven and a half times around Earth."
+        },
+        "seasons": {
+          "q": "Why does Earth have summer and winter?",
+          "a": "Its axis is tilted",
+          "w": "It goes closer to and further from the Sun|The Sun gets hotter and colder|The Moon blocks the Sun",
+          "how": "Earth leans about 23°: in summer our half leans towards the Sun and gets more direct sunlight."
+        },
+        "solarEclipse": {
+          "q": "In a solar eclipse, what is in the middle?",
+          "a": "The Moon, between the Sun and Earth",
+          "w": "Earth, between the Sun and the Moon|The Sun, between Earth and the Moon|Mars, between the Sun and Earth",
+          "how": "The Moon moves in front of the Sun and its shadow falls on Earth."
+        },
+        "lunarEclipse": {
+          "q": "In a lunar eclipse, what is in the middle?",
+          "a": "Earth, between the Sun and the Moon",
+          "w": "The Moon, between the Sun and Earth|The Sun, between Earth and the Moon|Venus, between Earth and the Moon",
+          "how": "Earth's shadow falls on the Moon, which can turn reddish."
+        },
+        "fullMoon": {
+          "q": "At full moon, where is the Moon?",
+          "a": "On the far side of Earth from the Sun",
+          "w": "Between the Sun and Earth|Behind the Sun|Right next to the Sun in the sky",
+          "how": "We see the whole sunlit side when the Moon is opposite the Sun. At new moon it is between the Sun and us."
+        },
+        "sunAge": {
+          "q": "About how old is the Sun?",
+          "a": "4.6 billion years",
+          "w": "4 600 years|4.6 million years|46 billion years",
+          "how": "About 4.6 billion years, and it will shine for about 5 billion more."
+        },
+        "sunMade": {
+          "q": "What is the Sun mostly made of?",
+          "a": "Hydrogen",
+          "w": "Iron|Oxygen|Rock",
+          "how": "Mostly hydrogen, then helium. In its core hydrogen fuses into helium, and that makes the light."
+        },
+        "sunSize": {
+          "q": "About how many Earths would fit side by side across the Sun?",
+          "a": "About 109",
+          "w": "About 10|About 1 000|About 3",
+          "how": "The Sun is about 109 times as wide as Earth."
+        },
+        "moonLight": {
+          "q": "About how long does light take from the Moon to Earth?",
+          "a": "About 1 second",
+          "w": "About 8 minutes|About 1 hour|About 1 day",
+          "how": "About 1.3 seconds: the Moon is about 384 000 km away."
+        }
+      }
+    },
+    "advmath": {
+      "title": "Logs and trig",
+      "blurb": "Logarithms (lg, ln, log₂ …) and exact trigonometric values, in degrees and radians.",
+      "howTo": "Type the logs (fractions like 3/2 or decimals both count) and pick the exact values (or press 1–4). A miss shows how. Clear with 8 of 10.",
+      "rules": {
+        "d1": "Logs of whole powers · sin, cos, tan at 0°–90° · 180 s",
+        "d2": "Negative and fractional logs, ln · all angles in degrees · 180 s",
+        "d3": "Log rules, other bases · radians · 210 s",
+        "d4": "Solve for x · radians all round · arcsin, arccos, arctan · 210 s",
+        "d5": "Degrees ↔ radians, sin² + cos² = 1, lg from lg 2 and lg 3, all mixed · 240 s"
+      },
+      "calc": "Work it out",
+      "findX": "Find x",
+      "exact": "Exact value?",
+      "undefined": "undefined",
+      "positive": "positive",
+      "negative": "negative",
+      "toRad": "Write the angle in radians",
+      "toDeg": "Write the angle in degrees",
+      "pythag": "x is between 0° and 90°. What is {f} x?",
+      "approx": "lg 2 ≈ 0.301 and lg 3 ≈ 0.477. Work it out (3 decimals)",
+      "range": {
+        "arcsin": "between −π/2 and π/2",
+        "arccos": "between 0 and π",
+        "arctan": "between −π/2 and π/2"
+      },
+      "howPower": "{b} multiplied by itself {k} times: {n}.",
+      "howLog": "{log} x asks: {b} to what power is x? {b} to the power {k} is {x}, so the answer is {k}.",
+      "howRoot": "{r}{b} is {b} to the power {k}, so {log} {r}{b} = {k}.",
+      "howLn": "ln is log with base e: ln {x} asks “e to what power is {x}?”, so ln {x} = {k}.",
+      "howBack": "e^(ln n) = n and 10^(lg n) = n: the power and the log undo each other. So {n}.",
+      "howAdd": "Adding logs multiplies inside: {log} {x} + {log} {y} = {log} {xy} = {k}.",
+      "howSub": "Subtracting logs divides inside: {log} {x} − {log} {y} = {log} {q} = {k}.",
+      "howMul": "A number in front becomes a power: {n} · {log} {x} = {n} · {k} = {nk}.",
+      "howBase": "{base} = {root}^{m} and {x} = {root}^{n}, so the log of {x} in base {base} is {nm}.",
+      "howQ1": "{f} {a} = {v}. sin at 0°, 30°, 45°, 60°, 90° is 0, 1/2, √2/2, √3/2, 1; cos is the same backwards; tan = sin/cos.",
+      "howQuadrant": "{a} is in quadrant {q}, with reference angle {r}. {f} is {sign} there, so {f} {a} = {v}.",
+      "howSolveExp": "Take {log} of both sides: x = {log} {rhs} = {k}.",
+      "howSolveLog": "{log} x = {k} means x = {b} to the power {k} = {x}.",
+      "howSolveShift": "{n} = {b}^{k}, so x + {s} = {k} and x = {x}.",
+      "howInverse": "{fn} gives the angle {range} whose {base} is {v}: {a}.",
+      "howToRad": "180° = π, so multiply by π/180: {d}° = {r}.",
+      "howToDeg": "π = 180°: {r} = {d}°.",
+      "howPythag": "Draw a right triangle: opposite {a}, hypotenuse {c}, so the adjacent side is √({c}² − {a}²) = {b}. That gives {v}.",
+      "howApprox": "{rule}: lg {x} ≈ {v}.",
+      "tipMiss": "Learn the table: sin at 0°, 30°, 45°, 60°, 90° is √0/2, √1/2, √2/2, √3/2, √4/2. And log asks “to what power?”.",
+      "tips": {
+        "t1": "log₂ 8 asks: 2 to what power gives 8? 2³ = 8, so 3.",
+        "t2": "sin at 0°, 30°, 45°, 60°, 90°: √0/2, √1/2, √2/2, √3/2, √4/2. cos goes the other way.",
+        "t3": "All Students Take Coffee: in quadrant 1 all are positive, 2 sin, 3 tan, 4 cos."
+      }
+    },
+    "units": {
+      "title": "Units and prefixes",
+      "blurb": "Kilo, milli, micro … and converting between units, from metres to kilowatt-hours.",
+      "howTo": "Type the number (no unit needed; decimal point or comma both work) or pick an answer. A miss shows how. Clear with 8 of 10.",
+      "rules": {
+        "d1": "km, m, cm, mm, kg, g, L, mL · whole numbers · kilo, centi, milli · 150 s",
+        "d2": "Decimals, both ways · hours, minutes, seconds · more prefixes · 180 s",
+        "d3": "Area, volume (m³, dm³, cm³), speed km/h ↔ m/s · which is most? · 180 s",
+        "d4": "Micro and nano, mg, ms · energy (kWh, MJ) and power (kW, MW) · 210 s",
+        "d5": "Everything mixed · 210 s"
+      },
+      "convert": "Convert to {to}",
+      "prefix": "What does the prefix {name} ({p}) mean?",
+      "prefixName": "Which prefix means {n}?",
+      "most": "Which is the most?",
+      "howMul": "1 {from} = {k} {to}, so multiply: {v} × {k} = {r} {to}.",
+      "howDiv": "1 {to} = {k} {from}, so divide: {v} ÷ {k} = {r} {to}.",
+      "howSpeed": "1 m/s = 3.6 km/h (3 600 seconds in an hour, 1 000 m in a km): {v} {from} = {r} {to}.",
+      "howArea": "Area squares the step: 1 m = 100 cm, so 1 m² = 100 × 100 = 10 000 cm².",
+      "howVolume": "1 L = 1 dm³ and 1 mL = 1 cm³; volume cubes the step: 1 dm³ = 10 × 10 × 10 = 1 000 cm³.",
+      "howPrefix": "{name} ({p}) means {n}: {ex}.",
+      "howMost": "In the same unit: {list}.",
+      "tipMiss": "Big unit to small: multiply. Small to big: divide. And learn the prefixes: k 1 000, c 1/100, m 1/1 000, µ one millionth.",
+      "tips": {
+        "t1": "Going to a smaller unit gives a bigger number: 3 km = 3 000 m.",
+        "t2": "kilo = 1 000, centi = 1/100, milli = 1/1 000, micro = one millionth, mega = a million.",
+        "t3": "1 m/s = 3.6 km/h: from m/s to km/h multiply by 3.6, back divide by 3.6."
+      }
+    },
+    "cloze": {
+      "title": "Fact gaps",
+      "blurb": "Fill in the missing word in texts from science, maths and the upper-secondary courses: Naturfag, 1T, R1, Fysikk 1, Kjemi 1 and Biologi 1.",
+      "howTo": "Read the text, then pick the missing word (or press 1–4) or type it. A miss shows the word and what it means. Clear with 8 of 10.",
+      "rules": {
+        "d1": "Pick the word · general texts · 240 s",
+        "d2": "Pick among words from the same subject · texts up to Vg1 · 240 s",
+        "d3": "Type the word · first letter and length shown · 300 s",
+        "d4": "Type the word · only its length shown · 300 s",
+        "d5": "Which word is explained? Type it · all texts · 240 s"
+      },
+      "pick": "Which word is missing? ({where})",
+      "type": "Type the missing word ({where})",
+      "which": "Which word does this explain? ({where})",
+      "how": "{word}: {explanation}",
+      "howText": "From the text: {text}",
+      "tipMiss": "Read the whole sentence and the one after it: the text often explains the word that's missing.",
+      "tips": {
+        "t1": "The missing word is a key word of the text, usually the one the text explains.",
+        "t2": "On levels 3 and 4 the gap shows how many letters the word has.",
+        "t3": "Choose a course on the game page to practise only its texts."
+      }
+    },
+    "graphs": {
+      "title": "Graph detective",
+      "blurb": "Read functions off their graphs: lines, parabolas, cubics, exponential functions, hyperbolas and the derivative.",
+      "howTo": "Read the answer off the graph and type it (whole numbers, decimals or fractions like 1/2) or pick it (or press 1–4). A miss shows how to read it. Clear with 8 of 10.",
+      "rules": {
+        "d1": "Lines: slope, where they cross the axes, the rule · 180 s",
+        "d2": "Parabolas: zeros, top or bottom point, symmetry line, where f < 0 · 210 s",
+        "d3": "Cubics: top and bottom points, where f falls, the sign of f′, zeros · 240 s",
+        "d4": "Exponential functions and hyperbolas: start value, growth factor, asymptotes · 240 s",
+        "d5": "The derivative: tangents, average rate of change, f′ of a parabola, all mixed · 270 s"
+      },
+      "slope": "What is the slope of the line?",
+      "intercept": "Where does the graph cross the y-axis? y = ?",
+      "zero": "Where does the graph cross the x-axis? x = ?",
+      "rule": "Which rule fits the graph?",
+      "value": "Read off the graph: what is f({x})?",
+      "howSlope": "Two grid points on the line: {p} and {q}. Slope = change in y ÷ change in x = {dy} ÷ {dx} = {a}.",
+      "howIntercept": "The line crosses the y-axis at {p}, so y = {b}.",
+      "howZero": "The line crosses the x-axis at {p}: f(x) = {rule} is 0 when x = {z}.",
+      "howRule": "It crosses the y-axis at y = {b}, and goes {a} up for each step to the right (down if it's negative): f(x) = {rule}.",
+      "howValue": "Go to x = {x}, then straight up or down to the graph: the point is {p}, so f({x}) = {y}.",
+      "zeros": "What are the zeros of f?",
+      "zerosOf": "x = {a} and x = {b}",
+      "zeroOne": "only x = {a}",
+      "howZeros": "The zeros are where the graph crosses the x-axis: at x = {a} and x = {b}.",
+      "minValue": "What is the smallest value of f?",
+      "maxValue": "What is the largest value of f?",
+      "howMin": "The bottom point is {p}, so the smallest value is {k}.",
+      "howMax": "The top point is {p}, so the largest value is {k}.",
+      "axis": "The graph is symmetric about a vertical line. x = ?",
+      "howAxis": "The symmetry line goes through the vertex {p}: x = {h}.",
+      "opensUp": "it opens upwards, so there's no minus in front",
+      "opensDown": "it opens downwards, so there's a minus in front",
+      "howRuleZeros": "Zeros at x = {a} and x = {b} give the factors {fa} and {fb}, and {sign}: {rule}.",
+      "howRuleVertex": "The vertex is {p}, and {sign}: {rule}.",
+      "negative": "For which x is f(x) < 0?",
+      "outside": "x < {a} or x > {b}",
+      "howNegInside": "f(x) < 0 where the graph is below the x-axis: between the zeros, {a} < x < {b}.",
+      "howNegOutside": "f(x) < 0 where the graph is below the x-axis: outside the zeros, x < {a} or x > {b}.",
+      "maxPoint": "Where is the top point (local maximum)?",
+      "minPoint": "Where is the bottom point (local minimum)?",
+      "howTop": "The graph rises up to the top point and falls after it: {p}.",
+      "howBottom": "The graph falls down to the bottom point and rises after it: {p}.",
+      "decreasing": "Where is f decreasing (falling)?",
+      "howDecreasing": "Read from left to right. With the top point at {top} and the bottom point at {bottom}, the graph goes down for {ans}.",
+      "slopeSign": "At which x is f′(x) {sign} 0?",
+      "howFalls": "f′(x) < 0 where the graph falls: between x = {a} and x = {b}, so x = {x}.",
+      "howRises": "f′(x) > 0 where the graph rises: between x = {a} and x = {b}, so x = {x}.",
+      "zeroCount": "How many zeros does f have?",
+      "howZeroCount": "Count the places where the graph crosses the x-axis: {n}.",
+      "howStart": "f(0) is where the graph crosses the y-axis: {p}, so f(0) = {y}.",
+      "factor": "The graph is f(x) = a · bˣ. What is the growth factor b?",
+      "howFactor": "f(0) = {y0} and f(1) = {y1}: each step to the right multiplies by {y1} ÷ {y0} = {b}.",
+      "asymptote": "The graph comes closer and closer to a horizontal line {dir}. y = ?",
+      "toLeft": "far to the left",
+      "toRight": "far to the right",
+      "howAsymptote": "Going {dir}, bˣ comes close to 0, so f(x) comes close to y = {c}.",
+      "howRuleExp": "f(0) = {y0}, the graph nears y = {c} and each step to the right multiplies by {b}: {rule}.",
+      "vertical": "The graph has a vertical asymptote. x = ?",
+      "howVertical": "The graph shoots up and down on either side of x = {p}: f isn't defined there (we would divide by 0).",
+      "horizontal": "The graph has a horizontal asymptote. y = ?",
+      "howHorizontal": "Far to the left and far to the right the graph comes close to y = {q}.",
+      "howRuleRat": "The asymptotes are x = {p} and y = {q}, and the right-hand branch is {up}: {rule}.",
+      "rightUp": "above (a positive number on top)",
+      "rightDown": "below (a negative number on top)",
+      "tangent": "The dashed line is the tangent at x = {x}. What is f′({x})?",
+      "howTangent": "The tangent goes through {p} and {q}: one step to the right, {m} up (down if it's negative). f′({x}) = {m}.",
+      "average": "What is the average rate of change of f from x = {a} to x = {b}?",
+      "howAverage": "From A {p} to B {q}: change in y ÷ change in x = {dy} ÷ {dx} = {r}.",
+      "derivRule": "Which is the derivative f′(x)?",
+      "howDeriv": "The vertex is {p}, so {rule}. Then {d}.",
+      "tipMiss": "Look for points where the graph passes exactly through a corner of the grid, and count squares from there.",
+      "tips": {
+        "t1": "Slope = change in y ÷ change in x, between two grid points on the line.",
+        "t2": "f′(x) is the slope of the tangent: positive where the graph rises, negative where it falls, 0 at top and bottom points.",
+        "t3": "An exponential function multiplies by the same number for each step to the right."
+      }
+    }
+  },
+  "game": {
+    "locked": "Clear level {d} to unlock",
+    "difficulty": "Level {d}",
+    "start": "Start (Enter)",
+    "keys": "Enter: start · Esc: leave",
+    "best": "Best: {v}",
+    "firstClearBonus": "First clear gives a bonus box",
+    "playDifficulty": "Play level {d}",
+    "enterHint": "or press Enter",
+    "tip": "Tip:",
+    "keypad": "Number keys",
+    "backspace": "Delete the last character"
+  },
+  "results": {
+    "time": "Time",
+    "seconds": "{s} s",
+    "mistakes": "Mistakes",
+    "cleared": "Cleared!",
+    "lost": "Not this time",
+    "firstClear": "First clear! Bonus box",
+    "personalBest": "Personal best ×{x}",
+    "flawless": "Flawless ×{x}",
+    "unlocked": "Level {d} unlocked",
+    "odds": "Box odds:",
+    "noLoot": "Only cleared rounds give a box. Have another go!",
+    "review": "Go through the answers",
+    "openBox": {
+      "one": "Open box (Enter)",
+      "other": "Open {count} boxes (Enter)"
+    },
+    "again": "Play again (Enter)",
+    "gameHome": "Choose level",
+    "build": "Go build",
+    "practice": "Practise these"
+  },
+  "box": {
+    "opening": "Opening the box",
+    "new": "NEW!",
+    "pity": "Guaranteed",
+    "back": "Back to results",
+    "next": "Next box (Enter)",
+    "openAll": "Open all {n} (A)",
+    "tier": "Tier {n} box",
+    "finds": {
+      "one": "{count} box opened",
+      "other": "{count} boxes opened"
+    },
+    "done": "Done (Enter)"
+  },
+  "odds": {
+    "title": "What level {d} can drop",
+    "items": {
+      "one": "{count} item",
+      "other": "{count} items"
+    },
+    "allItems": "Odds for every item",
+    "byScore": "Boxes by score",
+    "tierAt": "Box {tier}: from {n} points"
+  },
+  "loot": {
+    "pityHint": {
+      "one": "Guaranteed {rarity} or better next clear",
+      "other": "Guaranteed {rarity} or better within {count} clears"
+    }
+  },
+  "collection": {
+    "title": "Collection",
+    "progress": "Found {n} of {total}",
+    "owned": {
+      "one": "You own {count} · first found {date}",
+      "other": "You own {count} · first found {date}"
+    },
+    "sources": "Where it drops",
+    "noSource": "Not available yet.",
+    "roadHint": "Cars can drive on this",
+    "moves": {
+      "road": "Drives on roads",
+      "water": "Moves in water",
+      "air": "Flies through the air",
+      "land": "Walks on land"
+    }
+  },
+  "stats": {
+    "title": "Stats",
+    "boxes": {
+      "one": "{count} box opened",
+      "other": "{count} boxes opened"
+    },
+    "discovered": "{n} of {total} items found",
+    "rarest": "Rarest:",
+    "played": "Rounds played",
+    "cleared": "Rounds cleared",
+    "time": "Time played",
+    "minutes": "{m} min",
+    "boxesByTier": "Boxes",
+    "rarities": "Drops by rarity",
+    "best": "Best on level {d}",
+    "daily": "Daily word: {days} days, {solved} solved"
+  },
+  "about": {
+    "title": "About",
+    "intro": "{name} is a free website with short learning games. Clearing a round gives you blocks, buildings, characters and creatures to build your own 3D worlds.",
+    "privacy": "No accounts, no ads, no tracking. Your progress is stored only in your browser.",
+    "roles": {
+      "assets": "Art and models",
+      "tech": "Built with",
+      "content": "Content"
+    }
+  },
+  "worlds": {
+    "title": "Worlds",
+    "create": "New world",
+    "intro": "You can have up to {max} worlds. They share one inventory.",
+    "defaultName": "World {n}",
+    "name": "World name",
+    "pieces": {
+      "one": "{count} piece",
+      "other": "{count} pieces"
+    },
+    "open": "Open",
+    "delete": "Delete",
+    "deleteTitle": "Delete this world?",
+    "deleteText": {
+      "one": "\"{name}\" will be deleted. Its {count} piece goes back to your inventory.",
+      "other": "\"{name}\" will be deleted. Its {count} pieces go back to your inventory."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "general": "General",
+    "language": "Language",
+    "animations": "Animations",
+    "animationsHelp": "In menus and windows, and when boxes open. Off is calmer.",
+    "animationsOptions": {
+      "system": "Follow my computer",
+      "on": "On",
+      "off": "Off"
+    },
+    "shadows": "Shadows in the builder",
+    "sound": "Sound",
+    "volume": "Volume",
+    "backup": "Back up your progress",
+    "lastExport": "Last backup: {date}.",
+    "neverExported": "You haven't made a backup yet.",
+    "backupReminder": "School computers may wipe browser data. Back up now and then!",
+    "exportFile": "Download backup file",
+    "importFile": "Load backup file",
+    "transfer": "Move to another device",
+    "transferHelp": "Make a code here, then paste it on the other device. The code holds all your progress.",
+    "makeCode": "Make transfer code",
+    "copy": "Copy",
+    "pasteCode": "Paste a transfer code here",
+    "useCode": "Load from code",
+    "danger": "Start over",
+    "reset": "Reset all progress",
+    "importTitle": "Replace your progress?",
+    "summary": {
+      "worlds": {
+        "one": "{count} world, {pieces} pieces placed",
+        "other": "{count} worlds, {pieces} pieces placed"
+      },
+      "items": {
+        "one": "{count} item in the inventory",
+        "other": "{count} items in the inventory"
+      },
+      "discovered": {
+        "one": "{count} item discovered",
+        "other": "{count} items discovered"
+      },
+      "lastPlayed": "Last played {date}",
+      "neverPlayed": "No rounds played"
+    },
+    "importWarning": "Your current progress in this browser will be replaced.",
+    "importConfirm": "Replace",
+    "resetWarning": "All worlds, items and stats in this browser will be deleted. Download a backup first if you might want them back.",
+    "resetConfirm": "Delete everything",
+    "importErrors": {
+      "notJson": "That isn't a backup file.",
+      "notOurs": "That file isn't a backup from this site.",
+      "newerFormat": "That backup is from a newer version of the site.",
+      "badCode": "That code didn't work. Check that you copied all of it.",
+      "invalid": "That backup is damaged and can't be loaded."
+    },
+    "dev": {
+      "title": "Developer mode",
+      "help": "Cheats for testing. Turn on with ?dev in the address, off with ?dev=0.",
+      "giveAll": "Give {count} of every item",
+      "given": "Done: every item is in your inventory (at least 20 of each).",
+      "off": "Turn off developer mode"
+    },
+    "fighting": "Figures fight",
+    "fightingHelp": "Knights, archers and wizards against skeletons, orcs and pirates. Off: everyone keeps the peace, and cannons only knock figures along."
+  },
+  "hub": {
+    "play": "Play",
+    "remove": "Remove (X)",
+    "removeHint": "Or Shift+click a piece",
+    "rotate": "Rotate (R)",
+    "undo": "Undo",
+    "redo": "Redo",
+    "resetView": "Reset view",
+    "help": "Click: place · Shift+click: remove · Middle-click: pick up the item · R: rotate · G: ground · Right-drag: turn · Wheel: zoom · WASD: move · I: bag · /: search · M: sound · O: open boxes · P: play · Esc: menu",
+    "inventory": "Inventory",
+    "all": "All",
+    "empty": "Your inventory is empty. Play a game to win something to build with!",
+    "errors": {
+      "unknown": "Unknown item.",
+      "bounds": "That's outside the world.",
+      "occupied": "Something is already there.",
+      "edge": "There's already a wall there.",
+      "support": "It needs something to stand on.",
+      "decor": "Remove the decoration first.",
+      "none": "You don't have any of those left.",
+      "supports": "Something rests on this piece. Remove that first.",
+      "ground": "It needs ground under it. Paint some with the ground tool (G).",
+      "water": "That can't go in water. Bridges and boats can!",
+      "land": "Boats and fish need water.",
+      "locked": "You can't build out here yet. Play games to unlock more land!",
+      "used": "Something stands here. Move it first.",
+      "waterUnder": "Something here can't stand in water.",
+      "landUnder": "A boat or a fish needs this water."
+    },
+    "controls": "Controls",
+    "removing": "Removing: click a piece to take it back",
+    "rotateHint": "R to rotate",
+    "pickHint": "Pick something from the hotbar (1–9) or the bag (I)",
+    "dailyOpen": "Today's daily word is waiting",
+    "ground": {
+      "tool": "Ground",
+      "painting": "Painting ground: click or drag",
+      "remove": "Remove",
+      "types": {
+        "grass": "Grass",
+        "sand": "Sand",
+        "water": "Water",
+        "mars": "Mars dust",
+        "snow": "Snow",
+        "rock": "Rock"
+      },
+      "next": {
+        "one": "1 more round unlocks {size}×{size}",
+        "other": "{count} more rounds unlock {size}×{size}"
+      },
+      "all": "All land is unlocked!",
+      "unlocked": "New land! You can now build on {size}×{size}."
+    },
+    "clock": {
+      "title": "Time of day",
+      "dawn": "Sunrise",
+      "noon": "Midday",
+      "dusk": "Sunset",
+      "night": "Night",
+      "auto": "Follow the real clock"
+    },
+    "chatter": {
+      "knight": "Halt! Who goes there?|For the kingdom!|Have you seen a dragon?|My armour is shiny! // A noble day to you!|Well met, friend!|I shall guard this spot.",
+      "astronaut": "Houston, hello!|Greetings, earthling!|The stars are bright today|Space is big! // Roger that!|Over and out!|Ready for lift-off!",
+      "alien": "Take me to your leader!|Blip blop!|Is this planet Earth? // Zorp! Hello!|Your planet is nice!|Beep... friend?",
+      "pirate": "Ahoy, matey!|Arr, where is my treasure?|Shiver me timbers! // Yo ho ho!|Aye aye!|Walk the plank? No thanks!",
+      "robot": "Beep boop. Hello.|Scanning... friend found!|Battery at 100% // Does not compute!|Beep beep!|Hello, human.",
+      "doctor": "Say aaah!|Remember to drink water!|How are you feeling? // Feeling great, thanks!|An apple a day!",
+      "police": "Everything OK here?|Drive safely!|Stay out of trouble! // All clear!|Thank you, officer!|Have a safe day!",
+      "scientist": "Eureka!|Science is fun!|I have a hypothesis... // Fascinating!|Let us test it!|More data, please!",
+      "soldier": "Ten-hut!|Reporting for duty!|All quiet here. // At ease!|Yes, sir!|Roger!",
+      "adventurer": "Adventure awaits!|Got a map?|To the mountains! // Lead the way!|I found a clue!|Onwards!",
+      "worker": "Busy, busy, busy!|Time for a break?|Lovely day for work! // Hard hat on!|Almost done!|Coffee time!",
+      "spooky": "Boo!|Ooooh, spooky!|Happy haunting! // Eek!|You scared me!|Boo to you too!",
+      "gingerbread": "Run, run, fast as you can!|I smell cookies!|Sweet day! // Yum!|Crumbs!|You can't catch me!",
+      "villager": "Hello!|Nice day!|Hi there!|How are you?|Lovely weather! // Hi!|Good, thanks!|Hello to you!|What a nice day!",
+      "time": {
+        "morning": "Good morning!|Morning! Slept well?|Rise and shine! // Good morning!|Morning!|Yawn... morning!",
+        "evening": "Good evening!|Look at the sunset!|Almost dinner time! // Good evening!|So pretty!|I'm getting hungry!",
+        "night": "Good night!|Look at all the stars!|It's late! // Sleep tight!|Night night!|Yawn... 🥱"
+      },
+      "pairs": {
+        "astronautAlien": "Greetings, alien!|Are you from Mars? // Take me to your leader!|Zorp! A space friend!",
+        "knightSpooky": "Halt, ghost!|I'm not scared of you! // Boo!|Ooooh... a shiny knight!",
+        "policePirate": "Stop right there, pirate!|Is that treasure yours? // Arr, I'm innocent!|Yo ho... run!",
+        "pirates": "Ahoy, shipmate!|Seen any treasure? // Arr, ahoy!|Only gold coins, matey!",
+        "robots": "Beep. Fellow robot found.|Beep boop? // Boop beep!|Hello, unit.",
+        "knights": "For the kingdom!|Shall we practise? // For the kingdom!|En garde!",
+        "scientistRobot": "What a fine machine!|May I check your circuits? // Beep! Thank you!|All systems OK!",
+        "spookyNight": "The night is ours!|Ooooh, a full moon! // What a spooky night!|Hoo hoo!"
+      },
+      "pet": "Hello, little {animal}!|Who's a good {animal}?|Aww, a {animal}!|Can I pet you?",
+      "carry": {
+        "sword": "Nice sword!|Is that sword sharp?",
+        "spear": "What a long spear!|Careful with that spear!",
+        "reply": "Thanks!|I'm putting it back soon.|It goes on the rack!"
+      },
+      "bye": "Bye!|See you!|Have fun!|Take care!"
+    },
+    "soundOn": "Turn sound on",
+    "soundOff": "Turn sound off",
+    "search": {
+      "placeholder": "Search…",
+      "label": "Search the bag",
+      "none": "Nothing in your bag is called “{query}”."
+    }
+  },
+  "items": {
+    "basic": {
+      "block_grass": {
+        "name": "Grass block"
+      },
+      "block_snow": {
+        "name": "Snow block"
+      },
+      "block_grass_large": {
+        "name": "Large grass block"
+      },
+      "grass_hill": {
+        "name": "Grass hill"
+      },
+      "grass_steps": {
+        "name": "Grass steps"
+      },
+      "crate": {
+        "name": "Crate"
+      },
+      "barrel": {
+        "name": "Barrel"
+      },
+      "chest": {
+        "name": "Treasure chest"
+      },
+      "block_grass_long": {
+        "name": "Long grass block"
+      },
+      "block_grass_tall": {
+        "name": "Tall grass block"
+      },
+      "block_snow_large": {
+        "name": "Large snow block"
+      },
+      "block_snow_long": {
+        "name": "Long snow block"
+      },
+      "snow_hill": {
+        "name": "Snowy hill"
+      },
+      "crate_strong": {
+        "name": "Strong crate"
+      },
+      "crate_item": {
+        "name": "Item crate"
+      },
+      "hedge": {
+        "name": "Hedge"
+      },
+      "fence_low": {
+        "name": "Low fence"
+      },
+      "sign": {
+        "name": "Sign"
+      },
+      "signpost": {
+        "name": "Signpost"
+      },
+      "platform_wood": {
+        "name": "Wooden platform"
+      },
+      "spring": {
+        "name": "Spring"
+      },
+      "jewel": {
+        "name": "Jewel"
+      },
+      "star": {
+        "name": "Star"
+      },
+      "flag_red": {
+        "name": "Red flag"
+      },
+      "arch": {
+        "name": "Arch"
+      },
+      "snow_steps": {
+        "name": "Snow steps"
+      }
+    },
+    "nature": {
+      "river_straight": {
+        "name": "River"
+      },
+      "river_corner": {
+        "name": "River bend"
+      },
+      "bridge_wood": {
+        "name": "Wooden bridge"
+      },
+      "rock_block": {
+        "name": "Rock block"
+      },
+      "rock_slope": {
+        "name": "Rock slope"
+      },
+      "tree": {
+        "name": "Tree"
+      },
+      "tree_oak": {
+        "name": "Oak"
+      },
+      "tree_pine": {
+        "name": "Pine"
+      },
+      "rock_large": {
+        "name": "Boulder"
+      },
+      "log": {
+        "name": "Log"
+      },
+      "flower_red": {
+        "name": "Red flowers"
+      },
+      "flower_yellow": {
+        "name": "Yellow flowers"
+      },
+      "grass_tuft": {
+        "name": "Grass tuft"
+      },
+      "mushroom": {
+        "name": "Mushroom"
+      },
+      "fence": {
+        "name": "Fence"
+      },
+      "fence_gate": {
+        "name": "Fence gate"
+      },
+      "campfire": {
+        "name": "Campfire"
+      },
+      "tent": {
+        "name": "Tent"
+      },
+      "stone_block": {
+        "name": "Stone block"
+      },
+      "stone_slope": {
+        "name": "Stone slope"
+      },
+      "rock_steps": {
+        "name": "Rock steps"
+      },
+      "rock_arch": {
+        "name": "Rock arch"
+      },
+      "water": {
+        "name": "Water"
+      },
+      "river_cross": {
+        "name": "River crossing"
+      },
+      "river_split": {
+        "name": "River fork"
+      },
+      "river_end": {
+        "name": "River end"
+      },
+      "flower_purple": {
+        "name": "Purple flower"
+      },
+      "grass_large": {
+        "name": "Tall grass"
+      },
+      "bush_large": {
+        "name": "Bush"
+      },
+      "mushrooms": {
+        "name": "Mushrooms"
+      },
+      "lily": {
+        "name": "Water lily"
+      },
+      "cactus": {
+        "name": "Cactus"
+      },
+      "pumpkin": {
+        "name": "Pumpkin"
+      },
+      "carrot": {
+        "name": "Carrot"
+      },
+      "corn": {
+        "name": "Corn"
+      },
+      "wheat": {
+        "name": "Wheat"
+      },
+      "log_stack": {
+        "name": "Log pile"
+      },
+      "stump": {
+        "name": "Tree stump"
+      },
+      "rock_tall": {
+        "name": "Tall rock"
+      },
+      "stone_tall": {
+        "name": "Pale rock"
+      },
+      "column": {
+        "name": "Column"
+      },
+      "obelisk": {
+        "name": "Obelisk"
+      },
+      "stone_head": {
+        "name": "Stone head"
+      },
+      "tree_palm": {
+        "name": "Palm tree"
+      },
+      "tree_blocky": {
+        "name": "Blocky tree"
+      },
+      "tree_cone": {
+        "name": "Cone tree"
+      },
+      "tree_pine_round": {
+        "name": "Round pine"
+      },
+      "tree_autumn": {
+        "name": "Autumn tree"
+      },
+      "tree_autumn_large": {
+        "name": "Big autumn tree"
+      },
+      "tree_plateau": {
+        "name": "Flat-top tree"
+      },
+      "tree_snow": {
+        "name": "Snowy tree"
+      },
+      "tree_pine_snow": {
+        "name": "Snowy pine"
+      },
+      "hay_bale": {
+        "name": "Hay bale"
+      },
+      "palm_tall": {
+        "name": "Tall palm"
+      },
+      "camp_tent": {
+        "name": "Camp tent"
+      },
+      "anvil": {
+        "name": "Anvil"
+      },
+      "palisade": {
+        "name": "Palisade"
+      }
+    },
+    "fantasy": {
+      "castle_wall": {
+        "name": "Castle wall"
+      },
+      "tower_arch": {
+        "name": "Castle arch"
+      },
+      "flag": {
+        "name": "Flag"
+      },
+      "catapult": {
+        "name": "Catapult"
+      },
+      "tree_large": {
+        "name": "Great tree"
+      },
+      "tower_base": {
+        "name": "Tower base"
+      },
+      "tower_window": {
+        "name": "Tower windows"
+      },
+      "tower_door": {
+        "name": "Tower door"
+      },
+      "tower_battlement": {
+        "name": "Battlement"
+      },
+      "tower_roof": {
+        "name": "Tower roof"
+      },
+      "castle_bridge": {
+        "name": "Stone bridge"
+      },
+      "ballista": {
+        "name": "Ballista"
+      },
+      "trebuchet": {
+        "name": "Trebuchet"
+      },
+      "tree_small": {
+        "name": "Small fir"
+      },
+      "rocks": {
+        "name": "Boulders"
+      },
+      "pirate_ship": {
+        "name": "Pirate ship"
+      },
+      "sailing_ship": {
+        "name": "Sailing ship"
+      },
+      "cannon": {
+        "name": "Cannon"
+      },
+      "treasure_chest": {
+        "name": "Treasure chest"
+      },
+      "pirate_barrel": {
+        "name": "Pirate barrel"
+      },
+      "bottle_crate": {
+        "name": "Bottle crate"
+      },
+      "stone_tower": {
+        "name": "Stone tower"
+      },
+      "potion": {
+        "name": "Potion"
+      },
+      "banner": {
+        "name": "Banner"
+      },
+      "statue": {
+        "name": "Hero statue"
+      },
+      "trophy": {
+        "name": "Trophy"
+      },
+      "weapon_rack": {
+        "name": "Weapon rack"
+      },
+      "archery_target": {
+        "name": "Archery target"
+      },
+      "castle_wall_corner": {
+        "name": "Castle wall corner"
+      },
+      "castle_stairs": {
+        "name": "Castle stairs"
+      },
+      "tower_mid": {
+        "name": "Tower wall"
+      },
+      "castle_gate": {
+        "name": "Castle gate"
+      },
+      "wall_torch": {
+        "name": "Wall torch"
+      }
+    },
+    "creatures": {
+      "cat": {
+        "name": "Cat"
+      },
+      "dog": {
+        "name": "Dog"
+      },
+      "pig": {
+        "name": "Pig"
+      },
+      "bunny": {
+        "name": "Bunny"
+      },
+      "bee": {
+        "name": "Bee"
+      },
+      "parrot": {
+        "name": "Parrot"
+      },
+      "fish": {
+        "name": "Fish"
+      },
+      "elephant": {
+        "name": "Elephant"
+      },
+      "beaver": {
+        "name": "Beaver"
+      },
+      "caterpillar": {
+        "name": "Caterpillar"
+      },
+      "chick": {
+        "name": "Chick"
+      },
+      "cow": {
+        "name": "Cow"
+      },
+      "hog": {
+        "name": "Boar"
+      },
+      "crab": {
+        "name": "Crab"
+      },
+      "deer": {
+        "name": "Deer"
+      },
+      "fox": {
+        "name": "Fox"
+      },
+      "penguin": {
+        "name": "Penguin"
+      },
+      "giraffe": {
+        "name": "Giraffe"
+      },
+      "koala": {
+        "name": "Koala"
+      },
+      "monkey": {
+        "name": "Monkey"
+      },
+      "polar_bear": {
+        "name": "Polar bear"
+      },
+      "lion": {
+        "name": "Lion"
+      },
+      "panda": {
+        "name": "Panda"
+      },
+      "tiger": {
+        "name": "Tiger"
+      }
+    },
+    "characters": {
+      "villager_a": {
+        "name": "Villager"
+      },
+      "villager_b": {
+        "name": "Villager"
+      },
+      "worker": {
+        "name": "Worker"
+      },
+      "knight": {
+        "name": "Knight"
+      },
+      "robot": {
+        "name": "Robot"
+      },
+      "alien": {
+        "name": "Alien"
+      },
+      "oobi": {
+        "name": "Oobi"
+      },
+      "ooli": {
+        "name": "Ooli"
+      },
+      "oopi": {
+        "name": "Oopi"
+      },
+      "oozi": {
+        "name": "Oozi"
+      },
+      "oodi": {
+        "name": "Oodi"
+      },
+      "villager_c": {
+        "name": "Villager"
+      },
+      "villager_d": {
+        "name": "Villager"
+      },
+      "villager_e": {
+        "name": "Villager"
+      },
+      "villager_f": {
+        "name": "Villager"
+      },
+      "villager_g": {
+        "name": "Villager"
+      },
+      "villager_h": {
+        "name": "Villager"
+      },
+      "doctor": {
+        "name": "Doctor"
+      },
+      "police_officer": {
+        "name": "Police officer"
+      },
+      "office_worker": {
+        "name": "Office worker"
+      },
+      "scientist": {
+        "name": "Scientist"
+      },
+      "pirate": {
+        "name": "Pirate"
+      },
+      "adventurer": {
+        "name": "Adventurer"
+      },
+      "soldier": {
+        "name": "Soldier"
+      },
+      "archer": {
+        "name": "Archer"
+      },
+      "gamer": {
+        "name": "Gamer"
+      },
+      "shopkeeper": {
+        "name": "Shopkeeper"
+      },
+      "orc": {
+        "name": "Orc"
+      },
+      "hero": {
+        "name": "Hero"
+      },
+      "guard": {
+        "name": "Guard"
+      },
+      "wizard_blue": {
+        "name": "Blue wizard"
+      },
+      "wizard_purple": {
+        "name": "Purple wizard"
+      },
+      "griblo": {
+        "name": "Griblo"
+      }
+    },
+    "city": {
+      "road_straight": {
+        "name": "Road"
+      },
+      "road_corner": {
+        "name": "Road corner"
+      },
+      "road_crossing": {
+        "name": "Crossing"
+      },
+      "light_post": {
+        "name": "Street light"
+      },
+      "tree_small": {
+        "name": "Street tree"
+      },
+      "arcade_machine": {
+        "name": "Arcade machine"
+      },
+      "claw_machine": {
+        "name": "Claw machine"
+      },
+      "air_hockey": {
+        "name": "Air hockey table"
+      },
+      "basketball_game": {
+        "name": "Basketball game"
+      },
+      "dance_machine": {
+        "name": "Dance machine"
+      },
+      "pinball": {
+        "name": "Pinball machine"
+      },
+      "prize_wheel": {
+        "name": "Prize wheel"
+      },
+      "vending_machine": {
+        "name": "Vending machine"
+      },
+      "shopping_cart": {
+        "name": "Shopping cart"
+      },
+      "fruit_stand": {
+        "name": "Fruit stand"
+      },
+      "flower_stand": {
+        "name": "Flower stand"
+      },
+      "bread_stand": {
+        "name": "Bread stand"
+      },
+      "gacha_machine": {
+        "name": "Toy capsule machine"
+      },
+      "cash_register": {
+        "name": "Checkout counter"
+      },
+      "grandstand": {
+        "name": "Grandstand"
+      },
+      "flag_checkered": {
+        "name": "Checkered flag"
+      }
+    },
+    "tech": {
+      "rowboat": {
+        "name": "Rowboat"
+      },
+      "ambulance": {
+        "name": "Ambulance"
+      },
+      "delivery": {
+        "name": "Delivery van"
+      },
+      "delivery_flat": {
+        "name": "Flatbed van"
+      },
+      "firetruck": {
+        "name": "Fire engine"
+      },
+      "garbage_truck": {
+        "name": "Rubbish truck"
+      },
+      "hatchback_sports": {
+        "name": "Sporty hatchback"
+      },
+      "kart_oobi": {
+        "name": "Kart (Oobi)"
+      },
+      "kart_oodi": {
+        "name": "Kart (Oodi)"
+      },
+      "kart_ooli": {
+        "name": "Kart (Ooli)"
+      },
+      "kart_oopi": {
+        "name": "Kart (Oopi)"
+      },
+      "kart_oozi": {
+        "name": "Kart (Oozi)"
+      },
+      "police": {
+        "name": "Police car"
+      },
+      "race": {
+        "name": "Race car"
+      },
+      "race_future": {
+        "name": "Future racer"
+      },
+      "sedan": {
+        "name": "Saloon car"
+      },
+      "sedan_sports": {
+        "name": "Sports car"
+      },
+      "suv": {
+        "name": "SUV"
+      },
+      "suv_luxury": {
+        "name": "Luxury SUV"
+      },
+      "taxi": {
+        "name": "Taxi"
+      },
+      "tractor": {
+        "name": "Tractor"
+      },
+      "tractor_police": {
+        "name": "Police tractor"
+      },
+      "tractor_shovel": {
+        "name": "Digger"
+      },
+      "truck": {
+        "name": "Truck"
+      },
+      "truck_flat": {
+        "name": "Flatbed truck"
+      },
+      "van": {
+        "name": "Van"
+      },
+      "rowboat_large": {
+        "name": "Big rowboat"
+      },
+      "canoe": {
+        "name": "Canoe"
+      },
+      "fishing_boat": {
+        "name": "Fishing boat"
+      },
+      "tugboat": {
+        "name": "Tugboat"
+      },
+      "speedboat": {
+        "name": "Speedboat"
+      },
+      "sailboat": {
+        "name": "Sailboat"
+      },
+      "houseboat": {
+        "name": "Houseboat"
+      },
+      "buoy": {
+        "name": "Buoy"
+      },
+      "robot_arm": {
+        "name": "Robot arm"
+      },
+      "cog": {
+        "name": "Cog"
+      },
+      "crate_large": {
+        "name": "Large box"
+      },
+      "conveyor": {
+        "name": "Conveyor belt"
+      },
+      "solar_panel": {
+        "name": "Solar panel"
+      }
+    },
+    "winter": {
+      "snowman": {
+        "name": "Snowman"
+      },
+      "snowman_hat": {
+        "name": "Snowman with hat"
+      },
+      "reindeer": {
+        "name": "Reindeer"
+      },
+      "gingerbread": {
+        "name": "Gingerbread man"
+      },
+      "nutcracker": {
+        "name": "Nutcracker"
+      },
+      "christmas_tree": {
+        "name": "Christmas tree"
+      },
+      "tree_snowy": {
+        "name": "Snowy fir"
+      },
+      "present_red": {
+        "name": "Red present"
+      },
+      "present_green": {
+        "name": "Green present"
+      },
+      "candy_cane": {
+        "name": "Candy cane"
+      },
+      "snow_pile": {
+        "name": "Snow pile"
+      },
+      "sled": {
+        "name": "Sled"
+      },
+      "lantern": {
+        "name": "Street lantern"
+      },
+      "cabin_wall": {
+        "name": "Log wall"
+      },
+      "cabin_window": {
+        "name": "Log window"
+      },
+      "cabin_door": {
+        "name": "Log doorway"
+      },
+      "cabin_wall_wreath": {
+        "name": "Log wall with wreath"
+      },
+      "floor_wood": {
+        "name": "Wooden floor"
+      },
+      "floor_stone": {
+        "name": "Stone floor"
+      }
+    },
+    "space": {
+      "astronaut": {
+        "name": "Astronaut"
+      },
+      "astronaut_b": {
+        "name": "Astronaut"
+      },
+      "alien": {
+        "name": "Green alien"
+      },
+      "rover": {
+        "name": "Moon rover"
+      },
+      "craft_racer": {
+        "name": "Space racer"
+      },
+      "craft_cargo": {
+        "name": "Cargo ship"
+      },
+      "craft_speeder": {
+        "name": "Starfighter"
+      },
+      "road_straight": {
+        "name": "Moon road"
+      },
+      "road_corner": {
+        "name": "Moon road bend"
+      },
+      "road_cross": {
+        "name": "Moon road crossing"
+      },
+      "rocket_base": {
+        "name": "Rocket base"
+      },
+      "rocket_fuel": {
+        "name": "Rocket tank"
+      },
+      "rocket_middle": {
+        "name": "Rocket middle"
+      },
+      "rocket_top": {
+        "name": "Rocket nose"
+      },
+      "module": {
+        "name": "Space module"
+      },
+      "corridor": {
+        "name": "Corridor"
+      },
+      "hangar": {
+        "name": "Hangar"
+      },
+      "satellite_dish": {
+        "name": "Satellite dish"
+      },
+      "crystals": {
+        "name": "Crystals"
+      },
+      "crater": {
+        "name": "Crater"
+      },
+      "barrels": {
+        "name": "Fuel barrels"
+      },
+      "ufo": {
+        "name": "UFO"
+      },
+      "ufo_saucer": {
+        "name": "Flying saucer"
+      },
+      "computer": {
+        "name": "Space computer"
+      },
+      "container": {
+        "name": "Space container"
+      },
+      "planet_table": {
+        "name": "Planet hologram table"
+      }
+    },
+    "spooky": {
+      "ghost": {
+        "name": "Ghost"
+      },
+      "skeleton": {
+        "name": "Skeleton"
+      },
+      "zombie": {
+        "name": "Zombie"
+      },
+      "vampire": {
+        "name": "Vampire"
+      },
+      "keeper": {
+        "name": "Gravekeeper"
+      },
+      "gravestone": {
+        "name": "Gravestone"
+      },
+      "gravestone_cross": {
+        "name": "Cross gravestone"
+      },
+      "gravestone_fancy": {
+        "name": "Fancy gravestone"
+      },
+      "coffin": {
+        "name": "Coffin"
+      },
+      "crypt": {
+        "name": "Crypt"
+      },
+      "crypt_large": {
+        "name": "Mausoleum"
+      },
+      "altar": {
+        "name": "Stone altar"
+      },
+      "jack_o_lantern": {
+        "name": "Jack-o'-lantern"
+      },
+      "candles": {
+        "name": "Candles"
+      },
+      "lantern": {
+        "name": "Lantern"
+      },
+      "iron_fence": {
+        "name": "Iron fence"
+      },
+      "stone_wall": {
+        "name": "Low stone wall"
+      },
+      "lamp": {
+        "name": "Old lamp post"
+      },
+      "tree_crooked": {
+        "name": "Crooked pine"
+      },
+      "tree_crooked_autumn": {
+        "name": "Crooked autumn pine"
+      },
+      "bench": {
+        "name": "Bench"
+      }
+    },
+    "home": {
+      "bed_double": {
+        "name": "Double bed"
+      },
+      "sofa": {
+        "name": "Sofa"
+      },
+      "armchair": {
+        "name": "Armchair"
+      },
+      "table_round": {
+        "name": "Round table"
+      },
+      "fridge": {
+        "name": "Fridge"
+      },
+      "stove": {
+        "name": "Stove"
+      },
+      "bathtub": {
+        "name": "Bathtub"
+      },
+      "toilet": {
+        "name": "Toilet"
+      },
+      "tv": {
+        "name": "TV"
+      },
+      "bookcase": {
+        "name": "Bookcase"
+      },
+      "floor_lamp": {
+        "name": "Floor lamp"
+      },
+      "potted_plant": {
+        "name": "Potted plant"
+      },
+      "rug_round": {
+        "name": "Round rug"
+      },
+      "wood_floor": {
+        "name": "Wooden floor"
+      },
+      "wall": {
+        "name": "House wall"
+      },
+      "wall_window": {
+        "name": "Wall with window"
+      },
+      "wall_door": {
+        "name": "Wall with doorway"
+      },
+      "giant_burger": {
+        "name": "Giant cheeseburger"
+      },
+      "giant_donut": {
+        "name": "Giant donut"
+      },
+      "giant_cake": {
+        "name": "Giant birthday cake"
+      },
+      "giant_ice_cream": {
+        "name": "Giant ice cream"
+      },
+      "giant_watermelon": {
+        "name": "Giant watermelon"
+      },
+      "giant_cupcake": {
+        "name": "Giant cupcake"
+      },
+      "bed": {
+        "name": "Bed"
+      }
+    }
+  },
+  "daily": {
+    "title": "Daily word",
+    "hint": "Today's word is from {subject}: {n} letters.",
+    "board": "Guesses",
+    "keyboard": "Keyboard",
+    "enter": "Enter",
+    "back": "Delete letter",
+    "solved": "Solved in {n}!",
+    "missed": "Not today. The word was:",
+    "share": "Copy result",
+    "copied": "Copied!",
+    "toGames": "Play a game",
+    "tomorrow": "A new word comes tomorrow.",
+    "noWords": "No daily words in this language yet.",
+    "cardNew": "A new word to guess. Solve it for a daily crate!",
+    "cardGoing": "{n} guesses left",
+    "cardSolved": "Solved in {n}. Come back tomorrow!",
+    "cardMissed": "Missed today. Come back tomorrow!",
+    "goalDone": "Daily goal done!",
+    "crate": "Daily crate",
+    "subjects": {
+      "biology": "biology",
+      "chemistry": "chemistry",
+      "physics": "physics",
+      "maths": "maths",
+      "geography": "geography",
+      "history": "history",
+      "society": "society",
+      "technology": "technology",
+      "science": "science"
+    },
+    "goals": {
+      "title": "Today's goals",
+      "none": "Open the daily word to get today's goals.",
+      "clear": "Clear {n} rounds of {game}",
+      "any": "Clear {n} rounds of any game",
+      "wpm": "Type {n} words per minute",
+      "perfect": "Clear {game} without a mistake",
+      "reward": "Each goal gives a box. All three give a daily crate too."
+    }
+  },
+  "boxes": {
+    "title": "Boxes",
+    "open": {
+      "one": "Open {count} box",
+      "other": "Open {count} boxes"
+    },
+    "none": "No boxes waiting. Clear a game to earn one!",
+    "later": "Not now? Your boxes wait for you: open them later with the gift button in your world.",
+    "again": "Play again"
+  },
+  "quiz": {
+    "correct": "Correct",
+    "answer": "Your answer",
+    "next": "Next (Enter)",
+    "typeHint": "It moves on as soon as your answer is right. Enter: give up on this one and see the answer.",
+    "pickHint": "Click an answer or press 1–4.",
+    "sky": "Stars in the night sky",
+    "graph": "A graph in a coordinate system",
+    "weakTitle": "Practise more",
+    "weakHelp": "Rounds give you more of the kinds of question you miss, until they go well. Your last miss of each:",
+    "weakEmpty": "Play a few rounds, and what you find hardest shows here.",
+    "weakNone": "Nothing stands out: well done!",
+    "weakStat": "{pct} wrong",
+    "giveUp": "Show the answer"
+  },
+  "courses": {
+    "title": "Texts from",
+    "typing": "Levels 1 and 2 take their words from these texts, and levels 3 and 4 type them.",
+    "cloze": "With a course chosen, every level takes its gaps from that course.",
+    "all": "All texts",
+    "general": "General texts",
+    "naturfag-sf": "Science Vg1",
+    "matematikk-1t": "Maths 1T",
+    "matematikk-r1": "Maths R1",
+    "fysikk-1": "Physics 1",
+    "kjemi-1": "Chemistry 1",
+    "biologi-1": "Biology 1"
+  },
+  "touch": {
+    "hub": {
+      "help": "Tap: place · Remove tool, then tap: remove · Hold on a piece: pick up that item · One finger: turn · Two fingers: move and zoom · ⟳: rotate · The bag: everything you own",
+      "removeHint": "Then tap a piece",
+      "removing": "Removing: tap a piece to take it back",
+      "rotateHint": "⟳ to rotate",
+      "pickHint": "Pick something from the hotbar or the bag",
+      "ground": {
+        "painting": "Painting ground: tap or drag · two fingers move the view"
+      }
+    },
+    "games": {
+      "target": {
+        "typeNumbers": "Tap numbers and + − × ÷",
+        "typeLetters": "Tap tiles, then + − × ÷",
+        "liveHint": "Reach the target to win. ) puts brackets round what you've built. ⌫: undo",
+        "submitHint": "A wrong answer ends the round, so be sure! ) puts brackets round what you've built. ⌫: undo"
+      },
+      "magic": {
+        "howTo": "Tap a square, then tap a number below. Each number once; double-tap a square to empty it. The sums at the ends turn green when a line is right.",
+        "hint": "Tap a square, then a number · double-tap: empty"
+      },
+      "griblo": {
+        "speedSlow": "Normal speed (tap: fast)",
+        "speedFast": "Fast (tap: normal speed)"
+      },
+      "astronomy": {
+        "howTo": "Tap an answer; a few you type. A miss shows the answer and why. Clear with 8 of 10."
+      },
+      "advmath": {
+        "howTo": "Type the logs (fractions like 3/2 or decimals both count) and pick the exact values. A miss shows how. Clear with 8 of 10."
+      },
+      "cloze": {
+        "howTo": "Read the text, then pick the missing word or type it. A miss shows the word and what it means. Clear with 8 of 10."
+      },
+      "graphs": {
+        "howTo": "Read the answer off the graph and type it (whole numbers, decimals or fractions like 1/2) or pick it. A miss shows how to read it. Clear with 8 of 10."
+      },
+      "binary": {
+        "howTo": "Type the answer: it moves on as soon as it's right. Spaces in binary are fine. \"Show the answer\" gives up on a question and shows how it's done. Clear with 8 of 10."
+      },
+      "elements": {
+        "enterHint": "“Show the answer”: skip and see the name. Clear with 10 of 12."
+      },
+      "typing": {
+        "hint": "Tap the text if the keyboard doesn't show. Typos stay red; ⌫ fixes them. Facts come from the knowledge base."
+      }
+    },
+    "quiz": {
+      "pickHint": "Tap an answer.",
+      "typeHint": "It moves on as soon as your answer is right. Stuck? Tap “Show the answer”."
+    },
+    "box": {
+      "openAll": "Open all {n}"
+    }
+  }
+}

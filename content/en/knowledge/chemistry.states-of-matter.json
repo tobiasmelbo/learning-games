@@ -1,0 +1,49 @@
+{
+  "id": "chemistry.states-of-matter",
+  "subject": "chemistry",
+  "title": "Solids, liquids and gases",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Matter can be a solid, a liquid or a gas. In a solid the particles are packed tightly and only vibrate, so it keeps its shape."
+    },
+    {
+      "id": "p2",
+      "text": "In a liquid the particles slide past each other, so it flows and takes the shape of its container. In a gas they move freely and spread out."
+    },
+    {
+      "id": "p3",
+      "text": "Heating ice makes it melt into water, and boiling turns water into steam. Cooling steam makes it condense back into water."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "solid",
+      "explanation": "Matter that keeps its own shape.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "liquid",
+      "explanation": "Matter that flows and takes the shape of its container.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "melt",
+      "explanation": "To turn from a solid into a liquid by heating.",
+      "paragraph": "p3",
+      "daily": true
+    },
+    {
+      "word": "condense",
+      "explanation": "To turn from a gas into a liquid by cooling.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

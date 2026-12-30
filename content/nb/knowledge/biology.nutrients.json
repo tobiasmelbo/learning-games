@@ -1,0 +1,48 @@
+{
+  "id": "biology.nutrients",
+  "subject": "biology",
+  "course": "naturfag-sf",
+  "title": "Næringsstoffer",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Karbohydrater og fett er kroppens viktigste energikilder. Fett gir omtrent dobbelt så mye energi per gram som karbohydrater og proteiner. Kostfiber fra fullkorn, frukt og grønnsaker er bra for tarmen."
+    },
+    {
+      "id": "p2",
+      "text": "Proteiner er bygd av aminosyrer og trengs til muskler, enzymer og hormoner. Kroppen kan ikke lage alle aminosyrene selv. De essensielle aminosyrene må vi få i oss gjennom maten."
+    },
+    {
+      "id": "p3",
+      "text": "Vitaminer og mineraler trengs i små mengder. Jern trengs til hemoglobinet i blodet, og i Norge får mange for lite vitamin D om vinteren. Mer plantebasert mat og mindre matsvinn gjør kostholdet mer bærekraftig."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "kostfiber",
+      "explanation": "Deler av plantemat som vi ikke fordøyer, og som er bra for tarmen.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "protein",
+      "explanation": "Næringsstoff bygd av aminosyrer.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "aminosyrene",
+      "explanation": "Byggesteinene i proteiner.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "jern",
+      "explanation": "Mineral som trengs til hemoglobinet i blodet.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

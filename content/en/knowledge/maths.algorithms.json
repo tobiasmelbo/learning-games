@@ -1,0 +1,48 @@
+{
+  "id": "maths.algorithms",
+  "subject": "maths",
+  "course": "matematikk-1t",
+  "title": "Algorithmic thinking",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 MAT09-02, 1T)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "An algorithm is a precise recipe with a finite number of steps. Algorithmic thinking means breaking a problem into smaller parts, finding patterns and describing the solution so exactly that a computer can follow it."
+    },
+    {
+      "id": "p2",
+      "text": "The bisection method solves equations such as f(x) = 0. If f has different signs at a and b, a zero lies between them. We look at the midpoint, keep the half where the sign changes, and repeat in a loop."
+    },
+    {
+      "id": "p3",
+      "text": "After 10 halvings the interval has become more than 1000 times smaller, because 2^10 = 1024. The program stops when the interval is smaller than the accuracy we want, for example 0.0001."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "algorithm",
+      "explanation": "A precise recipe with a finite number of steps.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "pattern",
+      "explanation": "Something that repeats in a regular way.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "bisection method",
+      "explanation": "Finding a zero by halving the interval again and again.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "midpoint",
+      "explanation": "The point halfway between two others.",
+      "paragraph": "p2",
+      "daily": true
+    }
+  ]
+}

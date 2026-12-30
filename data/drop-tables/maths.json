@@ -1,0 +1,52 @@
+{
+  "game": "maths",
+  "families": ["basic", "city", "characters", "winter", "creatures"],
+  "include": [],
+  "pity": {
+    "rarity": "rare",
+    "after": 10
+  },
+  "tiers": [
+    {
+      "id": "maths.d1",
+      "weights": {
+        "common": 92,
+        "uncommon": 8
+      }
+    },
+    {
+      "id": "maths.d2",
+      "weights": {
+        "common": 80,
+        "uncommon": 20
+      }
+    },
+    {
+      "id": "maths.d3",
+      "weights": {
+        "common": 60,
+        "uncommon": 30,
+        "rare": 10
+      }
+    },
+    {
+      "id": "maths.d4",
+      "weights": {
+        "common": 45,
+        "uncommon": 33,
+        "rare": 11.5,
+        "epic": 4.6
+      }
+    },
+    {
+      "id": "maths.d5",
+      "weights": {
+        "common": 35.5,
+        "uncommon": 31.5,
+        "rare": 11,
+        "epic": 4.4,
+        "legendary": 2
+      }
+    }
+  ]
+}

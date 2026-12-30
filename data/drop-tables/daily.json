@@ -1,0 +1,28 @@
+{
+  "game": "daily",
+  "families": [
+    "basic",
+    "city",
+    "tech",
+    "nature",
+    "fantasy",
+    "creatures",
+    "characters",
+    "winter",
+    "space",
+    "spooky",
+    "home"
+  ],
+  "include": [],
+  "tiers": [
+    {
+      "id": "daily.crate",
+      "weights": {
+        "uncommon": 45,
+        "rare": 26.7,
+        "epic": 9.7,
+        "legendary": 4.3
+      }
+    }
+  ]
+}

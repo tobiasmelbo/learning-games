@@ -1,0 +1,48 @@
+{
+  "id": "physics.work-energy",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Arbeid og energi",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Arbeid er kraft ganger strekning i kraftens retning: W = F * s, målt i joule. Arbeidet som gjøres på et legeme, endrer energien dets. Løfter du 1 kg en meter opp, gjør du omtrent 10 J arbeid."
+    },
+    {
+      "id": "p2",
+      "text": "Kinetisk energi er 1/2 * m * v^2, og potensiell energi i tyngdefeltet er m * g * h. Uten friksjon er summen, den mekaniske energien, bevart. En ball som slippes fra 5 meter, treffer bakken med om lag 10 m/s."
+    },
+    {
+      "id": "p3",
+      "text": "Med friksjon blir noe av energien til varme. Energien er bevart, men kvaliteten synker: elektrisk energi kan brukes til nesten alt, mens lunken varme er lite nyttig. Virkningsgraden er nyttig energi delt på tilført energi."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "arbeid",
+      "explanation": "Kraft ganger strekning i kraftens retning.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "joule",
+      "explanation": "Enheten for energi og arbeid.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "kinetisk",
+      "explanation": "Om energien et legeme har fordi det beveger seg.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "virkningsgraden",
+      "explanation": "Nyttig energi delt på tilført energi.",
+      "paragraph": "p3"
+    }
+  ]
+}

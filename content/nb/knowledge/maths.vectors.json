@@ -1,0 +1,47 @@
+{
+  "id": "maths.vectors",
+  "subject": "maths",
+  "course": "matematikk-r1",
+  "title": "Vektorer",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 MAT03-02, R1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "En vektor har både lengde og retning, som en forflytning eller en kraft. I planet skriver vi den som [3, 4], og lengden er kvadratroten av 3^2 + 4^2, altså 5. Vektorer legges sammen koordinat for koordinat."
+    },
+    {
+      "id": "p2",
+      "text": "Skalarproduktet av [a, b] og [c, d] er a * c + b * d. Det er også lik lengdene ganget med cosinus til vinkelen mellom vektorene. Er skalarproduktet null, står vektorene vinkelrett på hverandre."
+    },
+    {
+      "id": "p3",
+      "text": "En rett linje kan skrives på parameterform: (x, y) = (1, 2) + t * [3, -1]. Hver verdi av parameteren t gir ett punkt. Er t tiden, beskriver uttrykket en gjenstand som beveger seg med konstant fart."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "vektor",
+      "explanation": "En størrelse med både lengde og retning.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "skalarproduktet",
+      "explanation": "a * c + b * d for vektorene [a, b] og [c, d].",
+      "paragraph": "p2"
+    },
+    {
+      "word": "vinkelrett",
+      "explanation": "Med 90 graders vinkel.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "parameterform",
+      "explanation": "En linje skrevet med et startpunkt og en retningsvektor ganget med t.",
+      "paragraph": "p3"
+    }
+  ]
+}

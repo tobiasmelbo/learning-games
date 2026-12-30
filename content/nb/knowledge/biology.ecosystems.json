@@ -1,0 +1,46 @@
+{
+  "id": "biology.ecosystems",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Økosystemer og mangfold",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Et økosystem består av alle organismene i et område og miljøet de lever i. Abiotiske faktorer er livløse, som lys, temperatur, vann og jordsmonn. Biotiske faktorer er andre organismer, som byttedyr, konkurrenter og parasitter."
+    },
+    {
+      "id": "p2",
+      "text": "Biologisk mangfold finnes på tre nivåer: genetisk variasjon innen arter, mangfoldet av arter og mangfoldet av økosystemer. Et artsrikt økosystem tåler ofte endringer bedre, fordi flere arter kan fylle de samme rollene."
+    },
+    {
+      "id": "p3",
+      "text": "Naturen gir oss mat, rent vann, pollinering og opplevelser. Mange mener i tillegg at naturen har egenverdi: at den er verdifull i seg selv, uansett om den er nyttig for oss eller ikke."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "abiotiske",
+      "explanation": "Livløse, som lys, temperatur og vann.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "biotiske",
+      "explanation": "Som handler om levende organismer.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "pollinering",
+      "explanation": "At pollen føres fra blomst til blomst, ofte av insekter.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "egenverdi",
+      "explanation": "Verdi i seg selv, uansett nytte.",
+      "paragraph": "p3"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "physics.electricity",
+  "subject": "physics",
+  "title": "Elektrisitet",
+  "level": 2,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Elektrisitet er en strøm av små ladde partikler som kalles elektroner. Strømmen trenger en lukket krets for å kunne gå."
+    },
+    {
+      "id": "p2",
+      "text": "En lukket sløyfe av ledninger med et batteri og en lyspære er en krets. Hvis kretsen brytes, for eksempel med en bryter, slukker pæra."
+    },
+    {
+      "id": "p3",
+      "text": "Metaller som kobber slipper strømmen lett gjennom, så de er gode ledere. Plast og gummi gjør ikke det, og brukes derfor som isolatorer."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "strøm",
+      "explanation": "Elektrisitet som går gjennom en ledning.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "krets",
+      "explanation": "En lukket sløyfe som strømmen kan gå rundt i.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "bryter",
+      "explanation": "Noe som åpner eller lukker en krets.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "kobber",
+      "explanation": "Et metall som leder strøm godt.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

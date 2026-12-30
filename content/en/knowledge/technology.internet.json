@@ -1,0 +1,48 @@
+{
+  "id": "technology.internet",
+  "subject": "technology",
+  "title": "The internet",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The internet is a huge network that links computers all over the world. Data travels through cables, fibre and radio signals."
+    },
+    {
+      "id": "p2",
+      "text": "Information is split into small packets. Each packet finds its own way across the network and is put back together at the end."
+    },
+    {
+      "id": "p3",
+      "text": "The World Wide Web is the part of the internet made of linked pages. Tim Berners-Lee invented it in 1989."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "network",
+      "explanation": "Computers linked together so they can share data.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "cables",
+      "explanation": "Wires that carry data, sometimes under the sea.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "packet",
+      "explanation": "A small piece of data sent across a network.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "web",
+      "explanation": "The part of the internet made of linked pages.",
+      "paragraph": "p3"
+    }
+  ]
+}

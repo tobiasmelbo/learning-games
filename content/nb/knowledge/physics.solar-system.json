@@ -1,0 +1,43 @@
+{
+  "id": "physics.solar-system",
+  "subject": "physics",
+  "title": "Solsystemet",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Solsystemet har åtte planeter som går i bane rundt sola. Merkur er nærmest sola, og Neptun er lengst unna."
+    },
+    {
+      "id": "p2",
+      "text": "Jupiter er den største planeten. Den er en gasskjempe, og den er så stor at alle de andre planetene ville fått plass inni den."
+    },
+    {
+      "id": "p3",
+      "text": "Månen går i bane rundt jorda omtrent én gang i måneden. Vi ser den fordi den reflekterer lys fra sola."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "bane",
+      "explanation": "Veien en planet eller måne følger rundt noe.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "Jupiter",
+      "explanation": "Den største planeten i solsystemet.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "Månen",
+      "explanation": "Jordas naturlige drabant.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

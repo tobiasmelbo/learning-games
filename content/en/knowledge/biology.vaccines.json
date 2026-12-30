@@ -1,0 +1,47 @@
+{
+  "id": "biology.vaccines",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Vaccines",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "A vaccine contains harmless parts of a microbe, weakened microbes or a recipe for one of their proteins. The immune system learns to recognise them and forms memory cells without our becoming ill."
+    },
+    {
+      "id": "p2",
+      "text": "If we are infected later, the memory cells recognise the germ and quickly start a strong defence with antibodies. Then we do not get ill, or only mildly ill."
+    },
+    {
+      "id": "p3",
+      "text": "When enough people are vaccinated, the infection finds it hard to spread. This also protects those who cannot be vaccinated, such as newborn babies and the very ill. This is called herd immunity. For measles about 95 percent must be immune."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "vaccine",
+      "explanation": "Something that teaches the immune system to recognise a germ.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "memory cells",
+      "explanation": "Immune cells that remember a germ for many years.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "antibodies",
+      "explanation": "Proteins that bind to germs.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "herd immunity",
+      "explanation": "Protection for everyone when enough people are immune.",
+      "paragraph": "p3"
+    }
+  ]
+}

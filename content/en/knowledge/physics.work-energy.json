@@ -1,0 +1,49 @@
+{
+  "id": "physics.work-energy",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Work and energy",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Work is force times distance in the direction of the force: W = F * s, measured in joules. The work done on a body changes its energy. Lifting 1 kg one metre up takes about 10 J of work."
+    },
+    {
+      "id": "p2",
+      "text": "Kinetic energy is 1/2 * m * v^2, and potential energy in a gravitational field is m * g * h. Without friction their sum, the mechanical energy, is conserved. A ball dropped from 5 metres hits the ground at about 10 m/s."
+    },
+    {
+      "id": "p3",
+      "text": "With friction some of the energy turns into heat. The energy is conserved, but its quality falls: electrical energy can be used for almost anything, while lukewarm heat is of little use. Efficiency is useful energy divided by energy supplied."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "work",
+      "explanation": "Force times distance in the direction of the force.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "joule",
+      "explanation": "The unit of energy and work.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "kinetic",
+      "explanation": "Of the energy a body has because it is moving.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "efficiency",
+      "explanation": "Useful energy divided by energy supplied.",
+      "paragraph": "p3"
+    }
+  ]
+}

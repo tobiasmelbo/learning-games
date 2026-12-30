@@ -1,0 +1,42 @@
+{
+  "id": "maths.logistic",
+  "subject": "maths",
+  "course": "matematikk-r1",
+  "title": "Logistisk vekst",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 MAT03-02, R1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Eksponentiell vekst kan ikke vare evig. En bakteriekultur eller en dyrebestand får etter hvert for lite mat og plass. Da avtar veksten, og bestanden nærmer seg en øvre grense, bæreevnen."
+    },
+    {
+      "id": "p2",
+      "text": "En logistisk modell har formen N(t) = B/(1 + a * e^(-kt)), der B er bæreevnen. Grafen er S-formet: nesten eksponentiell i starten, nesten rett rundt halve bæreevnen, og til slutt flater den ut."
+    },
+    {
+      "id": "p3",
+      "text": "Veksten er størst når bestanden er halvparten av bæreevnen. Logistiske modeller brukes om dyrebestander, spredning av sykdom og hvor fort ny teknologi tas i bruk. Med regresjon kan vi tilpasse modellen til data."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "bæreevne",
+      "explanation": "Den største bestanden et miljø kan holde over tid.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "logistisk",
+      "explanation": "Om vekst som flater ut mot en øvre grense.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "bestanden",
+      "explanation": "Antallet individer av en art i et område.",
+      "paragraph": "p3"
+    }
+  ]
+}

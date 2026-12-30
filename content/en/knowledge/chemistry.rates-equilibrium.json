@@ -1,0 +1,47 @@
+{
+  "id": "chemistry.rates-equilibrium",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Reaction rate and equilibrium",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "According to collision theory, particles must collide with enough energy and the right orientation to react. The smallest energy needed is called the activation energy. A higher temperature gives more such collisions."
+    },
+    {
+      "id": "p2",
+      "text": "The reaction rate also rises with higher concentration and larger surface area, which is why fine steel wool burns while a nail does not. A catalyst gives another reaction path with a lower activation energy and is not used up."
+    },
+    {
+      "id": "p3",
+      "text": "Many reactions go both ways. At equilibrium they go equally fast in each direction, so the amounts no longer change. Le Châtelier's principle says that the system counteracts a change, for example by shifting the equilibrium when we add more of a substance."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "collision theory",
+      "explanation": "The theory that particles must collide to react.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "activation energy",
+      "explanation": "The smallest energy needed for a reaction to happen.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "catalyst",
+      "explanation": "A substance that speeds up a reaction without being used up.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "equilibrium",
+      "explanation": "When a reaction goes equally fast both ways.",
+      "paragraph": "p3"
+    }
+  ]
+}

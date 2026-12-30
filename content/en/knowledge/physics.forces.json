@@ -1,0 +1,49 @@
+{
+  "id": "physics.forces",
+  "subject": "physics",
+  "title": "Forces",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "A force is a push or a pull. Forces can make things start moving, stop, speed up, slow down or change direction."
+    },
+    {
+      "id": "p2",
+      "text": "Gravity is the force that pulls objects towards each other. On Earth it pulls everything towards the ground and gives us our weight."
+    },
+    {
+      "id": "p3",
+      "text": "Friction is a force that slows things down when surfaces rub together. It is why a ball rolling on grass stops sooner than one on ice."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "force",
+      "explanation": "A push or a pull.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "gravity",
+      "explanation": "The force that pulls objects towards each other.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "weight",
+      "explanation": "How hard gravity pulls on something.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "friction",
+      "explanation": "A force that slows things down when surfaces rub together.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

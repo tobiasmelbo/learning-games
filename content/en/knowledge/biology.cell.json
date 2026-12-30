@@ -1,0 +1,43 @@
+{
+  "id": "biology.cell",
+  "subject": "biology",
+  "title": "The cell",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The cell is the smallest unit of life. Every living thing is made of one or more cells, from tiny bacteria to blue whales."
+    },
+    {
+      "id": "p2",
+      "text": "The nucleus holds the cell's DNA. DNA is a long molecule that carries the instructions for building and running the body."
+    },
+    {
+      "id": "p3",
+      "text": "Plant cells have a stiff cell wall and chloroplasts. In the chloroplasts, photosynthesis turns sunlight, water and carbon dioxide into sugar."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "cell",
+      "explanation": "The smallest unit of life.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "nucleus",
+      "explanation": "The part of the cell that holds the DNA.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "photosynthesis",
+      "explanation": "How plants make sugar from sunlight, water and carbon dioxide.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

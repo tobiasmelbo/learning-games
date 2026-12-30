@@ -1,0 +1,42 @@
+{
+  "id": "chemistry.bonds",
+  "subject": "chemistry",
+  "course": "naturfag-sf",
+  "title": "Bonds and properties",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "In an ionic bond a metal atom gives electrons to a non-metal atom, and the oppositely charged ions hold together. Salts such as sodium chloride have high melting points and conduct electricity when melted or dissolved in water."
+    },
+    {
+      "id": "p2",
+      "text": "In a covalent bond atoms share pairs of electrons. Water is a polar molecule, and hydrogen bonds between water molecules give water an unusually high boiling point for such a small molecule."
+    },
+    {
+      "id": "p3",
+      "text": "In metals all the atoms share their outermost electrons, like a sea of electrons around positive ions. That is why metals conduct electricity and heat well and can be bent and shaped without cracking."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "ionic bond",
+      "explanation": "A bond between oppositely charged ions.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "covalent",
+      "explanation": "Of a bond in which atoms share pairs of electrons.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "hydrogen bonds",
+      "explanation": "Strong forces between molecules with H bonded to O, N or F.",
+      "paragraph": "p2"
+    }
+  ]
+}

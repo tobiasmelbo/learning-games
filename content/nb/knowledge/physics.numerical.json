@@ -1,0 +1,47 @@
+{
+  "id": "physics.numerical",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Numeriske metoder",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Når akselerasjonen ikke er konstant, gjelder ikke bevegelseslikningene. En fallskjermhopper bremses av luftmotstand som øker med farten, omtrent som k * v^2. Da kan vi regne oss fram numerisk i et program."
+    },
+    {
+      "id": "p2",
+      "text": "Eulers metode deler tiden i små steg dt. I hvert steg regner vi ut kraftsummen og akselerasjonen, og så oppdaterer vi farten med v = v + a * dt og posisjonen med s = s + v * dt."
+    },
+    {
+      "id": "p3",
+      "text": "Programmet viser at fallskjermhopperen nærmer seg en terminalfart, der luftmotstanden er like stor som tyngden og akselerasjonen er null. Med utløst skjerm er terminalfarten bare noen få meter per sekund."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "luftmotstand",
+      "explanation": "Kraften fra lufta som bremser noe som beveger seg.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "numerisk",
+      "explanation": "Med tall, steg for steg, i stedet for med en formel.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "Eulers metode",
+      "explanation": "Å regne seg fram i små tidssteg.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "terminalfart",
+      "explanation": "Farten der luftmotstanden er like stor som tyngden.",
+      "paragraph": "p3"
+    }
+  ]
+}

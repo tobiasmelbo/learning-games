@@ -1,0 +1,47 @@
+{
+  "id": "maths.derivative-rules",
+  "subject": "maths",
+  "course": "matematikk-r1",
+  "title": "Rules of differentiation",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 MAT03-02, R1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The derivative is defined as the limit of (f(x + h) - f(x))/h as h tends to 0. From the definition we can show that x^n has the derivative n * x^(n - 1), that e^x is its own derivative and that ln x has the derivative 1/x."
+    },
+    {
+      "id": "p2",
+      "text": "The product rule is (u * v)' = u' * v + u * v', and the quotient rule is (u/v)' = (u' * v - u * v')/v^2. The chain rule differentiates composite functions: the outer derivative times the derivative of the inner function."
+    },
+    {
+      "id": "p3",
+      "text": "A function is not differentiable where its graph has a corner or a jump. The absolute value |x| has a corner at x = 0: the slope is -1 to the left and 1 to the right, so the derivative does not exist there."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "derivative",
+      "explanation": "The limit that gives the slope of the tangent.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "product rule",
+      "explanation": "(u * v)' = u' * v + u * v'.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "chain rule",
+      "explanation": "The rule for differentiating composite functions.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "corner",
+      "explanation": "A sharp point in a graph.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

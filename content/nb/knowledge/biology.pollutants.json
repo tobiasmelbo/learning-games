@@ -1,0 +1,46 @@
+{
+  "id": "biology.pollutants",
+  "subject": "biology",
+  "course": "naturfag-sf",
+  "title": "Miljøgifter i næringskjeden",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Miljøgifter er stoffer som er giftige, brytes langsomt ned og hoper seg opp i levende organismer. Eksempler er PCB, kvikksølv og enkelte bromerte flammehemmere. Mange av dem er fettløselige og lagres i fettvev."
+    },
+    {
+      "id": "p2",
+      "text": "En organisme tar opp mer miljøgift enn den skiller ut. Det kalles bioakkumulering. Oppover i næringskjeden øker konsentrasjonen for hvert ledd, fordi hvert dyr spiser mange byttedyr. Det kalles biomagnifisering."
+    },
+    {
+      "id": "p3",
+      "text": "Derfor har toppredatorer som isbjørn, sel og store rovfisk mest miljøgifter. Avtaler som Stockholmkonvensjonen forbyr eller begrenser de verste stoffene, og gravide rådes til å unngå enkelte fiskeslag."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "fettløselige",
+      "explanation": "Som løser seg i fett, ikke i vann.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "bioakkumulering",
+      "explanation": "At en organisme samler opp mer av et stoff enn den skiller ut.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "biomagnifisering",
+      "explanation": "At konsentrasjonen av et stoff øker oppover i næringskjeden.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "toppredatorer",
+      "explanation": "Rovdyr øverst i næringskjeden.",
+      "paragraph": "p3"
+    }
+  ]
+}

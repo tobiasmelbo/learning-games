@@ -1,0 +1,48 @@
+{
+  "id": "biology.food-chains",
+  "subject": "biology",
+  "title": "Næringskjeder",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "En næringskjede viser hvem som spiser hvem. Den starter med en plante, som lager sin egen mat av sollys. En plante er en produsent."
+    },
+    {
+      "id": "p2",
+      "text": "Et dyr som spiser andre levende ting, er en konsument. Planteetere spiser planter, rovdyr spiser andre dyr, og altetere spiser begge deler."
+    },
+    {
+      "id": "p3",
+      "text": "Når planter og dyr dør, brytes de ned av nedbrytere som sopp og bakterier. Slik kommer næringen tilbake til jorda, og nye planter kan vokse."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "produsent",
+      "explanation": "En levende ting, som en plante, som lager sin egen mat.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "rovdyr",
+      "explanation": "Dyr som spiser andre dyr.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "altetere",
+      "explanation": "Dyr som spiser både planter og dyr.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "sopp",
+      "explanation": "Levende ting som bryter ned døde planter og dyr.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

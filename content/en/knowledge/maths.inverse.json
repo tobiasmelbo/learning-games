@@ -1,0 +1,43 @@
+{
+  "id": "maths.inverse",
+  "subject": "maths",
+  "course": "matematikk-r1",
+  "title": "Inverse functions",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 MAT03-02, R1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "A function has an inverse if each y-value comes from only one x-value. The inverse goes the opposite way: if f(2) = 5, the inverse function takes 5 to 2. The two graphs are mirror images in the line y = x."
+    },
+    {
+      "id": "p2",
+      "text": "e^x and ln x are inverses of each other, because ln(e^x) = x and e^(ln x) = x for positive x. That is why the graph of ln x is a mirror image of the graph of e^x."
+    },
+    {
+      "id": "p3",
+      "text": "The derivative of an inverse function is 1 divided by the derivative of the original function at the matching point. In this way we can show that ln x has the derivative 1/x, because e^y has the derivative e^y = x."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "inverse",
+      "explanation": "Going the opposite way.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "mirror",
+      "explanation": "Reflected in a line.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "original",
+      "explanation": "The one we started with.",
+      "paragraph": "p3"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "physics.forces",
+  "subject": "physics",
+  "title": "Krefter",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "En kraft er et dytt eller et drag. Krefter kan få ting til å begynne å bevege seg, stoppe, øke farten, bremse eller skifte retning."
+    },
+    {
+      "id": "p2",
+      "text": "Tyngdekraften trekker ting mot hverandre. På jorda trekker den alt ned mot bakken, og den gir oss vekten vår."
+    },
+    {
+      "id": "p3",
+      "text": "Friksjon er en kraft som bremser ting når flater gnis mot hverandre. Derfor stopper en ball som triller på gress, før en ball på is."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "kraft",
+      "explanation": "Et dytt eller et drag.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "tyngdekraften",
+      "explanation": "Kraften som trekker ting mot hverandre.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "vekten",
+      "explanation": "Hvor hardt tyngdekraften trekker i noe.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "friksjon",
+      "explanation": "En kraft som bremser når flater gnis mot hverandre.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

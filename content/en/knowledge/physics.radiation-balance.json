@@ -1,0 +1,42 @@
+{
+  "id": "physics.radiation-balance",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "The Earth's radiation balance",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The Earth receives about 1361 watts per square metre from the Sun outside the atmosphere. Because the Earth is a rotating sphere, the average over its whole surface is a quarter of this, about 340 W/m^2."
+    },
+    {
+      "id": "p2",
+      "text": "About 30 percent of the sunlight is reflected. This fraction is called the albedo. Without an atmosphere the Earth would radiate as much as it absorbs at about -18 degrees Celsius, but the average is around 15 degrees."
+    },
+    {
+      "id": "p3",
+      "text": "The difference is due to the greenhouse effect: water vapour, CO2 and methane absorb infrared radiation and send some of it back towards the ground. When ice and snow melt, the albedo falls, the Earth absorbs more energy and the warming is amplified."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "albedo",
+      "explanation": "The fraction of sunlight that is reflected.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "greenhouse effect",
+      "explanation": "Gases in the air keeping in heat by absorbing infrared radiation.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "water vapour",
+      "explanation": "Water as a gas, the most important greenhouse gas.",
+      "paragraph": "p3"
+    }
+  ]
+}

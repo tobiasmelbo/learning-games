@@ -1,0 +1,42 @@
+{
+  "id": "physics.big-bang",
+  "subject": "physics",
+  "course": "naturfag-sf",
+  "title": "The Big Bang",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "According to the Big Bang theory, the whole universe was extremely hot and dense about 13.8 billion years ago. Since then it has expanded and cooled. The theory does not say what came before; it describes how the universe has developed."
+    },
+    {
+      "id": "p2",
+      "text": "Light from distant galaxies is shifted towards red. This redshift shows that the galaxies are moving away from us, and the further away they are, the faster. That is what we expect if space itself is expanding."
+    },
+    {
+      "id": "p3",
+      "text": "The cosmic background radiation is microwaves from the whole sky, an echo of the hot beginning, now cooled to below three kelvin. The amounts of hydrogen and helium in the universe also match what the theory predicts."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "redshift",
+      "explanation": "Light from something moving away getting a longer wavelength.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "galaxies",
+      "explanation": "Collections of billions of stars, like the Milky Way.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "background radiation",
+      "explanation": "Microwaves from the whole sky, left from the hot young universe.",
+      "paragraph": "p3"
+    }
+  ]
+}

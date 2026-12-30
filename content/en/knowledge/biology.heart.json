@@ -1,0 +1,49 @@
+{
+  "id": "biology.heart",
+  "subject": "biology",
+  "title": "The heart",
+  "level": 1,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The heart is a muscle about the size of your fist. It pumps blood around the body through tubes called blood vessels."
+    },
+    {
+      "id": "p2",
+      "text": "Arteries carry blood away from the heart, and veins bring it back. Tiny vessels called capillaries connect the two."
+    },
+    {
+      "id": "p3",
+      "text": "Blood carries oxygen from the lungs to every cell in the body. A resting adult heart beats about 60 to 100 times a minute."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "heart",
+      "explanation": "A muscle that pumps blood around the body.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "arteries",
+      "explanation": "Blood vessels that carry blood away from the heart.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "veins",
+      "explanation": "Blood vessels that carry blood back to the heart.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "oxygen",
+      "explanation": "The gas the body needs, carried by the blood from the lungs.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

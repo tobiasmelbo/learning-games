@@ -1,0 +1,52 @@
+{
+  "id": "biology.land-use",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Arealbruk og naturforvaltning",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Den største trusselen mot naturmangfoldet i Norge og i verden er at leveområder bygges ned eller endres, for eksempel til veier, hytter, boliger og jordbruk. Myr, gammel skog og kystnatur er særlig utsatt."
+    },
+    {
+      "id": "p2",
+      "text": "Norsk rødliste for arter, laget av Artsdatabanken, viser hvilke arter som står i fare for å dø ut i Norge. Fremmede arter, som brunskogsnegl og hagelupin, kan fortrenge arter som hører hjemme her."
+    },
+    {
+      "id": "p3",
+      "text": "Tiltak for bærekraftig forvaltning er blant annet verneområder, restaurering av myr og bedre planlegging av hvor vi bygger. Naturmangfoldloven sier at kunnskap og føre-var-prinsippet skal ligge til grunn."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "leveområder",
+      "explanation": "Stedene der en art finner mat, ly og partner.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "rødliste",
+      "explanation": "En liste over arter som står i fare for å dø ut.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "fremmede arter",
+      "explanation": "Arter som mennesker har ført til et nytt område.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "verneområder",
+      "explanation": "Områder der naturen er beskyttet ved lov.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "føre-var-prinsippet",
+      "explanation": "Å være forsiktig når vi ikke vet nok om virkningene.",
+      "paragraph": "p3"
+    }
+  ]
+}

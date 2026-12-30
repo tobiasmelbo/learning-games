@@ -1,7 +1,7 @@
-# Learning Games: Design Document
+# Kubium: Design Document
 
-Status: draft v0.4 (2026-12-14). This is the source of truth for what to build.
-"Learning Games" is a working name; it will change once a domain is chosen.
+Status: draft v0.5 (2026-12-14). This is the source of truth for what to build.
+The game is called Kubium (from "kube" and "-ium", like an element); domain kubium.no.
 
 > **For Claude Code:** read this whole document before writing code. Build one
 > milestone at a time ([§15](#15-build-order-and-milestones)), keep every
@@ -115,12 +115,12 @@ able to reach their level fast.
 | Inventory | Grouped by category, with counts. Placing uses one; removing returns it. |
 | Collection | A page with every block, character and creature, locked ones as silhouettes, and every way to get each one. |
 | Stats | Per game: times played, clears, and boxes earned per tier. |
-| Characters | No avatar. Characters and creatures are collectible and placeable. Animals walk around. |
+| Characters | No avatar. Characters, creatures and vehicles are collectible and placeable. Animals walk, hop, fly or swim; cars drive on roads; boats sail on water and rivers. |
 | Rounds | 30 s to 1 min. One item per successful round. |
 | Unlocking | No placement test. A difficulty unlocks by clearing the one before; the first clear of each difficulty gives a bonus drop. |
 | Maths | 5 difficulties. A task and a number input. Includes powers. Finish the set before the timer runs out. |
 | Elements | 5 difficulties. Symbol → typed name only. Common elements first; the top level samples all 118. |
-| Number target | 4 difficulties. Reach a target from a set of numbers with + − × ÷. D1 shows the running value; D2–D4 submit, and a wrong answer loses the round. D4 builds polynomials from expressions. |
+| Number target | 4 difficulties. Reach a target from a set of numbers with + − × ÷. D1–D2 show the running value; D3–D4 submit, and a wrong answer loses the round. D4 builds polynomials from expressions. |
 | Typing | 30 s test in the menu language, 4 difficulties (short words → all words → paragraphs → full passage race). Loot tier = WPM × difficulty multiplier. |
 | Daily | A Wordle-style daily word puzzle using knowledge base keywords, plus 2–3 daily goals. |
 | Knowledge base | One shared base of topic texts, explanations and keywords (school subjects and science). It feeds the typing texts and the daily puzzle words, and later other games. |
@@ -262,8 +262,15 @@ world isn't empty. **[OPEN]** exact contents.
 - **Item:** anything that goes in the inventory and can be placed.
 - **Category:** how the inventory and collection group items:
   `block`, `slope`, `wall`, `floor`, `building`, `nature`, `prop`,
-  `character`, `creature`.
+  `character`, `creature`, `vehicle`.
 - **Shape:** how an item sits in the grid ([§10.2](#102-piece-shapes)).
+- **Movement:** how a character, creature or vehicle moves on its own:
+  `walk`, `hop`, `fly`, `drive`, `sail`, `swim` ([§10.5](#105-creatures-characters-and-vehicles)).
+  Items without it stay put.
+- **Terrain:** what a ground piece is for movers: `road`, `path`, `water`,
+  `river`. Cars drive on roads, boats sail on water and rivers, walkers keep
+  to dry ground ([§10.2](#102-piece-shapes)). Pieces without it are plain
+  ground.
 - **Family:** the theme an item belongs to; families tie items to games.
 - **Rarity:** `common`, `uncommon`, `rare`, `epic`, `legendary`.
 
@@ -282,6 +289,12 @@ nature/fantasy/biology. Any table can `include` items from other families.
 | `fantasy` | elements | Castle Kit, Fantasy Town Kit | tower, castle wall, wizard hut |
 | `creatures` | elements | Kenney animal/creature packs | cat, sheep, fish, dragon-like |
 | `characters` | maths, typing | Kenney character packs | townsfolk, workers, astronaut |
+| `winter` | maths | Holiday Kit | snowman, log cabin walls, reindeer, Christmas tree |
+| `space` | typing, target | Space Kit | astronaut, rocket pieces, space craft, moon roads |
+| `spooky` | elements | Graveyard Kit | ghost, skeleton, gravestones, crypt, iron fence |
+
+All families also feed the daily crate. Pirate Kit items (ships, cannon,
+treasure chest) belong to `fantasy`.
 
 An item can drop from more than one place: a table lists families **and**
 can `include` single items from other families. The collection page shows
@@ -291,7 +304,16 @@ The asset research recommends the 2024–25 Kenney 3D remakes for one shared
 look, with the Island and City kits as the best-covered sets
 ([research report](https://claude.ai/artifact/DCTWaHRVeKSB6EVt7Z4wmY)).
 Different Kenney kits use different unit sizes, so `data/kits.json` stores a
-scale and offset per kit to fit the grid.
+scale per kit to fit the grid (`{ "version": 1, "kits": { "car": { "scale": 0.5 } } }`;
+a missing kit means scale 1, i.e. one model unit is one cell).
+
+**Placing a model in its footprint:** scale it by its kit's scale, centre
+its bounding box on the footprint (x and z) and put its lowest point on the
+floor of the bottom cell. Some Kenney models are not centred on their origin,
+so this avoids per-model offsets. The footprint (`size`), not the model's
+shape, is what collides ([§10.2](#102-piece-shapes)); a model may stick out
+of it a little. The asset picker shows both in a 3D preview and can fit the
+footprint to the model.
 
 ### 6.3 Item catalog format (`data/items.json`)
 
@@ -354,6 +376,30 @@ scale and offset per kit to fit the grid.
       "kit": "animals",
       "stack": [1, 1],
       "movement": "walk"
+    },
+    {
+      "id": "nature.ground_river_straight",
+      "family": "nature",
+      "category": "floor",
+      "shape": "floor",
+      "size": [1, 1, 1],
+      "rarity": "uncommon",
+      "model": "models/nature/ground_riverStraight.glb",
+      "kit": "nature",
+      "stack": [2, 4],
+      "terrain": "river"
+    },
+    {
+      "id": "tech.taxi",
+      "family": "tech",
+      "category": "vehicle",
+      "shape": "vehicle",
+      "size": [1, 1, 1],
+      "rarity": "rare",
+      "model": "models/car/taxi.glb",
+      "kit": "car",
+      "stack": [1, 1],
+      "movement": "drive"
     }
   ]
 }
@@ -364,6 +410,21 @@ scale and offset per kit to fit the grid.
 - `size` is `[width, height, depth]` in cells/levels at rotation 0.
 - `stack` is `[min, max]` copies per drop. Basic blocks drop in stacks so
   players can actually build terrain.
+- `movement` (optional) is set on characters, creatures and vehicles that
+  move; `terrain` (optional) on ground pieces that are road, path, water or
+  river.
+- `uphill` (slopes only, optional): `"n"`, `"e"`, `"s"` or `"w"`, the
+  direction the model rises **as authored** (at `rot` 0). Kenney kits differ
+  (platformer slopes rise north, nature-kit slopes south), so it is stored per
+  model. The asset picker measures it from the model's triangles and shows a
+  top view to confirm. A slope without `uphill` (e.g. a corner piece) is not
+  walkable ([§10.2](#102-piece-shapes)).
+- `through` (passages only): `"ns"`, `"ew"` or `"both"`, the direction of
+  the opening at `rot` 0. `clearance` (passages, and walls with a doorway):
+  how many levels at the bottom are open. The picker measures both
+  ([§10.2](#102-piece-shapes)).
+- The catalog is edited with the local asset picker (`npm run picker`, see
+  README), which also copies the chosen GLBs into `public/models/<kit>/`.
 - Display names come from i18n: `items.<id>.name`.
 - A test checks that every `model` file exists, every item has an English
   name, and every family is reachable from at least one drop table.
@@ -420,12 +481,16 @@ result, not on a pick ([§8.4](#84-game-3-typing)):
     { "id": "typing.t2", "minScore": 25, "weights": { "common": 80, "uncommon": 20 } },
     { "id": "typing.t3", "minScore": 40, "weights": { "common": 60, "uncommon": 30, "rare": 10 } },
     { "id": "typing.t4", "minScore": 60, "weights": { "common": 45, "uncommon": 32, "rare": 18, "epic": 5 } },
-    { "id": "typing.t5", "minScore": 80, "weights": { "common": 35, "uncommon": 33, "rare": 20, "epic": 10, "legendary": 2 } }
+    { "id": "typing.t5", "minScore": 90, "weights": { "common": 35, "uncommon": 33, "rare": 20, "epic": 10, "legendary": 2 } }
   ]
 }
 ```
 
-All numbers are agreed starting values, to tune by playtesting.
+All numbers are agreed starting values, to tune by playtesting. **Rule:**
+within a tier, a rarer item never drops more often than a more common one
+(per item, after dividing by the pool size). `npm run balance-tables` caps
+the weights to keep this after catalog changes; `tests/balance.test.ts`
+checks it. The live weights are in `data/drop-tables/`.
 
 ### 7.3 Performance bonus
 
@@ -460,8 +525,25 @@ The reward moment. A short (1–2 s, skippable with any key) animation: a box
 in the tier's colour shakes and opens, a glow in the item's rarity colour,
 the item model spins on a turntable, "NEW!" if it's the first one, with a
 sound. Then "Play again" (`Enter`) or "Go build". Rarity colours: common
-grey, uncommon green, rare blue, epic purple, legendary gold. Respect
-`prefers-reduced-motion`.
+grey, uncommon green, rare blue, epic purple, legendary gold. Respect the
+Animations setting ([§14](#14-visual-style)).
+
+The box drops in and lands with a squash, then shakes harder and harder. As
+it opens, a white flash goes off and the lid flies away. Rays in the rarity's
+colour turn slowly behind the find, and confetti bursts out: none for a
+common item, 6 to 28 from uncommon up to legendary. The tags and the name
+rise in just after.
+
+**The box pile.** Earned boxes are kept in the save (`boxes`), unopened,
+oldest first. What's inside is rolled when the box is earned, so odds,
+bonuses and pity work as above; the item only reaches the inventory (and
+counts as discovered) when the box is opened (`src/loot/boxes.ts`). The
+results screen offers "Open" or "Play again" (keeping the boxes). Boxes not
+opened wait behind a gold gift button in the hub's top bar, with their count
+(`O`), which opens them one by one (`#/boxes`). Closing the window early
+keeps the rest. A click anywhere opens a shaking box, and clicking "Next"
+within 1.5 s of a reveal opens the next box at once, with no shake, so a
+pile goes quickly.
 
 ### 7.7 Honesty rules
 
@@ -535,11 +617,11 @@ that counts as a mistake, and the player tries again.
 
 | Difficulty | Tasks | Time limit |
 |---|---|---|
-| D1 | + and − within 20, no negative results | 45 s |
-| D2 | + and − within 100; × tables 2–10 | 60 s |
-| D3 | + and − with 3-digit numbers; × up to 12 × 12; exact ÷; squares 1–12 | 60 s |
-| D4 | 2-digit × 1-digit; 3-digit ÷ 1-digit; negatives; squares to 20; cubes to 5; powers of 2 to 2¹⁰ | 60 s |
-| D5 | 2-digit × 2-digit; percentages with integer answers; mixed powers (3⁴, 5³); square roots of perfect squares | 60 s |
+| D1 | + and − within 20, no negative results; the 2, 5 and 10 tables | 50 s |
+| D2 | + and − within 100; all × tables 2–10 (hard facts like 7 × 8 too); squares 1–10 | 60 s |
+| D3 | + and − with 3-digit numbers; the hard facts 6–9 × 6–9 and the 11 and 12 tables; exact ÷ to 12; squares 11–15; square roots to √144 | 60 s |
+| D4 | 2-digit × 1-digit; 3-digit ÷ 1-digit; negatives; squares 13–20 and their roots; cubes 2–5; powers of 2 to 2¹⁰ | 60 s |
+| D5 | 2-digit × 2-digit; percentages with integer answers; mixed powers (3⁴, 5³); squares and roots of bigger numbers (25², √3600) | 75 s |
 
 Starting values, to tune. Tasks come from per-difficulty generators in
 `games/maths/generators.ts` (pure, seedable, unit-tested). Each task has a
@@ -606,7 +688,7 @@ pick a topic for Hard/Expert.
 | 1 Easy | random short words, lowercase, no punctuation | ×0.8 |
 | 2 Medium | random words of any length, lowercase, no punctuation | ×1.0 |
 | 3 Hard | real paragraphs with capitals and punctuation (`. , ' ? !`) | ×1.2 |
-| 4 Expert | race mode: one whole passage, as written; finish it before 30 s if you can | ×1.4 |
+| 4 Expert | real paragraphs, the harder half (digits, symbols, capitals, long words); 95 % accuracy to clear | ×1.4 |
 
 - **WPM:** `(characters in correctly typed words, including spaces / 5) / minutes`.
   Also show accuracy and raw WPM.
@@ -656,25 +738,31 @@ building, then operator buttons `+ − × ÷ ( )`.
 
 **Checking an answer** changes with the difficulty, as the person designed:
 
-- **D1, live:** the running value is shown as you build. When it equals the
+- **D1–D2, live:** the running value is shown as you build. When it equals the
   target, the next target appears at once (like maths). There are no wrong
   answers; the only pressure is the timer.
-- **D2–D4, submit:** no running value. `Enter` submits. A wrong or invalid
+- **D3–D4, submit:** no running value. `Enter` submits. A wrong or invalid
   answer **ends the round as lost**. The screen then shows a correct
   solution, so a loss still teaches something.
 
 | Difficulty | Tiles | Target | Checking | Round | Time |
 |---|---|---|---|---|---|
-| D1 | 4 numbers, 1–10 | 10–50, needs 2–3 tiles | live | 5 targets | 60 s |
-| D2 | 5 numbers: four of 1–10 plus one of 10, 15, 20, 25 | 20–200, needs 3+ tiles | submit | 4 targets | 60 s |
-| D3 | 6 numbers: one or two of 25, 50, 75, 100, the rest 1–10 | 101–999, exact | submit | 2 targets | 60 s |
-| D4 | 4–5 expressions, e.g. `x`, `x + 1`, `x − 2`, `2`, `3` | a polynomial up to degree 3, e.g. `x² + x` | submit | 3 targets | 60 s |
+| D1 | 4 numbers, 1–10 | 10–50, needs 2–3 tiles | live | 1 target | 30 s |
+| D2 | 5 numbers: four of 1–10 plus one of 10, 15, 20, 25 | 20–200, needs 3+ tiles | live | 1 target | 30 s |
+| D3 | 6 numbers: one or two of 25, 50, 75, 100, the rest 1–10 | 101–999, exact | submit | 1 target | 30 s |
+| D4 | 4–5 expressions, e.g. `x`, `x + 1`, `x − 2`, `2`, `3` | a polynomial up to degree 3, e.g. `x² + x` | submit | 1 target | 30 s |
 
-Starting values, to tune by playtesting. D3 is meant to be quite hard.
+Tuned after playtesting: one target in 30 s at every level (it was 2–5
+targets in 60 s, which was too tough). D3 is still meant to be quite hard.
+
+**Brackets:** `(` opens one. `)` closes an open one; with none open it wraps
+everything typed so far, so `3 + 3` becomes `(3 + 3)`, ready for `÷ 2`
+(`closeParen` in `expr.ts`). On a single value, or an expression already
+wrapped whole, it does nothing.
 
 - **Clear:** every target reached before the time runs out.
 - **Score:** time taken (lower is better, stored as `bestTimeMs`).
-- **Flawless:** D1: no `Backspace` or `Esc` used. D2–D4: finished in less
+- **Flawless:** D1–D2: no `Backspace` or `Esc` used. D3–D4: finished in less
   than half the time limit. **[OPEN]**
 - **After the round:** show one solution for every target, also the ones
   you solved, since a shorter route is worth seeing.
@@ -775,9 +863,68 @@ it; finishing all of them gives a second daily crate. Goals
 nudge players across all games and toward their weak spots.
 
 Save: `daily: { date: string; puzzle: { guesses: string[]; solved: boolean };
-goals: { id: string; progress: number; done: boolean }[] }`, reset when the
-date changes. Stats track days played and puzzles solved, but there is no
+goals: { id: string; progress: number; done: boolean }[]; stats: { daysPlayed;
+puzzlesSolved } }`, puzzle and goals reset when the date changes (`stats` has
+a default, so older saves load without a migration).
+
+**As built** (`src/games/daily/`): the word list comes straight from the
+knowledge base at run time (no build step); each pass through the list is a
+new seeded shuffle, so every word comes up once before any repeats. The
+paragraph the word comes from is shown under the explanation rather than
+linked. Goals: 3 a day from "clear 2 or 3 rounds of <game>" (at most one per
+game), "clear 5 rounds of any game", "type 25 or 40 WPM", "clear Element
+symbols without a mistake". The daily card and today's goals sit at the top of
+the Play window (key D); route `#/daily`. Stats track days played and puzzles solved, but there is no
 streak counter that resets.
+
+### 8.7 What to practise, and tips
+
+Each round ends with what's worth practising, and each game gives tips:
+short, concrete, and never the answer before it's earned.
+
+- **Results screen:** a "Practise these" box (open, above the collapsed
+  answer review) with at most three lines, and sometimes one piece of
+  advice. Rounds fill `RoundReport.practice` (`{text, how?}`, already
+  translated) and `tip`.
+  - **Maths:** the tasks missed (most misses first), then the one the
+    clock ran out on, then one clearly slow task (over 5 s and twice the
+    round's median) if there's room. Each shows its answer and the worked
+    steps: "9 × 7 = 10 × 7 − 7 = 70 − 7 = 63". For ÷ and √ the check
+    instead: "8 × 7 = 56".
+  - **Element symbols:** the symbols missed, with where the symbol comes
+    from when it doesn't follow the name in the player's language ("Fe
+    kommer fra latin «ferrum»."). A symbol "follows" when its first letter
+    starts the name and its other letters come in order (Mg in magnesium).
+    21 elements have an `origin` in `content/shared/elements.json`: exactly
+    those whose symbol doesn't follow the English or the Norwegian name (a
+    test keeps it so).
+  - **Typing:** the letters missed twice or more (most first, at most
+    three), with the finger that should take each in touch typing
+    (`src/games/typing/fingers.ts`); below 90% accuracy, advice to slow down.
+  - **Number target:** a target not reached gets one way there, in the
+    open, and advice to get near first.
+- **In the round (maths):** after two misses on one task, a hint shows under
+  the answer field: the first step of the way there ("10 × 7 − 7"), or for
+  ÷ the question turned round ("? × 7 = 56"). Never the answer itself.
+  `src/games/maths/tips.ts` works out the steps from `MathTask.calc`, with
+  one mental strategy per kind:
+  - **+ and −:** make a ten, or split into tens and ones.
+  - **Times tables:** a near ten, a double or a half (×9 = ×10 − once, ×5 =
+    half of ×10, ×4 = double twice).
+  - **Bigger products:** split one factor (23 × 4 = 20 × 4 + 3 × 4).
+  - **÷:** split off a multiple of ten times the divisor.
+  - **Squares, powers, percent and roots:** their own rules.
+
+  Each step is checked to come out at the answer, in whole numbers, for
+  thousands of generated tasks (`tests/tips.test.ts`).
+- **Ready screen:** one tip from the game's list (`games.<id>.tips.t1…`),
+  a new one each round.
+- **Maths game page:** "Practise more" lists the three weakest skills
+  overall (error rate plus slowness, the same score as the mastery bias,
+  from 0.3 up), with their level. Rounds at that level already give more of
+  them. Elements and Typing have their table and keyboard there already.
+- **Harness:** `npm run shots -- --only practice` plays each game badly on
+  purpose, in Norwegian, and checks every part above.
 
 ---
 
@@ -801,8 +948,20 @@ streak counter that resets.
 - Discovered items also show how many you own (in inventory + placed) and the
   date first found.
 - Progress per family ("City 14/32") and overall.
-- Thumbnails rendered at runtime from the GLB to an offscreen canvas and
-  cached. **[OPEN]** or pre-render PNGs with a build script.
+- **Ready-made thumbnails** (`public/thumbs/<id>.webp`, 128 px, about 2 KB
+  each, 0.7 MB for all): `npm run thumbs` draws them in headless Chrome with
+  the game's own code (`renderThumbnail` in `src/hub/thumbnails.ts`).
+  `data/thumbs.json` lists each with a hash of what it was drawn from: the
+  catalog entry (less fields that don't change the look: rarity, family,
+  movement and the like), the kit's entry, the model and its textures, and
+  `models.ts` and `thumbnails.ts`. The hash is also the picture's version in
+  its URL (`?v=`), so a browser keeps it until it changes. A test fails on a
+  stale picture; the script redraws only new and stale ones (`--all` for
+  every one).
+- An item with no ready-made picture yet (new from the picker), or whose file
+  doesn't load, is drawn at runtime as before: the model in an offscreen
+  canvas, one at a time, cards on screen first. The drawing code (three.js)
+  loads only then, so the collection and the bag need no models at all.
 
 ### 9.3 Stats page
 
@@ -826,8 +985,11 @@ Overall: total boxes, items discovered / total, rarest item found.
   config constant (`WORLD_SIZE = { x: 32, y: 12, z: 32 }`) so it's easy to
   change later, and store each world's size in the save so old worlds keep
   working if the default changes.
-- A world starts with a flat base plate at level 0 (a free, non-removable
-  ground) so there's always something to build on. **[OPEN]** base style.
+- **Directions:** `+Y` is up, **north is `-Z`**, east is `+X`, south is
+  `+Z`, west is `-X`. Edges (`edge`), slope directions (`uphill`) and the
+  picker's top view all use this.
+- Level 0 is **painted ground** (§10.8), not a fixed plate: a new world
+  starts with an 8 × 8 field in the middle, and the player paints more.
 - One cell = one Kenney block unit after kit scaling.
 - Positions are integer `(x, y, z)`: `x`/`z` across, `y` up.
 
@@ -843,13 +1005,69 @@ grid supports them like this:
 | `floor` | thin layer at the bottom of a cell | yes | paths, tiles, roads |
 | `wall` | an **edge** of a cell, `size[1]` levels tall | no | fences, walls, windows; placed on the cell side you point at |
 | `prop` | its full `size` volume | no | buildings, trees, furniture, multi-cell (e.g. 2×4×2 skyscraper) |
-| `creature` / `character` | one cell, moves at runtime | no | needs standable ground |
+| `decor` | nothing: no collision, static | no | grass tufts, flowers, small plants; movers walk and drive through it |
+| `passage` | its full `size` volume, with an opening at the bottom | no | arches, gates, tunnels, road gantries; movers pass **under** it in the opening's direction |
+| `creature` / `character` | one cell, moves at runtime | no | needs standable ground (or water for swimmers) |
+| `vehicle` | its `size` volume, moves at runtime | no | cars are placed on `road`, boats on `water`/`river` |
+
+**Terrain.** A `floor`, `block`, `slope` or `passage` piece can carry a `terrain`:
+
+| Terrain | Walk / hop | Drive | Sail / swim | Examples |
+|---|---|---|---|---|
+| none (plain ground) | yes | no | no | grass, stone, sand |
+| `road` | yes | yes | no | road tiles, road ramps and bridges |
+| `path` | yes | no | no | footpaths, wooden and stone bridges |
+| `water` | no | no | yes | water tiles, lake, sea |
+| `river` | no | no | yes | river tiles (counts as water for boats and fish) |
+
+`fly` ignores terrain. A road slope lets cars change level like walkers do
+on slopes.
+
+**Slopes.** A slope is a one-way step between two levels:
+
+- **Direction.** Its uphill direction in the world is the item's `uphill`
+  turned by the piece's `rot` (each step turns 90° clockwise seen from
+  above: n → e → s → w). So `uphill: "n"` at `rot` 1 rises toward east.
+- **Rise and length.** A slope rises `size[1]` levels over its length along
+  the uphill direction (`size[2]` for north/south, `size[0]` for east/west).
+  It is walkable only if it rises at most one level per cell. A long ramp
+  (2 cells, 1 level) is one slope piece with a 2-cell footprint.
+- **Entering.** A mover enters at the low end, moving uphill, and leaves at
+  the high end onto standable ground one level up; or the reverse going
+  down. The sides are blocked, like the side of a wedge.
+- **Height on the slope** is interpolated along the uphill axis, so movers
+  climb smoothly.
+- **Not walkable:** corner slopes (they rise diagonally) and slopes without
+  `uphill`. They still block like a volume piece. Stairs follow the same
+  rules as slopes. **[OPEN]** whether walkers may wade through shallow river tiles,
+and whether a bridge over a river lets boats pass underneath.
 
 Rules (all in `hub/world.ts`, pure functions with unit tests):
 
 - Volume pieces can't overlap. Walls can't share the same edge.
+- `decor` needs support like any piece, and a cell holds at most one
+  `decor`. It never blocks movers. Placing a volume piece into a cell with
+  decor is refused. **[OPEN]** or the decor goes back to the inventory.
 - A piece above level 0 needs support: at least one cell under its footprint
   must be the top of a `block` or a `floor`.
+
+**Passages and doorways.** Some pieces can be walked *through* but not on:
+
+- A `passage` (arch, gate, tunnel) claims its whole footprint, so nothing
+  else can be placed in it and nothing stands on top. Its bottom `clearance`
+  levels are open along `through`, turned by `rot` (`ns` ↔ `ew` on odd
+  rotations; `both` stays). Above the clearance it is solid.
+- A mover may enter a passage cell only from one of its open ends, moving
+  along the opening, and leave at the other end; entering from a closed side
+  is blocked. A mover taller than `clearance` can't pass (all movers are 1
+  level tall for now).
+- A passage stands on the ground like any piece. Movers inside it use the
+  passage's own `terrain` if it has one (a road tunnel or a gantry over the
+  road has `terrain: "road"`, so cars drive through); otherwise it counts as
+  plain ground (walkers only).
+- A `wall` with a `clearance` is a **doorway**: movers may cross its edge
+  through the opening. A wall without one always blocks. Doors are always
+  open. **[OPEN]** doors that open and close.
 - Removing a piece that supports another piece is blocked, with a message.
   **[OPEN]** or remove everything resting on it.
 - Rotation in 90° steps swaps `size[0]` and `size[2]`.
@@ -875,35 +1093,103 @@ Orbit around a target, pan, zoom, with clamps. Right-drag orbit,
 middle-drag or `Space`+drag pan, wheel zoom, `WASD`/arrows pan. A "reset
 view" button. Based on `MapControls`/`OrbitControls`. Touch support later.
 
-### 10.5 Creatures and characters
+### 10.5 Creatures, characters and vehicles
 
-The world is purely creative: creatures and characters bring it to life but
-don't produce anything.
+The world is purely creative: creatures, characters and vehicles bring it to
+life but don't produce anything.
 
-Each creature/character item has a `movement` field in the catalog:
+Each item that moves has a `movement` field in the catalog. Any character or
+creature can have any of the first three (a flying creature, a hopping
+character); vehicles use `drive`, `sail` or `fly`.
 
 | Movement | Behaviour |
 |---|---|
-| `walk` | Picks a random nearby cell it can stand on, walks there (walk animation if the model has one), idles 1–5 s, repeats. |
-| `hop` | Like `walk`, but now and then does a small jump in place or hops to the next cell. |
-| `fly` | Flies between random free air cells within a few levels above the ground, with a gentle bob; lands now and then. |
+| `walk` | Picks a random spot nearby, turns toward it and walks there, idles 1–5 s, repeats. Avoids water. |
+| `hop` | Like `walk`, but moves in small hops. |
+| `fly` | Flies to random free spots in the air a few levels above home, with a gentle bob. |
+| `drive` | Cars. Steers along connected `road` cells to a random spot on the road; never leaves the road. |
+| `sail` | Boats. Steers along connected water (ground or floors marked `water`), turning slowly; slower than cars. Never leaves the water. |
+| `swim` | Fish and other water creatures. Like `sail`, with a small wiggle and bob. |
 
-Collision and pathing (in `hub/creatures.ts`, rules tested in isolation):
+A car placed off-road, or a boat off-water, stays parked until a road or
+water piece connects to it. **[OPEN]** traffic rules (lanes, driving on the
+right) and vehicles larger than one cell.
 
-- **World edges are walls.** Nothing leaves the grid.
-- **Blocks, walls and props block movement.** Walkers can't move into an
-  occupied cell or across a wall edge.
-- **Slopes are walkable:** a walker can move up or down one level by a slope
-  in the slope's direction. Steps of one full block without a slope are
-  blocked (hoppers may jump up one block **[OPEN]**).
-- Walkers stand on the top of blocks, floors and the base plate.
-- Flyers avoid occupied cells and stay inside the grid's height.
-- Movement is grid-based (cell to cell, smoothly interpolated), which keeps
-  pathing cheap. Wander within a few cells of the placement spot.
-- If the world changes under a creature (e.g. its block is removed), it drops
-  or moves to the nearest valid cell.
+Movement is **free, like Minecraft mobs** (`hub/physics.ts`, rules tested in
+isolation; `hub/creatures.ts` drives it). The world is a grid, but movers are
+not: each has a float position, a square collision box sized from its model
+(at most 0.9 wide) and a velocity. It turns gradually toward its goal and
+moves forward, slowing for sharp turns.
+
+- **The edge of the ground is a wall** (§10.8). Nothing leaves the painted
+  ground; a mover whose spot is painted away goes back home.
+- **Blocks, props, slopes and the closed part of passages are solid**; walls
+  and the sides of a passage opening are thin boxes on cell edges. Movers
+  slide along whatever they hit, one axis at a time. Doorways (`clearance`)
+  and passage openings let them through.
+- **Steps and slopes:** rises up to 0.55 are walked up; a slope is a ramp
+  whose height follows its direction.
+- **Jumping:** walkers and hoppers jump onto something up to one block high
+  with room on top. Two blocks is too high.
+- **Gravity:** movers fall off ledges and land on whatever is below. Walkers
+  don't walk off drops deeper than two levels; cars and boats don't leave
+  their level except by slopes.
+- **Terrain:** the cell under a mover's centre must suit it (walkers off
+  water, cars on road, boats on water).
+- **Other movers:** overlapping movers are nudged apart, as in Minecraft.
+- **Conveyors:** a conveyor is a raised floor (catalog `top`, the belt at
+  0.4) with a direction (`belt`, turned with the piece). Walkers and hoppers
+  standing on it are carried along at 0.6 cells/s, slower than walking, on
+  top of their own steps; walls stop them, and off the end they drop to the
+  ground. Only movers can share its cell. While building, a yellow arrow on
+  each belt shows the way it runs.
+- **Wandering:** walkers and hoppers head straight for a random spot within a
+  few cells of home; if they stop getting closer for about a second (a wall,
+  water), they give up and pick another. Cars and boats get their way from
+  the road/water cells (`hub/movement.ts`) and steer through those cells.
+  Flyers only pick spots they can reach in a straight line.
+- If the world changes under a mover (e.g. its block is removed), it falls;
+  if it can no longer stand where it is (something placed on it, its ground
+  painted away or to the wrong kind), it goes back to its home cell.
 - Clicking one shows its name and a short, translatable flavour line.
 - Only the placement cell is saved, not the runtime position.
+- **Driving:** vehicles follow the road (`driveRoute` in `movement.ts`):
+  only between tiles whose `exits` meet, in the right-hand lane
+  (`lanePoint`, `LANE` 0.2), straight ahead three times as often as a turn
+  at junctions, never back except at a dead end. The route is extended a
+  few cells ahead as they go, so they don't stop. A vehicle slows behind
+  anything in its own lane (not oncoming traffic); two vehicles push apart
+  with lane-sized radii, so they pass without bumping.
+- **Made clips:** figures and animals with no clips of their own get clips
+  made in code (`madeClips` in `animated.ts`): limb swings for models with
+  `armLeft`/`armRight`/`legLeft`/`legRight` parts, a waddle (figures) or a
+  trot rock (animals) with bob and squash for one-piece models.
+- **Home markers:** while building (an item picked, remove mode or the
+  ground tool), every mover's home cell shows as a dashed outline (blue for
+  figures, orange for animals, yellow for vehicles) with a line to where the
+  mover is now. Placing on a home cell is refused, so this shows why; the
+  marker can be clicked like the mover (remove, middle-click to pick).
+
+**Animation** (`hub/animated.ts`). Models that come with clips play them;
+the rest stay static (with the old bob and wiggle).
+
+- Figures (mini characters, platformer and graveyard figures): `idle`,
+  `walk` or `sprint` by speed (played faster or slower to match it), `jump`
+  while rising (going up a step), `fall` while dropping, `emote-yes` while
+  talking. Clips cross-fade.
+- Pets (cube pets): `idle`, `walk`, `run`; when they stop they sometimes
+  `eat` or `dance`; fliers and swimmers keep flapping. A pet's seven moving
+  parts are rebuilt once into one skinned mesh (one bone per part), so it
+  costs one draw call, not seven (§10.7).
+
+**Speech bubbles.** When two movers bump into each other they stop, turn to
+each other and talk for about 2.5 s; the second answers a moment later.
+Animals show their emoji (sometimes with a feeling: ❤️ ❓ 🎵), figures say a
+short line for their role (`hub.chatter.<role>`: knight, astronaut, pirate,
+robot, doctor, police, scientist, soldier, adventurer, worker, spooky,
+gingerbread, alien; villager otherwise), vehicles beep or blow a horn. Each
+mover waits 12–18 s before the next chat, and at most four bubbles show at
+once. Bubbles are HTML over the canvas, with a soft blip.
 
 ### 10.6 Multiple worlds
 
@@ -931,7 +1217,165 @@ Collision and pathing (in `hub/creatures.ts`, rules tested in isolation):
 | Weak school PC | 30 fps, < 300 draw calls |
 | First load | < 3 MB before the hub is usable (lazy-load games and models) |
 
-A hidden debug overlay (`?debug`) shows fps and draw calls.
+A hidden debug overlay (`?debug`) shows fps, draw calls and the resolution
+step.
+
+**Behind a window** (`Backdrop` in `scene.ts`): the window's backdrop blurs
+the world, and a blur over a moving picture is worked out again for every
+frame: on a weak graphics card the dearest thing on screen. So the world is
+not drawn behind a window; the last frame stays, blurred once.
+- **Behind a menu** (any window but a round) the world goes on 15 times a
+  second without drawing: movers move and are heard muffled (§10.10), and
+  are where they'd be when the window closes.
+- **During a round** and the daily word nothing moves: the round gets the
+  computer.
+- A frame asked for (a resize, the clock) is still drawn.
+
+The HUD has no backdrop blur either (its panels are 82% opaque).
+
+**One WebGL context for turntables** (box opening): the
+renderer moves to the turntable on screen instead of a new context per box.
+
+**Rounds redraw 4 times a second** for the clock (`TIMER_STEP_MS`), not every
+frame; the time bar glides between steps on the compositor (a `transform`
+transition, no layout).
+
+**Resolution steps** for a slow graphics card: 100%, 75% and 60% of the
+pixel ratio. A step down when the live world runs under 36 fps (the median
+frame gap over 90 frames or 3 seconds) while our code takes under 60% of
+the frame, so fewer pixels will help. Never back up in a session: with
+vsync, frame times can't show the room to. localStorage `lg.fullres` = `1`
+turns this off (the test harness, whose software drawing is slow).
+
+**Slim models** (`npm run slim-models`, also run by the picker on what it
+copies): the clips the game never plays (figures carry 35, it plays 6;
+`USED_CLIPS` in `animated.ts`) and tangents (only normal maps use them; no
+model has one) are dropped with the data only they used; everything else is
+copied byte for byte. 22 MB of models became 14 MB. A test fails on a model
+with something left to drop.
+
+**Offline and fast on a slow network** (`src/sw/worker.js`, built by the
+plugin in `vite.config.ts`):
+- The app's files are stored when the worker installs.
+- Pages come from the network if it answers within 3 s (a new version shows
+  at once), else from the store.
+- Models and pictures are stored the first time they're used. Their stores
+  are named by a hash of all of `public/models` or `public/thumbs`, so a new
+  set starts a new store.
+- A new version's worker waits until no tab has the old one, so a page never
+  loses the files it was built with; old stores go when it takes over.
+- Only in the build: the dev server removes any worker.
+
+`npm run shots -- --prod --only cost` measures a first visit (bytes for the
+hub and the collection) and CPU time with the hub alone, behind the menu and
+during a round; `--prod --only offline` checks the hub, the menu and a round
+with the network gone.
+
+### 10.8 Ground
+
+The 32 × 32 grid is the outer limit; the **ground the player has painted** is
+the world they live in. Pieces at level 0 need ground under them, and movers
+never leave it.
+
+- **Data:** `world.ground`, one character per cell (`z * size.x + x`):
+  `.` none, `g` grass, `s` sand, `w` water, `m` Mars dust, `n` snow, `r` rock.
+  Ground is free and separate from loot. Helpers in `src/hub/ground.ts`.
+- **Start:** a centred 8 × 8 grass field with a small pond in a beach.
+- **Unlock rings:** the paintable square grows from the centre, 8 → 12 → 16 → 20
+  → 24 → 28 → 32, at 0 / 5 / 15 / 35 / 60 / 100 / 150 of *cleared rounds plus
+  solved daily words*. A toast and a sound when a ring opens; while painting,
+  the land outside the square is shaded and the hint line says how many
+  rounds are left.
+- **Painting (tool G):** six swatches and "remove"; click or drag. A stroke is
+  one undo step. Refused: outside the square; removing ground under a piece;
+  water under something that needs land; land under a boat or fish.
+- **Water:** sunk a little (bed down to −0.42, surface at −0.12), with a
+  shader surface (waves, shallow-to-deep colour, foam at the shore). Only
+  boats, fish and floors (bridges, docks) go on water; a floor counts as land
+  for what stands on it. Boats ride the surface, fish swim just under it.
+  The old river and water pieces are retired.
+- **Look:** one generated mesh (`src/hub/terrain.ts`), rebuilt when ground
+  changes: colours blend across type borders, a faint checker shows cells,
+  outer corners are rounded and the edge of the ground gets soil-over-stone
+  walls, so the floating island follows whatever shape is painted. The build
+  grid shows only while building.
+
+#**Road marks** (build mode, `roadmarks.ts`): a line from each road tile's
+middle to every side it opens to, blue where the neighbour's road meets it,
+orange with an end bar where it doesn't. The placement preview of a road
+tile is drawn as if placed.
+
+## 10.9 Time of day
+
+- The world follows the **real local clock** by default
+  (`settings.timeOfDay: "auto"`, checked every minute). The HUD clock opens a
+  slider (live preview while dragging), four presets (sunrise, midday,
+  sunset, night) and "Follow the real clock". A chosen time is saved.
+- `src/hub/daylight.ts` blends hand-picked moments into light colour and
+  strength, fill light, sky gradient, fog, water brightness, stars and a
+  night value. Night is blue and soft, never dark: it has to stay playable.
+- The sun rises in the east and passes south; the moon takes over between
+  20:00 and 05:00. The hand-over happens when the light is dimmest (with a
+  short dip), so the shadows' jump isn't seen.
+- Stars and the moon are painted on the screen-space sky (the default view
+  looks down and sees no 3D sky), kept to the view's aspect.
+- Lamps, lanterns, candles and campfires glow at night: a warm halo and a
+  pool of light on the ground (two draw calls in all, no real lights).
+- Dev: `?dev&time=18.5` shows an hour without saving it.
+
+### 10.10 Sound in the world
+
+Movers make sound from where they are, and **the camera is the listener**:
+zoom in on a cow to hear it moo; from the usual building view the whole world
+murmurs.
+
+- **Who sounds like what** (`src/audio/voices.ts`, pure):
+  - Animals call now and then, each every 10–28 s, with one call in the world
+    at a time (at most one every 1.2 s): meow, woof, moo, oink, roar, the
+    elephant's trumpet, the reindeer's sleigh bells, the fish's bubbles…
+    Hopping animals thump as they land, and the bee buzzes.
+  - Vehicles have engines that follow their speed: a car, a lower truck, a
+    putt-putt tractor, a buzzy kart, a whining racer, a hum for electric ones,
+    a motorboat, waves along a sailing ship's hull, a UFO's warble, a
+    spaceship's rush. Rowing boats splash a paddle stroke. Police cars,
+    ambulances and fire engines sound a short siren now and then while
+    driving.
+  - Speech bubbles sound too:
+    - Figures babble, a syllable per few letters, rising at a question. Each
+      villager has a voice of their own, higher or lower.
+    - Astronauts talk over a radio.
+    - The robot beeps, the ghost goes "wooo", the skeleton rattles, the
+      zombie groans, and the Oobis and the gingerbread man chirp and boing as
+      they hop.
+    - Animals answer with their call; cars honk, ships ring a bell, tugboats
+      blow a foghorn.
+  - A mover you place says hello at once.
+- **Made, not recorded** (`src/audio/recipes.ts`): every sound is a small
+  recipe of oscillators, noise and filters, written as data. There are no
+  audio files to download or license. `npm run shots -- --only sounds`
+  renders them all to `shots/sounds/*.wav` to listen to, with their levels.
+- **Distance** (`src/audio/mix.ts`):
+  - Full loudness within 10 of the camera.
+  - Then fading a little gentler than 1/d: each doubling of the distance
+    keeps 0.57 of it.
+  - Silent from 90 (the camera zooms out to 70).
+  - Left and right follow the screen; nothing is ever fully on one side.
+- **Budget:** at most 6 loops at once (the loudest; one already playing has a
+  head start, so they don't swap back and forth), and at most 8 one-shots at
+  once.
+- **Mixing** (`src/audio/context.ts`):
+  - One AudioContext with a bus for the UI and one for the world, the world
+    a little lower (0.6).
+  - A limiter, so a busy world and a box opening together don't clip.
+  - The world keeps going behind windows, so it is heard by where you are
+    (`setWorldMix`, from App):
+    - in the world: open;
+    - behind a menu window: muffled, quieter and dull, like the blurred
+      backdrop;
+    - during a round and the daily word: silent, nothing to distract.
+  - The sound toggle (M) silences both.
+  - Sound waits for the page's first click or key (the browser's rule) and
+    pauses while the tab is hidden.
 
 ---
 
@@ -1205,6 +1649,28 @@ Not built now, but not blocked:
   accent colour (maths blue, elements green, typing orange, number target purple **[OPEN]**).
 - Accessible contrast, visible focus rings, everything reachable by keyboard.
 
+**Motion** (`src/ui/motion.ts`, `src/ui/Window.tsx`, `window.css`):
+- **Windows** grow out of the button that opened them (Play, the box pile,
+  the menu; by key too) and shrink back into it as they close. The backdrop
+  fades. Other windows pop up from the middle.
+- **Pages inside a window** slide: from the right going deeper (Play → a
+  game → a round), from the left going back. The frame stays; it only
+  changes width and colour, smoothly.
+- **The Play menu:** the daily card and the game tiles pop in one after
+  another.
+- **The bag** slides away as it closes, as it slides in when it opens.
+- **The box opening:** see [§7.6](#76-box-opening).
+- **The Animations setting** ("Follow my computer", "On" or "Off";
+  `settings.reducedMotion` in the save). WCAG 2.3.3, Animation from
+  Interactions: motion that comes from using the page can be turned off.
+  - "Follow my computer" uses the device's "reduce motion" setting.
+  - Off, App puts `reduce-motion` on `<html>` and CSS stops every animation
+    and transition. Windows and the bag go at once rather than staying to
+    animate out, the box neither shakes nor bursts, and the turntable stands
+    still.
+  - Nothing here flashes more than 3 times a second (WCAG 2.3.1). The box's
+    flash is one soft white glow.
+
 ---
 
 ## 15. Build order and milestones
@@ -1247,7 +1713,8 @@ it, reloads, and it's still there.
   English (5–10 topics is enough to start).
 - 4 typing difficulties with unlocking, WPM × multiplier tiers,
   keyboard heatmap.
-- `tech` family.
+- `tech` family, with cars that drive on roads and boats that sail on water
+  and rivers (§10.5); road, water and river terrain pieces.
 
 ### M4b: Number target
 - D1–D3 with generator, solver in a Web Worker, solutions after the round.

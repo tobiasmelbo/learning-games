@@ -1,0 +1,48 @@
+{
+  "id": "history.printing",
+  "subject": "history",
+  "title": "The printing press",
+  "level": 2,
+  "source": "Written for Learning Games",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Before printing, every book had to be copied by hand. Books took a long time to make, so they were rare and expensive."
+    },
+    {
+      "id": "p2",
+      "text": "Around 1450, Johannes Gutenberg in Germany built a printing press that used movable metal letters. Pages could now be printed quickly."
+    },
+    {
+      "id": "p3",
+      "text": "Cheaper books spread news and ideas much faster. More people learned to read, which helped science and education grow."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "printing",
+      "explanation": "Making many copies of text with a machine.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "press",
+      "explanation": "The machine Gutenberg used to print pages.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "Gutenberg",
+      "explanation": "The German who built a printing press with movable letters around 1450.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "ideas",
+      "explanation": "Printed books spread them faster than ever before.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

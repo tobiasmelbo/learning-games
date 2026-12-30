@@ -1,0 +1,48 @@
+{
+  "id": "maths.function-analysis",
+  "subject": "maths",
+  "course": "matematikk-r1",
+  "title": "Drøfting av funksjoner",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 MAT03-02, R1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Fortegnet til den deriverte viser hvor en funksjon vokser og avtar. Der f'(x) > 0, stiger grafen, og der f'(x) < 0, synker den. Der f'(x) skifter fortegn, har grafen et toppunkt eller et bunnpunkt."
+    },
+    {
+      "id": "p2",
+      "text": "Den andrederiverte f''(x) viser krumningen. Er f''(x) > 0, vender grafen den hule siden opp, og er f''(x) < 0, vender den den hule siden ned. Der krumningen skifter, ligger et vendepunkt."
+    },
+    {
+      "id": "p3",
+      "text": "Et eksempel er f(x) = x^3 - 3x. Da er f'(x) = 3x^2 - 3, som er null for x = -1 og x = 1. Grafen har toppunkt i (-1, 2) og bunnpunkt i (1, -2), og f''(x) = 6x gir vendepunkt i origo."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "toppunkt",
+      "explanation": "Et punkt der grafen er høyere enn rett omkring.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "krumningen",
+      "explanation": "Hvilken vei grafen bøyer.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "vendepunkt",
+      "explanation": "Et punkt der krumningen skifter.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "origo",
+      "explanation": "Punktet (0, 0).",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

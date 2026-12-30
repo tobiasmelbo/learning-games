@@ -1,0 +1,52 @@
+{
+  "game": "magic",
+  "families": ["basic", "nature", "home", "winter", "characters"],
+  "include": [],
+  "pity": {
+    "rarity": "rare",
+    "after": 10
+  },
+  "tiers": [
+    {
+      "id": "magic.d1",
+      "weights": {
+        "common": 92,
+        "uncommon": 8
+      }
+    },
+    {
+      "id": "magic.d2",
+      "weights": {
+        "common": 80,
+        "uncommon": 20
+      }
+    },
+    {
+      "id": "magic.d3",
+      "weights": {
+        "common": 60,
+        "uncommon": 30,
+        "rare": 10
+      }
+    },
+    {
+      "id": "magic.d4",
+      "weights": {
+        "common": 45,
+        "uncommon": 33,
+        "rare": 11.5,
+        "epic": 3
+      }
+    },
+    {
+      "id": "magic.d5",
+      "weights": {
+        "common": 35.5,
+        "uncommon": 31.5,
+        "rare": 11,
+        "epic": 2.9,
+        "legendary": 2
+      }
+    }
+  ]
+}
