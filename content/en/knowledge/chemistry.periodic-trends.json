@@ -1,0 +1,52 @@
+{
+  "id": "chemistry.periodic-trends",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Trends in the periodic table",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The periodic table is ordered by atomic number, the number of protons. Elements in the same group have the same number of valence electrons and are therefore chemically alike. The electron configuration of sodium is 2, 8, 1."
+    },
+    {
+      "id": "p2",
+      "text": "Across a period the nuclear charge increases while the electrons go into the same shell. They are pulled in more strongly, so the atomic radius decreases and the ionisation energy increases. Down a group the atoms get larger."
+    },
+    {
+      "id": "p3",
+      "text": "Electronegativity is how strongly an atom pulls on the electrons in a bond. Fluorine has the highest electronegativity. The metals on the left give up electrons easily, while the halogens on the right easily take one up."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "group",
+      "explanation": "A vertical column of the periodic table.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "valence electrons",
+      "explanation": "The electrons in the outermost shell.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "nuclear charge",
+      "explanation": "The positive charge of the nucleus.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "ionisation energy",
+      "explanation": "The energy needed to remove an electron.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "halogen",
+      "explanation": "An element in group 17, such as fluorine and chlorine.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { TopicSchema, wordPools, type Topic } from "../src/content/knowledge";
-import { buildText, meter, points, score, tierFor } from "../src/games/typing/logic";
+import { buildText, hardness, meter, points, score, tierFor } from "../src/games/typing/logic";
 import { mulberry32 } from "../src/loot/rng";
 import typing from "../data/drop-tables/typing.json";
 import { DropTableSchema } from "../src/catalog/schema";
@@ -23,6 +23,20 @@ describe("knowledge base", () => {
         for (const p of t.paragraphs) {
           expect(p.text.length, `${t.id}/${p.id}`).toBeGreaterThanOrEqual(80);
           expect(p.text.length, `${t.id}/${p.id}`).toBeLessThanOrEqual(300);
+        }
+      }
+    });
+  for (const lang of ["en", "nb"])
+    it(`${lang}: texts use only characters a keyboard types, daily words are unique`, () => {
+      // Letters (é and â by dead keys), digits and the symbols on a Norwegian or English keyboard.
+      const typable = /^[A-Za-zÆØÅæøåéâ0-9 .,\-/'?!:()+=*^%<>[\]|;]+$/;
+      const daily = new Map<string, string>();
+      for (const t of load(lang)) {
+        for (const p of t.paragraphs) expect(p.text, `${t.id}/${p.id}`).toMatch(typable);
+        for (const k of t.keywords.filter((k) => k.daily)) {
+          const w = k.word.toLocaleLowerCase();
+          expect(daily.get(w), `${t.id} ${w}`).toBeUndefined();
+          daily.set(w, t.id);
         }
       }
     });
@@ -50,8 +64,16 @@ describe("typing", () => {
   it("texts per difficulty", () => {
     const easy = buildText(1, mulberry32(1), topics);
     expect(easy).toMatch(/^[\p{Ll} ]+$/u);
-    const race = buildText(4, mulberry32(1), topics);
-    expect(topics.some((t) => t.paragraphs.some((p) => p.text === race))).toBe(true);
+    // Level 4: four of the harder half of the passages, as written.
+    const all = topics.flatMap((t) => t.paragraphs.map((p) => p.text));
+    const cut = [...all].map(hardness).sort((a, b) => b - a)[Math.ceil(all.length / 2) - 1]!;
+    for (const seed of [1, 2, 3]) {
+      const text = buildText(4, mulberry32(seed), topics);
+      const used = all.filter((p) => text.includes(p));
+      expect(used.length).toBe(4);
+      expect(used.every((p) => hardness(p) >= cut)).toBe(true);
+    }
+    expect(hardness("Water boils at 100 degrees.")).toBeGreaterThan(hardness("the cat sat on the mat."));
   });
   it("WPM counts only fully correct words", () => {
     const text = "the cat sat on";
@@ -73,7 +95,7 @@ describe("typing", () => {
 describe("box meter", () => {
   const table = DropTableSchema.parse(typing);
   it("names the box on track for and the points to the next", () => {
-    // Tiers from 0, 25, 40, 60, 80 points.
+    // Tiers from 0, 25, 40, 60, 90 points.
     expect(meter(table, 10, true)).toMatchObject({ tier: 0, next: { tier: 1, missing: 15 } });
     expect(meter(table, 40, true)).toMatchObject({ tier: 2, next: { tier: 3, missing: 20 } });
     expect(meter(table, 59.2, true).next).toEqual({ tier: 3, missing: 1 });
@@ -83,9 +105,10 @@ describe("box meter", () => {
   it("no box while the round wouldn't clear; the bar runs past the top box", () => {
     expect(meter(table, 50, false).tier).toBe(-1);
     const m = meter(table, 0, true);
-    expect(m.marks).toEqual([0, 0.25, 0.4, 0.6, 0.8]);
-    expect(meter(table, 100, true).fill).toBe(1);
-    expect(meter(table, 50, true).fill).toBe(0.5);
+    // The bar runs to 90 × 1.25 = 112.5 points.
+    expect(m.marks).toEqual([0, 25, 40, 60, 90].map((x) => x / 112.5));
+    expect(meter(table, 112.5, true).fill).toBe(1);
+    expect(meter(table, 45, true).fill).toBe(0.4);
   });
 });
 

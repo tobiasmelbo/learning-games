@@ -1,0 +1,52 @@
+{
+  "game": "griblo",
+  "families": ["basic", "fantasy", "tech", "spooky", "characters"],
+  "include": [],
+  "pity": {
+    "rarity": "rare",
+    "after": 10
+  },
+  "tiers": [
+    {
+      "id": "griblo.d1",
+      "weights": {
+        "common": 92,
+        "uncommon": 8
+      }
+    },
+    {
+      "id": "griblo.d2",
+      "weights": {
+        "common": 80,
+        "uncommon": 20
+      }
+    },
+    {
+      "id": "griblo.d3",
+      "weights": {
+        "common": 60,
+        "uncommon": 30,
+        "rare": 10
+      }
+    },
+    {
+      "id": "griblo.d4",
+      "weights": {
+        "common": 45,
+        "uncommon": 33,
+        "rare": 11.5,
+        "epic": 4.5
+      }
+    },
+    {
+      "id": "griblo.d5",
+      "weights": {
+        "common": 35.5,
+        "uncommon": 31.5,
+        "rare": 11,
+        "epic": 4.3,
+        "legendary": 2
+      }
+    }
+  ]
+}

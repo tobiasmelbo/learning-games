@@ -1,0 +1,52 @@
+{
+  "game": "binary",
+  "families": ["tech", "space", "basic", "characters"],
+  "include": [],
+  "pity": {
+    "rarity": "rare",
+    "after": 10
+  },
+  "tiers": [
+    {
+      "id": "binary.d1",
+      "weights": {
+        "common": 92,
+        "uncommon": 8
+      }
+    },
+    {
+      "id": "binary.d2",
+      "weights": {
+        "common": 80,
+        "uncommon": 20
+      }
+    },
+    {
+      "id": "binary.d3",
+      "weights": {
+        "common": 60,
+        "uncommon": 30,
+        "rare": 10
+      }
+    },
+    {
+      "id": "binary.d4",
+      "weights": {
+        "common": 45,
+        "uncommon": 32,
+        "rare": 13.8,
+        "epic": 5
+      }
+    },
+    {
+      "id": "binary.d5",
+      "weights": {
+        "common": 35,
+        "uncommon": 26.5,
+        "rare": 11.4,
+        "epic": 4.3,
+        "legendary": 1
+      }
+    }
+  ]
+}

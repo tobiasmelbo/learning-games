@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { HEAR, MAX_LOOPS, NEAR, ROLLOFF, chooseLoops, falloff, panOf } from "../src/audio/mix";
+import { HEAR, LISTENER, MAX_LOOPS, NEAR, ROLLOFF, chooseLoops, falloff, panOf } from "../src/audio/mix";
 import {
   CALLS,
   LOOPS,
+  MACHINES,
   STEPS,
   TALK,
   babble,
@@ -40,6 +41,22 @@ describe("falloff and pan", () => {
       expect(g).toBeLessThanOrEqual(last);
       last = g;
     }
+  });
+  it("is quiet from the usual building view, and only near the middle of the screen", () => {
+    // The camera 50 from the point it looks at: the listener is 20 above it.
+    const up = 50 * LISTENER;
+    const at = (r: number) => falloff(Math.hypot(up, r));
+    expect(at(0)).toBeLessThan(0.01);
+    expect(at(10)).toBeLessThan(at(0));
+    expect(at(30)).toBeLessThan(0.02);
+    // Zoomed in close, what's in the middle is at full loudness.
+    expect(falloff(Math.hypot(8 * LISTENER, 2))).toBe(1);
+    // Fully zoomed out (70), nothing.
+    expect(falloff(70 * LISTENER)).toBeLessThan(0.02);
+    // Zooming in brings it up: camera 20 away, then 15; 30 is near silent.
+    expect(falloff(30 * LISTENER)).toBeLessThan(0.05);
+    expect(falloff(20 * LISTENER)).toBeGreaterThan(0.1);
+    expect(falloff(15 * LISTENER)).toBeGreaterThan(0.25);
   });
   it("pans right for things on the right, never all the way", () => {
     expect(panOf(0, -10)).toBe(0);
@@ -94,7 +111,7 @@ function valid(name: string, r: Recipe) {
 
 describe("recipes", () => {
   it("are all playable and short", () => {
-    for (const [k, r] of Object.entries({ ...CALLS, ...STEPS, ...TALK })) valid(k, r);
+    for (const [k, r] of Object.entries({ ...CALLS, ...STEPS, ...TALK, ...MACHINES })) valid(k, r);
     for (const s of ["Hi!", "Well met, friend!", "Where is the treasure?", "🐶 ❤️"])
       valid(s, babble(s, 1, Math.random));
     valid("radio", radio(babble("Ground control", 1, Math.random)));

@@ -1,0 +1,42 @@
+{
+  "id": "maths.polynomial-division",
+  "subject": "maths",
+  "course": "matematikk-1t",
+  "title": "Polynomial division",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 MAT09-02, 1T)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Polynomial division works like ordinary long division. For example (x^2 + 5x + 6) / (x + 2) = x + 3, because (x + 2)(x + 3) = x^2 + 5x + 6. If the division does not come out even, there is a remainder."
+    },
+    {
+      "id": "p2",
+      "text": "If P(a) = 0, then x - a is a factor of the polynomial P(x). For P(x) = x^3 - 6x^2 + 11x - 6 we see that P(1) = 0. We can then divide by x - 1 and get x^2 - 5x + 6, which we can factorise further."
+    },
+    {
+      "id": "p3",
+      "text": "In this way we can write P(x) = (x - 1)(x - 2)(x - 3) and solve P(x) = 0 or the inequality P(x) > 0 with a sign chart. Polynomial division is also used to rewrite rational expressions."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "polynomial division",
+      "explanation": "Dividing one polynomial by another.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "remainder",
+      "explanation": "What is left when a division does not come out even.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "factor",
+      "explanation": "Something multiplied by something else in a product.",
+      "paragraph": "p2",
+      "daily": true
+    }
+  ]
+}

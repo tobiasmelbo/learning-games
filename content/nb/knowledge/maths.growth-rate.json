@@ -1,0 +1,47 @@
+{
+  "id": "maths.growth-rate",
+  "subject": "maths",
+  "course": "matematikk-1t",
+  "title": "Vekstfart og derivert",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 MAT09-02, 1T)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Gjennomsnittlig vekstfart forteller hvor mye en funksjon endrer seg per enhet i et intervall. Den er stigningstallet til linjen gjennom to punkter på grafen: (f(b) - f(a))/(b - a)."
+    },
+    {
+      "id": "p2",
+      "text": "Momentan vekstfart er vekstfarten i ett bestemt punkt. Den finner vi som stigningstallet til tangenten der. Et eksempel er farten på speedometeret, mens gjennomsnittsfarten er strekning delt på tid."
+    },
+    {
+      "id": "p3",
+      "text": "Den deriverte f'(x) er momentan vekstfart for hver x. Er f(x) = x^2, er f'(x) = 2x, så i x = 3 stiger grafen med 6 per enhet. Der f'(x) = 0, kan grafen ha et toppunkt eller et bunnpunkt."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "stigningstallet",
+      "explanation": "Hvor mye en linje stiger per enhet bortover.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "tangent",
+      "explanation": "En linje som berører grafen i ett punkt med samme stigning.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "momentan",
+      "explanation": "I ett bestemt øyeblikk eller punkt.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "deriverte",
+      "explanation": "Funksjonen som gir momentan vekstfart for hver x.",
+      "paragraph": "p3"
+    }
+  ]
+}

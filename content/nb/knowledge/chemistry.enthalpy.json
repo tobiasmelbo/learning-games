@@ -1,0 +1,49 @@
+{
+  "id": "chemistry.enthalpy",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Entalpi",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Entalpiendringen, delta H, er varmen en reaksjon gir fra seg eller tar opp ved konstant trykk. I en eksoterm reaksjon er delta H negativ, og omgivelsene blir varmere. I en endoterm reaksjon er delta H positiv."
+    },
+    {
+      "id": "p2",
+      "text": "Å bryte bindinger krever energi, og når nye bindinger dannes, frigjøres energi. Er bindingene i produktene sterkere enn i reaktantene, blir reaksjonen eksoterm. Forbrenning av metan er et eksempel."
+    },
+    {
+      "id": "p3",
+      "text": "Hess' lov sier at entalpiendringen er den samme uansett hvilken vei reaksjonen går. Med et kalorimeter kan vi måle temperaturendringen i vann og regne ut varmen med q = c * m * dT."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "entalpi",
+      "explanation": "Et mål for energien i et stoff, brukt om varme ved konstant trykk.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "eksoterm",
+      "explanation": "Om en reaksjon som gir fra seg varme.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "endoterm",
+      "explanation": "Om en reaksjon som tar opp varme.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "kalorimeter",
+      "explanation": "Et isolert kar for å måle varme fra reaksjoner.",
+      "paragraph": "p3"
+    }
+  ]
+}

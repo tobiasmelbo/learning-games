@@ -1,0 +1,49 @@
+{
+  "id": "physics.fusion",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Fusion and stars",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "In the core of the Sun, hydrogen nuclei fuse into helium. This is called fusion. A helium nucleus has slightly less mass than the four hydrogen nuclei it is made from, and the missing mass becomes energy according to E = m * c^2."
+    },
+    {
+      "id": "p2",
+      "text": "Every second the Sun turns about 4 million tonnes of mass into energy. Fusion needs enormous temperature and pressure, because the positive nuclei repel each other. In the Sun's core it is about 15 million degrees."
+    },
+    {
+      "id": "p3",
+      "text": "Large stars make heavier elements such as carbon, oxygen and iron. Elements heavier than iron form when nuclei capture neutrons, in old giant stars, in supernovae and when neutron stars collide. We are made of stardust."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "fusion",
+      "explanation": "Light nuclei joining into heavier ones.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "helium",
+      "explanation": "The element formed when hydrogen fuses.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "supernovae",
+      "explanation": "Huge explosions of large stars.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "stardust",
+      "explanation": "Matter that was made in stars.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

@@ -415,3 +415,85 @@
   font-weight: 700;
   border: 2px solid var(--line);
 }
+
+/* Touch number pad (Keypad.tsx, DECISIONS.md 145) */
+.keypad {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(300px, 100%);
+  margin: 12px auto 4px;
+}
+.pad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.pad-row.letters {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.pad-key {
+  height: 52px;
+  padding: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 3px 0 var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.pad-key:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--line);
+  background: var(--panel-2);
+}
+.pad-key.back {
+  color: var(--muted);
+}
+.pad-key.enter {
+  font-size: 14px;
+  line-height: 1.1;
+  color: #fff;
+  background: var(--warn);
+  border-color: #c88a0c;
+  box-shadow: 0 3px 0 #c88a0c;
+}
+
+/* Rounds on phones and short screens (DECISIONS.md 145): less air around the task. */
+@media (max-width: 600px), (max-height: 560px) {
+  .task {
+    font-size: 44px;
+    margin: var(--space-3) 0;
+  }
+  .answer {
+    font-size: 32px;
+    width: min(220px, 100%);
+    padding: 4px 8px;
+  }
+  .dots {
+    margin: var(--space-3) 0;
+  }
+}
+/* A phone on its side: the pad goes two rows wide instead of four high. */
+@media (max-height: 560px) and (min-width: 600px) {
+  .keypad {
+    width: min(520px, 100%);
+    margin-top: 8px;
+  }
+  .pad-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+  .pad-key {
+    height: 42px;
+    font-size: 20px;
+  }
+  .task {
+    font-size: 36px;
+    margin: var(--space-2) 0;
+  }
+}

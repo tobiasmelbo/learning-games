@@ -1,0 +1,42 @@
+{
+  "id": "chemistry.naming",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Navnsetting i kjemi",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Kjemikere bruker felles regler for navn, laget av IUPAC. De rette alkanene heter metan, etan, propan og butan for en til fire karbonatomer, og så pentan, heksan og videre med greske tallord."
+    },
+    {
+      "id": "p2",
+      "text": "Navnet forteller om funksjonelle grupper: endelsen -ol betyr en alkohol, som etanol, og -syre en karboksylsyre, som etansyre. Tallet i propan-2-ol viser at OH-gruppen sitter på karbonatom nummer to."
+    },
+    {
+      "id": "p3",
+      "text": "Ioniske forbindelser får navn etter ionene, med det positive ionet først: natriumklorid, NaCl, og kalsiumkarbonat, CaCO3. Kan metallet ha flere ladninger, står ladningen i parentes, som i jern(III)oksid, Fe2O3."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "alkan",
+      "explanation": "Hydrokarbon med bare enkeltbindinger.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "endelsen",
+      "explanation": "Slutten av et ord, som -ol.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "ioniske forbindelser",
+      "explanation": "Stoffer bygd av positive og negative ioner.",
+      "paragraph": "p3"
+    }
+  ]
+}

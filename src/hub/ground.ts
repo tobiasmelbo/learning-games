@@ -94,12 +94,13 @@ export function inUnlocked(
 
 // --- what may stand where ---
 
-/** Items that belong on water: boats and swimmers, and floors (bridges, jetties). */
+/** Items that belong on water: boats and swimmers, floors (bridges, jetties), lilies and buoys. */
 export const waterItem = (item: Item): boolean =>
-  item.movement === "sail" || item.movement === "swim" || item.shape === "floor";
+  item.movement === "sail" || item.movement === "swim" || item.shape === "floor" || !!item.water;
 
-/** Items that must be on water. */
-export const needsWater = (item: Item): boolean => item.movement === "sail" || item.movement === "swim";
+/** Items that must be on water: boats, swimmers, and catalog `water` (a lily, a buoy). */
+export const needsWater = (item: Item): boolean =>
+  item.movement === "sail" || item.movement === "swim" || !!item.water;
 
 export type GroundError = "ground" | "water" | "land";
 

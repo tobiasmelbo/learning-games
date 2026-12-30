@@ -6,11 +6,22 @@
 import { formatPercent, t } from "../../i18n";
 import type { DropTable } from "../../catalog/schema";
 import { TIER_COLOURS } from "../../ui/tiers";
-import { CLEAR_ACCURACY, meter } from "./logic";
+import { meter } from "./logic";
 
 const label = (tier: number) => `T${tier + 1}`;
 
-export function BoxMeter({ table, points, clears }: { table: DropTable; points: number; clears: boolean }) {
+export function BoxMeter({
+  table,
+  points,
+  clears,
+  need,
+}: {
+  table: DropTable;
+  points: number;
+  clears: boolean;
+  /** Accuracy needed to clear. */
+  need: number;
+}) {
   const m = meter(table, points, clears);
   const colour = m.tier >= 0 ? TIER_COLOURS[Math.min(m.tier, TIER_COLOURS.length - 1)]! : "var(--muted)";
   return (
@@ -31,7 +42,7 @@ export function BoxMeter({ table, points, clears }: { table: DropTable; points: 
       </div>
       <div class="boxmeter-text">
         {m.tier < 0 ? (
-          t("games.typing.meter.needAccuracy", { pct: formatPercent(CLEAR_ACCURACY) })
+          t("games.typing.meter.needAccuracy", { pct: formatPercent(need) })
         ) : (
           <>
             <b style={{ color: colour }}>{t("games.typing.meter.box", { tier: label(m.tier) })}</b>

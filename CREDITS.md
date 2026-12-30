@@ -1,6 +1,6 @@
 # Credits
 
-Learning Games (working name) is built on the work of others. Thank you!
+Kubium is built on the work of others. Thank you!
 
 The in-site About page (`#/about`) shows the same list, translated. Keep the
 two in sync: the page reads from `data/credits.json`, and this file is the

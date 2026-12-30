@@ -1,0 +1,47 @@
+{
+  "id": "maths.quadratics",
+  "subject": "maths",
+  "course": "matematikk-1t",
+  "title": "Andregradsfunksjoner",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 MAT09-02, 1T)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Kvadratsetningene er (a + b)^2 = a^2 + 2ab + b^2 og (a - b)^2 = a^2 - 2ab + b^2. Konjugatsetningen er (a + b)(a - b) = a^2 - b^2. De gjør det lettere å faktorisere og å regne i hodet."
+    },
+    {
+      "id": "p2",
+      "text": "En andregradsligning ax^2 + bx + c = 0 kan løses med abc-formelen. Diskriminanten b^2 - 4ac avgjør antall løsninger: positiv gir to, null gir en og negativ gir ingen reelle løsninger."
+    },
+    {
+      "id": "p3",
+      "text": "Grafen til f(x) = ax^2 + bx + c er en parabel. Er a positiv, vender den den hule siden opp og har et bunnpunkt. Symmetrilinjen går gjennom bunnpunktet eller toppunktet, der x = -b/(2a)."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "kvadratsetningene",
+      "explanation": "Regler for å gange ut (a + b)^2 og (a - b)^2.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "konjugatsetningen",
+      "explanation": "(a + b)(a - b) = a^2 - b^2.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "diskriminanten",
+      "explanation": "b^2 - 4ac, som avgjør antall løsninger av en andregradsligning.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "parabel",
+      "explanation": "Grafen til en andregradsfunksjon.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "biology.pollutants",
+  "subject": "biology",
+  "course": "naturfag-sf",
+  "title": "Pollutants in the food chain",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Persistent pollutants are toxic, break down slowly and build up in living organisms. Examples are PCBs, mercury and some brominated flame retardants. Many of them dissolve in fat and are stored in fatty tissue."
+    },
+    {
+      "id": "p2",
+      "text": "An organism takes up more of the pollutant than it gets rid of. This is called bioaccumulation. Higher up the food chain the concentration rises at each step, because each animal eats many prey. This is called biomagnification."
+    },
+    {
+      "id": "p3",
+      "text": "That is why top predators such as polar bears, seals and large predatory fish carry the most pollutants. Agreements such as the Stockholm Convention ban or limit the worst substances, and pregnant women are advised to avoid some kinds of fish."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "mercury",
+      "explanation": "A toxic metal that builds up in fish.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "bioaccumulation",
+      "explanation": "An organism collecting more of a substance than it gets rid of.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "biomagnification",
+      "explanation": "The concentration of a substance rising up the food chain.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "top predators",
+      "explanation": "Predators at the top of the food chain.",
+      "paragraph": "p3"
+    }
+  ]
+}

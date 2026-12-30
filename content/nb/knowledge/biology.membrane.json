@@ -1,0 +1,48 @@
+{
+  "id": "biology.membrane",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Cellemembranen",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Cellemembranen er et dobbelt lag av fosfolipider med proteiner i. Den vannelskende hodedelen vender ut mot vannet, og de vannskyende halene vender innover. Modellen kalles den flytende mosaikkmodellen."
+    },
+    {
+      "id": "p2",
+      "text": "Små molekyler som O2 og CO2 diffunderer gjennom membranen fra høy til lav konsentrasjon. Vann går gjennom ved osmose. Aktiv transport bruker energi fra ATP til å pumpe stoffer mot konsentrasjonsforskjellen."
+    },
+    {
+      "id": "p3",
+      "text": "Celler kommuniserer med signalstoffer. Et hormon som insulin binder seg til en reseptor i membranen, og det setter i gang en kjede av reaksjoner inne i cellen. Slik kan ett molekyl utenfor styre mye inne i cellen."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "fosfolipider",
+      "explanation": "Fettstoffer med et vannelskende hode og vannskyende haler.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "osmose",
+      "explanation": "At vann går gjennom en membran mot høyere konsentrasjon av løste stoffer.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "aktiv transport",
+      "explanation": "Transport som bruker energi til å pumpe stoffer.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "reseptor",
+      "explanation": "Et protein som et signalstoff binder seg til.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

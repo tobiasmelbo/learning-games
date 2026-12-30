@@ -1,0 +1,49 @@
+{
+  "id": "maths.limits",
+  "subject": "maths",
+  "course": "matematikk-r1",
+  "title": "Limits and continuity",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 MAT03-02, R1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The limit of f(x) as x tends to a is the value f(x) approaches when x gets close to a. The function (x^2 - 1)/(x - 1) is not defined at x = 1, but its limit there is 2, because the expression equals x + 1 for every other x."
+    },
+    {
+      "id": "p2",
+      "text": "A function is continuous at x = a if f(a) exists and equals the limit there; the graph can then be drawn without lifting the pencil. A step function, such as postage by weight, has jumps and is discontinuous."
+    },
+    {
+      "id": "p3",
+      "text": "As x tends to infinity, we can find limits by dividing by the highest power. For example, (3x + 1)/(x - 2) tends to 3, and the graph has a horizontal asymptote y = 3."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "limit",
+      "explanation": "The value a function approaches.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "continuous",
+      "explanation": "Without breaks: the graph can be drawn without lifting the pencil.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "jump",
+      "explanation": "A sudden step in a graph.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "infinity",
+      "explanation": "Larger than any number.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

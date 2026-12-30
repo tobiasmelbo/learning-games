@@ -1,6 +1,7 @@
 // The ONLY module that touches localStorage (DESIGN.md §11.1).
 
 import { migrate } from "./migrations";
+import { replaceRemoved } from "./replaced";
 import { HISTORY_CAP, SCHEMA_VERSION, SaveSchema, newSave, type Save } from "./schema";
 
 export const KEY = "lg.save";
@@ -27,7 +28,10 @@ export function parseSave(text: string): { save: Save; migrated: boolean } {
   const raw = JSON.parse(text) as Record<string, unknown>;
   const from = raw.schema;
   const data = migrate(raw, SCHEMA_VERSION);
-  return { save: SaveSchema.parse(data), migrated: from !== SCHEMA_VERSION };
+  const save = SaveSchema.parse(data);
+  // Items taken out of the catalog become their replacements (replaced.ts).
+  const replaced = replaceRemoved(save);
+  return { save, migrated: from !== SCHEMA_VERSION || replaced };
 }
 
 export function loadSave(backend: KeyValueStore = window.localStorage, locale = "en"): Save {

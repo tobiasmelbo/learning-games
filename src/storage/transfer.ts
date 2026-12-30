@@ -19,7 +19,7 @@ export function exportJson(save: Save, now = new Date()): string {
 }
 
 export const exportFileName = (now = new Date()): string =>
-  `learning-games-save-${now.toISOString().slice(0, 10)}.json`;
+  `kubium-save-${now.toISOString().slice(0, 10)}.json`;
 
 /** Reads an export (file text or decoded code). Throws with a readable message. */
 export function readExport(text: string): { save: Save; summary: ImportSummary } {

@@ -1,12 +1,16 @@
 import { useEffect, useState } from "preact/hooks";
 import { dropTables } from "../../catalog";
-import { gameById } from "../../games/registry";
+import { SUBJECTS, gameById } from "../../games/registry";
 import { RANKING } from "../../games/shared/progress";
 import { formatSeconds, t } from "../../i18n";
 import { go } from "../router";
 import { useSave } from "../state";
 import { OddsTable } from "./OddsTable";
 import { lazy, Suspense } from "preact/compat";
+import { CoursePicker } from "../../games/shared/CoursePicker";
+import { QuizWeak } from "../../games/shared/QuizWeak";
+import type { Weak } from "../../games/shared/quiz";
+import "../../games/shared/quiz.css";
 
 const KeyHeatmap = lazy(() =>
   import("../../games/typing/KeyHeatmap").then((m) => ({ default: m.KeyHeatmap })),
@@ -45,8 +49,14 @@ export function GameHome({ game }: { game: string }) {
   };
   return (
     <div class="stack" style={{ "--accent-game": def.accent } as Record<string, string>}>
-      <p style={{ margin: 0 }}>{t(`games.${def.id}.blurb`)}</p>
-      <div class="levels">
+      <p style={{ margin: 0 }}>
+        <span class={`subject-chip subject-${def.subject}`}>
+          <span aria-hidden="true">{SUBJECTS.find((s) => s.id === def.subject)?.icon}</span>{" "}
+          {t(`subjects.${def.subject}.name`)}
+        </span>{" "}
+        {t(`games.${def.id}.blurb`)}
+      </p>
+      <div class="levels" style={{ "--n": String(def.difficulties) } as Record<string, string>}>
         {Array.from({ length: def.difficulties }, (_, i) => i + 1).map((d) => {
           const locked = d > g.unlocked;
           const done = g.firstClears.includes(d);
@@ -80,7 +90,7 @@ export function GameHome({ game }: { game: string }) {
         <button class="btn good big" onClick={() => go(`#/play/${def.id}/run?d=${sel}`)}>
           {t("game.playDifficulty", { d: sel })}
         </button>
-        <span class="muted">{t("game.enterHint")}</span>
+        <span class="muted kbd-only">{t("game.enterHint")}</span>
       </div>
       {def.id === "maths" && (
         <div class="panel">
@@ -96,6 +106,18 @@ export function GameHome({ game }: { game: string }) {
           <Suspense fallback={null}>
             <MasteryTable leitner={save.games.elements.leitner} difficulty={sel} />
           </Suspense>
+        </div>
+      )}
+      {(def.id === "typing" || def.id === "cloze") && (
+        <div class="panel">
+          <h2>{t("courses.title")}</h2>
+          <CoursePicker game={def.id} course={save.games[def.id].course} />
+        </div>
+      )}
+      {"weak" in g && (
+        <div class="panel">
+          <h2>{t("quiz.weakTitle")}</h2>
+          <QuizWeak weak={(g as { weak: Record<string, Weak> }).weak} />
         </div>
       )}
       {def.id === "typing" && (

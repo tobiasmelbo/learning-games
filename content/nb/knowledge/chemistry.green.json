@@ -1,0 +1,47 @@
+{
+  "id": "chemistry.green",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Grønn kjemi",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Grønn kjemi handler om å lage kjemikalier og produkter slik at det blir minst mulig avfall, energibruk og fare. De tolv prinsippene for grønn kjemi ble satt opp av Anastas og Warner i 1998."
+    },
+    {
+      "id": "p2",
+      "text": "Ett prinsipp er høyt atomutbytte: mest mulig av atomene i råstoffene skal havne i produktet, ikke i avfallet. Katalysatorer er bedre enn stoffer som brukes opp, og løsemidlene bør være minst mulig giftige."
+    },
+    {
+      "id": "p3",
+      "text": "Fornybare råstoffer, som plantemateriale, kan erstatte olje. Produkter bør brytes ned til ufarlige stoffer etter bruk. Grønn kjemi er en del av bærekraftig utvikling: å dekke dagens behov uten å ødelegge for kommende generasjoner."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "avfall",
+      "explanation": "Det som blir til overs og må kastes.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "atomutbytte",
+      "explanation": "Hvor stor del av atomene i råstoffene som havner i produktet.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "fornybare",
+      "explanation": "Som lages på nytt i naturen og ikke tar slutt.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "bærekraftig",
+      "explanation": "Som dekker dagens behov uten å ødelegge for kommende generasjoner.",
+      "paragraph": "p3"
+    }
+  ]
+}

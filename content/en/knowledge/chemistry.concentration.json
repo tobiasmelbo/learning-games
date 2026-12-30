@@ -1,0 +1,48 @@
+{
+  "id": "chemistry.concentration",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Concentration and water quality",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Concentration is amount of substance per volume: c = n/V, measured in mol/L. If we dissolve 0.50 mol of sodium chloride in water to make 2.0 litres of solution, the concentration is 0.25 mol/L."
+    },
+    {
+      "id": "p2",
+      "text": "On dilution the amount of substance is the same before and after, so c1 * V1 = c2 * V2. Small amounts are often given in ppm, parts per million, or in milligrams per litre. Drinking water has limits for lead, nitrate and bacteria, among other things."
+    },
+    {
+      "id": "p3",
+      "text": "Air quality in cities is measured as particulate matter and nitrogen dioxide, NO2, among other things, in micrograms per cubic metre. Much of the pollution comes from traffic and wood burning, and it is worst on cold, still winter days."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "concentration",
+      "explanation": "Amount of substance per volume.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "dilution",
+      "explanation": "Adding more solvent so that the concentration falls.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "nitrate",
+      "explanation": "The ion NO3-, which can reach drinking water from fertiliser.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "particulate matter",
+      "explanation": "Small particles floating in the air.",
+      "paragraph": "p3"
+    }
+  ]
+}

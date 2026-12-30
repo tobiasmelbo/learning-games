@@ -1,0 +1,42 @@
+{
+  "id": "chemistry.naming",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Naming in chemistry",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Chemists use shared naming rules made by IUPAC. The straight-chain alkanes are called methane, ethane, propane and butane for one to four carbon atoms, then pentane, hexane and so on with Greek number words."
+    },
+    {
+      "id": "p2",
+      "text": "The name tells us about functional groups: the ending -ol means an alcohol, such as ethanol, and -oic acid means a carboxylic acid, such as ethanoic acid. The number in propan-2-ol shows that the OH group sits on carbon atom number two."
+    },
+    {
+      "id": "p3",
+      "text": "Ionic compounds are named after their ions, positive ion first: sodium chloride, NaCl, and calcium carbonate, CaCO3. If the metal can have more than one charge, the charge is shown in brackets, as in iron(III) oxide, Fe2O3."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "alkane",
+      "explanation": "A hydrocarbon with single bonds only.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "ending",
+      "explanation": "The last part of a word, such as -ol.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "ionic compounds",
+      "explanation": "Substances built of positive and negative ions.",
+      "paragraph": "p3"
+    }
+  ]
+}

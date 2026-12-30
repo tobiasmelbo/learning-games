@@ -5,6 +5,7 @@ import { formatSeconds, t } from "../../i18n";
 import { defaultRng } from "../../loot/rng";
 import { getSave, updateSave } from "../../storage/save";
 import type { RoundProps } from "../registry";
+import { Keypad, padMode } from "../shared/Keypad";
 import { TimerBar } from "../shared/TimerBar";
 import { useTimer } from "../shared/useTimer";
 import { ROUND_TASKS, TIME_LIMIT_MS, checkAnswer, generateRound, type MathTask } from "./generators";
@@ -78,7 +79,12 @@ export function MathsRound({ difficulty, onFinish }: RoundProps) {
   };
 
   const timer = useTimer(limit, () => finish(false, limit));
-  devExpose({ __answer: String(tasks[i]?.answer ?? ""), __step: i });
+  devExpose({
+    __answer: String(tasks[i]?.answer ?? ""),
+    __step: i,
+    // For the checks: whether this task has a hint after two misses.
+    __hasHint: !!tasks[i] && hintFor(tasks[i]!) !== null,
+  });
 
   useEffect(() => input.current?.focus(), [i]);
 
@@ -134,12 +140,13 @@ export function MathsRound({ difficulty, onFinish }: RoundProps) {
       <input
         ref={input}
         class={`answer ${wrongFlash ? "wrong" : ""}`}
-        inputMode="numeric"
+        inputMode={padMode("numeric")}
         autoComplete="off"
         aria-label={t("games.maths.answer")}
         value={typed}
         onInput={(e) => onInput((e.target as HTMLInputElement).value)}
       />
+      <Keypad target={input} extra={["-"]} />
       {hint && (
         <p class="round-hint" aria-live="polite">
           {t("game.tip")} {hint}

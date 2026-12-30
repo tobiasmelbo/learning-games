@@ -1,0 +1,48 @@
+{
+  "id": "maths.quadratics",
+  "subject": "maths",
+  "course": "matematikk-1t",
+  "title": "Quadratic functions",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 MAT09-02, 1T)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The square rules are (a + b)^2 = a^2 + 2ab + b^2 and (a - b)^2 = a^2 - 2ab + b^2. The difference of two squares is (a + b)(a - b) = a^2 - b^2. They make factorising and mental arithmetic easier."
+    },
+    {
+      "id": "p2",
+      "text": "A quadratic equation ax^2 + bx + c = 0 can be solved with the quadratic formula. The discriminant b^2 - 4ac decides the number of solutions: positive gives two, zero gives one and negative gives no real solutions."
+    },
+    {
+      "id": "p3",
+      "text": "The graph of f(x) = ax^2 + bx + c is a parabola. If a is positive, it opens upwards and has a minimum. Its line of symmetry passes through the vertex, where x = -b/(2a)."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "square rules",
+      "explanation": "Rules for multiplying out (a + b)^2 and (a - b)^2.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "discriminant",
+      "explanation": "b^2 - 4ac, which decides the number of solutions of a quadratic equation.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "parabola",
+      "explanation": "The graph of a quadratic function.",
+      "paragraph": "p3",
+      "daily": true
+    },
+    {
+      "word": "vertex",
+      "explanation": "The highest or lowest point of a parabola.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

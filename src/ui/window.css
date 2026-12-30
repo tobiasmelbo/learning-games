@@ -155,3 +155,52 @@
     opacity: 0;
   }
 }
+
+/* Phones and short screens (DECISIONS.md 145): the window takes nearly the
+   whole screen, keeps clear of a notch, and spends less on frames and
+   padding (a padded card inside a padded window would leave little room). */
+@media (max-width: 600px), (max-height: 560px) {
+  .win-back {
+    padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+  }
+  .win {
+    max-height: calc(100vh - 14px);
+    max-height: calc(100dvh - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    border-width: 3px;
+    border-radius: 16px;
+    box-shadow:
+      0 5px 0 var(--frame),
+      0 16px 40px rgb(0 0 0 / 0.35);
+  }
+  .win-bar {
+    padding: 6px 8px;
+    gap: 8px;
+  }
+  .win-title {
+    font-size: 20px;
+    line-height: 1.15;
+  }
+  .win-body {
+    padding: 12px 12px 14px;
+  }
+  .win-body .panel {
+    padding: 12px;
+    border-radius: var(--radius);
+  }
+}
+/* A phone on its side: every line of height counts. */
+@media (max-height: 560px) {
+  .win-bar {
+    padding: 4px 8px;
+  }
+  .win-title {
+    font-size: 18px;
+  }
+  .win-icon,
+  .win-icon-space {
+    flex-basis: 40px;
+    height: 40px;
+    font-size: 26px;
+  }
+}

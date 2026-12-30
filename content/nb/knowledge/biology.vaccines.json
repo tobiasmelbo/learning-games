@@ -1,0 +1,47 @@
+{
+  "id": "biology.vaccines",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Vaksiner",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "En vaksine inneholder ufarlige deler av en mikrobe, svekkede mikrober eller en oppskrift på et av proteinene deres. Immunforsvaret lærer å kjenne dem igjen og danner hukommelsesceller uten at vi blir syke."
+    },
+    {
+      "id": "p2",
+      "text": "Blir vi senere smittet, kjenner hukommelsescellene igjen smittestoffet og setter raskt i gang et sterkt forsvar med antistoffer. Da blir vi ikke syke, eller bare lite syke."
+    },
+    {
+      "id": "p3",
+      "text": "Når mange nok er vaksinert, får smitten vanskelig for å spre seg. Da beskyttes også de som ikke kan vaksineres, som nyfødte og svært syke. Dette kalles flokkimmunitet. For meslinger må rundt 95 prosent være immune."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "vaksine",
+      "explanation": "Et middel som lærer immunforsvaret å kjenne igjen et smittestoff.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "hukommelsesceller",
+      "explanation": "Immunceller som husker et smittestoff i mange år.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "antistoffer",
+      "explanation": "Proteiner som binder seg til smittestoffer.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "flokkimmunitet",
+      "explanation": "Beskyttelse for alle når mange nok er immune.",
+      "paragraph": "p3"
+    }
+  ]
+}

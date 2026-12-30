@@ -30,7 +30,21 @@ const PET = ["idle", "walk", "run"];
  * Every clip chooseClip can ask for. Models keep only these (npm run
  * slim-models, whose KEEP list a test holds equal to this).
  */
-export const USED_CLIPS = [...FIGURE, "emote-yes", "run", "eat", "dance", "gesture-positive"];
+export const USED_CLIPS = [
+  ...FIGURE,
+  "emote-yes",
+  "run",
+  "eat",
+  "dance",
+  "gesture-positive",
+  "sit",
+  "holding-right",
+  "pick-up",
+  "interact-right",
+  "attack-melee-right",
+  "drive",
+  "crouch",
+];
 
 const models = new Map<string, Promise<AnimatedModel | null>>();
 
@@ -150,6 +164,10 @@ export interface Doing {
   talking: boolean;
   /** Idle pets sometimes eat or dance instead of standing: chosen per idle spell. */
   idleVariant: string | null;
+  /** Sitting on a seat (figures: their sit clip). */
+  sitting?: boolean;
+  /** Using something with a clip of its own (props.ts MACHINES `pose`: "crouch" at a fire). */
+  pose?: string | null;
 }
 
 /** The clip for what a mover does, and how fast to play it. */
@@ -159,6 +177,8 @@ export function chooseClip(
   has: (name: string) => boolean,
 ): { clip: string; speed: number } {
   if (rig === "figure") {
+    if (d.sitting && has("sit")) return { clip: "sit", speed: 1 };
+    if (d.pose && has(d.pose)) return { clip: d.pose, speed: 1 };
     if (d.talking) return { clip: has("emote-yes") ? "emote-yes" : "idle", speed: 1 };
     if (!d.onGround && d.movement !== "hop") return { clip: d.vy > 0.2 ? "jump" : "fall", speed: 1 };
     if (d.v > 1.5) return { clip: "sprint", speed: clampSpeed(d.v / 2.2) };

@@ -1,0 +1,42 @@
+{
+  "id": "maths.inverse",
+  "subject": "maths",
+  "course": "matematikk-r1",
+  "title": "Omvendte funksjoner",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 MAT03-02, R1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "En funksjon har en omvendt funksjon hvis hver y-verdi kommer fra bare en x-verdi. Den omvendte funksjonen går motsatt vei: er f(2) = 5, sender den omvendte funksjonen 5 til 2. Grafene er speilbilder om linjen y = x."
+    },
+    {
+      "id": "p2",
+      "text": "e^x og ln x er omvendte funksjoner av hverandre, fordi ln(e^x) = x og e^(ln x) = x for positive x. Derfor er grafen til ln x et speilbilde av grafen til e^x."
+    },
+    {
+      "id": "p3",
+      "text": "Den deriverte av en omvendt funksjon er 1 delt på den deriverte av den opprinnelige funksjonen i det tilhørende punktet. Slik kan vi vise at ln x har den deriverte 1/x, fordi e^y har den deriverte e^y = x."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "omvendt",
+      "explanation": "Som går motsatt vei.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "speilbilde",
+      "explanation": "Det samme bildet speilet om en linje.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "opprinnelige",
+      "explanation": "Den man startet med.",
+      "paragraph": "p3"
+    }
+  ]
+}

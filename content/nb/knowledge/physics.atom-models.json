@@ -1,0 +1,47 @@
+{
+  "id": "physics.atom-models",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Atommodeller",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Thomson fant elektronet i 1897 og så for seg atomet som en positiv kule med elektroner i, som rosiner i en bolle. I Rutherfords forsøk ble alfapartikler sendt mot en tynn gullfolie, og noen få spratt rett tilbake."
+    },
+    {
+      "id": "p2",
+      "text": "Det kunne bare forklares hvis nesten all massen og den positive ladningen satt i en bitteliten kjerne. Bohr foreslo i 1913 at elektronene bare kan ha bestemte energinivåer, og at atomet sender ut lys når et elektron hopper ned."
+    },
+    {
+      "id": "p3",
+      "text": "Bohrs modell forklarer linjespekteret til hydrogen, der hver linje svarer til et bestemt hopp. Den fungerer dårlig for større atomer. I kvantemekanikken beskrives elektronene som skyer av sannsynlighet, ikke som baner."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "gullfolie",
+      "explanation": "Svært tynt gull, brukt i Rutherfords forsøk.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "kjerne",
+      "explanation": "Den lille, tunge midten av atomet.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "energinivåer",
+      "explanation": "De bestemte energiene et elektron kan ha.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "linjespekteret",
+      "explanation": "Lys med bare noen bestemte bølgelengder.",
+      "paragraph": "p3"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "chemistry.molecule-shape",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Molecular shape and polarity",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The electron pairs around a central atom repel each other and spread as far apart as possible. This is the VSEPR model. Methane, CH4, is therefore tetrahedral, with angles of about 109.5 degrees."
+    },
+    {
+      "id": "p2",
+      "text": "In water, oxygen has two bonding pairs and two lone pairs. The molecule is bent, with an angle of about 104.5 degrees. Because oxygen pulls harder on the electrons than hydrogen does, water is a polar molecule."
+    },
+    {
+      "id": "p3",
+      "text": "Forces between molecules decide melting and boiling points. Hydrogen bonds are the strongest, then dipole forces, and the weakest are London forces. Large molecules have stronger London forces, so the boiling point rises with size."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "tetrahedral",
+      "explanation": "Shaped like a pyramid with four triangular faces.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "lone pairs",
+      "explanation": "Electron pairs that are not part of a bond.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "polar",
+      "explanation": "With a positive and a negative end.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "London forces",
+      "explanation": "Weak forces between all molecules.",
+      "paragraph": "p3"
+    }
+  ]
+}

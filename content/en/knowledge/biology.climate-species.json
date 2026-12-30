@@ -1,0 +1,42 @@
+{
+  "id": "biology.climate-species",
+  "subject": "biology",
+  "course": "naturfag-sf",
+  "title": "Climate and biodiversity",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "As the climate gets warmer, many species move north or higher up mountains. Species that already live furthest north or highest up, such as the Arctic fox and the polar cod, are left with less room."
+    },
+    {
+      "id": "p2",
+      "text": "Climate change can throw nature's calendar out of step. If plants flower earlier but insects or migrating birds arrive at the same time as before, there may be too little food when the young need it."
+    },
+    {
+      "id": "p3",
+      "text": "Species can adapt through evolution, but it often takes many generations. If the climate changes too fast, species can die out and biodiversity shrinks. The ocean also becomes more acidic as it takes up CO2."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "species",
+      "explanation": "A group of organisms that can breed with each other.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "migrating birds",
+      "explanation": "Birds that move between summer and winter areas.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "biodiversity",
+      "explanation": "The variety of genes, species and ecosystems.",
+      "paragraph": "p3"
+    }
+  ]
+}

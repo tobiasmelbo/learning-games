@@ -1,0 +1,47 @@
+{
+  "id": "biology.heredity",
+  "subject": "biology",
+  "course": "naturfag-sf",
+  "title": "DNA og arv",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "DNA er et langt molekyl med fire baser, A, T, C og G. Rekkefølgen av basene er en kode. Et gen er et stykke DNA som inneholder oppskriften på et protein, og menneskets DNA har omtrent 20 000 slike gener."
+    },
+    {
+      "id": "p2",
+      "text": "Vi har to utgaver av hvert gen, en fra hver forelder. Utgavene kalles alleler. Et dominant allel viser seg selv om det bare finnes en gang, mens et recessivt allel bare viser seg når begge utgavene er like."
+    },
+    {
+      "id": "p3",
+      "text": "Ved kjønnet formering blandes genene på nye måter, og mutasjoner gir nye varianter. Denne arvelige variasjonen er en forutsetning for evolusjon: de som er best tilpasset, får flest avkom, og egenskapene deres blir vanligere."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "gen",
+      "explanation": "Et stykke DNA med oppskriften på et protein.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "allel",
+      "explanation": "En av utgavene av et gen.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "recessivt",
+      "explanation": "Om et allel som bare viser seg når begge utgavene er like.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "mutasjoner",
+      "explanation": "Endringer i DNA.",
+      "paragraph": "p3"
+    }
+  ]
+}

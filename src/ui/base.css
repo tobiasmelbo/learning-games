@@ -15,6 +15,20 @@ body {
   background: var(--sky);
   overflow: hidden;
   user-select: none;
+  /* Phones and tablets (DECISIONS.md 145): taps answer at once (no wait to
+     see if it's a double-tap zoom), no grey flash, no pull-to-refresh, and
+     a long press doesn't open the "save image" menu. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+/* Hints that only make sense with a keyboard and a mouse. */
+.touch .kbd-only,
+.touch .key {
+  display: none !important;
 }
 input,
 textarea,
@@ -249,4 +263,39 @@ table.odds td.num {
 }
 .road-note .road-badge {
   position: static;
+}
+
+/* Touch screens (DECISIONS.md 145): form controls big enough for a finger. */
+.touch select,
+.touch input[type="text"],
+.touch input[type="search"],
+.touch input:not([type]) {
+  min-height: 40px;
+}
+.touch select {
+  padding: 4px 8px;
+  border-radius: var(--radius-s);
+}
+.touch input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+}
+.touch .btn.small {
+  min-height: 38px;
+}
+.touch label.row {
+  min-height: 44px;
+}
+@media (max-width: 600px) {
+  /* Three to a row on a phone (the collection), not two big ones. */
+  .grid-cards {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: var(--space-2);
+  }
+  .grid-cards .thumb,
+  .grid-cards canvas,
+  .grid-cards img {
+    max-width: 72px;
+    max-height: 72px;
+  }
 }

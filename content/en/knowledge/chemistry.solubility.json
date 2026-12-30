@@ -1,0 +1,48 @@
+{
+  "id": "chemistry.solubility",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Solubility",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Like dissolves like: polar substances dissolve well in polar solvents such as water, while non-polar substances such as fat dissolve in non-polar solvents such as petrol. That is why oil and water do not mix."
+    },
+    {
+      "id": "p2",
+      "text": "When a salt dissolves in water, the ions are pulled out of the crystal and surrounded by water molecules, with the negative end of each water molecule facing the positive ions. Ions with a large charge are often held so tightly that the salt is poorly soluble."
+    },
+    {
+      "id": "p3",
+      "text": "Most solids dissolve better in warm water, but gases dissolve less well. Warm water therefore holds less oxygen, and fish can find it hard to breathe in hot summers."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "solvent",
+      "explanation": "A liquid that other substances dissolve in.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "crystal",
+      "explanation": "The solid with its ions in a fixed pattern.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "poorly soluble",
+      "explanation": "Dissolving very little.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "oxygen",
+      "explanation": "The gas O2, which fish take up from water.",
+      "paragraph": "p3"
+    }
+  ]
+}

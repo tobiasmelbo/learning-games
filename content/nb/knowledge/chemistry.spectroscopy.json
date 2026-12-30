@@ -1,0 +1,47 @@
+{
+  "id": "chemistry.spectroscopy",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Atomer og spektroskopi",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Elektronene i et atom kan bare ha bestemte energier. Når et elektron faller fra et høyere til et lavere energinivå, sendes det ut lys med en bestemt bølgelengde. Hvert grunnstoff får derfor sitt eget linjespekter."
+    },
+    {
+      "id": "p2",
+      "text": "Det ser vi i en flammetest: natrium gir gul flamme, litium rød og kobber grønn eller blågrønn. Ved å studere spekteret til lys fra stjerner kan astronomer finne ut hvilke grunnstoffer stjernene inneholder."
+    },
+    {
+      "id": "p3",
+      "text": "Molekyler tar opp infrarød stråling ved bestemte bølgelengder fordi bindingene vibrerer. I et IR-spekter gir for eksempel en C=O-binding en tydelig topp. Slik kan vi finne ut hvilke funksjonelle grupper et stoff har."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "energinivå",
+      "explanation": "En bestemt energi et elektron kan ha.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "natrium",
+      "explanation": "Grunnstoffet Na, som gir gul flamme.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "flammetest",
+      "explanation": "Å holde et stoff i en flamme og se på fargen.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "vibrerer",
+      "explanation": "Svinger raskt fram og tilbake.",
+      "paragraph": "p3"
+    }
+  ]
+}

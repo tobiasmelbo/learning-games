@@ -1,0 +1,42 @@
+{
+  "id": "maths.modelling",
+  "subject": "maths",
+  "course": "matematikk-1t",
+  "title": "Matematisk modellering",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 MAT09-02, 1T)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "En matematisk modell beskriver en virkelig situasjon med en formel eller en funksjon. Koster en taxitur for eksempel 50 kroner i startpris og 15 kroner per kilometer, er prisen P(x) = 15x + 50."
+    },
+    {
+      "id": "p2",
+      "text": "Når vi lager en modell, må vi velge hvilke størrelser som varierer, og hvilke som er faste. Med regresjon i et digitalt verktøy kan vi finne funksjonen som passer best til en serie målinger."
+    },
+    {
+      "id": "p3",
+      "text": "En modell har et gyldighetsområde. En lineær modell for høyden til et barn kan passe fra 8 til 14 år, men den gir meningsløse svar for 40 år. Vi må alltid vurdere om svarene er rimelige."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "modell",
+      "explanation": "En matematisk beskrivelse av en virkelig situasjon.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "regresjon",
+      "explanation": "Å finne funksjonen som passer best til målinger.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "gyldighetsområde",
+      "explanation": "Verdiene der en modell gir rimelige svar.",
+      "paragraph": "p3"
+    }
+  ]
+}

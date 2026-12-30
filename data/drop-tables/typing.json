@@ -11,7 +11,8 @@
       "id": "typing.t1",
       "minScore": 0,
       "weights": {
-        "common": 100
+        "common": 92,
+        "uncommon": 8
       }
     },
     {
@@ -43,12 +44,12 @@
     },
     {
       "id": "typing.t5",
-      "minScore": 80,
+      "minScore": 90,
       "weights": {
         "common": 35,
         "uncommon": 31.9,
         "rare": 20,
-        "epic": 7,
+        "epic": 6.2,
         "legendary": 2
       }
     }

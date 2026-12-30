@@ -1,0 +1,47 @@
+{
+  "id": "maths.derivative-rules",
+  "subject": "maths",
+  "course": "matematikk-r1",
+  "title": "Derivasjonsregler",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 MAT03-02, R1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Den deriverte er definert som grenseverdien av (f(x + h) - f(x))/h når h går mot 0. Med definisjonen kan vi vise at x^n har den deriverte n * x^(n - 1), at e^x er sin egen deriverte og at ln x har den deriverte 1/x."
+    },
+    {
+      "id": "p2",
+      "text": "Produktregelen er (u * v)' = u' * v + u * v', og brøkregelen er (u/v)' = (u' * v - u * v')/v^2. Kjerneregelen deriverer sammensatte funksjoner: den ytre deriverte ganget med den deriverte av kjernen."
+    },
+    {
+      "id": "p3",
+      "text": "En funksjon er ikke deriverbar der grafen har en knekk eller et sprang. Absoluttverdien |x| har en knekk i x = 0: stigningstallet er -1 til venstre og 1 til høyre, så den deriverte finnes ikke der."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "deriverte",
+      "explanation": "Grenseverdien som gir stigningstallet til tangenten.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "produktregelen",
+      "explanation": "(u * v)' = u' * v + u * v'.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "kjerneregelen",
+      "explanation": "Regelen for å derivere sammensatte funksjoner.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "knekk",
+      "explanation": "Et spisst hjørne i en graf.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

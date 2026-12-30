@@ -1,0 +1,47 @@
+{
+  "id": "physics.heat",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Temperatur og varme",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Temperaturen er et mål for den gjennomsnittlige kinetiske energien til partiklene i et stoff. I kelvinskalaen er null det absolutte nullpunktet, -273,15 grader celsius, der partiklene har lavest mulig energi."
+    },
+    {
+      "id": "p2",
+      "text": "Varme er energi som går fra et varmt til et kaldere legeme. Energien som trengs for å varme opp et stoff, er Q = c * m * dT, der c er spesifikk varmekapasitet og dT er temperaturendringen. Vann har c = 4,18 kJ per kg og kelvin, som er svært høyt."
+    },
+    {
+      "id": "p3",
+      "text": "Under en faseovergang, som når is smelter, går energien med til å bryte bindinger, og temperaturen holder seg konstant. Å smelte 1 kg is krever 334 kJ, nok til å varme det samme vannet nesten 80 grader."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "kelvin",
+      "explanation": "Enheten for temperatur som starter i det absolutte nullpunktet.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "absolutte nullpunktet",
+      "explanation": "Den lavest mulige temperaturen, 0 K.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "varmekapasitet",
+      "explanation": "Energien som trengs for å varme 1 kg av et stoff 1 kelvin.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "faseovergang",
+      "explanation": "Overgang mellom fast stoff, væske og gass.",
+      "paragraph": "p3"
+    }
+  ]
+}

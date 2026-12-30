@@ -13,8 +13,32 @@ import "./box.css";
 import { tierColour } from "../../ui/tiers";
 import { reduceMotion } from "../../ui/motion";
 import type { Rarity } from "../../catalog/schema";
+import { Thumb } from "../../ui/Thumb";
 
 const RUSH_MS = 1500;
+
+const RARITIES: Rarity[] = ["common", "uncommon", "rare", "epic", "legendary"];
+
+/** A box's tier, 1–5, from its id ("maths.d3", "typing.t4"); 0 for the daily crate. */
+export function tierNumber(tierId: string): number {
+  if (tierId === "daily.crate") return 0;
+  return Math.min(5, Math.max(1, Number(tierId.match(/(\d+)$/)?.[1] ?? 1)));
+}
+
+/** The tier as stars (a crown for the daily crate) on the closed box. Not on the find (DECISIONS.md 123). */
+function TierMark({ tierId, class: cls = "" }: { tierId: string; class?: string }) {
+  const n = tierNumber(tierId);
+  return (
+    <span
+      class={`tier-mark ${cls}`}
+      style={{ "--tc": tierColour(tierId) } as Record<string, string>}
+      role="img"
+      aria-label={n ? t("box.tier", { n }) : t("daily.crate")}
+    >
+      {n ? "★".repeat(n) : "👑"}
+    </span>
+  );
+}
 
 /**
  * Opens each box in turn (§7.6). Any key skips the animation. A box's item
@@ -44,6 +68,9 @@ export function BoxOpening({
   // The opened box (with "new to you"), once its lid is off.
   const [opened, setOpened] = useState<Record<string, BoxDrop>>({});
   const drop = box ? (opened[box.id] ?? { ...box, isNew: false }) : undefined;
+  // "Open all": every box left opened at once, shown together.
+  const [all, setAll] = useState(false);
+  const left = drops.length - i - (open ? 1 : 0);
 
   useEffect(() => {
     if (!open || !box || opened[box.id]) return;
@@ -72,9 +99,27 @@ export function BoxOpening({
     return () => clearTimeout(id);
   }, [i]);
 
+  const openAll = () => {
+    const rest = drops.slice(open ? i + 1 : i).filter((b) => !opened[b.id]);
+    const got: Record<string, BoxDrop> = {};
+    updateSave((s) => {
+      for (const b of rest) got[b.id] = openBox(s, b.id) ?? { ...b, isNew: false };
+    });
+    setOpened((o) => ({ ...o, ...got }));
+    setAll(true);
+    const best = Math.max(...rest.map((b) => RARITIES.indexOf(b.rarity)));
+    if (best >= 0) sfx.reveal(RARITIES[best]!);
+  };
+
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
+      if (all) {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        return single ? onDone() : onAgain();
+      }
       if (!open) return setOpen();
+      if ((e.key === "a" || e.key === "A") && left >= 2) return openAll();
       if (e.key !== "Enter") return;
       e.preventDefault();
       if (i + 1 < drops.length) next(e);
@@ -96,10 +141,91 @@ export function BoxOpening({
 
   if (!drop) return null;
   const item = itemById.get(drop.item);
-  const last = i + 1 >= drops.length;
+  const last = all || i + 1 >= drops.length;
+  const finish = last && (
+    <div class="row" style={{ justifyContent: "center" }}>
+      {single ? (
+        <button class="btn primary big" onClick={onDone} autoFocus>
+          {t("box.done")}
+        </button>
+      ) : (
+        <>
+          <button class="btn primary big" onClick={onAgain} autoFocus>
+            {t("results.again")}
+          </button>
+          <button class="btn big" onClick={() => go("#/")}>
+            {t("results.build")}
+          </button>
+          <button class="btn" onClick={onDone}>
+            {t("box.back")}
+          </button>
+        </>
+      )}
+    </div>
+  );
+  // The row of boxes: waiting ones in their tier's colour, opened ones as what they held.
+  const queue = drops.length > 1 && (
+    <div class="box-queue" aria-hidden="true">
+      {drops.map((b, k) => {
+        const got = opened[b.id];
+        const it = got && (k < i || all || (k === i && open)) ? itemById.get(got.item) : undefined;
+        return it ? (
+          <span key={`o${k}`} class={`q-item rarity ${got!.rarity}`} title={itemName(it.id)}>
+            <Thumb item={it} size={34} />
+          </span>
+        ) : (
+          <span
+            key={`b${k}`}
+            class={`q-box ${k === i ? "now" : ""}`}
+            style={{ background: tierColour(b.tierId) }}
+          >
+            {tierNumber(b.tierId) || "👑"}
+          </span>
+        );
+      })}
+    </div>
+  );
+
+  if (all) {
+    // Best first; within a rarity, in the order they came.
+    const finds = drops
+      .map((b, k) => ({ d: opened[b.id] ?? { ...b, isNew: false }, k }))
+      .sort((a, b) => RARITIES.indexOf(b.d.rarity) - RARITIES.indexOf(a.d.rarity) || a.k - b.k);
+    return (
+      <div class="panel run-card stack box-stage all">
+        {queue}
+        <h2 style={{ margin: 0 }}>{t("box.finds", { count: drops.length })}</h2>
+        <div class="finds">
+          {finds.map(({ d, k }, n) => {
+            const it = itemById.get(d.item);
+            if (!it) return null;
+            return (
+              <div
+                key={k}
+                class={`find rarity ${d.rarity}`}
+                style={{ "--delay": `${reduce ? 0 : Math.min(n, 20) * 45}ms` } as Record<string, string>}
+              >
+                <Thumb item={it} size={72} />
+                <b class="find-name">
+                  {itemName(it.id)} {d.qty > 1 && <span class="muted">× {d.qty}</span>}
+                </b>
+                <span class="row" style={{ justifyContent: "center", gap: 4 }}>
+                  {d.isNew && <span class="tag new">{t("box.new")}</span>}
+                  <RarityTag rarity={d.rarity} />
+                </span>
+              </div>
+            );
+          })}
+        </div>
+        {finish}
+      </div>
+    );
+  }
+
   return (
     // While a box shakes, a click anywhere opens it.
     <div class="panel run-card stack box-stage" onClick={open ? undefined : setOpen}>
+      {queue}
       {drop.bonus && <div class="banner">{t("results.firstClear")}</div>}
       {drop.source && (
         <div class="banner">{t(drop.source === "goal" ? "daily.goalDone" : "daily.crate")}</div>
@@ -107,18 +233,21 @@ export function BoxOpening({
       {!open ? (
         <div
           key={i}
-          class={`box ${reduce ? "" : "shake"}`}
+          class={`box rarity ${drop.rarity} ${reduce ? "" : "shake"}`}
           style={{ background: tierColour(drop.tierId) }}
           aria-label={t("box.opening")}
         >
           <div class="lid" />
+          {/* A rare or better find shows through the gap under the lid as it shakes. */}
+          <div class="seam" />
+          <TierMark tierId={drop.tierId} class="on-box" />
         </div>
       ) : (
         item && (
           <div key={`r${i}`} class={`reveal rarity ${drop.rarity}`}>
             <div class="rays" />
             <div class="glow" />
-            {!reduce && <Burst rarity={drop.rarity} box={tierColour(drop.tierId)} />}
+            {!reduce && <Burst rarity={drop.rarity} tierId={drop.tierId} />}
             <Turntable item={item} spin={!reduce} />
             <div class="row reveal-tags" style={{ justifyContent: "center" }}>
               {drop.isNew && <span class="tag new">{t("box.new")}</span>}
@@ -131,31 +260,21 @@ export function BoxOpening({
           </div>
         )
       )}
-      {open && (
-        <div class="row" style={{ justifyContent: "center" }}>
-          {last && single ? (
-            <button class="btn primary big" onClick={onDone} autoFocus>
-              {t("box.done")}
-            </button>
-          ) : last ? (
-            <>
-              <button class="btn primary big" onClick={onAgain} autoFocus>
-                {t("results.again")}
-              </button>
-              <button class="btn big" onClick={() => go("#/")}>
-                {t("results.build")}
-              </button>
-              <button class="btn" onClick={onDone}>
-                {t("box.back")}
-              </button>
-            </>
-          ) : (
+      {open &&
+        (last ? (
+          finish
+        ) : (
+          <div class="row" style={{ justifyContent: "center" }}>
             <button class="btn good big" onClick={(e) => next(e)} autoFocus>
               {t("box.next")}
             </button>
-          )}
-        </div>
-      )}
+            {left >= 2 && (
+              <button class="btn big" onClick={openAll}>
+                {t("box.openAll", { n: left })}
+              </button>
+            )}
+          </div>
+        ))}
     </div>
   );
 }
@@ -164,14 +283,22 @@ export function BoxOpening({
 const CONFETTI: Record<Rarity, number> = { common: 0, uncommon: 6, rare: 12, epic: 18, legendary: 28 };
 
 /**
- * The moment a box opens: a flash, its lid flying off and, for the rarer
+ * The moment a box opens: the box splitting, a flash, its lid flying off and, for the rarer
  * finds, confetti in the rarity's colour. Decoration only (left out when
  * animations are off).
  */
-function Burst({ rarity, box }: { rarity: Rarity; box: string }) {
+function Burst({ rarity, tierId }: { rarity: Rarity; tierId: string }) {
   const n = CONFETTI[rarity];
+  const box = tierColour(tierId);
+  const stars = tierNumber(tierId);
   return (
     <div class="burst" aria-hidden="true">
+      {/* The box itself, in its tier's colour with its stars, splits and falls
+          away: even a box opened at once shows what tier it was. */}
+      <div class="half l" style={{ background: box }}>
+        <span>{stars ? "★".repeat(stars) : "👑"}</span>
+      </div>
+      <div class="half r" style={{ background: box }} />
       <div class="flash" />
       <div class="lid-fly" style={{ background: box }} />
       {Array.from({ length: n }, (_, k) => {

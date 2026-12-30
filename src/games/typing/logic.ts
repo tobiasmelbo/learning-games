@@ -7,7 +7,23 @@ import { wordPools, type Topic } from "../../content/knowledge";
 
 export const ROUND_MS = 30_000;
 export const MULTIPLIER: Record<number, number> = { 1: 0.8, 2: 1.0, 3: 1.2, 4: 1.4 };
-export const CLEAR_ACCURACY = 0.9;
+/** Accuracy needed to clear: 90 %, from level 4 95 % (DECISIONS.md 116). */
+export const clearAccuracy = (d: number): number => (d >= 4 ? 0.95 : 0.9);
+
+/**
+ * How hard a passage is to type: digits and symbols most, then capitals,
+ * commas and long words. Level 4 types the harder half.
+ */
+export function hardness(text: string): number {
+  let h = 0;
+  for (const ch of text) {
+    if (/\d/.test(ch)) h += 3;
+    else if (/[^\p{L}\s.]/u.test(ch)) h += 2;
+    else if (/\p{Lu}/u.test(ch)) h += 1;
+  }
+  for (const w of text.split(/\s+/)) if (w.replace(/[^\p{L}]/gu, "").length >= 9) h += 2;
+  return h / text.length;
+}
 
 const weakLetters = (stats: Record<string, SkillStat>): Set<string> =>
   new Set(
@@ -24,6 +40,7 @@ export function buildText(
   rng: Rng,
   topics: Topic[],
   stats: Record<string, SkillStat> = {},
+  all = true,
 ): string {
   if (d <= 2) {
     const pools = wordPools(topics);
@@ -37,12 +54,15 @@ export function buildText(
     }
     return out.join(" ");
   }
-  const paragraphs = shuffle(
-    rng,
-    topics.flatMap((t) => t.paragraphs.map((p) => p.text)),
-  );
-  if (d === 4) return paragraphs[0]!; // race: one passage, as written
-  return paragraphs.slice(0, 4).join(" ");
+  // Level 3 with every text: up to Vg1 (the general texts, Naturfag and 1T), DECISIONS.md 142.
+  const pool = d === 3 && all ? topics.filter((t) => t.level <= 3) : topics;
+  let paragraphs = (pool.length ? pool : topics).flatMap((t) => t.paragraphs.map((p) => p.text));
+  if (d >= 4) {
+    // The harder half: more digits, symbols, capitals and long words.
+    const byHard = [...paragraphs].sort((a, b) => hardness(b) - hardness(a));
+    paragraphs = byHard.slice(0, Math.max(4, Math.ceil(byHard.length / 2)));
+  }
+  return shuffle(rng, paragraphs).slice(0, 4).join(" ");
 }
 
 export interface TypingStats {

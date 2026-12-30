@@ -246,3 +246,50 @@
     opacity: 0;
   }
 }
+
+/* Narrow screens (DECISIONS.md 145): the tiles and keys shrink to fit the
+   width instead of running off both sides (8 letters, 11 keys a row in
+   Norwegian). */
+@media (max-width: 600px), (max-height: 560px) {
+  .daily-board {
+    width: 100%;
+    justify-content: center;
+  }
+  .daily-row {
+    grid-template-columns: repeat(var(--len), minmax(0, 52px));
+    justify-content: center;
+    gap: 5px;
+  }
+  .daily-cell {
+    height: auto;
+    aspect-ratio: 1;
+    font-size: clamp(16px, 6vw, 26px);
+    border-width: 2px;
+  }
+  .daily-keyrow {
+    gap: 4px;
+  }
+  .daily-key {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 44px;
+    height: 46px;
+    padding: 0;
+    font-size: 16px;
+  }
+  .daily-key.wide {
+    flex: 1.6 1 0;
+    min-width: 0;
+    max-width: 72px;
+    font-size: 12px;
+  }
+}
+/* A phone on its side: smaller tiles, so the board and the keys fit in the height. */
+@media (max-height: 560px) {
+  .daily-row {
+    grid-template-columns: repeat(var(--len), minmax(0, 34px));
+  }
+  .daily-key {
+    height: 38px;
+  }
+}

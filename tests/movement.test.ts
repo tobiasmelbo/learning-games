@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Item } from "../src/catalog/schema";
-import { driveRoute, lanePoint, neighbours, reachable, roadMarks, LANE } from "../src/hub/movement";
+import { driveRoute, lanePoint, neighbours, pathTo, reachable, roadMarks, LANE } from "../src/hub/movement";
 import { WorldIndex } from "../src/hub/world";
 import { newWorld, type Piece } from "../src/storage/schema";
 
@@ -80,6 +80,17 @@ describe("ground movement", () => {
     const r = reachable(idx(), { x: 10, y: 0, z: 10 }, "walk", 2);
     expect(r.size).toBe(13);
   });
+  it("pathTo goes round a fence, through the gate in it (DECISIONS.md 137)", () => {
+    // A fence along the north of row 5, x 3..7, with a gate at x 7.
+    const i = idx(...[3, 4, 5, 6].map((x) => P("f.fence", x, 0, 5, 0, "n")), P("f.gate", 7, 0, 5, 0, "n"));
+    const path = pathTo(i, { x: 5, y: 0, z: 5 }, "walk", 16, (c) => c.x === 5 && c.z === 3)!;
+    expect(path.at(-1)).toEqual({ x: 5, y: 0, z: 3 });
+    // Through the gate or round the west end; never straight north.
+    expect(path.some((c) => c.z === 4 && (c.x === 7 || c.x === 2))).toBe(true);
+    expect(path.length).toBe(6);
+    expect(pathTo(i, { x: 5, y: 0, z: 5 }, "walk", 3, (c) => c.x === 5 && c.z === 3)).toBeNull();
+    expect(pathTo(i, { x: 5, y: 0, z: 5 }, "walk", 3, (c) => c.x === 5 && c.z === 5)).toEqual([]);
+  });
 });
 
 describe("roads have a direction (exits)", () => {
@@ -145,5 +156,21 @@ describe("roads have a direction (exits)", () => {
     const bent = idx(P("f.straight", 0, 0, 0), P("f.corner", 0, 0, 1));
     expect(at(bent, 0, 0)).toEqual({ n: false, s: false });
     expect(at(bent, 0, 1)).toEqual({ e: false, s: false });
+  });
+});
+
+describe("lilies and buoys (DECISIONS.md 83)", () => {
+  const T = new Map<string, Item>([
+    ...ITEMS,
+    ["f.lily", mk("f.lily", "decor", [1, 1, 1], { water: true })],
+    ["f.buoy", mk("f.buoy", "prop", [1, 1, 1], { water: true })],
+  ]);
+  const pond = (...pieces: Piece[]) =>
+    new WorldIndex({ ...newWorld("t"), pieces, ground: "w".repeat(32 * 32) }, (id) => T.get(id));
+  it("boats sail over lilies but go around buoys", () => {
+    const i = pond(P("f.lily", 6, 0, 5), P("f.buoy", 4, 0, 5));
+    const n = keys(neighbours(i, { x: 5, y: 0, z: 5 }, "sail"));
+    expect(n).toContain("6,0,5");
+    expect(n).not.toContain("4,0,5");
   });
 });

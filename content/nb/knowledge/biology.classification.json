@@ -1,0 +1,47 @@
+{
+  "id": "biology.classification",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Systematikk",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Linné innførte på 1700-tallet systemet med to latinske navn, slekt og art, som Homo sapiens. Han sorterte organismer etter hvordan de så ut. I dag ordnes de etter slektskap, og DNA-analyser har flyttet mange arter."
+    },
+    {
+      "id": "p2",
+      "text": "Alt liv deles i tre domener: bakterier, arker og eukaryoter. Arkene ligner bakterier i form, men DNA viser at de er nærmere i slekt med eukaryotene enn med bakteriene. Eukaryotene har cellekjerne."
+    },
+    {
+      "id": "p3",
+      "text": "Et slektstre, eller fylogenetisk tre, viser hvordan arter har utviklet seg fra felles forfedre. Fugler er for eksempel nærmere i slekt med krokodiller enn med øgler, fordi de har en nyere felles stamfar."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "slekt",
+      "explanation": "En gruppe nært beslektede arter, som Homo.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "domener",
+      "explanation": "De tre største gruppene av liv.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "eukaryoter",
+      "explanation": "Organismer med cellekjerne, som dyr, planter og sopp.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "slektstre",
+      "explanation": "En tegning av hvordan arter er i slekt.",
+      "paragraph": "p3"
+    }
+  ]
+}

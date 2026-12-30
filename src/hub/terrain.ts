@@ -16,6 +16,20 @@ const T = [0, 0.08, 0.3, 0.5, 0.7, 0.92, 1];
 const R = T.length - 1; // quads per cell side
 const DEPTH = 0.42; // deepest water bed
 export const WATER_Y = -0.12; // water surface
+
+/**
+ * The water's swell at (x, z) at `seconds` (the shader's uTime), above
+ * WATER_Y, away from the shore (where it calms to nothing). The water's
+ * vertex shader moves the surface by this, and lily pads ride it (props.ts).
+ */
+export const SWELL = { kx: 2.3, wx: 1.4, kz: 1.9, wz: 1.1, a: 0.01 } as const;
+export const waterSwell = (x: number, z: number, s: number): number =>
+  (Math.sin(x * SWELL.kx + s * SWELL.wx) + Math.sin(z * SWELL.kz - s * SWELL.wz)) * SWELL.a;
+/** The swell's slope there: how much it rises per cell along x and along z. */
+export const waterSlope = (x: number, z: number, s: number): [number, number] => [
+  Math.cos(x * SWELL.kx + s * SWELL.wx) * SWELL.kx * SWELL.a,
+  Math.cos(z * SWELL.kz - s * SWELL.wz) * SWELL.kz * SWELL.a,
+];
 const ROUND = 0.4; // outer corner radius
 const SOIL = 0.6; // soil band under the surface
 const STONE = 1.5; // bottom of the stone band
@@ -565,7 +579,7 @@ function waterMaterial(): THREE.ShaderMaterial {
       void main() {
         vShore = aShore;
         vec3 p = position;
-        p.y += (sin(p.x * 2.3 + uTime * 1.4) + sin(p.z * 1.9 - uTime * 1.1)) * 0.01 * smoothstep(0.0, 0.3, aShore);
+        p.y += (sin(p.x * ${SWELL.kx} + uTime * ${SWELL.wx}) + sin(p.z * ${SWELL.kz} - uTime * ${SWELL.wz})) * ${SWELL.a} * smoothstep(0.0, 0.3, aShore);
         vec4 world = modelMatrix * vec4(p, 1.0);
         vWorld = world.xyz;
         vec4 mvPosition = viewMatrix * world;

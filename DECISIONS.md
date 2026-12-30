@@ -716,6 +716,1244 @@ why, and how to undo. See [BACKLOG.md](BACKLOG.md) for where the code is.
     - The harness can't run Firefox itself yet: Playwright needs its own
       Firefox build, which isn't installed here.
 
+78. **The world was a din; volume sliders** (your report, 2026-12-25: "a
+    constant cacophony… I still hear every noise even quite far away", and
+    "there should be an audio slider").
+    - **Why it was loud everywhere:** loudness was measured from the camera.
+      Looking down from 40–60 away, everything on screen is about that far
+      from the camera, so the whole map sounded the same. The fade was gentle
+      too (0.57 per doubling of the distance, heard out to 90).
+    - **The listener** now sits 40 % of the way from the point the camera
+      looks at toward the camera (`mix.ts` LISTENER). What's in the middle of
+      the screen is louder than what's at the edges, and zooming out still
+      quiets everything. Pan is still from the camera.
+    - **Steeper fade:** full within 5, 0.33 per doubling (ROLLOFF 1.6),
+      nothing past 40. From the usual building view (50), the middle is at
+      about 0.11 and things 30 cells off are silent. Fully zoomed out, a
+      faint murmur (0.06).
+    - **Fewer at once:** at most 4 engine loops (was 6) and 5 one-shots (was
+      8). Animal calls are at least 2.5 s apart anywhere (was 1.2), and only
+      when they would be heard at 0.08 or more.
+    - **A Volume slider in Settings** (all sound). It's saved as
+      `settings.volume`, 0–1. The default 0.8 matches the old level. It was
+      added with a default, without a schema bump, so saves don't break. The
+      slider value is squared so it feels even. It ticks when you let go, so
+      you can hear the level, and is greyed out while sound is off. (A
+      separate "World sounds" slider was there briefly; you asked for just
+      one.)
+    - **Checks:** a new test in `tests/audio.test.ts` pins the levels above.
+      `--only sounds` passes ("sound distance": heard 1.00 close vs 0.09 far,
+      before about 3× apart).
+
+79. **The volume slider drops down from the HUD's speaker button** (your
+    request). It shows on hover; a click still turns sound on or off. It
+    also shows with keyboard focus (Tab), but not after a mouse click on the
+    slider, so it goes away when the mouse leaves (a quarter second's grace,
+    so you can move onto it). The button's tooltip is gone, because it
+    covered the panel; the panel's last line says "Turn sound off (M)"
+    instead. `src/hub/SoundButton.tsx`; check `--only soundpanel`.
+
+80. **An even steeper fade** (your report, 2026-12-25: still a din when a
+    world with many creatures opens). Each one was quiet, but many together
+    added up. Now (`mix.ts`): full loudness within 4, 0.25 per doubling of
+    the distance (ROLLOFF 2), nothing past 32.
+    - A full world opens with the camera about 58 away. There, the middle
+      plays at 0.03 (it was 0.07 after decision 78, and 0.33 before it).
+      Things 20 cells off are silent.
+    - The middle comes up as you zoom in: 0.11 at 30 away, 0.44 at 15, and
+      full at 10.
+    - Animal calls now need 0.04 (was 0.08), so they don't go quiet as soon
+      as you zoom out a little; at the opening view there are none.
+    - The "sound live" check now zooms in before listening, since the
+      opening view is meant to be near silent. "Sound behind windows" failed
+      once and then passed on the same code, so it is flaky in headless
+      Chrome.
+
+81. **Steeper still** (your report, 2026-12-25: "even more dramatic").
+    - **Why it was still loud:** a world opens framed on the part you've
+      built on, not the whole map. A compact world full of creatures opens
+      with the camera about 25–30 away, with every creature near the middle
+      of the screen.
+    - **The fade:** 0.125 per doubling of the distance (ROLLOFF 3), still
+      full within 4, nothing past 28. Middle of the screen by camera
+      distance: 10 → full, 15 → 0.30, 20 → 0.13, 27 → 0.05, 30 → 0.04,
+      45 → 0.01, 58 → 0.003 (silent). Five cells off the middle is about
+      half of that.
+    - **Fewer at once:** at most 3 engine loops (was 4) and 3 one-shots (was
+      5).
+    - The "sound live" check listens from closer in (camera about 13 away).
+
+82. **Quieter engines, hums and hops** (your request, 2026-12-25). Every
+    loop (cars, trucks, karts, tractors, boats, UFOs, jets, bees) now plays
+    at half its level (`world.ts` LOOP_VOL 0.5). Hop landings (thump for
+    animals, boing for figures) went from 0.7 to 0.35 of a call's loudness
+    (HOP_VOL). The recipes are unchanged, so each sound's character and its
+    balance against the other loops stay the same. Checked: the engine in
+    "sound distance" now plays at 0.175 close up (was 0.35).
+
+83. **Your testing notes** (in Norwegian, 2026-12-25), point by point:
+    1. **One bench:** the holiday "Benk" (`winter.bench`) is gone. The
+       smaller park bench (`spooky.bench`) is now "Bench" / "Benk".
+    2. **One fence:** "Plankegjerde" (`nature.fence_planks`) is gone;
+       "Gjerde" stays.
+    3. **The gate opens:** when anyone comes within 0.85 of its middle, it
+       swings open (about 100°) and shuts again after.
+    4. **The planet hologram** glows blue with a halo. The planet turns, the
+       ring turns the other way, and both bob up and down.
+    5. **The satellite dish** sweeps slowly back and forth.
+    6. **The log walls line up.** The wreath, the window and the door stuck
+       out from the wall, so their boxes were off-centre. A new catalog field
+       `centre` places them by the wall's own middle.
+    7. **Water lilies** go on water only, at level 0, and float on it. They
+       are decor, so boats and swimmers pass over them.
+    8. **Arcade machines can be played:** the arcade machine, prize wheel,
+       dance machine, claw machine, pinball, basketball, air hockey, vending
+       machine and capsule machine.
+       - Now and then (3 in 10 times a figure picks somewhere to go) a figure
+         walks to a free machine near its home. It stands in the cell in
+         front, facing the machine, and plays for 5–9 s.
+       - It says "🕹️" ("🥤" at the vending machine, "🎁" at the capsule
+         machine), with no voice.
+       - The machine lights up and makes its own sound: a chiptune, the
+         wheel's slowing ticks, beats, the claw's whirr, bumpers, bounces,
+         a puck, a can dropping, a capsule's rattle.
+       - The wheel spins down, the claw goes round and dips, the ball
+         bounces, the puck slides.
+    9. **Snow steps** ("Snøtrapp", uncommon): two snowy low blocks, like the
+       grass steps (`make_stone_blocks.py`).
+    10. **The Christmas tree** glows softly and has 22 twinkling lights.
+    11. **Palisade** is "Plankegjerde" in Norwegian.
+    12. **Buoys** go on water only, bob, and boats steer around them.
+    13. **The jewel** turns, bobs, shimmers and glints now and then. **The
+        star** turns slowly and shines, with a halo.
+    14. **The banner** stands on a wooden frame with two posts
+        (`make_banner_stand.py`, from the same banner model). It is still a
+        Thing (prop).
+    15. **The banner tower** (`city.banner_tower`) is gone.
+    16. **Tables:** a prop or decor can stand on the round table, crates,
+        barrels, chests, the treasure chest, the hay bale, the bookcase, the
+        cash register and the stove (catalog `surface`). It sits on the
+        table's top, however high that is. A table with something on it
+        can't be taken away until that is moved. Characters, animals,
+        vehicles and blocks don't go on tables.
+
+    How it's done:
+    - **Moving props** are drawn one by one (`src/hub/props.ts`), not
+      instanced like the rest. There are few in a world, and they keep the
+      world animating.
+    - **Saves keep everything:** a piece, bag item, box or history entry of
+      a removed item becomes its replacement when a save loads
+      (`src/storage/replaced.ts`): the holiday bench → park bench, plank
+      fence → fence, banner tower → banner. There is no schema bump.
+    - **Checks:** new tests in `world`, `movement`, `storage` and `audio`.
+      The `--only liveprops` shots build a test world with all of this and
+      report who played what. One run: "villager 🕹️, orc 🎁, gamer 🕹️".
+      The thumbnails were redrawn and the drop tables rebalanced for the new
+      uncommon item.
+
+84. **Engines quieter again, and figures land with a hop** (your requests,
+    2026-12-25).
+    - Every engine, hover and hum loop is halved again: a quarter of its
+      level (`LOOP_VOL` 0.25).
+    - Characters and animals that walk now make the hop sound when they
+      land after a jump (up onto a block, off a ledge): a boing for figures,
+      a thump for animals, at the hop loudness (0.35). They don't hop around
+      all the time; only real jumps make it.
+
+85. **Item pictures face the right way** (your report, 2026-12-25: the
+    astronaut and the green alien faced away). The picture renderer and the
+    bag's turntable ignored the catalog's `forward`, which the world uses to
+    turn models that face the other way. Now they use it too. Seven pictures
+    were redrawn: both astronauts, the alien, three spacecraft and the rover.
+
+86. **Headlights** (your request, 2026-12-25). Everything that drives (27
+    cars, trucks, karts, tractors and the rover) has two lamps at its front
+    and a pale fan of light on the ground ahead, about two cells long
+    (`src/hub/headlights.ts`). They fade in at dusk with the street lamps
+    (`scene.nightGlow`) and are hidden by day. They are glow sprites and one
+    flat textured quad, not real lights, so a road full of cars costs a weak
+    graphics card nothing extra in lighting. They don't light up other
+    pieces. Seen in `shots/time-headlights.png` (`--only time`).
+
+87. **Castle pieces, and your castle notes** (2026-12-25). The castle kit
+    has 76 models; we used 15.
+    - **New from the kit** (picks `2026-12-25.mjs`):
+      - wall corner (Murhjørne);
+      - wall stairs (Murtrapp; up east at rot 0, onto a wall);
+      - a plain tower wall (Tårnmur);
+      - a tall roof and a rounded roof (Høyt tårntak, Rundt tårntak).
+    - **Castle gate (Borgport):** the stone bridge with the kit's wooden
+      castle door in its arch (`scripts/make_castle.py`). The door swings
+      open when anyone at ground level comes within about a cell, and shuts
+      after. Kenney's own doorway with a portcullis was tried first. Squeezed
+      to one level its arch was only 0.47 high, lower than our figures. A
+      portcullis big enough for the bridge's arch would have stuck up through
+      the top when raised.
+    - **Wall torch (Veggfakkel):** new geometry (iron bracket, wooden handle,
+      a flame that flickers). It goes on a cell's edge like a fence, so it
+      hangs on the face of the wall beside it, half a level up (new catalog
+      field `lift`). It glows at night with the lamps.
+    - **One level:** walls, corners, stairs, bridge and gate are squeezed to
+      one level (`fill`). The wall's walkway was at 1.22 and the bridge's deck
+      at 1.18. Now both meet a block's top, so the bridge lines up with the
+      wall as an archway. Castle walls were 2 levels before (drawn 1.31 high,
+      so whatever stood on top floated). In existing worlds those walls are
+      now half as tall, and a piece placed on top of one floats a level up.
+      There's no migration: stack a second wall to get the old height.
+    - **Slottstårn (`fantasy.tower`) is gone:** towers are built from a base,
+      wall pieces and a top. Saves turn it into Tårnfot.
+    - **Tårnfot under Tårnvinduer:** the base and tops are 1.00 wide, the
+      kit's middle pieces 0.93, so each middle sat in a step. The middles
+      and the tower arch are widened to 1.00 (in their copies), so towers are
+      straight.
+    - **Thrown animals:** now and then (15 in 100 times an animal picks where
+      to go) an animal walks up to a nearby catapult or trebuchet. It
+      climbs into the bucket, the arm swings ("🚀", its own call, and a
+      creak-thwack-whoosh), and it flies tumbling 5–8 cells (trebuchet 7–11).
+      It comes down where it can stand ("💫"). It lands short if the way is
+      blocked, and climbs back out if there's nowhere to land. The arm winds
+      back in about 3 s. In the trebuchet's file the sling and weight were
+      also there a second time outside the arm; those copies are hidden.
+    - **Checks:** `npm run shots -- --only castle` builds a small castle, takes
+      pictures of the walls, the gate shut and open, the towers, and the
+      torches at night, and reports who was thrown. One run: fox 10.9 cells,
+      cat 5.7, penguin 8.9.
+
+88. **World names, and the TV** (your notes, 2026-12-25).
+    - **World names:** the name field can now be emptied while you type, to
+      write a new name from scratch. Each change is saved as you type.
+      Leaving the field empty gives back the name it had before you started.
+      Enter or Esc finishes. Every world still has a name. Checked with
+      `--only worldname`.
+    - **The TV** works like the arcade machines. Now and then a figure walks
+      up, stands a step back, says "📺" and watches for 10–16 s. A TV on a
+      table is watched from the floor in front.
+    - **What's on:** one of five programmes at random, drawn at 40×26 pixels
+      and shown pixelated (`src/hub/tv.ts`). Each starts with a moment of
+      snow.
+      - The news: a reader at a desk whose mouth moves, a picture over the
+        shoulder, a ticker. A news sting, then the reader babbling.
+      - Animals: an elephant ambling across a meadow, birds. Birdsong, a moo,
+        a trumpet, a roar.
+      - A cartoon: a bouncing, squashing ball with a face. A slide whistle,
+        a bonk, a boing.
+      - Football: players chasing the ball, the score. The crowd and a
+        whistle.
+      - A music show: a singer, disco lights, an equaliser. A chiptune bar.
+    - **Sounds:** a programme's sounds come every 2–3 s while it's on, a
+      little quieter than the arcade machines. Checked with `--only tv`
+      (pictures of each programme, then who watched).
+
+89. **Catapults, castle walls, machines, the dance** (your notes, 2026-12-25).
+    - **Catapult throws** are more common (a 25% chance where 15% was), and
+      figures get thrown too, not only animals. A thrower walks to the
+      nearest side of the catapult it can actually reach, by a real path,
+      and hops into the bucket from there. Any side works.
+    - **Castle walls can't be jumped onto from the ground.** New catalog
+      flag `climb: false` on the wall, wall corner, castle gate, stone
+      bridge, the tower pieces and the mausoleum. Once up on top, a figure
+      can walk along the wall and over a gate or bridge. The way up is the
+      wall stairs (Murtrapp) or any slope. The Murtrapp is a plain slope
+      (it rises west to east, like Skråning), so it can be entered from any
+      side. I first closed its sides, but figures got stuck against them.
+    - **Not stood on:** the vending machine, the air hockey table and the
+      planet hologram, like the other arcade machines.
+    - **The dance machine:** a figure hops up onto the pad, faces the
+      screen and dances for 8–12 s. It steps, sways, bobs on the beat and
+      spins every eighth beat. The machine's beat plays all the while, then
+      the figure hops back down. Checked with `--only liveprops` (picture
+      `liveprops-dance`).
+
+90. **Seats, springs, the stove, the till, the potion** (your notes, 2026-12-25).
+    - **Gate and bridge:** the Borgport and Steinbro models were 0.93 wide
+      against the wall's 1.00. They're widened to the full cell (as the
+      tower middles were in 87), so the wall runs on without a gap. Their
+      walkways already met the wall's at the same height.
+    - **Seats:** characters, not animals, sit on the armchair (Lenestol),
+      the sofa, the bench and the toilet. They hop on, sit facing forward
+      in the characters' own "sit" pose (kept from the Kenney models now:
+      `USED_CLIPS`, slim `KEEP`) for 8–14 s, then hop down. The toilet
+      flushes when they get up. Bubbles: 😌, and 🧻 on the toilet.
+    - **Springs:** an animal or a character that stands on a spring (Fjær)
+      is thrown about 1.6 cells up with a boing, and the spring squashes
+      and wobbles. They bounce 1–3 times, then jump off. Now and then one
+      goes to a spring nearby on purpose. Catalog: `bounce`, and `top`
+      (0.45) for props too, so they stand on the spring, not above it.
+    - **Used like the arcade machines:** the cash register (ka-ching, 💸),
+      the stove (sizzling for 6–10 s, 🍴) and the potion (a slurp and two
+      gulps, ❤️). The potion stays where it is.
+    - **Dance machine:** the thump is gone. Only the melody plays, every
+      1.2 s, so it keeps time.
+    - **Removed:** the key (Nøkkel), now a jewel in saves, and the tall
+      jack-o'-lantern, now the plain one (`replaced.ts`).
+    - **Høyt gress** is drawn twice the size. Both grass models were 0.25
+      tall.
+    - **Your answers:** the cash register is now "Kasseapparat" (the crate
+      stays "Kasse"); the seat bubbles stay; and castle walls in old saves
+      keep their new, lower height (no save fix).
+    - **Checked** with `--only uses` (pictures `uses-*`), `castle`,
+      `liveprops` and `sounds`.
+
+91. **The long list of 2026-12-25, step 1: removals and merges.** The steps
+    are listed at the top of BACKLOG.md.
+    - **Removed:** Høyt tårntak and Rundt tårntak (only Tårntak stays),
+      Trakt, Bombe, Krans, Piratflagg, Gullmynt, Hjerte, Leirkrukke, Ved and
+      Busk. Stor busk is now called "Busk". Køyeseng is replaced by a new
+      single bed, "Seng" (Kenney furniture `bedSingle`, uncommon).
+    - **In saves** each becomes the nearest kept item (`replaced.ts`):
+      | Removed | Becomes |
+      |---|---|
+      | Høyt tårntak, Rundt tårntak | Tårntak |
+      | Trakt | Stor kasse |
+      | Bombe, Leirkrukke | Tønne |
+      | Krans | Rød pakke |
+      | Piratflagg | Flagg |
+      | Gullmynt | Juvel |
+      | Hjerte | Stjerne |
+      | Ved | Vedstabel |
+      | Busk | the new "Busk" (the bigger one) |
+      | Køyeseng | Seng |
+    - **New tool:** `scripts/remove_items.py old=new …` does all of a
+      removal in one go: the catalog entry, names, picture, review entry,
+      pick, the model if nothing else uses it, and the save mapping.
+    - **Two items are called "Skattekiste"** (`basic.chest`, platformer
+      kit, and `fantasy.treasure_chest`, pirate kit). Both will open in
+      step 6.
+
+92. **Step 2: collision fits the models.**
+    - **Real heights:** a prop or block was a box as high as its cells, so
+      animals stood on an invisible lid above low things (a sofa is 0.46
+      high, a bed 0.37). `scripts/model_tops.py` measures every model, with
+      each node's turn and scale (`scripts/glb_bounds.py`), and writes `top`
+      for the 92 items lower than their cells. Movers now stand on the real
+      surface.
+    - **Hopping on:** a low prop is hopped onto once it's 0.15 above the
+      feet, not strolled up like a stair step.
+    - **Hangar:** new catalog flag `roof`. A flat-topped prop takes anything
+      built on its top, as a block does. The Hangar has it.
+    - **Checks:** new tests in `physics.test.ts` and `world.test.ts`.
+      `movement`, `castle` and `uses` pass. Fixed in the checks: the
+      conveyor step-up check now clears a figure's sitting or dancing
+      first, and `devUse` resets "stuck" as `plan()` does. That was why
+      figures sent by the check gave up after a second. `devCalm` stops
+      figures using things on their own during a check.
+
+93. **Step 3: furniture colours that pop** (`models.ts` `RECOLOUR`). The
+    furniture kit's wood is a warm honey now, the sheets crisp white and
+    the metal darker. Each piece has its own bright colour:
+    | Piece | Colour |
+    |---|---|
+    | Sofa | coral red |
+    | Armchair | teal |
+    | Single bed | blue |
+    | Double bed | purple |
+    | Round rug | orange with a red ring |
+    | TV | red frame, dark screen |
+    | Fridge | mint |
+    | Stove | red retro, off-white top |
+    | Bookcase | dark red wood |
+    | Round table | orange wood |
+    | Bathtub | pale blue |
+    | Potted plant | terracotta pot, fresh green leaves |
+    | Floor lamp | yellow shade |
+
+94. **Step 4: rarities and drop amounts by rule** (`scripts/rarity_rules.py`,
+    89 items changed, then `npm run balance-tables`).
+    - **Animals, figures, vehicles:** one at a time (they already were).
+      Their rarities stay.
+    - **Usable pieces are rare and drop 1:** machines, seats, beds, both
+      treasure chests, the fridge, the stove, the springs, the weapon rack,
+      the anvil, the campfire, the tent, the cannon, the ballista, the
+      robot arm. The sofa and the cash register were common, 1–3.
+    - **Epic, 1:** the showpieces, which are the claw and dance machines,
+      the catapult, the trebuchet, the hangar, the mausoleum, the stone
+      tower, the statue, the stone head, the star and the giant cake.
+    - **Basic building pieces:** common, 3–6 at a time. That covers blocks,
+      floors, walls, fences, slopes, the castle wall, and road and river
+      straights and corners. Variants (doors, windows, crossings, corners
+      of walls, tall or long blocks) are uncommon, 2–4.
+    - **Nature:** flowers, grass and crops are common, 2–5. Trees are
+      common, 1–2; special trees are uncommon or rare.
+    - **Plain props:** common, 1–3. Fancier ones are uncommon, 1–2.
+    - The script's lists name only the pieces a rule can't tell by
+      category. Run it again after adding items.
+
+95. **Step 5: solar panels and wizards.** Kenney has neither, so both are
+    made by `scripts/make_extras.py`, with `scripts/boxmodel.py` for models
+    built from boxes.
+    - **Solcellepanel** (`tech.solar_panel`, uncommon, 1–2): 4 × 3 dark blue
+      cells in a silver frame on a post, tilted 30° toward its front.
+    - **Blå trollmann** (`characters.wizard_blue`, rare) and **Lilla
+      trollmann** (`characters.wizard_purple`, epic) are the mini-characters
+      scientist made over. His coat is the robe, his shirt a lighter shade
+      of it, and his hair grey. He gets a white beard and a pointed hat with
+      a gold band and star. The hat and beard hang from the head bone, so
+      they move with every animation (checked walking and sitting).
+    - **How the recolour works:** the kit colours each part with a shared
+      texture of colour strips. The coat, shirt and hair now point at strips
+      the scientist doesn't use, painted in the wizards' own texture copies.
+      The scientist himself is unchanged.
+
+96. **Step 6: chests and the fridge open.** Characters use them like the
+    machines (props.ts MACHINES: new `opens` and `gold`).
+    - **Both treasure chests** (platformer and pirate): the lid swings up
+      on its back hinge, gold inside glows with a soft halo, and the
+      character says 🪎. After 3–4 s the lid shuts. The sound is a creak,
+      then a sparkle.
+    - **The fridge:** both doors swing open on their side hinges for 3–5 s.
+      Bubble 🥛 (mine; your note didn't name one). The sound is the seal
+      popping, a bottle clinking and a hum.
+    - **🪎 is Unicode 17 (2025).** I checked that the Windows emoji font
+      draws it in colour (the same font Firefox uses on Windows).
+    - **Check:** `--only uses` now covers both chests and the fridge.
+
+97. **Step 7: sleep.** Characters (not animals) sleep in the single bed,
+    the double bed and the camp tent.
+    - **Lying down:** they hop on and lie on their backs, head to the
+      headboard. Along the tent's ridge, they lie inside it. The Kenney
+      figures have no lying clip, so the model is tilted back in its idle
+      pose (`place()`). They say 😴, then 💤 every few seconds, and snore
+      softly.
+    - **When:** going to bed is its own choice, apart from playing. The
+      chance runs from 4% by day (a nap) to 45% at night (`SLEEP_CHANCE`,
+      by the scene's night light). A nap is 12–18 s, and a night's sleep
+      2.5 times that.
+    - **Clips:** the figures' models keep six more Kenney clips now, for
+      the next steps: holding, pick-up, interact, attack (melee), drive and
+      crouch (`KEEP` and `USED_CLIPS`; the models went from 3.9 to 4.6 MB).
+    - **Check:** `--only sleep` (pictures `sleep-*`).
+
+98. **Step 8: the campfire.** The stone ring has four logs in a little
+    pyramid now, built in code (`makeFire`). Your "with Ved": the separate
+    Ved item went in 91.
+    - **Lighting:** a character crouches at it for 2–3 s (the Kenney
+      "crouch" clip, MACHINES `pose`) and says 🔥. A match strikes and the
+      fire catches with a whoosh.
+    - **Burning:** it burns 45 s by itself (`burn`), then dies down over
+      the last 4 s. You see flickering flame blocks, an orange point light
+      on the ground around it, a glow and grey smoke puffs rising, and hear
+      crackles. Nobody relights it while it burns.
+    - **Check:** `--only sleep` lights it at night (picture `campfire`).
+
+99. **Step 9: air hockey for two.** A character goes to one end of the
+    table and waits there, saying ⏳ (every few seconds while nobody's
+    coming).
+    - **Joining:** each second it looks for a character walking by, within
+      6 cells and not busy (not chatting, using something or riding). The
+      nearest is called over to the other end and says 🙋.
+    - **The game:** they play 8–12 s, the paddles and puck moving as
+      before. One wins at random: it says 🏆, hops twice and a little
+      fanfare with a cheer plays (`cheer`). The other claps 👏.
+    - **Nobody comes:** after 18 s the waiter gives up with 😕. If the
+      joiner is taken away on its way (picked up, stuck), the waiter waits
+      on for someone else. If the waiter leaves, the joiner goes back to
+      what it was doing.
+    - **Placement:** both end cells must be free to stand on, or the table
+      isn't chosen.
+    - **Check:** `--only hockey` (pictures `hockey-play`, `hockey-win`).
+    - **One test flake:** the `movement` conveyor step-up check failed once
+      in this round (cat and orc), then passed twice. The cat can't be
+      called to the table, so I take it to be frame timing.
+
+100. **Step 10: weapons.** The weapon rack (Våpenstativ) now holds weapons:
+     three slots between its posts, standing in front of the bar. It starts
+     with a sword and a spear and one slot free.
+     - **Models:** the sword and spear are Kenney's mini-characters
+       weapons, the anvil's hammer the survival kit's (same CC0 kits,
+       copied in). They're not catalog items (`src/hub/held.ts`).
+     - **Taking one:** a character goes to the rack (12% when it picks what
+       to do), reaches (the "interact-right" clip), says 🗡️ and walks off
+       with a random weapon. Its arm is held forward in the "holding-right"
+       pose while the legs walk, and the weapon sits in its fist.
+     - **Bringing it back:** after 25–45 s it takes the weapon back to a
+       rack with room near where it is, saying 👌. If there's no room after
+       four tries, the weapon's put away (gone).
+     - **The anvil (Ambolt):** a character (10%) works it for 5–7 s with
+       the hammer, in time with the "attack-melee-right" swing. Each strike
+       clangs and throws sparks. Then it says ✨ and carries a new sword or
+       spear to a rack. It only goes if a rack near the anvil has room.
+     - **Who:** only figures with a right-arm bone take or make weapons
+       (the mini-characters, including the wizards). A figure carrying one
+       doesn't sleep, play, ride a catapult or bounce on a spring until
+       it's put back.
+     - **Not saved:** what's in a rack is lost on reload, when it starts
+       with two again. That keeps the save format unchanged.
+     - **Fix for every machine:** a wide figure (the knight) couldn't reach
+       a machine from the side. The spot in front was inside its width of
+       the machine's cell, so it got stuck. Each figure's spot (and its end
+       at air hockey) now clears the cell for its own size.
+     - **Check:** `--only weapons` (take, carry, put back, forge with
+       sparks, deliver; pictures `weapons-*`). The `--only hockey` check now
+       puts the passer-by near the table: it had once wandered out of reach
+       and the waiter rightly gave up.
+
+101. **Step 11: the ballista and the cannon fire.** A character goes to
+     fire one (as it would play a machine), reaches out ("interact-right")
+     and says 🎯 at the ballista or 💥 at the cannon.
+     - **The ballista:** its own bolt flies off nearly straight, point
+       first, with a twang. The bolt on the machine is gone until it's
+       reloaded 2.5 s later.
+     - **The cannon:** a cannonball flies in a low arc with a boom. Its
+       user stands behind it (the muzzle is its front: new MACHINES
+       `useFrom: "back"`).
+     - **Hits:** a character in the way (not the one firing, nor one
+       sitting, asleep, dancing or riding) is hit. It says 😵, hops and is
+       pushed about a cell along the shot, slowing (stopped by walls). A
+       bonk plays. Animals aren't hit (your note said characters).
+     - **Misses:** a wall or the ground stops the shot. It lies there 2.5 s
+       and fades.
+     - **Aiming:** the shot goes the way the machine points, so you aim it
+       by turning it. Reach is about 9 cells for a bolt and 6 for a ball,
+       both flying low enough to hit a standing figure.
+     - **Code:** `src/hub/projectiles.ts`; props `fire`/`fireShot`/
+       `takeShots`; creatures `shotHits` and `knock`.
+     - **Check:** `--only siege` (pictures `siege-*`; 5 runs in a row OK).
+       It now turns `devCalm` on and clears visits at once: a figure had
+       sometimes already gone to the ballista by itself.
+
+102. **Step 12: the robot arm.** A robot arm with a conveyor in one of the
+     8 cells around it, and a character standing beside it (not on the
+     belt, not busy), now and then lifts that character onto the belt.
+     - **The movement:** the arm turns and reaches down to the character's
+       head; the claws close and it says 😮. The arm lifts it high, turns,
+       lowers it onto the belt and lets go (😄), then straightens up. The
+       belt carries it off.
+     - **Timing:** it takes about 6 s. The arm looks every few seconds and
+       starts at 60% when it finds someone. After a lift it rests 8–16 s.
+     - **How it reaches:** the base turns, and the two hinges are solved for
+       each point, so it reaches a character anywhere around it.
+     - **Interruptions:** if the character is taken away, the arm
+       straightens up. If the arm is removed, the character drops.
+     - **Code:** props `arms`/`armSolve`/`armPose`/`armGrab`; creatures
+       `armStep`/`armStart`; physics `beltIn`.
+     - **Check:** `--only arm` (pictures `arm-lift` and `arm-belt`).
+
+103. **Step 13: boats with a crew.** The canoe, both rowboats, the sailing
+     ship and the pirate ship now wait where they are until a character
+     comes to sail them. The other boats sail as before.
+     - **Boarding:** a character within reach (about 8 steps) that is
+       choosing what to do goes, at 8%, to the shore cell nearest a waiting
+       boat. If the boat is still free, it steps in and says 🚣 (⛵ on the
+       ships).
+     - **On board:** in the canoe and rowboats it sits ("drive" clip) and
+       rows with both arms while the boat moves; in the rowboats it faces
+       the stern, like a rower. On the ships it stands at the helm on the
+       deck, aft. It moves with the boat, and doesn't chat or get hit by
+       shots.
+     - **Leaving:** after 25–45 s the boat heads for the nearest water cell
+       next to land it can reach. There the character steps onto the land
+       and says 👋. The boat waits there for the next one. If no shore is in
+       reach it sails on and tries again 8 s later.
+     - **Removed things:** if the boat is removed, its crew is put back home
+       on land. If the crew is removed, the boat is free again.
+     - **Fix for all movers:** the stuck timer no longer counts while a
+       mover is still turning to face its goal. Sailing turns at 1.2 rad/s,
+       so a boat facing away gave up and planned again, over and over,
+       before it had turned round.
+     - **Not saved:** who is in a boat, as with racks (decision 98).
+     - **Check:** `--only boats` (pictures `boats-rowboat`,
+       `boats-pirate_ship` and their `-landed` pictures).
+
+104. **Step 14: conversations.** When two movers meet, what they say now
+     comes from `converse` in `src/hub/chatter.ts`, and depends on who they
+     are and the time of day.
+     - **Special pairs:** some characters have their own exchange (70% of
+       the time): astronaut and alien, knight and ghost, police and pirate,
+       two pirates, two robots, two knights, scientist and robot. At night
+       a ghost often says "The night is ours!".
+     - **Animals:** a cat hisses at a dog (😾 / ❗); a fox eyes a chick or a
+       bunny, a cat a fish, a lion a pig (😋 / 😱); a polar bear waves at a
+       penguin (👋 / ❓); a monkey offers a giraffe a 🍌. Two animals of a
+       kind say ❤️. In the morning their feelings are ☀️, 🎵, 😄 or ❤️; at
+       night they are sleepy (💤, 🌙, 🥱).
+     - **A character meets an animal:** it talks to it ("Hello, little
+       🐶!", "Can I pet you?"), and the animal answers with ❤️, 😄 or 🎵.
+       It is sleepy at night, and says 😱 to a ghost.
+     - **Weapons:** a character carrying a sword or spear is asked about it
+       half the time ("Nice sword!"), and answers ("It goes on the rack!").
+     - **Time of day:** in the morning, evening and night, characters greet
+       by the time of day half the time ("Good morning!", "Look at the
+       sunset!", "Good night!"). At night villagers always do, because
+       their own lines are about nice days.
+     - **Three lines:** in about 30% of conversations between characters,
+       the first speaker also says goodbye ("Bye!", "See you!").
+     - **Code:** `converse`, `dayPart` in `chatter.ts`. In `creatures.ts`,
+       `maybeChat` uses them, and a bubble can queue a later line (`then`).
+       The bubble fade-in now uses each line's own age.
+     - **Check:** `--only talk` (pictures `talk-day`, `talk-morning`,
+       `talk-night`), and new tests in `tests/chatter.test.ts`.
+
+105. **A little uncommon at level 1.** Mental maths, Element symbols and
+     Typing at their easiest level now give 8% uncommon (was only common),
+     so beginners can win a figure, an animal or a vehicle early. Number
+     target level 1 already gave 20%.
+106. **Characters in every game's boxes.** The characters family is now in
+     the Element symbols and Number target boxes too, so the games that give
+     the anvil, ballista and arcade machines also give someone to use them.
+     Element symbols goes from 155 to 187 items and from 3 to 8 legendaries.
+     `npm run balance-tables` changed nothing.
+107. **Number target pays less per minute.** Levels 3 and 4 have 45 s rounds
+     (were 30 s), and their rare and epic odds are lower: level 3 rare 14%
+     (was 18%), epic 4% (5%); level 4 rare 16% (20%), epic 5% (5.9%).
+108. **Number target level 3 shows the running value** and checks the answer
+     by itself, like levels 1–2, so targets up to 999 are less of a cliff.
+     Only the algebra level (4) still has Enter to check.
+109. **Mental maths level 5:** one factor of a two-digit product is now
+     friendly (11–19, or a multiple of 5 up to 90: 78 × 15, not 78 × 64),
+     and the round is 75 s (was 60 s).
+110. **Element levels evened out** without a sixth level (which would have
+     moved players at level 5 back): arsenic, vanadium, cadmium, bismuth,
+     polonium and caesium moved to level 3; protactinium, actinium, hafnium,
+     rhenium, thallium, gadolinium, erbium and technetium to level 5. Levels
+     now add 15, 15, 22, 27 and 39 elements (were 15, 15, 16, 41, 31). The
+     level texts say "about 50" and "about 80". The Leitner boxes are by
+     symbol, so saves are unaffected.
+
+111. **Griblo in the world** (your request): `characters.griblo`, legendary,
+     in the characters family (so every game but the daily crate can drop
+     him). Made by `scripts/make_extras.py` from the purple wizard: 80% as
+     tall, green head (skin and hair strips of his own texture,
+     `Textures/griblo.png`), a big nose and pointed ears as boxes on the head
+     bone, and no beard. He keeps the scientist's round glasses, which read as
+     big eyes. Picture: `shots/griblo-close.png` (`--only griblo`).
+112. **New game: Magic squares** (`magic`, 5 levels, your go-ahead). Fill the
+     empty squares so every row, column and diagonal adds up to the sum.
+     - Levels: 3 × 3 with 1–9 and 3 or 5 squares to fill (60 s, 90 s);
+       3 × 3 with other numbers (a·k + b) and 6 to fill (120 s); 4 × 4 with
+       1–16 and 7 or 10 to fill (180 s, 240 s).
+     - Every puzzle has exactly one solution: a random square (the Lo Shu
+       turned or mirrored, or one of the 7040 4 × 4 squares found by a
+       shuffled search), then squares are hidden only while a solver still
+       finds a single solution (`src/games/magic/logic.ts`).
+     - Controls: click a square or use the arrows, type a number or click
+       one of the number buttons; a number already used elsewhere moves. The
+       sums at the ends of each line turn green when right and red when over.
+       A lone "1" among 1–16 goes in after 0.9 s or with Enter.
+     - Ranked by time; flawless is no wrong full square. A missed round shows
+       the solution and a tip (the middle of a 3 × 3 is the sum ÷ 3).
+     - Boxes: basic, nature, home, winter, characters, with the Mental maths
+       odds (the balancing script lowered the epic odds at levels 4–5: this
+       pool has few epics).
+113. **New game: Griblo's code** (`griblo`, 5 levels, your go-ahead). Program
+     Griblo to collect all the gold on a grid. Each step costs 1 mana; a wall
+     or an empty mana bar stops him, and you edit and run again as often as
+     the time allows.
+     - Levels: moves (1); repeat with a block limit (2); "while free →" with
+       one program for two maps of different lengths, so only loops that
+       look at the walls work (3); a spell "zap" (a function) with a block
+       limit (4); Python (5).
+     - No repeats: each puzzle comes from a random hidden program (the
+       recipe), walked on an open plane: its path is the floor, gold lies on
+       it, the rest is wall, plus a few dead ends. The block limit and mana
+       come from the recipe, so it always has a solution, and the limit is
+       always below the number of plain moves, so the level's idea is needed.
+       Tests check 30 seeds per level.
+     - Blocks: a palette, a program list with a blinking insertion line,
+       containers you click into, − / + on repeat, a direction button on
+       while. Keys: arrows add moves, R, W, Z, Backspace, Enter runs, Tab
+       switches between spell and program. The running block lights up.
+       From level 2 a fold-out shows the program in Python.
+     - Python (level 5): a small interpreter of our own
+       (`src/games/griblo/python.ts`), not Pyodide (a 10 MB download): `move`,
+       `free`/`wall`, `for i in range(n)`, `while`, `if`/`elif`/`else`, `def`
+       without parameters, `pass`, comments; `griblo.move(...)` also works,
+       as in Griblo's Greed. Mistakes name the line and say what was
+       expected. Tab indents, Enter keeps the indent, Ctrl+Enter runs.
+     - Ranked by time; flawless is solved on the first run. A missed round
+       shows one way in arrows.
+     - Boxes: basic, fantasy, tech, spooky, characters, Mental maths odds.
+     - Not in the daily goals yet (they are the same for everyone from the
+       date; adding games changes every future day's goals).
+     - Check: `--only puzzles` plays every level of both games with the
+       answers dev mode exposes (pictures `puzzles-*`); both pass all 10.
+     - The saves get the two games without a schema bump (zod defaults).
+
+114. **Morning fixes, 2026-12-28** (your list):
+     - Beds and the tent no longer snore; the `snore` recipe is gone.
+     - Sleepers lay on the furthest-back point of their model (hair, a hat
+       brim, a cape), so most floated above the mattress. They now lie on the
+       back of their legs and body (the model's z between 15 % and 55 % of its
+       height, `backOf` in `creatures.ts`); hair and capes sink into the
+       pillow and mattress.
+     - Magic squares: a double click on a square empties it (not a given
+       one). The how-to says so, in both languages ("dobbeltklikk på en rute
+       for å tømme den" is mine).
+     - The character is just "Griblo" in both languages, and the Griblo's
+       code blurb drops "the goblin wizard" / "goblintrollmannen".
+
+115. **Level cards in balanced rows** (your note): all levels in one row when
+     the panel is wide enough (it is at 1280 px), otherwise 3 a row (5 → 3 + 2),
+     then 2 on narrow screens, with a short last row centred. A container query
+     on `.levels` in `app.css`; `--n` is the game's number of levels.
+
+116. **Typing: level 4 harder, top box a bit harder** (your request; a fifth
+     level with Backspace off was tried and dropped). The old level 4 (one
+     passage, about 120 characters) was easier than level 3, only shorter
+     and with a higher multiplier. Now level 4 types four passages from the
+     harder half by `hardness` (digits, symbols, capitals, long words) and
+     needs 95 % accuracy to clear (levels 1–3: 90 %), still ×1.4. The race
+     (finish early) is gone. The top box (T5) needs 90 points, was 80: at
+     level 4 about 64 WPM instead of 57. Norwegian rule text is mine. Old
+     level-4 bests stay on level 4.
+
+117. **Box opening: the tier always shows, and more fun** (your request;
+     `BoxOpening.tsx`, `box.css`).
+     - **Tier as stars** (1–5; a crown for the daily crate): on the shaking
+       box, as a mark next to the find's rarity, and on each card of "Open
+       all". The same colours as before.
+     - **Quick opening stays instant** but is no longer box-less: the box,
+       in its tier's colour with its stars, splits in two and falls away
+       behind the find (part of the burst, no extra wait).
+     - **A row of boxes** at the top when there is more than one: waiting
+       boxes in their tier's colour with their number, the current one
+       raised; an opened box turns into its find (picture, rarity border).
+     - **Anticipation:** while a rare, epic or legendary box shakes, light in
+       the rarity's colour leaks from under the lid (legendary flickers).
+       Common and uncommon stay plain, so the glow means something.
+     - **"Open all" (A)** when two or more boxes are left: opens the rest at
+       once and shows every find of the session in a grid, best first, with
+       NEW and rarity, cards popping in one after another; the best rarity's
+       sound plays.
+     - Animations off: no shake, split or glow; the stars, row and grid stay.
+     - Check: `--only games` now also checks the stars on the shaking box and
+       the rushed find, the split box, the row, and "Open all" (pictures
+       `boxes-shake`, `boxes-rush`, `boxes-all`). Rush: 3 boxes in about
+       0.25 s, none shook.
+     - Norwegian texts are mine: "Åpne alle {n} (A)", "Boks på nivå {n}",
+       "{count} bokser åpnet".
+
+118. **Mental maths levels reworked** (your request; `generators.ts`). From
+     what's known about how hard the facts are: big facts are slower and
+     more often wrong than small ones (the problem-size effect, 8 × 9 vs
+     2 × 4), but ties (7 × 7) are much easier than their size, and 6–9 ×
+     6–9 get mixed up the most. Usual teaching order: 2, 10, 5, then squares
+     and 9, then 3 and 4, then 6, 7, 8.
+     - 1 (50 s, was 45): + and − to 20, and the 2, 5 and 10 tables (× 2–10).
+     - 2: + and − to 100, all the tables 2–10 (so 7 × 8 too), squares 1–10.
+     - 3: three-digit + and −, the hard core (6–9 × 6–9, not squares) and
+       the 11 and 12 tables, ÷ to 12, squares 11–15, roots to √144.
+     - 4: as before (2-digit × 1-digit, ÷, negatives, cubes, powers of 2),
+       squares 13–20 and roots √169–√400; trivial 1³ and 2¹, 2² dropped.
+     - 5: as before (2-digit × 2-digit, percent, powers), squares and roots
+       of bigger numbers with a trick: 21, 22, 25, tens, fives (35² = 1225).
+     - New skill tags (`mul.easy`, `mul.hard`, `sq.10`, `sq.15`, `sq.big`,
+       `root.12`, `root.20`); old `mul.12` and `sq.12` stats in saves are
+       ignored by "Practise more". Norwegian texts are mine.
+     - The practice check now skips to a task with a hint (`__hasHint`): a
+       task like 10 × 6 or 3 + 4 has none, so the check could fail by chance.
+
+119. **The coding game is called "Griblo's Greed"** in English and "Grådige
+     Griblo" in Norwegian (your names; was "Griblo's code" / "Griblos
+     kode"). The game id stays `griblo`, so saves are untouched.
+
+120. **Games grouped by school subject** (your choice of names, set A):
+     🔢 Maths / Matematikk (Mental maths, Number target, Magic squares),
+     💻 Computing / Teknologi (Typing, Griblo's Greed), 🔬 Science /
+     Naturfag (Element symbols).
+     - `subject` on each game in `registry.ts`; `SUBJECTS` sets the order
+       and icon. A new game only needs its subject.
+     - Play screen: a heading per subject (icon, name, a one-line blurb, a
+       line in the subject's colour), its tiles under it, up to three in a
+       row. Keys 1–6 follow the order on screen, so they changed (Typing was
+       3, now 4; Element symbols was 2, now 6).
+     - A game's own page shows its subject as a chip before the blurb.
+     - Tiles: smaller titles kept clear of the corner glyph, which now fit
+       three across.
+     - Blurbs are mine: "Sums, tables and number puzzles" / "Regning,
+       gangetabeller og tallgåter", "Typing and programming" / "Tastatur og
+       programmering", "The world around us" / "Verden rundt oss".
+
+121. **Griblo's Greed: a quicker, clearer editor** (your note that the UI
+     wasn't responsive or intuitive; `GribloRound.tsx`, `griblo.css`).
+     - The real cause of the lag: the block list and palette were made
+       fresh inside the round, which redraws 4 times a second for its
+       clock, so they were thrown away and rebuilt each time. A click whose
+       press and release fell on either side of a rebuild was lost, and the
+       caret never blinked. They are now drawn in place.
+     - Board and program side by side: the maps, mana and run buttons on
+       the left stay in view while the program grows on the right (one
+       column in a narrow window). The palette stays at the top as you
+       scroll.
+     - Moves and casts are small arrow tiles in rows (a 9-block program fits
+       in two lines); loops are full width. A × on a tile shows on hover
+       (always on touch screens). The loop holding the caret is outlined.
+     - New buttons: Step (one move at a time; S), Stop, a speed toggle
+       (🐢 / 🐇, kept between rounds), Undo (Ctrl+Z) and Clear.
+     - New keys: 2–9 sets the times of the repeat you are in or just after,
+       Esc steps out of a loop, Delete, Home/End. Esc still leaves the
+       round when there is nothing to step out of. A key list under the
+       program shows only the keys of that level (the old hint line named W
+       on level 2, which has no while).
+     - While running: the walked squares turn gold, Griblo faces the way he
+       walks, coins pop when picked up, a wall he hits flashes red and the
+       failing block or Python line is marked red, not yellow.
+     - Clicking no longer scrolls the window to the round.
+     - Removing a block keeps the caret beside the blocks it was next to.
+     - Checked by `npm run shots -- --only gribloui` (keys, slow clicks while
+       the clock redraws, undo, step, a fast run to the end) and
+       `--only puzzles`.
+     - Also fixed a lint error in `Play.tsx` (an unused variable from
+       decision 120).
+122. **Lily pads float** (your note that they looked static next to the
+     buoy, and then that the water washed over them; `props.ts`,
+     `models.ts`, `terrain.ts`). The pad's flat top sat 0.01 below the
+     still water, and the swell moves the surface ±0.02, so it was always
+     under. Now its top sits just above the water (`LILY_SINK`), and it
+     rides the water's own swell: `waterSwell`/`waterSlope` in
+     `terrain.ts` are the same formula the water's shader uses (it reads
+     the constants from `SWELL`), at the water's own clock. It tips with
+     the swell's slope (×1.5, to show) and drifts slowly round on its
+     stem. A cell's middle is always far enough from the shore for the
+     full swell. The item pictures were redrawn (`models.ts` changed).
+     Checked in `--only liveprops` (`shots/liveprops-pond.png`).
+123. **No tier stars on what came out of a box** (your choice; changes
+     117). The stars stay on the closed box and on the box as it splits
+     open, and the row above still shows each box's tier. They are gone
+     from the find's tags and from the "Open all" cards. The `box tiers`
+     check in `--only games` now checks that the find has none.
+124. **Castle pieces that fit together** (your notes on Tårnfot, Borgport,
+     Slottsport and Steinbro; `scripts/make_castle.py`).
+     - **Why they didn't fit:** our walls are the kit's squeezed to one
+       level, so their brown foot ends at 0.34, while the tower base kept
+       the kit's 0.45. The widening from decision 87 (tower middles, arch,
+       bridge to a full cell) had been undone: saving in the picker copied
+       the kit's files back over them. And a wall at the first turn ran
+       north-south (its light faces east and west) while the gate and bridge
+       ran east-west, so a wall built left to right showed its brown ends,
+       with a groove between blocks, next to the gate.
+     - **Wall (Slottsmur):** turned a quarter. At the first turn it now runs
+       east-west like the gate and bridge, light faces toward the camera.
+       **In existing worlds every castle wall turns a quarter**: walls built
+       north-south now need one turn (R).
+     - **Tårnfot:** the wall's brown foot, with a tower wall (corner pillars
+       and all) above it: its foot meets a wall's, and Tårnmur, Tårnvinduer
+       and Tårndør go on up from its pillars.
+     - **Borgport:** the bridge's arch made as thick as a wall, with the
+       wall's light faces, brown foot and battlements, and the wooden door
+       (it still swings open). The arch is a little taller than before.
+     - **Steinbro:** the same arch, with the bridge's own railing on top,
+       its walkway about at the wall's.
+     - **Slottsport:** a full cell wide, with the brown foot at its corners.
+     - The picker no longer copies a kit file over a model our scripts made
+       (they say `make_castle.py` in the file), and a test checks that the
+       castle files are the made ones. `make_castle.py` slims what it makes.
+     - New check: `npm run shots -- --only castlefit` (close-ups of each
+       join). `--only castle` still passes (gate opens, animals thrown).
+125. **Build menu tabs by use** (your choice, set "by use"; `src/catalog/menu.ts`).
+     The tabs no longer follow the catalog's categories, which say how a
+     thing behaves (figures walk, animals graze, vehicles drive) and stay as
+     they were. Now: Ground (blocks, slopes, roads, water), Walls & fences,
+     Castle (walls, corner, stairs, gate, bridge, tower pieces, torch, flags,
+     siege machines, weapon rack, target), Buildings, Furniture (home
+     things, not the giant food), Games & fun (arcade machines, the spring),
+     Things (the rest, 60), Nature, Figures, Animals, Vehicles. A test checks
+     every tab is used and every castle and tower piece is in Castle.
+126. **Castle stairs and gate, shots, rowing, WASD** (your notes).
+     - **Murtrapp** is new: steps up east from the ground to the wall's
+       walkway, as wide as the wall, with its foot and light faces
+       (`make_castle.py`; no `fill`). The kit's narrow-wall stairs were
+       thinner than the wall and climbed along a little wall of their own.
+     - **Borgport** has two doors that meet in the middle and swing out
+       together (nodes `door-l` / `door-r`; the kit's door cut down its
+       middle and mirrored).
+     - **Shots** fly far: a bolt nearly straight, a cannonball in a low arc
+       (at most half a cell up, so it still hits someone close), on till
+       they hit someone, a wall, a thing, a block or the ground; off the
+       world's edge they fall away. Also fixed: a shot now and then stopped
+       right at its own machine (its ball still overlapped the machine's
+       cell for a step), which was also why `--only siege` failed at
+       random. New check `--only siegerange` (nobody in the way: both fly
+       off the world).
+     - **Rowing:** each frame's stroke was added on top of the last (the
+       seated pose doesn't move the arms), so the arms spun. Now it's on
+       the arm's resting pose. `--only boats` checks the arm swings at
+       most about half a turn (0.50).
+     - **WASD / arrows:** moved 0.35 cells a frame (about 21 a second at
+       60 Hz, more on faster screens), and the keys held were forgotten at
+       every redraw. Now by time: a third of the zoom distance a second
+       (2.5–9), easing in over a third of a second, diagonals no faster.
+       New check `--only pan` (W held a second: about 5 cells).
+127. **Faster conveyors** (your note): a belt carries what stands on it at
+     1.8 cells a second, was 0.6 (walking is 1.1). `--only arm` still
+     passes (the figure lands on the belt and rides off).
+128. **Robot arms that actually lift** (your note: never saw one, tested
+     with Oopi). Two causes:
+     - The arm only took **walking** figures; Oopi and the other platformer
+       figures **hop**. Hoppers are lifted too now.
+     - It only looked every few seconds for someone standing still right
+       beside it, which a wandering figure hardly ever was. Now a figure
+       sometimes (1 in 4 times it picks what to do, with a free arm and a
+       belt within reach of home) **walks to a cell beside the arm and
+       waits** there (up to 6 s); the arm lifts it at once.
+     - New check `--only armwild`: Oopi a few cells off, nothing nudged;
+       lifted after 7, 15 and 30 s in three runs. `--only arm` still passes.
+129. **Fish, bath, space computer, landing boats** (your list, 2026-12-28;
+     the whole list's plan and progress is in `PLAN-2026-12-28.md`).
+     - The fish is **rare** (blue) instead of epic; drop tables rebalanced
+       (`npm run balance-tables`).
+     - The **bathtub** is sat in (🛁, a splash), the **space computer** is
+       worked at (💻, keys and beeps every 2.4 s). New sounds `splash`,
+       `compute`. Both added to `--only uses`.
+     - A boat's crew only steps off onto a cell it stands on the ground of,
+       fits in without touching anything, and can walk on from (3+ cells
+       within reach). Built over while sailing in: it finds another shore.
+       New check `--only boatprops` (a pond ringed with barrels but for a
+       gap: the crew landed in the gap three times out of three).
+130. **A shared quiz round** for the four new games
+     (`src/games/shared/QuizRound.tsx`, `quiz.ts`, `quiz.css`): 10
+     questions, typed (right the moment it's right; Enter gives up) or
+     picked (click or 1–4). A miss shows the answer and how to get there
+     until Enter/"Next" (not on a timer, so it can be read; the round's
+     clock keeps running). Clear with 8 of 10. Score: right answers, then
+     time left (like the element game), so best results rank by score.
+     Typed answers compare loosely: spaces, decimal comma, leading zeros,
+     upper/lower case, and the same number written another way (0.5 =
+     1/2). Results list the misses with how. Each game: 5 levels, its own
+     drop table (the element game's odds, its own families). Check:
+     `npm run shots -- --only quiz` plays every level of every quiz game
+     with one miss (`QUIZ_GAMES=binary` for one).
+131. **Binary numbers** (Computing, `src/games/binary/logic.ts`): level 1
+     numbers 2–15 both ways; 2 up to 63, plus "how many numbers can k bits
+     hold" and "the largest"; 3 up to 255 and adding in binary; 4
+     hexadecimal ↔ decimal and ↔ binary (nibbles); 5 everything up to 1023
+     (hex to FFF). Every miss explains with powers of two. Times 150–240 s.
+132. **Astronomy** (Science, `src/games/astronomy/`): mostly picked
+     answers (4 choices), a few typed numbers. Level 1 the planets and our
+     place (closest, biggest, red, rings, a year, a day); 2 planet order,
+     years, the Moon's month, the asteroid belt, Pluto; 3 moons (Titan,
+     Ganymede, Phobos…), odd planets (Uranus on its side, Venus backwards,
+     Saturn would float), AU; 4 stars and constellations, with **star
+     pictures** drawn from real positions (11 constellations, north up and
+     east left as seen; `sky.ts`) and "which constellation is Vega in?";
+     5 light, galaxies, eclipses, seasons, the Sun. Each level mixes in a
+     few from the two before. Moon counts of the giants are left out (they
+     keep changing). Facts and their "why" are in `games.astronomy.facts`.
+133. **Logs and trig** (Maths, `advmath`, `src/games/advmath/logic.ts`):
+     logs are typed (3/2 and 1.5 both count), exact values picked from 4
+     (always with the sign-flipped value and the sin/cos swap among the
+     wrong ones: the usual slips). Level 1 logs of whole powers (lg, log₂,
+     log₃, log₅) and sin/cos/tan at 0–90°; 2 negative and root logs, ln,
+     all angles in degrees; 3 the log rules, other bases (log₄ 8 = 3/2),
+     radians; 4 solving 2ˣ = 32 / log₂ x = 5, radians all round, arcsin /
+     arccos / arctan (principal values); 5 degrees ↔ radians, sin x = 5/13 →
+     cos x, lg 20 from lg 2 ≈ 0.301 and lg 3 ≈ 0.477, all mixed. Every
+     exact value is tested against Math.sin/cos/tan.
+134. **Units and prefixes** (Science, `units`, `src/games/units/logic.ts`):
+     conversions are typed (no unit needed; 3 000, 3000 and 3,000 all
+     count), the rest picked. Level 1 km/m/cm/mm, kg/g, L/mL, whole numbers,
+     bigger → smaller unit only, kilo/centi/milli; 2 decimals both ways,
+     hours/minutes/seconds, more prefixes; 3 area (m² ↔ cm² …), volume (m³,
+     dm³ = L, cm³ = mL), km/h ↔ m/s, "which is the most?"; 4 micro and nano,
+     mg, ms, energy (kWh ↔ MJ) and power (kW, MW, GW); 5 everything. All
+     conversions come from one table of units (`UNITS`), so the answers and
+     the "1 km = 1 000 m, so multiply" lines are computed, and tested by
+     converting back. Numbers show with thin-space groups (25 000). The
+     usual slip is always among the choices: milli for kilo, the sign-flipped
+     trig value and the sin/cos swap, the arcsin/arccos mix-up (`choice(…,
+     keep)` in `quiz.ts`).
+135. **Fighting** (your list, 2026-12-28; `src/hub/combat.ts` the rules,
+     `creatures.ts` `combatStep` and on). Two sides: **dark** (purple
+     wizard, skeleton, vampire, zombie, orc, pirate) and **light** (knight,
+     blue wizard, hero, guard, archer); everyone else keeps out of it.
+     - A fighter that sees a foe within 6 cells (and no further than 10
+       from its own home) drops what it's doing (😠 / ⚔️), closes in and
+       strikes when in reach. Up close: bare fists (7) until it has a
+       weapon from a rack: sword 22, spear 18 (reaches a little further).
+       Bare-handed with a rack near, it fetches a weapon first, and fighters
+       go for weapons more often and keep them 4× as long.
+     - **Archers** (health 45) always hold a bow and shoot arrows (12) from
+       2.5–6.5 cells, backing off from anyone closer; **wizards** (55) cast
+       spells (16, a glowing ball in their side's colour) from 1.8–4.5.
+       Close fighters have 100. Arrows and spells fly past friends and stop
+       at walls. Health comes back slowly after 6 s without a hit.
+     - Hurt figures show a **health bar** (the frame in their side's
+       colour). At no health: 💫, falls on its back, lies 2.2 s, is gone 3 s,
+       then pops back in **where it was placed**, at full health (✨). A
+       weapon it held goes back to a rack with room.
+     - A **cannonball or ballista bolt knocks out any figure** (fighter or
+       not) the same way, after its knock along (decision 101).
+     - Not fought: figures asleep, in a boat, held by an arm, in a
+       catapult. While a check calms figures (`devCalm`), nobody fights.
+     - New sounds `zap`, `thud`, `poof`; the kit's bow and arrow models.
+     - Check: `npm run shots -- --only battle` (blows and arrows land,
+       spells fly, someone knocked out and back home, fighters armed, a
+       villager left alone, a cannon knocks out a villager who comes back):
+       OK 4 runs in a row. The uses check now also frees every seat at its
+       start (a figure on the sofa made it fail now and then).
+136. **Second list of the day** (`PLAN-2026-12-28b.md`, while you were away).
+     - **Fighting can be switched off:** Settings, "Figures fight" ("Figurer
+       slåss"), on by default (`settings.fighting`, added without a schema
+       bump). Off: nobody picks a fight or hits back, and a cannonball or
+       bolt only knocks a figure along, as before decision 135. Checked at
+       the end of `--only battle`.
+     - **Firefox in the harness:** `npx playwright install firefox` is done
+       (Firefox 162), and `npm run shots -- --firefox [--only …]` runs any
+       check in it, pictures in `shots/firefox/`.
+     - **The conveyor check** still expected the old belt speed (0.6
+       cells/s, before decision 127). It now measures 1 s at 1.8 cells/s.
+     - **`--only brawl`:** both whole sides among villagers, boats, beds,
+       seats, racks, an arm and the siege engines for 90 s; fails on anyone
+       down for good, lost, fighting from a bed, seat, boat or arm, or
+       frozen beside a foe. OK in Chrome and Firefox.
+     - **Everything checked:** the whole suite in Chrome passes; in Firefox
+       quiz, uses, boats, boat among props, battle (5 of 5), sight and brawl
+       pass. Firefox drew the brawl at about 160 frames a second (Chrome's
+       software drawing in the harness: 8, which says nothing about players).
+       `--prod --only offline` passes.
+     - **Check fixes:** battle's cannon part now frees every machine first
+       and sends the worker by name (`devUse(item, who)`); it had now and
+       then found the target villager at the cannon itself, and a shot
+       sometimes missed in Firefox's slower frames (it fires again after
+       15 s). Firefox's "Navigated away from page" errors, from checks
+       leaving a page while it loads, aren't counted.
+     - **Tidy-ups:** three older files formatted; the build's elements.json
+       warning gone (the languages' glob leaves out `content/shared`).
+       Seen flaky, not changed: `--only practice` "maths weak spots" failed
+       once then passed (it depends on which tasks come up); the conveyor
+       step-up check passed in all three runs today.
+137. **Your notes from testing the fights, the ship and the stairs.**
+     - **Fighters see, not sense** (`Collision.sees` in `physics.ts`): a
+       foe is only spotted if a line from eyes to eyes, looked along every
+       0.1 cell, passes no wall, block or prop at that height (figures, and
+       props lower than the eyes, don't block). A foe it is already after
+       is chased 4 s out of sight (round a corner), then given up. No blows
+       or shots through a wall either: it goes round first.
+     - **Fighters find their way** (`pathTo` in `movement.ts`, `closeIn`):
+       a breadth-first search over the walking grid (at most 16 steps) to
+       the nearest cell in reach that sees the foe, round walls, through
+       gates, round water; then corners are cut wherever a straight walk is
+       clear (nothing at knee height, no water). Close by (under 1.6 cells)
+       with nothing between, straight at it. Several after one foe spread
+       round it (each next one 50° further round) instead of queueing.
+       Fighters look every 0.25 s; the search runs only at their 0.4–0.65 s
+       look round, so it costs little.
+     - **Ship's helm:** on both big ships the steerer now stands on the raised
+       stern deck behind the wheel (the seat was mid-deck in front of it).
+     - **Castle stairs** (Murtrapp) have `climb: false` like the walls: walked
+       up from their low end (or down from the walkway), never jumped onto
+       from beside. So from outside a wall there is no way up. Note: a stair
+       placed in the line of the wall with its low end outside is still a
+       way up from that side; place its foot inside.
+     - Checks: `--only sight` (a wall: no fight; a gate on their line:
+       they fight through it; water with one land crossing: the knight goes
+       round by it, never into the water), `battle`, `brawl`, `boats`; unit
+       tests for sight lines, paths and the stairs.
+
+138. **A gentler knock-out** (your note: they lay down and floated). A
+     knocked-out figure no longer falls over. It reels on its feet for
+     0.7 s (a slow dizzy turn and a little wobble, 💫 or 😵 over its head),
+     then fades away where it stands over 0.9 s, shrinking a quarter, and
+     is gone 3.6 s before it pops back in at home with ✨, as before (5.2 s
+     in all, unchanged). Figures share materials with others of their kind,
+     so a fading one wears see-through copies of its own (made once, kept
+     on the figure) and its own again once it's whole; it stops casting a
+     shadow halfway. Every figure is now turned and sized about its feet,
+     so neither the reel nor the pop-in can lift it off the ground.
+     (`DOWN` in `combat.ts`, `fade` and `place` in `creatures.ts`.)
+139. **Deck crew on the two big ships** (pirate ship, sailing ship). The
+     first to board takes the helm as before. If anyone nearby is free,
+     the ship then calls them over (🙋, each with a 70 % chance, up to the
+     two free seats, within 8 cells) and waits up to 7 s. They sit on the
+     main deck between the masts, facing each other across it, in the sit
+     pose. It sets off as soon as everyone called is aboard, or at once if
+     nobody was called. A figure that comes by while it waits can also
+     join. Ashore, the helmsman steps off where the ship lands and those on
+     deck onto free cells beside it. If the helmsman is taken away, one
+     from the deck takes the wheel. Rowboats and the canoe still hold one.
+     Check: `--only deckcrew`.
+140. **Fighters use the cannon and the ballista.** A fighter within 2.5
+     cells of a loaded cannon or ballista (nobody using it, not
+     reloading) mans it if a foe is in its sights: 3–12 cells off, within
+     the turn the engine can make (46° either way from how it was placed),
+     nothing in the way, and nobody but foes near the line of fire. A siege
+     shot knocks out anyone, so it holds fire when a friend or a villager
+     is in the way. It says 🎯, steps behind it, the engine turns smoothly
+     onto the foe (and keeps following it), and it fires. Not while a foe
+     is right on top of it (under 2.5 cells): then it fights by hand.
+     (`siegesNear`, `aimFor`, `aimAt` in `props.ts`; `manSiege` in
+     `creatures.ts`.) Also fixed: a fighter hit from behind on its way to
+     a catapult now drops the catapult and turns to fight (the brawl check
+     caught one fighting "from a catapult").
+     - Checks: `--only volley` (an orc mans a cannon and knocks out a
+       knight off to one side while a villager is left alone, with
+       pictures of the knock-out; a ballista with a villager on the line
+       holds fire). `deckcrew`, `volley`, `boats`, `boatprops`, `battle`,
+       `brawl`, `sight` pass in Chrome and Firefox (brawl at 124 frames a
+       second in Firefox). `brawl` now counts "down for good" in game
+       time: Chrome's software drawing ran at 4 frames a second today (8
+       last time, with or without the fade), which slows the game itself.
+       In the full unit run, `loot.test.ts` "every item can drop
+       somewhere" timed out (5.03 s against 5 s) on the slow machine; it
+       doesn't fail otherwise.
+
+141. **School texts for six upper-secondary courses** (your list). 67 new
+     topics in `content/nb/knowledge` and `content/en/knowledge` (the tests
+     need every topic in both), each with three paragraphs and their
+     keywords, written from the LK20 competence aims in force now:
+     - **Naturfag Vg1 SF, NAT01-05** (new from 1 August 2026; NAT01-04 has
+       expired): 14 topics, on waves, wireless communication, radiation,
+       the Big Bang, bonds, carbon compounds, pollutants in food chains,
+       nutrients, DNA and heredity, climate and species, biotechnology,
+       hypotheses and models with risk assessment, health and judging
+       sources, and programs that model.
+     - **Matematikk 1T, MAT09-02** (new from 1 August 2026): 10, on
+       expressions and identities, quadratics and the square rules,
+       inequalities and systems, function types, rate of change and the
+       derivative, polynomial division, trigonometry with the sine, cosine
+       and area rules, proof, algorithms (bisection) and modelling.
+     - **Matematikk R1, MAT03-02**: 8, on logarithms, logistic growth,
+       limits and continuity, rules of differentiation and
+       non-differentiable points, analysing functions, vectors and
+       parametric lines, inverse functions and a project with real data.
+     - **Fysikk 1, FYS01-02**: 12, on motion, Newton's laws, work and energy
+       (energy quality, efficiency), momentum, numerical methods (Euler,
+       terminal velocity), circuits, temperature and heat, thermal
+       radiation, the Earth's radiation balance, atom models, fusion and
+       the elements, and judging energy claims.
+     - **Kjemi 1, KJE01-02**: 13, on naming, periodic trends, molecular
+       shape and polarity, moles and reaction types, concentration and
+       water and air quality, titration and gravimetry, spectroscopy,
+       enthalpy, rate and equilibrium, solubility, acids and bases, green
+       chemistry and laboratory safety.
+     - **Biologi 1, BIO01-02**: 10, on classification, the cell membrane,
+       cell division, homeostasis, structure and function, infections,
+       vaccines, antibiotics and resistance, ecosystems and biodiversity,
+       and land use and nature management.
+     Every number and claim was checked while writing, with worked examples
+     where they help (2^x = 50 gives 5.64; a 2000 W kettle on 230 V draws
+     almost 9 A; melting 1 kg of ice takes 334 kJ). Three were corrected on
+     review: elements heavier than iron also form in old giant stars, not
+     mainly in supernovae; Geiger and Marsden ran the gold-foil experiment
+     under Rutherford; hazard pictograms are black symbols in red-bordered
+     diamonds. All are marked `reviewed: false`, as the older texts are.
+     - **How they're written:** levels 3 (Naturfag SF, 1T) and 4 (the rest),
+       subjects physics, chemistry, biology, maths and technology, plus a
+       new `science` ("naturfag") for the two topics on method and sources.
+       A new optional `course` field (`naturfag-sf`, `matematikk-1t`,
+       `matematikk-r1`, `fysikk-1`, `kjemi-1`, `biologi-1`) names the
+       course, and `source` names the curriculum code, so the texts can be
+       filtered by course later. Formulas are written with keyboard
+       characters only (x^2, *, /, [3, 4], |x|, "delta H", "grader" for °).
+       é (Linné) and â (Le Châtelier) are typed with dead keys.
+     - **Daily words:** 84 new in Norwegian and 99 in English (a word that
+       is already a daily word elsewhere is not marked again). This makes
+       the daily puzzle harder for young players; see question 35.
+     - **Checks:** two new unit tests in `tests/typing.test.ts` (texts use
+       only typable characters; no daily word twice in a language).
+       `--only typingtexts` plays level 3 and 4 rounds in both languages
+       through to the end at 100 %.
+
+142. **New game: Fact gaps** (`cloze`, Science, 5 levels, your go-ahead),
+     and two changes to the games already in.
+     - **Fact gaps** (`src/games/cloze/`) takes a paragraph from the
+       knowledge texts and cuts out one of its keywords, everywhere it stands
+       in the text, so it can't be read off. Level 1: pick the word among 4,
+       the wrong ones from other subjects. Level 2: the wrong ones come from
+       the same subject. Level 3: type it, with the first letter and a stroke
+       per letter shown. Level 4: only the strokes. Level 5: the keyword's
+       explanation is shown, and you type the word (first letter shown).
+       A miss shows the word and its explanation.
+     - Wrong choices are other keywords, written like the answer (one word
+       or several), never from the same topic and never already in the text,
+       so two choices can't both fit.
+     - **Which texts:** with "All texts", level 1 takes the general texts,
+       level 2 adds Naturfag Vg1 and 1T, and levels 3–5 take every text. A
+       course chosen on the game page (Naturfag Vg1, 1T, R1, Fysikk 1,
+       Kjemi 1, Biologi 1, or the general texts) is used by every level. The
+       choice is kept in the save (`games.cloze.course`).
+     - **Typing gets the same picker** (`games.typing.course`, partly
+       answering question 35). With a course chosen, levels 1–2 take their
+       words from its texts and levels 3–4 type them. With "All texts",
+       level 3 now takes only texts up to Vg1, so the hardest course texts
+       come at level 4.
+     - **Every quiz game leans toward your weak spots** (binary, astronomy,
+       logs and trig, units, and the two new ones). Each answer is noted
+       under its kind of question (`games.<id>.weak`; older answers fade by
+       0.9 each time). A round is picked from three made rounds, with kinds
+       weighted by 1 + 4 × their miss rate, at most 2 more of a kind than
+       the level gives, and in the level's order. With nothing missed it is
+       the round as made. The game page has a "Practise more" panel with
+       the three kinds missed most and the last miss of each.
+     - Drop table `cloze.json` (families nature, creatures, winter, basic,
+       characters; the element game's odds). Colour brown.
+143. **New game: Graph detective** (`graphs`, Maths, 5 levels, your
+     go-ahead): read a function off its graph. The graph is drawn in SVG
+     (`src/games/shared/GraphView.tsx`) with a grid, labelled axes, curves
+     broken at asymptotes, and marked points. On wide screens the answers sit
+     beside it.
+     - Level 1, lines: slope, where the line crosses the y- and x-axes, the
+       rule, and f(x).
+     - Level 2, parabolas: zeros, smallest or largest value, symmetry line,
+       the rule, and where f < 0.
+     - Level 3, cubics (u³ − 3u and u³/4 − 3u, moved): top and bottom
+       points, where f falls, "at which x is f′(x) < 0", and how many zeros.
+       Cubics that touch the axis are left out.
+     - Level 4: exponential functions (f(0), growth factor, horizontal
+       asymptote, the rule) and hyperbolas k/(x − p) + q with |k| ≤ 3
+       (both asymptotes, the rule).
+     - Level 5: f′ from a dashed tangent, average rate of change between
+       two marked points (with the secant drawn), which f′(x) belongs to a
+       parabola, mixed with levels 3–4.
+     - Every typed answer is read from grid points, so it's exact. Fractions
+       and decimals both count (1/2 = 0.5). No answer comes twice in a
+       round.
+     - Drop table `graphs.json` (families city, spooky, fantasy, basic,
+       characters). Colour vermilion.
+     - Checks for both games: `tests/newquiz.test.ts` (every course in both
+       languages, every level, 40 seeds of graphs; the word is never left in
+       its text; curves lie inside their windows; the weak-spot leaning).
+       `--only quiz` now plays both (all levels pass in Chrome and Firefox),
+       and the screen list has their pages.
+     - `tests/loot.test.ts` "every item can drop somewhere" now has a 20 s
+       timeout. With two more tables it took 6 s against the 5 s default on
+       this machine; it passes.
+144. **The game is called Kubium** (your call, 2026-12-30; domain kubium.no).
+     Same name in both languages: `app.name` in `en.json` and `nb.json`, the
+     page title in `index.html`, and the heads of DESIGN.md and CREDITS.md.
+     Unchanged on purpose: the `lg.*` save keys (changing them would wipe
+     saves), the package name, and the "Written for Learning Games" `source`
+     notes in the topic files (players never see them).
+     Follow-up the same day: the Pages build now uses `BASE: /` for the custom
+     domain kubium.no, and downloaded saves are named `kubium-save-<date>.json`
+     / `kubium-corrupt-save.json`. The export's `app` tag stays
+     "learning-games", so older exports still import.
+145. **Phones and tablets** (your ask, 2026-12-30: "runs well and looks good
+     on mobile"). A touch screen is one whose main pointer is a finger
+     (`(hover: none) and (pointer: coarse)`, `src/ui/touch.ts`); a laptop
+     with a touch screen keeps the desktop hints. `<html class="touch">`
+     hides keyboard-only hints (`.kbd-only`, the `.key` badges on the menu
+     and Play), and `t()` prefers a `touch.<key>` wording ("tap", not
+     "click / press Enter") when the locale has one.
+     - **The world HUD:** below 1180 px wide or 600 px high the bottom bar
+       takes the space left of Play and its slots scroll sideways; on an
+       upright phone the top keeps menu, world, boxes, clock icon and sound
+       (collection, stats and settings are in the menu), the tools get a row
+       of their own, and Play sits above the bar. Insets keep clear of a
+       notch (`viewport-fit=cover`). The hover volume panel is off on touch
+       (Volume is in Settings). A short screen shrinks the ground palette.
+     - **Building by finger:** a tap places, a second finger turns it into
+       a pinch or pan (nothing is placed), and holding on a piece picks that
+       item up (a short buzz where the phone can). One finger turns the view.
+     - **Number pad:** phone keyboards differ (iPhone's number pad has no
+       minus; hex answers need A–F), so touch screens get an on-screen pad
+       (`src/games/shared/Keypad.tsx`) in Mental maths and the quiz games'
+       number answers; the field then opens no system keyboard. Its last key
+       is "Show the answer". Text answers get a "Show the answer" button on
+       touch (Element symbols too, instead of Enter).
+     - **Layouts:** windows fill a phone, with thinner frames; the collection
+       goes three to a row; the daily puzzle's tiles and keys shrink to fit
+       (keys 31 px wide, like a phone's own); graphs give way so the answer
+       fits; the box screen fits a phone on its side; form controls and
+       settings rows are at least 44 px high. The page shrinks when the
+       keyboard opens (`interactive-widget=resizes-content`), so an answer
+       field stays in view.
+     - **Check:** `npm run shots -- --only mobile` shoots every screen and
+       game (home and a running round) on a phone upright (390×844), on its
+       side and on a tablet (820×1180), fails on controls under 36 px, off
+       the screen or a page that scrolls sideways, and builds by touch in
+       Chrome (tap, pinch, long press). `MOBILE_PAGES=` picks screens.
+       Pictures in `shots/mobile`.
+
 ## Questions for you
 
 1. **Norwegian names of the 191 new items** and the family names "Vinter",
@@ -768,11 +2006,9 @@ why, and how to undo. See [BACKLOG.md](BACKLOG.md) for where the code is.
 19. **Bag search texts in Norwegian** (`hub.search.*`: "Søk…", "Søk i
     sekken", "Ingenting i sekken heter «…»", and "/: søk" in the help line)
     are mine.
-20. **A volume of its own for world sounds?** M, or the setting, turns all
-    sound on or off. A slider for just the world's sounds would add a
-    setting and Norwegian texts; say if you want it (BACKLOG "Sound: next
-    steps"). Have a listen to the sounds in `shots/sounds/` too: tell me any
-    that grate.
+20. **"Lydstyrke"** for the Volume slider is mine (decisions 78–79). And
+    tell me if the world is now too quiet, or which sounds still grate
+    (`shots/sounds/`).
 21. **Animation setting texts in Norwegian** are mine:
     - "Animasjoner", with "Følg datamaskinen", "På" and "Av";
     - the help line, "I menyer og vinduer, og når bokser åpnes. Av er
@@ -790,3 +2026,67 @@ why, and how to undo. See [BACKLOG.md](BACKLOG.md) for where the code is.
     - the advice lines ("Senk farten litt…", "Nær er en god start…").
 
     Have a look at `shots/practice-*.png` to see them in place.
+23. **Norwegian names in decision 83** follow your notes: "Benk" for the
+    park bench, "Plankegjerde" for the palisade, "Snøtrapp" for the snow
+    steps. The emoji the figures say at machines (🕹️, 🥤, 🎁) are mine.
+24. **Three items were removed** (decision 83): `winter.bench`,
+    `nature.fence_planks` and `city.banner_tower`. Their model files are
+    deleted in the working tree. Saves keep them as the replacement items.
+25. **Castle names in Norwegian** (decision 87) are mine: "Murhjørne",
+    "Murtrapp", "Tårnmur", "Høyt tårntak", "Rundt tårntak", "Borgport" and
+    "Veggfakkel".
+26. **Norwegian conversation texts** (decision 104) are mine:
+    `hub.chatter.time`, `.pairs`, `.pet`, `.carry` and `.bye` in `nb.json`.
+    For example "Opp og hopp!", "Natten er vår!", "Hvem er en flink 🐶?",
+    "Det skal i stativet!". Also tell me if you want more pairs, or other
+    animals that should react to each other.
+
+27. **Griblo** is from your game Griblo's Greed: tell me if he should look
+    different (no glasses, another robe colour, a staff), and whether the
+    names "Griblo's code" / "Griblos kode" and the spell name "zap" work.
+28. **Norwegian texts for the two new games** are mine: "Magiske
+    kvadrater", "Griblos kode", "Goblintrollmannen Griblo", "Så lenge
+    ledig", "Trylleformelen «zap»", "Bruk zap", the error messages
+    (`games.griblo.py.*`) and the rest under `games.magic` and
+    `games.griblo` in `nb.json`. The Python keywords stay English.
+29. **Daily goals** don't include the new games yet (decision 113): adding
+    them changes the goals of every coming day. Say if you want them in.
+30. **Norwegian texts for the Griblo buttons** (decision 121) are mine:
+    "Steg", "Stopp", "Angre", "Tøm", "Griblo er på vei …", "Vanlig fart /
+    Fort", and the key list ("gå", "gjenta", "antall ganger", "så lenge",
+    "bruk formelen", "formel / program", "ut av løkka", "fjern", "angre",
+    "kjør", "ett steg", "rykk inn") under `games.griblo` in `nb.json`.
+31. **Norwegian tab names** (decision 125) are mine: "Bakke", "Vegger og
+    gjerder", "Borg", "Bygninger", "Møbler", "Spill og moro", "Ting",
+    "Natur", "Figurer", "Dyr", "Kjøretøy" (`menuTabs` in `nb.json`).
+32. **Norwegian texts for the four new games** (decisions 130–134) are
+    mine: `quiz`, `games.binary`, `games.astronomy` (planet names Merkur,
+    Venus, Jorda, Mars, Jupiter, Saturn, Uranus, Neptun; constellations
+    Store bjørn, Lille bjørn, Kassiopeia, Sydkorset, Svanen, Løven,
+    Skorpionen, Lyren, Tyren, Store hund; «Karlsvogna», «Nordstjerna»),
+    `games.advmath` ("Logaritmer og trigonometri") and `games.units`
+    ("Enheter og prefikser"; prefixes written hekto, desi, mikro).
+33. **Fighting balance** (decision 135): health 100 / 45 / 55, damage fist
+    7, sword 22, spear 18, arrow 12, spell 16, sight 6 cells. Say if fights
+    are too long, too short, or too common; and whether you'd like a way
+    to switch fighting off in a world.
+34. **Siege engines in fights** (decision 140): one shot knocks out a foe
+    from up to 12 cells, as a siege shot always has. Say if that's too
+    strong (for example a longer reload in a fight, or only hurting).
+35. **The new school texts** (decision 141) are now 201 of the 255
+    paragraphs the typing game's levels 3 and 4 pick from, and 84 of the
+    141 Norwegian daily words. Do you want typing to let the player pick a
+    course (or keep upper-secondary texts to level 4), and should the daily
+    puzzle keep these words, or only the easier ones? The Norwegian texts
+    are mine and unreviewed; a teacher's read of them would be worth it.
+36. **Norwegian texts for the two new games** are mine: "Faktahull",
+    "Grafdetektiv", the prompts and explanations (`games.cloze.*`,
+    `games.graphs.*`), the course names ("Naturfag Vg1", "Allmenne
+    tekster") and "Øv mer på" for the quiz games. Is typing's level 3
+    (now only texts up to Vg1 with "All texts") the split you want?
+
+37. **Norwegian touch texts** (decision 145) are mine: the `touch.*` block
+    in `nb.json` ("Trykk: plasser", "Hold på en brikke", "Vis svaret",
+    "Trykk på teksten hvis tastaturet ikke vises" …). Also: the typing game
+    on a phone uses the phone's own keyboard, so its finger tips and the
+    "Your keys" map mean little there; hide them on touch, or keep them?

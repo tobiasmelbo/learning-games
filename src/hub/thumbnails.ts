@@ -4,7 +4,7 @@
 
 import * as THREE from "three";
 import type { Item } from "../catalog/schema";
-import { loadPrepared } from "./models";
+import { facingYaw, loadPrepared } from "./models";
 
 const SIZE = 128;
 let renderer: THREE.WebGLRenderer | null = null;
@@ -82,14 +82,19 @@ export async function renderThumbnail(item: Item, type = "image/png", quality?: 
   if (!renderer) init();
   const prep = await loadPrepared(item);
   if (renderer!.getContext().isContextLost()) throw new Error("WebGL context lost");
+  const box = prep.box;
+  const center = box.getCenter(new THREE.Vector3());
+  // Turned about its middle to face the way it does in the world (catalog
+  // `forward`: an astronaut modelled facing -z still faces the camera).
   const group = new THREE.Group();
+  group.position.copy(center);
+  group.rotation.y = facingYaw(item);
   for (const p of prep.parts) {
     const m = new THREE.Mesh(p.geometry, p.material);
     m.applyMatrix4(p.local);
+    m.position.sub(center);
     group.add(m);
   }
-  const box = prep.box;
-  const center = box.getCenter(new THREE.Vector3());
   const r = box.getSize(new THREE.Vector3()).length() / 2 || 0.5;
   camera.position
     .copy(center)

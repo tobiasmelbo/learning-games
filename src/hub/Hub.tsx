@@ -12,7 +12,8 @@ const TIME_PARAM = (() => {
 import { GUESSES, localDate } from "../games/daily/logic";
 import * as THREE from "three";
 import { itemById, items } from "../catalog";
-import { CATEGORIES, RARITIES, type Category, type Item } from "../catalog/schema";
+import { RARITIES, type Item } from "../catalog/schema";
+import { MENU_TABS, menuTab, type MenuTab } from "../catalog/menu";
 import { t } from "../i18n";
 import { getSave, saveThumb, updateSave } from "../storage/save";
 import type { Piece } from "../storage/schema";
@@ -23,6 +24,7 @@ import { matches } from "../ui/search";
 import { openFrom, useExit } from "../ui/motion";
 import { Thumb } from "../ui/Thumb";
 import { Icon } from "../ui/icons";
+import { SoundButton } from "./SoundButton";
 import { HubScene } from "./scene";
 import {
   buildLevel,
@@ -108,7 +110,7 @@ export function Hub({
     cells: GroundChange[];
     flashed: boolean;
   } | null>(null);
-  const [tab, setTab] = useState<Category | "all">("all");
+  const [tab, setTab] = useState<MenuTab | "all">("all");
   const [bag, setBag] = useState(false);
   // Bag search (§5): a name typed here filters across every tab.
   const [query, setQuery] = useState("");
@@ -126,6 +128,12 @@ export function Hub({
   const redo = useRef<Action[]>([]);
   const hover = useRef<{ x: number; y: number } | null>(null);
   const down = useRef<{ x: number; y: number; button: number } | null>(null);
+  // Touch (DECISIONS.md 145): the fingers on the world now, whether this
+  // touch became a two-finger camera gesture (it then places nothing), and
+  // the long-press timer (a long press picks up the item, like a middle-click).
+  const fingers = useRef(new Set<number>());
+  const gesture = useRef(false);
+  const longPress = useRef(0);
   // Today's daily word not played to the end yet (§8.6): a badge on Play.
   const daily = save.daily;
   const dailyOpen =
@@ -142,6 +150,7 @@ export function Hub({
     sceneRef.current = scene;
     creaturesRef.current = new Creatures(scene, lookup);
     creaturesRef.current.layer = bubbleLayer.current;
+    creaturesRef.current.peace = !getSave().settings.fighting;
     // Dev mode: let test scripts (scripts/shots.mjs) move the camera and read movers.
     if (devEnabled()) Object.assign(window, { __hub: { scene, creatures: creaturesRef.current } });
     return () => {
@@ -192,6 +201,9 @@ export function Hub({
   );
 
   useEffect(() => sceneRef.current?.setShadows(save.settings.shadows), [save.settings.shadows]);
+  useEffect(() => {
+    if (creaturesRef.current) creaturesRef.current.peace = !save.settings.fighting;
+  }, [save.settings.fighting]);
   useEffect(() => refreshGhost(), [selected, rot, removeMode, paint]);
   useEffect(() => {
     sceneRef.current?.setOverlay(!!selected || removeMode, paint !== null);
@@ -403,6 +415,11 @@ export function Hub({
     return { x: ((e.clientX - r.left) / r.width) * 2 - 1, y: -((e.clientY - r.top) / r.height) * 2 + 1 };
   };
   const onMove = (e: PointerEvent) => {
+    const d = down.current;
+    if (longPress.current && d && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) {
+      clearTimeout(longPress.current);
+      longPress.current = 0;
+    }
     // While painting, only the finger (or mouse) that started the stroke moves the brush.
     if (stroke.current && e.pointerId !== stroke.current.pointerId) return;
     hover.current = ndc(e);
@@ -410,7 +427,31 @@ export function Hub({
     refreshGhost();
   };
   const onDown = (e: PointerEvent) => {
+    if (e.pointerType === "touch") {
+      fingers.current.add(e.pointerId);
+      // A second finger: this is a pinch or a two-finger pan, not a tap.
+      if (fingers.current.size > 1) {
+        gesture.current = true;
+        clearTimeout(longPress.current);
+        longPress.current = 0;
+      }
+    }
     down.current = { x: e.clientX, y: e.clientY, button: e.button };
+    if (e.pointerType === "touch" && fingers.current.size === 1 && !state.current.paint) {
+      const at = ndc(e);
+      longPress.current = window.setTimeout(() => {
+        longPress.current = 0;
+        if (gesture.current || fingers.current.size !== 1) return;
+        hover.current = at;
+        const i = hoveredPiece();
+        const p = i === null ? null : world.pieces[i];
+        if (!p) return;
+        down.current = null; // the finger lifting now places nothing
+        navigator.vibrate?.(15);
+        choose(p.item);
+        if ((getSave().inventory[p.item] ?? 0) <= 0) flash(t("hub.errors.none"));
+      }, 500);
+    }
     // A second finger means a camera gesture (two fingers), not painting: drop the stroke.
     if (stroke.current && e.pointerId !== stroke.current.pointerId) {
       stroke.current = null;
@@ -436,7 +477,21 @@ export function Hub({
     if (s?.cells.length) apply({ kind: "ground", cells: s.cells });
     else if (s) sceneRef.current?.previewGround(state.current.world.ground);
   };
+  const liftFinger = (e: PointerEvent) => {
+    clearTimeout(longPress.current);
+    longPress.current = 0;
+    if (e.pointerType !== "touch") return false;
+    fingers.current.delete(e.pointerId);
+    const wasGesture = gesture.current;
+    if (!fingers.current.size) gesture.current = false;
+    return wasGesture;
+  };
   const onUp = (e: PointerEvent) => {
+    if (liftFinger(e)) {
+      down.current = null;
+      if (stroke.current) endStroke();
+      return;
+    }
     const d = down.current;
     down.current = null;
     if (stroke.current) return endStroke();
@@ -456,9 +511,68 @@ export function Hub({
     else place();
   };
 
+  // Moving the view with WASD / the arrows (DECISIONS.md 126): the keys held
+  // are kept across redraws (the hotkeys below are set up again on each), and
+  // it moves by time, not by frame, so it's as fast on any screen. Speed
+  // grows with the zoom, and eases in so a tap only nudges it.
+  const panKeys = useRef(new Set<string>());
+  const panLoop = useRef<() => void>(() => {});
+  useEffect(() => {
+    const keys = panKeys.current;
+    let raf = 0;
+    let last = 0;
+    let held = 0;
+    const tick = (now: number) => {
+      raf = 0;
+      const scene = sceneRef.current;
+      if (!scene || !keys.size) {
+        held = 0;
+        return;
+      }
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+      last = now;
+      held += dt;
+      const fwd = new THREE.Vector3();
+      scene.camera.getWorldDirection(fwd);
+      fwd.y = 0;
+      fwd.normalize();
+      const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0));
+      const v = new THREE.Vector3();
+      if (keys.has("w") || keys.has("arrowup")) v.add(fwd);
+      if (keys.has("s") || keys.has("arrowdown")) v.sub(fwd);
+      if (keys.has("d") || keys.has("arrowright")) v.add(right);
+      if (keys.has("a") || keys.has("arrowleft")) v.sub(right);
+      if (v.lengthSq() > 0) {
+        // Cells a second: a third of the way to what's looked at, 2.5–9.
+        const dist = scene.camera.position.distanceTo(scene.controls.target);
+        const speed = Math.min(9, Math.max(2.5, dist / 3)) * Math.min(1, 0.3 + held / 0.35);
+        v.normalize().multiplyScalar(speed * dt);
+        scene.camera.position.add(v);
+        scene.controls.target.add(v);
+        scene.controls.update();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    panLoop.current = () => {
+      if (raf) return;
+      last = 0;
+      raf = requestAnimationFrame(tick);
+    };
+    const up = (e: KeyboardEvent) => keys.delete(e.key.toLowerCase());
+    // Let go of everything when the window loses focus (no key stuck down).
+    const blur = () => keys.clear();
+    addEventListener("keyup", up);
+    addEventListener("blur", blur);
+    return () => {
+      removeEventListener("keyup", up);
+      removeEventListener("blur", blur);
+      cancelAnimationFrame(raf);
+      keys.clear();
+    };
+  }, []);
+
   // Keyboard (§5: build hotkeys)
   useEffect(() => {
-    const pan = new Set<string>();
     const k = (e: KeyboardEvent) => {
       if (paused || e.defaultPrevented) return;
       if ((e.target as HTMLElement).closest?.("input, textarea, select")) return;
@@ -504,40 +618,13 @@ export function Hub({
           setPaint(null);
         }
       } else if (["w", "a", "s", "d", "arrowup", "arrowleft", "arrowdown", "arrowright"].includes(key)) {
-        pan.add(key);
+        panKeys.current.add(key);
         e.preventDefault();
-        tick();
+        panLoop.current();
       }
     };
-    const up = (e: KeyboardEvent) => pan.delete(e.key.toLowerCase());
-    let raf = 0;
-    const tick = () => {
-      cancelAnimationFrame(raf);
-      const scene = sceneRef.current;
-      if (!scene || !pan.size) return;
-      const fwd = new THREE.Vector3();
-      scene.camera.getWorldDirection(fwd);
-      fwd.y = 0;
-      fwd.normalize();
-      const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0));
-      const v = new THREE.Vector3();
-      if (pan.has("w") || pan.has("arrowup")) v.add(fwd);
-      if (pan.has("s") || pan.has("arrowdown")) v.sub(fwd);
-      if (pan.has("d") || pan.has("arrowright")) v.add(right);
-      if (pan.has("a") || pan.has("arrowleft")) v.sub(right);
-      v.multiplyScalar(0.35);
-      scene.camera.position.add(v);
-      scene.controls.target.add(v);
-      scene.controls.update();
-      raf = requestAnimationFrame(tick);
-    };
     addEventListener("keydown", k);
-    addEventListener("keyup", up);
-    return () => {
-      removeEventListener("keydown", k);
-      removeEventListener("keyup", up);
-      cancelAnimationFrame(raf);
-    };
+    return () => removeEventListener("keydown", k);
   });
 
   const owned = useMemo(
@@ -547,15 +634,15 @@ export function Hub({
         .map(([id, n]) => ({ item: lookup(id)!, n }))
         .sort(
           (a, b) =>
-            CATEGORIES.indexOf(a.item.category) - CATEGORIES.indexOf(b.item.category) ||
+            MENU_TABS.indexOf(menuTab(a.item)) - MENU_TABS.indexOf(menuTab(b.item)) ||
             RARITIES.indexOf(a.item.rarity) - RARITIES.indexOf(b.item.rarity) ||
             a.item.id.localeCompare(b.item.id),
         ),
     [save.inventory],
   );
-  const tabs = CATEGORIES.filter((c) => owned.some((o) => o.item.category === c));
+  const tabs = MENU_TABS.filter((c) => owned.some((o) => menuTab(o.item) === c));
   const shown = owned.filter((o) =>
-    query.trim() ? matches(itemName(o.item.id), query) : tab === "all" || o.item.category === tab,
+    query.trim() ? matches(itemName(o.item.id), query) : tab === "all" || menuTab(o.item) === tab,
   );
   const pins = pinned.filter((id) => (save.inventory[id] ?? 0) > 0);
   const hotbar = [...pins, ...owned.map((o) => o.item.id).filter((id) => !pins.includes(id))].slice(0, 9);
@@ -580,7 +667,6 @@ export function Hub({
     setBag(false);
   };
   // Sound on/off from the HUD (the same setting as in Settings).
-  const soundOn = save.settings.sound;
   const toggleSound = () => updateSave((s) => void (s.settings.sound = !s.settings.sound));
   const toggleGround = () => (state.current.paint ? setPaint(null) : pickPaint(lastPaint.current));
   const ring = nextRing(progress);
@@ -599,7 +685,11 @@ export function Hub({
           if (!stroke.current) hover.current = null;
           refreshGhost();
         }}
-        onPointerCancel={endStroke}
+        onPointerCancel={(e) => {
+          liftFinger(e);
+          down.current = null;
+          endStroke();
+        }}
         onContextMenu={(e) => e.preventDefault()}
         onAuxClick={(e) => e.preventDefault()}
       />
@@ -632,20 +722,16 @@ export function Hub({
           </button>
         )}
         <Clock hour={hour} auto={timeSetting === "auto"} onPreview={setTimePreview} onSet={setTime} />
-        <button class="hud-chip" onClick={() => go("#/collection")} title={`${t("nav.collection")} (C)`}>
+        <button
+          class="hud-chip hud-extra"
+          onClick={() => go("#/collection")}
+          title={`${t("nav.collection")} (C)`}
+        >
           <Icon name="box" size={20} /> {discovered} / {items.length}
         </button>
+        <SoundButton onToggle={toggleSound} />
         <button
-          class={`hud-btn ${soundOn ? "" : "off"}`}
-          onClick={toggleSound}
-          title={`${t(soundOn ? "hub.soundOff" : "hub.soundOn")} (M)`}
-          aria-label={t(soundOn ? "hub.soundOff" : "hub.soundOn")}
-          aria-pressed={!soundOn}
-        >
-          <Icon name={soundOn ? "sound" : "soundOff"} />
-        </button>
-        <button
-          class="hud-btn"
+          class="hud-btn hud-extra"
           onClick={() => go("#/stats")}
           title={t("nav.stats")}
           aria-label={t("nav.stats")}
@@ -653,7 +739,7 @@ export function Hub({
           <Icon name="stats" />
         </button>
         <button
-          class="hud-btn"
+          class="hud-btn hud-extra"
           onClick={() => go("#/settings")}
           title={t("nav.settings")}
           aria-label={t("nav.settings")}
@@ -665,7 +751,7 @@ export function Hub({
       <button class="hud-play" onClick={() => go("#/play")} title={`${t("hub.play")} (P)`}>
         <Icon name="play" size={34} />
         <span>{t("hub.play")}</span>
-        <span class="hud-key">P</span>
+        <span class="hud-key kbd-only">P</span>
         {dailyOpen && (
           <span class="hud-daily" title={t("hub.dailyOpen")} aria-label={t("hub.dailyOpen")}>
             !
@@ -737,7 +823,7 @@ export function Hub({
                   class={`btn small ${tab === c && !query.trim() ? "primary" : ""}`}
                   onClick={() => (setTab(c), setQuery(""))}
                 >
-                  {t(`categories.${c}`)}
+                  {t(`menuTabs.${c}`)}
                 </button>
               ))}
             </div>
@@ -871,7 +957,7 @@ export function Hub({
                   {item && <Thumb item={item} size={48} />}
                   {item && <TerrainBadge item={item} />}
                   {item && <span class="hud-slot-n">{save.inventory[item.id]}</span>}
-                  <span class="hud-slot-key">{i + 1}</span>
+                  <span class="hud-slot-key kbd-only">{i + 1}</span>
                 </button>
               );
             })}

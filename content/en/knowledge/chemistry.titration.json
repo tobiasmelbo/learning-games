@@ -1,0 +1,47 @@
+{
+  "id": "chemistry.titration",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Titration and gravimetric analysis",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "In a titration we add a solution of known concentration from a burette to a sample until the reaction is complete. The equivalence point is reached when the substances have reacted in exactly the right ratio."
+    },
+    {
+      "id": "p2",
+      "text": "An indicator changes colour near the equivalence point. In an acid-base titration we can use phenolphthalein, which turns pink in basic solution. From the volume used we calculate the amount of substance in the sample."
+    },
+    {
+      "id": "p3",
+      "text": "In gravimetric analysis the substance we want to measure is precipitated as a poorly soluble salt. The precipitate is filtered, dried and weighed. In this way we can, for example, find the amount of chloride in a water sample by precipitating silver chloride."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "burette",
+      "explanation": "A long glass tube with a scale and a tap, that we titrate from.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "equivalence point",
+      "explanation": "The point where the substances have reacted in exactly the right ratio.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "indicator",
+      "explanation": "A substance that changes colour, for example with pH.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "precipitate",
+      "explanation": "The solid that comes out of a solution.",
+      "paragraph": "p3"
+    }
+  ]
+}

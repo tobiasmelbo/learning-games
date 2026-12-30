@@ -1,0 +1,47 @@
+{
+  "id": "biology.homeostasis",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Homeostase",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Homeostase er kroppens evne til å holde det indre miljøet stabilt, som temperatur, blodsukker og vannmengde. Det meste styres med negativ tilbakekobling: et avvik setter i gang noe som motvirker avviket."
+    },
+    {
+      "id": "p2",
+      "text": "Stiger blodsukkeret etter et måltid, skiller bukspyttkjertelen ut insulin, og cellene tar opp glukose. Synker blodsukkeret, skilles det ut glukagon, og leveren frigjør glukose til blodet."
+    },
+    {
+      "id": "p3",
+      "text": "Ved type 2-diabetes reagerer cellene dårlig på insulin. Risikoen øker med lite fysisk aktivitet, overvekt og usunt kosthold, men arv betyr også mye. Endringer i livsstil kan ofte forebygge eller bedre sykdommen."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "homeostase",
+      "explanation": "Kroppens evne til å holde det indre miljøet stabilt.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "tilbakekobling",
+      "explanation": "At resultatet av en prosess styrer prosessen selv.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "glukagon",
+      "explanation": "Hormon som får leveren til å frigjøre glukose.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "leveren",
+      "explanation": "Organet som lagrer og frigjør glukose.",
+      "paragraph": "p2"
+    }
+  ]
+}

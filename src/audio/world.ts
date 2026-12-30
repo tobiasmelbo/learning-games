@@ -1,12 +1,13 @@
 // The world's sounds (DESIGN.md §10.10): engines, hums, animal calls, hops,
-// paddles and voices, each from where its mover is. The camera is the
-// listener: zoom in on a cow to hear it moo; zoomed out, the world murmurs.
+// paddles and voices, each from where its mover is. The listener sits between
+// the camera and the point it looks at (mix.ts LISTENER): zoom in on a cow to
+// hear it moo; what's at the edge of the screen, or far off, stays quiet.
 
 import * as THREE from "three";
 import type { Item } from "../catalog/schema";
 import { audio } from "./context";
-import { HEAR, MIN_GAIN, chooseLoops, falloff, panOf } from "./mix";
-import { CALLS, LOOPS, STEPS, TALK, babble, radio, type Recipe } from "./recipes";
+import { HEAR, LISTENER, MIN_GAIN, chooseLoops, falloff, panOf } from "./mix";
+import { CALLS, LOOPS, MACHINES, STEPS, TALK, babble, radio, type MachineKind, type Recipe } from "./recipes";
 import { play, startLoop, type Voice } from "./synth";
 import { hash01, soundOf, type EntitySound } from "./voices";
 
@@ -24,11 +25,25 @@ export interface Emitter {
 }
 
 /** At most one animal call this often, anywhere: a farm mustn't be a din. */
-const CALL_GAP = 1.2;
+const CALL_GAP = 2.5;
+/** A call is only made if it would be heard at least this loud (far-off animals keep quiet). */
+const CALL_MIN = 0.04;
+/** All engines and hums (driving, hovering, buzzing), on top of each one's own level: a quarter (halved twice, DECISIONS 82, 84). */
+const LOOP_VOL = 0.25;
+/** What the news reader says (babbled: only the rhythm comes through). */
+const NEWS = [
+  "Good evening, and here is the news.",
+  "A cat was seen on the roof of the castle today.",
+  "The weather will be sunny with a few clouds.",
+  "Is the giant cake still growing?",
+  "The rocket is ready for launch on Tuesday.",
+];
+/** Hop landings (thump, boing): quiet, since many hop at once. */
+const HOP_VOL = 0.35;
 /** Seconds between paddle strokes. */
 const STROKE = 1.1;
 /** One-shots (calls, steps, talk) sounding at once, at most. */
-const MAX_SHOTS = 8;
+const MAX_SHOTS = 3;
 
 interface Live {
   voice: Voice;
@@ -48,10 +63,18 @@ export class WorldSound {
   /** When the one-shots playing now will have ended (context time). */
   private shots: number[] = [];
   private v = new THREE.Vector3();
+  private ear = new THREE.Vector3();
   /** The last sounds played, newest last (for the harness). */
   readonly recent: { id: string; what: string; gain: number }[] = [];
 
-  constructor(private camera: THREE.Camera) {}
+  /**
+   * `target` is the point the camera looks at (the orbit controls' target);
+   * without one, the camera itself is the listener.
+   */
+  constructor(
+    private camera: THREE.Camera,
+    private target?: THREE.Vector3,
+  ) {}
 
   private profile(item: Item): EntitySound {
     let p = this.profiles.get(item.id);
@@ -59,10 +82,12 @@ export class WorldSound {
     return p;
   }
 
-  /** Loudness and pan of a point, as heard from the camera. */
+  /** Loudness (from the listener) and pan (from the camera) of a point. */
   hear(x: number, y: number, z: number): { gain: number; pan: number; d: number } {
+    const cam = this.camera.position;
+    const ear = this.target ? this.ear.copy(this.target).lerp(cam, LISTENER) : cam;
+    const d = Math.hypot(x - ear.x, y - ear.y, z - ear.z);
     const v = this.v.set(x, y, z).applyMatrix4(this.camera.matrixWorldInverse);
-    const d = v.length();
     return { gain: falloff(d), pan: panOf(v.x, v.z), d };
   }
 
@@ -122,7 +147,7 @@ export class WorldSound {
         live = { voice: startLoop(ctx, world, LOOPS[h.p.loop], tune), kind: h.p.loop };
         this.loops.set(h.e.id, live);
       }
-      live.voice.set(h.e.speed, h.gain, h.pan);
+      live.voice.set(h.e.speed, h.gain * LOOP_VOL, h.pan);
     }
 
     // Calls now and then (animals; sirens on the move), one at a time.
@@ -137,7 +162,7 @@ export class WorldSound {
         else {
           this.calls.set(id, every[0] + Math.random() * (every[1] - every[0]));
           const moving = call !== "siren" || h.e.speed > 0.3;
-          if (moving && this.gap <= 0 && h.gain >= MIN_GAIN * 2) {
+          if (moving && this.gap <= 0 && h.gain >= CALL_MIN) {
             this.gap = CALL_GAP;
             this.shot(id, call, CALLS[call], h);
           }
@@ -159,13 +184,19 @@ export class WorldSound {
     for (const m of [this.calls, this.strokes]) for (const id of m.keys()) if (!ids.has(id)) m.delete(id);
   }
 
-  /** A hopper landed. */
+  /** A hopper or a jumping walker landed. */
   step(e: Emitter): void {
     this.guard(() => {
-      const step = this.profile(e.item).step;
-      if (step?.on !== "hop") return;
-      // Quieter than calls: many bunnies hop at once.
-      this.shot(e.id, step.kind, STEPS[step.kind], this.hear(e.x, e.y, e.z), 1, 0.7);
+      // Hoppers have their own landing; a walker that jumped (up a block, off
+      // a ledge) lands with a boing (figures) or a thump (animals).
+      const own = this.profile(e.item).step;
+      const kind =
+        own?.on === "hop"
+          ? own.kind
+          : e.item.category === "character"
+            ? ("boing" as const)
+            : ("thump" as const);
+      this.shot(e.id, kind, STEPS[kind], this.hear(e.x, e.y, e.z), 1, HOP_VOL);
     });
   }
 
@@ -179,6 +210,25 @@ export class WorldSound {
         const voice = babble(text, t.babble, Math.random);
         this.shot(e.id, t.radio ? "radio" : "babble", t.radio ? radio(voice) : voice, h);
       } else this.shot(e.id, t.sound, TALK[t.sound], h, t.pitch ?? 1);
+    });
+  }
+
+  /**
+   * A machine is being played (an arcade game, the prize wheel) or a TV is
+   * on: its sound, from where it stands. `kind`: a MACHINES recipe, an animal
+   * call or a step (a TV's animal programme, a cartoon's boing), or "news":
+   * the news reader talking.
+   */
+  machine(id: string, kind: MachineKind | string, x: number, y: number, z: number): void {
+    this.guard(() => {
+      const recipe =
+        kind === "news"
+          ? babble(NEWS[Math.floor(Math.random() * NEWS.length)]!, 0.9, Math.random)
+          : ((MACHINES as Record<string, Recipe>)[kind] ??
+            (CALLS as Record<string, Recipe>)[kind] ??
+            (STEPS as Record<string, Recipe>)[kind]);
+      // A TV's sounds come out of a little speaker: quieter than the arcade.
+      if (recipe) this.shot(id, kind, recipe, this.hear(x, y, z), 1, id.startsWith("tv@") ? 0.6 : 1);
     });
   }
 

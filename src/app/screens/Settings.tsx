@@ -1,4 +1,5 @@
 import { useState } from "preact/hooks";
+import { sfx } from "../../audio/sfx";
 import { formatDate, has, LOCALES, setLocale, t } from "../../i18n";
 import { getSave, replaceSave, resetSave, updateSave } from "../../storage/save";
 import type { Save } from "../../storage/schema";
@@ -117,11 +118,36 @@ export function Settings() {
           />
         </label>
         <label class="row">
+          <span class="grow">
+            {t("settings.fighting")}
+            <small class="muted settings-help">{t("settings.fightingHelp")}</small>
+          </span>
+          <input
+            type="checkbox"
+            checked={s.fighting}
+            onChange={(e) => set((d) => void (d.fighting = (e.target as HTMLInputElement).checked))}
+          />
+        </label>
+        <label class="row">
           <span class="grow">{t("settings.sound")}</span>
           <input
             type="checkbox"
             checked={s.sound}
             onChange={(e) => set((d) => void (d.sound = (e.target as HTMLInputElement).checked))}
+          />
+        </label>
+        <label class="row">
+          <span class="grow">{t("settings.volume")}</span>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.05}
+            value={s.volume}
+            disabled={!s.sound}
+            aria-valuetext={`${Math.round(s.volume * 100)} %`}
+            onInput={(e) => set((d) => void (d.volume = +(e.target as HTMLInputElement).value))}
+            onChange={() => sfx.tick()}
           />
         </label>
       </section>

@@ -1,7 +1,7 @@
-# Learning Games: Design Document
+# Kubium: Design Document
 
 Status: draft v0.5 (2026-12-14). This is the source of truth for what to build.
-"Learning Games" is a working name; it will change once a domain is chosen.
+The game is called Kubium (from "kube" and "-ium", like an element); domain kubium.no.
 
 > **For Claude Code:** read this whole document before writing code. Build one
 > milestone at a time ([§15](#15-build-order-and-milestones)), keep every
@@ -481,7 +481,7 @@ result, not on a pick ([§8.4](#84-game-3-typing)):
     { "id": "typing.t2", "minScore": 25, "weights": { "common": 80, "uncommon": 20 } },
     { "id": "typing.t3", "minScore": 40, "weights": { "common": 60, "uncommon": 30, "rare": 10 } },
     { "id": "typing.t4", "minScore": 60, "weights": { "common": 45, "uncommon": 32, "rare": 18, "epic": 5 } },
-    { "id": "typing.t5", "minScore": 80, "weights": { "common": 35, "uncommon": 33, "rare": 20, "epic": 10, "legendary": 2 } }
+    { "id": "typing.t5", "minScore": 90, "weights": { "common": 35, "uncommon": 33, "rare": 20, "epic": 10, "legendary": 2 } }
   ]
 }
 ```
@@ -617,11 +617,11 @@ that counts as a mistake, and the player tries again.
 
 | Difficulty | Tasks | Time limit |
 |---|---|---|
-| D1 | + and − within 20, no negative results | 45 s |
-| D2 | + and − within 100; × tables 2–10 | 60 s |
-| D3 | + and − with 3-digit numbers; × up to 12 × 12; exact ÷; squares 1–12 | 60 s |
-| D4 | 2-digit × 1-digit; 3-digit ÷ 1-digit; negatives; squares to 20; cubes to 5; powers of 2 to 2¹⁰ | 60 s |
-| D5 | 2-digit × 2-digit; percentages with integer answers; mixed powers (3⁴, 5³); square roots of perfect squares | 60 s |
+| D1 | + and − within 20, no negative results; the 2, 5 and 10 tables | 50 s |
+| D2 | + and − within 100; all × tables 2–10 (hard facts like 7 × 8 too); squares 1–10 | 60 s |
+| D3 | + and − with 3-digit numbers; the hard facts 6–9 × 6–9 and the 11 and 12 tables; exact ÷ to 12; squares 11–15; square roots to √144 | 60 s |
+| D4 | 2-digit × 1-digit; 3-digit ÷ 1-digit; negatives; squares 13–20 and their roots; cubes 2–5; powers of 2 to 2¹⁰ | 60 s |
+| D5 | 2-digit × 2-digit; percentages with integer answers; mixed powers (3⁴, 5³); squares and roots of bigger numbers (25², √3600) | 75 s |
 
 Starting values, to tune. Tasks come from per-difficulty generators in
 `games/maths/generators.ts` (pure, seedable, unit-tested). Each task has a
@@ -688,7 +688,7 @@ pick a topic for Hard/Expert.
 | 1 Easy | random short words, lowercase, no punctuation | ×0.8 |
 | 2 Medium | random words of any length, lowercase, no punctuation | ×1.0 |
 | 3 Hard | real paragraphs with capitals and punctuation (`. , ' ? !`) | ×1.2 |
-| 4 Expert | race mode: one whole passage, as written; finish it before 30 s if you can | ×1.4 |
+| 4 Expert | real paragraphs, the harder half (digits, symbols, capitals, long words); 95 % accuracy to clear | ×1.4 |
 
 - **WPM:** `(characters in correctly typed words, including spaces / 5) / minutes`.
   Also show accuracy and raw WPM.

@@ -70,17 +70,7 @@ export function Worlds() {
                   <img src={thumb} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                 )}
               </div>
-              <input
-                value={w.name}
-                aria-label={t("worlds.name")}
-                onChange={(e) => rename(w.id, (e.target as HTMLInputElement).value)}
-                style={{
-                  fontWeight: 700,
-                  border: "2px solid var(--line)",
-                  borderRadius: 8,
-                  padding: "4px 8px",
-                }}
-              />
+              <NameInput name={w.name} onRename={(name) => rename(w.id, name)} />
               <span class="muted">{t("worlds.pieces", { count: w.pieces.length })}</span>
               <div class="row">
                 <button
@@ -114,5 +104,42 @@ export function Worlds() {
         </Modal>
       )}
     </div>
+  );
+}
+
+/**
+ * A world's name, renamed as you type. It may be empty while you type (to
+ * write a new name from scratch); every world still has a name: one left
+ * empty gets back the name it had before you started typing.
+ */
+function NameInput({ name, onRename }: { name: string; onRename: (name: string) => void }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  // The name when the field was entered: what an emptied field goes back to.
+  const [start, setStart] = useState(name);
+  return (
+    <input
+      value={draft ?? name}
+      aria-label={t("worlds.name")}
+      maxLength={40}
+      onInput={(e) => {
+        const v = (e.target as HTMLInputElement).value;
+        setDraft(v);
+        if (v.trim()) onRename(v);
+      }}
+      onFocus={() => setStart(name)}
+      onBlur={() => {
+        if (draft !== null && !draft.trim()) onRename(start);
+        setDraft(null);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === "Escape") (e.target as HTMLInputElement).blur();
+      }}
+      style={{
+        fontWeight: 700,
+        border: "2px solid var(--line)",
+        borderRadius: 8,
+        padding: "4px 8px",
+      }}
+    />
   );
 }

@@ -67,7 +67,7 @@ export function Clock({
         aria-expanded={open}
       >
         <Icon name={isDay(hour) ? "sun" : "moon"} size={20} />
-        {formatHour(hour)}
+        <span class="hud-clock-text">{formatHour(hour)}</span>
       </button>
       {open && (
         <div class="hud-clock-pop" role="dialog" aria-label={t("hub.clock.title")}>

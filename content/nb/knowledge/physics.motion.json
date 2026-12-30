@@ -1,0 +1,47 @@
+{
+  "id": "physics.motion",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Rettlinjet bevegelse",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Fart er strekning per tid, og akselerasjon er endring i fart per tid, målt i meter per sekund i andre, m/s^2. En bil som går fra 0 til 27 m/s på 9 sekunder, har en gjennomsnittlig akselerasjon på 3 m/s^2."
+    },
+    {
+      "id": "p2",
+      "text": "Ved konstant akselerasjon gjelder bevegelseslikningene v = v0 + a * t og s = v0 * t + 1/2 * a * t^2, der v0 er startfarten. En stein som slippes, faller 4,9 meter i det første sekundet."
+    },
+    {
+      "id": "p3",
+      "text": "I en fart-tid-graf er stigningstallet lik akselerasjonen, og arealet under grafen er strekningen. I en posisjon-tid-graf er stigningstallet farten. Grafene gjør det lett å se hva som skjer."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "fart",
+      "explanation": "Strekning per tid.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "akselerasjon",
+      "explanation": "Endring i fart per tid.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "bevegelseslikningene",
+      "explanation": "Formlene for bevegelse med konstant akselerasjon.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "startfarten",
+      "explanation": "Farten ved tiden null.",
+      "paragraph": "p2"
+    }
+  ]
+}

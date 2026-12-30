@@ -6,7 +6,20 @@ import { GROUND_PATTERN, starterGround } from "../hub/ground";
 // v2: worlds have paintable ground (§10.8); v1 saves start fresh (user's choice).
 
 export const SCHEMA_VERSION = 2;
-export const GAMES = ["maths", "elements", "typing", "target"] as const;
+export const GAMES = [
+  "maths",
+  "elements",
+  "typing",
+  "target",
+  "magic",
+  "griblo",
+  "binary",
+  "astronomy",
+  "advmath",
+  "units",
+  "cloze",
+  "graphs",
+] as const;
 export type GameId = (typeof GAMES)[number];
 
 export const WORLD_SIZE = { x: 32, y: 12, z: 32 } as const;
@@ -28,6 +41,13 @@ const GameProgress = z.object({
   }),
 });
 export type GameProgress = z.infer<typeof GameProgress>;
+
+/** A quiz game's record of each kind of question (DECISIONS.md 142): rounds lean toward the weak ones. */
+const Weak = z.object({ seen: z.number(), wrong: z.number(), last: z.string().optional() });
+const QuizProgress = GameProgress.extend({ weak: z.record(z.string(), Weak).default({}) });
+export type QuizProgress = z.infer<typeof QuizProgress>;
+/** Which texts a game takes (DECISIONS.md 142): "all", "general" or a course id such as "fysikk-1". */
+const Course = z.string().default("all");
 
 export const PieceSchema = z.object({
   item: z.string(),
@@ -106,11 +126,15 @@ export const SaveSchema = z.object({
   settings: z.object({
     locale: z.string(),
     sound: z.boolean(),
+    /** All sound, 0–1 (Settings slider). Added without a schema bump: older saves get the default. */
+    volume: z.number().min(0).max(1).default(0.8),
     music: z.boolean(),
     reducedMotion: z.enum(["system", "on", "off"]),
     shadows: z.boolean(),
     /** "auto" follows the local clock; a number is a fixed hour, 0–24. */
     timeOfDay: z.union([z.literal("auto"), z.number().min(0).max(24)]).default("auto"),
+    /** Figures of the two sides fight (DECISIONS.md 135–136). Added without a schema bump. */
+    fighting: z.boolean().default(true),
   }),
   inventory: z.record(z.string(), z.number().int().min(0)),
   discovered: z.record(z.string(), z.string()),
@@ -122,8 +146,21 @@ export const SaveSchema = z.object({
   games: z.object({
     maths: GameProgress.extend({ mastery: z.record(z.string(), SkillStat) }),
     elements: GameProgress.extend({ leitner: z.record(z.string(), z.number().int().min(1).max(5)) }),
-    typing: GameProgress.extend({ keyStats: z.record(z.string(), SkillStat) }),
+    typing: GameProgress.extend({ keyStats: z.record(z.string(), SkillStat), course: Course }),
     target: GameProgress.extend({ mastery: z.record(z.string(), SkillStat) }),
+    // Added without a schema bump (DECISIONS.md 111): older saves get a fresh start.
+    magic: GameProgress.default(() => emptyProgress()),
+    griblo: GameProgress.default(() => emptyProgress()),
+    units: QuizProgress.default(() => ({ ...emptyProgress(), weak: {} })),
+    advmath: QuizProgress.default(() => ({ ...emptyProgress(), weak: {} })),
+    astronomy: QuizProgress.default(() => ({ ...emptyProgress(), weak: {} })),
+    binary: QuizProgress.default(() => ({ ...emptyProgress(), weak: {} })),
+    cloze: QuizProgress.extend({ course: Course }).default(() => ({
+      ...emptyProgress(),
+      weak: {},
+      course: "all",
+    })),
+    graphs: QuizProgress.default(() => ({ ...emptyProgress(), weak: {} })),
   }),
   daily: DailyState,
   history: z.array(RoundLog),
@@ -171,10 +208,12 @@ export function newSave(locale = "en", now = new Date().toISOString()): Save {
     settings: {
       locale,
       sound: true,
+      volume: 0.8,
       music: false,
       reducedMotion: "system",
       shadows: true,
       timeOfDay: "auto",
+      fighting: true,
     },
     inventory: { ...STARTER_KIT },
     discovered: Object.fromEntries(Object.keys(STARTER_KIT).map((k) => [k, now])),
@@ -185,8 +224,16 @@ export function newSave(locale = "en", now = new Date().toISOString()): Save {
     games: {
       maths: { ...emptyProgress(), mastery: {} },
       elements: { ...emptyProgress(), leitner: {} },
-      typing: { ...emptyProgress(), keyStats: {} },
+      typing: { ...emptyProgress(), keyStats: {}, course: "all" },
       target: { ...emptyProgress(), mastery: {} },
+      magic: emptyProgress(),
+      griblo: emptyProgress(),
+      units: { ...emptyProgress(), weak: {} },
+      advmath: { ...emptyProgress(), weak: {} },
+      astronomy: { ...emptyProgress(), weak: {} },
+      binary: { ...emptyProgress(), weak: {} },
+      cloze: { ...emptyProgress(), weak: {}, course: "all" },
+      graphs: { ...emptyProgress(), weak: {} },
     },
     daily: {
       date: "",

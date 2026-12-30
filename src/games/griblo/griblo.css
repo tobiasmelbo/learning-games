@@ -1,0 +1,596 @@
+/* Griblo's Greed (DECISIONS.md 113, 121): the stage (maps and run buttons) on
+   the left stays in view; the workbench (blocks or Python) on the right. */
+.griblo {
+  container-type: inline-size;
+  outline: none;
+}
+.gr-main {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 10px;
+  align-items: start;
+}
+.gr-stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+.gr-bench {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  min-width: 0;
+}
+@container (max-width: 639px) {
+  .gr-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gr-stage {
+    position: static;
+  }
+}
+.griblo-goal {
+  font-weight: 700;
+  margin: 0;
+}
+.maps {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* --- the board ----------------------------------------------------------- */
+.gboard-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: opacity 200ms;
+}
+.gboard-wrap.dim {
+  opacity: 0.45;
+}
+.gboard-label {
+  font-weight: 700;
+  font-size: var(--fs-s);
+}
+.gboard {
+  position: relative;
+  display: grid;
+  grid-auto-rows: var(--s);
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  border: 3px solid #3d3550;
+}
+.gcell {
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--s) * 0.55);
+}
+.gcell > * {
+  grid-area: 1 / 1;
+}
+.gcell.wall {
+  background: #4b4560;
+  box-shadow:
+    inset 0 -3px 0 rgb(0 0 0 / 0.25),
+    inset 0 2px 0 rgb(255 255 255 / 0.08);
+}
+.gcell.floor {
+  background: #e9dfc6;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.05);
+  transition: background-color 200ms;
+}
+/* Where Griblo has walked. */
+.gcell.floor.trail {
+  background: #f3d98b;
+}
+.gcell.hit {
+  background: #c2413b;
+  animation: hit 400ms;
+}
+@keyframes hit {
+  0%,
+  100% {
+    filter: none;
+  }
+  40% {
+    filter: brightness(1.6);
+  }
+}
+.gold {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
+}
+.gold.pop {
+  animation: gold-pop 420ms ease-out forwards;
+  pointer-events: none;
+}
+@keyframes gold-pop {
+  to {
+    transform: translateY(-70%) scale(1.5);
+    opacity: 0;
+  }
+}
+.griblo-sprite {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: transform 200ms ease-out;
+  pointer-events: none;
+}
+.griblo-sprite img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.35));
+  transition: scale 150ms;
+}
+.griblo-sprite img.left {
+  scale: -1 1;
+}
+.griblo-sprite img.bump-up {
+  animation: bump-up 300ms;
+}
+.griblo-sprite img.bump-down {
+  animation: bump-down 300ms;
+}
+.griblo-sprite img.bump-left {
+  animation: bump-left 300ms;
+}
+.griblo-sprite img.bump-right {
+  animation: bump-right 300ms;
+}
+.griblo-sprite img.dizzy {
+  rotate: -12deg;
+}
+@keyframes bump-up {
+  50% {
+    translate: 0 -30%;
+  }
+}
+@keyframes bump-down {
+  50% {
+    translate: 0 30%;
+  }
+}
+@keyframes bump-left {
+  50% {
+    translate: -30% 0;
+  }
+}
+@keyframes bump-right {
+  50% {
+    translate: 30% 0;
+  }
+}
+.mana {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-s);
+}
+.mana-bar {
+  flex: 1;
+  height: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.mana-bar > div {
+  height: 100%;
+  background: #8a4bd6;
+  transform-origin: left;
+  transition: transform 200ms;
+}
+.mana-bar > div.low {
+  background: var(--bad);
+}
+
+/* --- run buttons and the outcome ------------------------------------------ */
+.gr-controls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.gr-speed {
+  min-width: 48px;
+  font-size: 18px;
+}
+.gr-speed.on {
+  background: var(--panel-2);
+}
+.gr-msg {
+  min-height: 1.5em;
+  font-weight: 700;
+  text-align: center;
+  color: var(--muted);
+}
+.gr-msg.good {
+  color: var(--good-dark);
+  animation: msg-in 300ms ease-out;
+}
+.gr-msg.bad {
+  color: var(--bad-dark);
+  animation: msg-in 300ms ease-out;
+}
+@keyframes msg-in {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+}
+
+/* --- the workbench -------------------------------------------------------- */
+.palette {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 2px 0 6px;
+  background: var(--panel);
+}
+.pblk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: var(--radius-s);
+  padding: 7px 11px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.2);
+  transition: transform 80ms;
+}
+.pblk.arrow {
+  min-width: 40px;
+  justify-content: center;
+  font-size: 18px;
+}
+.pblk:hover {
+  filter: brightness(1.08);
+}
+.pblk:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.pblk kbd {
+  font: inherit;
+  font-size: 11px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.18);
+}
+.blk-move {
+  background: #2f6fde;
+}
+.blk-repeat {
+  background: #e07a1f;
+}
+.blk-while {
+  background: #2f9e55;
+}
+.blk-call {
+  background: #8a4bd6;
+}
+.gr-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  font-size: var(--fs-s);
+}
+.chip.full {
+  border-color: var(--good-dark);
+}
+.chip.bad {
+  background: var(--bad);
+  border-color: var(--bad-dark);
+  color: #fff;
+}
+.areas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.area {
+  min-height: 92px;
+  padding: 6px 8px 8px;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  cursor: text;
+  transition: border-color 150ms;
+}
+.area.on {
+  border-style: solid;
+  border-color: var(--accent-game, var(--accent));
+}
+.area.spell {
+  background: color-mix(in srgb, #8a4bd6 6%, white);
+  min-height: 70px;
+}
+.area h3 {
+  margin: 0 0 6px;
+  font-size: var(--fs-s);
+}
+
+/* A list: moves as tiles in rows, loops on their own full-width line. */
+.blist {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+}
+.tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 6px;
+  border-radius: var(--radius-s);
+  color: #fff;
+  font-weight: 800;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.2);
+  user-select: none;
+  animation: tile-in 140ms ease-out;
+}
+.tile.blk-call {
+  font-size: 14px;
+  padding: 0 8px;
+}
+@keyframes tile-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+.cblk {
+  flex: 1 0 100%;
+  border-radius: var(--radius-s);
+  color: #fff;
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.2);
+  animation: tile-in 140ms ease-out;
+}
+.cblk-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 30px 4px 10px;
+  font-weight: 800;
+  cursor: pointer;
+  user-select: none;
+}
+.cblk-head .times {
+  min-width: 2ch;
+  text-align: center;
+  font-size: 17px;
+}
+.cblk-body {
+  margin: 0 6px 8px 14px;
+  padding: 4px;
+  min-height: 40px;
+  background: rgb(255 255 255 / 0.92);
+  border-radius: 6px;
+  cursor: text;
+}
+.cblk-body:has(> .blist.here) {
+  box-shadow: inset 0 0 0 2px var(--accent-game, var(--accent));
+}
+/* The running block; the one that failed. */
+.tile.now,
+.cblk.now > .cblk-head {
+  outline: 3px solid #f2c230;
+  outline-offset: 1px;
+}
+.tile.now {
+  transform: translateY(-2px);
+}
+.tile.bad,
+.cblk.bad > .cblk-head {
+  outline: 3px solid var(--bad);
+  outline-offset: 1px;
+  animation: shake 300ms;
+}
+@keyframes shake {
+  25% {
+    translate: -3px 0;
+  }
+  75% {
+    translate: 3px 0;
+  }
+}
+.mini {
+  border: 0;
+  border-radius: 6px;
+  min-width: 26px;
+  height: 24px;
+  font: inherit;
+  font-weight: 800;
+  background: rgb(255 255 255 / 0.25);
+  color: #fff;
+  cursor: pointer;
+}
+.mini:hover {
+  background: rgb(255 255 255 / 0.4);
+}
+.mini.dir {
+  font-size: 16px;
+}
+/* Remove: a small × at the corner, on hover (always on touch screens). */
+.tx {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  color: #fff;
+  border-radius: 999px;
+}
+.tile .tx {
+  top: -6px;
+  right: -6px;
+  width: 17px;
+  height: 17px;
+  font-size: 12px;
+  background: #3a3a48;
+  opacity: 0;
+  transition: opacity 100ms;
+}
+.tile:hover .tx,
+.tile .tx:focus-visible {
+  opacity: 1;
+}
+.cblk-head .tx {
+  right: 4px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 22px;
+  height: 22px;
+  background: rgb(255 255 255 / 0.25);
+}
+.cblk-head .tx:hover {
+  background: rgb(0 0 0 / 0.25);
+}
+@media (hover: none) {
+  .tile .tx {
+    opacity: 1;
+  }
+}
+.blk-empty {
+  font-size: var(--fs-s);
+  color: var(--muted);
+  padding: 0 4px;
+}
+.caret {
+  align-self: stretch;
+  width: 3px;
+  min-height: 30px;
+  margin: 0 -1px;
+  border-radius: 2px;
+  background: var(--accent-game, var(--accent));
+  animation: caret-blink 1s steps(2) infinite;
+}
+/* Before a loop the caret has a line of its own: make it a bar across. */
+.caret:has(+ .cblk) {
+  flex: 1 0 100%;
+  width: auto;
+  height: 3px;
+  min-height: 0;
+  margin: 0;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+.gr-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.gr-keys kbd {
+  font: inherit;
+  font-weight: 700;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--panel-2);
+  color: var(--ink);
+}
+
+/* --- Python --------------------------------------------------------------- */
+.py-peek {
+  font-size: var(--fs-s);
+}
+.py-peek pre,
+.py-code,
+.py-gutter {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.py-peek pre {
+  margin: 4px 0 0;
+  padding: 8px;
+  background: #1f2633;
+  color: #e8ecf3;
+  border-radius: var(--radius-s);
+  overflow-x: auto;
+}
+.py {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  text-align: left;
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  background: #1f2633;
+}
+.py-gutter {
+  padding: 8px 6px;
+  color: #6f7890;
+  text-align: right;
+  user-select: none;
+}
+.py-gutter .now {
+  color: #1f2633;
+  background: #f2c230;
+  border-radius: 3px;
+  font-weight: 800;
+}
+.py-gutter .err {
+  color: #fff;
+  background: var(--bad);
+  border-radius: 3px;
+  font-weight: 800;
+}
+.py-code {
+  min-width: 0;
+  padding: 8px;
+  border: 0;
+  resize: vertical;
+  background: transparent;
+  color: #e8ecf3;
+  outline: none;
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: 4;
+  caret-color: #f2c230;
+}
+.py-code[readonly] {
+  opacity: 0.75;
+}
+.py-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--bad);
+  color: #fff;
+  font-weight: 700;
+}

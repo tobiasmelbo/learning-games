@@ -1,0 +1,47 @@
+{
+  "id": "science.method",
+  "subject": "science",
+  "course": "naturfag-sf",
+  "title": "Hypotheses, models and theories",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "A hypothesis is an assumption that can be tested, for example by an experiment. If the experiment gives a different result than expected, the hypothesis must be changed or rejected. A good experiment changes only one factor at a time."
+    },
+    {
+      "id": "p2",
+      "text": "A model is a simplified picture of reality, such as the atomic model or a climate model. Models help us explain and predict, but all of them have limits. A theory is a well-supported explanation that ties many observations together."
+    },
+    {
+      "id": "p3",
+      "text": "Before an experiment we make a risk assessment: which substances are dangerous, and how do we protect ourselves? The safety data sheet describes hazards and protective equipment, and chemical waste must be collected, not poured down the sink."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "hypothesis",
+      "explanation": "An assumption that can be tested.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "model",
+      "explanation": "A simplified picture of reality.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "theory",
+      "explanation": "A well-supported explanation of many observations.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "risk assessment",
+      "explanation": "Judging what could go wrong, and how to prevent it.",
+      "paragraph": "p3"
+    }
+  ]
+}

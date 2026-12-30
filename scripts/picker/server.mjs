@@ -175,6 +175,26 @@ async function readKits() {
 }
 
 /** Reads the JSON chunk of a GLB and returns its external buffer/image URIs. */
+/**
+ * Was this model made by one of our scripts (scripts/make_*.py) from the
+ * kit's? Then it is kept: copying the kit's file over it would undo the
+ * script's changes (the castle's, DECISIONS.md 124).
+ */
+async function madeHere(glbPath) {
+  if (!fs.existsSync(glbPath)) return false;
+  const fh = await fsp.open(glbPath, "r");
+  try {
+    const head = Buffer.alloc(20);
+    await fh.read(head, 0, 20, 0);
+    if (head.toString("ascii", 0, 4) !== "glTF") return false;
+    const json = Buffer.alloc(head.readUInt32LE(12));
+    await fh.read(json, 0, json.length, 20);
+    return /^make_\w+\.py$/.test(JSON.parse(json.toString("utf8")).asset?.generator ?? "");
+  } finally {
+    await fh.close();
+  }
+}
+
 async function externalUris(glbPath) {
   const fh = await fsp.open(glbPath, "r");
   try {
@@ -268,7 +288,8 @@ async function save(body) {
       unmanagedKitDirs.add(path.dirname(dest));
       continue;
     }
-    const jobs = [[src, dest]];
+    // A model made from the kit's by our scripts keeps its file (its texture is still copied).
+    const jobs = (await madeHere(dest)) ? [] : [[src, dest]];
     for (const uri of await externalUris(src)) {
       const s = path.resolve(path.dirname(src), decodeURIComponent(uri));
       const d = path.resolve(path.dirname(dest), decodeURIComponent(uri));

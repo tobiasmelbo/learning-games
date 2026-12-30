@@ -22,9 +22,11 @@ export const ROUND_SIZE = 12;
 export const CLEAR_AT = 10;
 export const TIME_LIMIT_MS = 60_000;
 
-const packs = import.meta.glob<{ default: Record<string, ElementName | string> }>(
+// The languages' names (not content/shared, imported above).
+const packs = import.meta.glob<{ default: Record<string, ElementName | string> }>([
   "../../../content/*/elements.json",
-);
+  "!../../../content/shared/elements.json",
+]);
 
 /** Names in a language, falling back to English (§12.2). */
 export async function loadNames(locale: string): Promise<{ names: ElementNames; fallback: boolean }> {

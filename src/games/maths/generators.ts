@@ -21,6 +21,7 @@ type Gen = (rng: Rng) => MathTask;
 
 const sup = (n: number) => String(n).replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]!);
 const MINUS = "−";
+const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
 const add =
   (max: number, tag: string): Gen =>
@@ -43,6 +44,30 @@ const mul =
     const b = randInt(rng, bMin, bMax);
     return { text: `${a} × ${b}`, answer: a * b, tag, calc: { op: "×", a, b } };
   };
+// Two-digit × two-digit, with one friendly factor: 11–19 or a multiple of 5
+// (78 × 64 in your head took most of a 60 s round; 78 × 15 doesn't).
+const FRIENDLY = [
+  ...Array.from({ length: 9 }, (_, i) => 11 + i),
+  20,
+  25,
+  30,
+  35,
+  40,
+  45,
+  50,
+  55,
+  60,
+  70,
+  75,
+  80,
+  90,
+];
+const mul2x2: Gen = (rng) => {
+  const a = randInt(rng, 11, 99);
+  const f = pick(rng, FRIENDLY);
+  const [x, y] = rng.next() < 0.5 ? [a, f] : [f, a];
+  return { text: `${x} × ${y}`, answer: x * y, tag: "mul.2x2", calc: { op: "×", a: x, b: y } };
+};
 const div =
   (qMin: number, qMax: number, dMin: number, dMax: number, tag: string): Gen =>
   (rng) => {
@@ -50,10 +75,33 @@ const div =
     const q = randInt(rng, qMin, qMax);
     return { text: `${q * d} ÷ ${d}`, answer: q, tag, calc: { op: "÷", a: q * d, b: d } };
   };
-const square =
-  (max: number, tag: string): Gen =>
+/** One factor from `as`, the other from `bs`, in either order. */
+const mulOf =
+  (as: number[], bs: number[], tag: string): Gen =>
   (rng) => {
-    const a = randInt(rng, 1, max);
+    const f = pick(rng, as);
+    const g = pick(rng, bs);
+    const [a, b] = rng.next() < 0.5 ? [f, g] : [g, f];
+    return { text: `${a} × ${b}`, answer: a * b, tag, calc: { op: "×", a, b } };
+  };
+/**
+ * The hard core of the tables: 6, 7, 8 and 9 times each other (not squares),
+ * the slowest and most mixed-up facts (the problem-size effect), and the
+ * 11 and 12 tables.
+ */
+const HARD_PAIRS: [number, number][] = [
+  ...[6, 7, 8, 9].flatMap((a) => [6, 7, 8, 9].filter((b) => b > a).map((b) => [a, b] as [number, number])),
+  ...range(3, 12).flatMap((b) => [[11, b] as [number, number], [12, b] as [number, number]]),
+];
+const mulHard: Gen = (rng) => {
+  const [f, g] = pick(rng, HARD_PAIRS);
+  const [a, b] = rng.next() < 0.5 ? [f, g] : [g, f];
+  return { text: `${a} × ${b}`, answer: a * b, tag: "mul.hard", calc: { op: "×", a, b } };
+};
+const square =
+  (bases: number[], tag: string): Gen =>
+  (rng) => {
+    const a = pick(rng, bases);
     return { text: `${a}${sup(2)}`, answer: a * a, tag, calc: { op: "²", a, b: 2 } };
   };
 const power =
@@ -81,56 +129,65 @@ const percent: Gen = (rng) => {
     calc: { op: "%", a: p, b: n },
   };
 };
-const root: Gen = (rng) => {
-  const a = randInt(rng, 2, 20);
-  return { text: `√${a * a}`, answer: a, tag: "sqrt", calc: { op: "√", a: a * a, b: 2 } };
-};
+const root =
+  (bases: number[], tag: string): Gen =>
+  (rng) => {
+    const a = pick(rng, bases);
+    return { text: `√${a * a}`, answer: a, tag, calc: { op: "√", a: a * a, b: 2 } };
+  };
+// Bigger squares that have a trick: tens (60² = 3600), fives (35² = 1225), just past 20.
+const BIG = [21, 22, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90];
 function gcd(a: number, b: number): number {
   return b ? gcd(b, a % b) : a;
 }
 
-const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-
-// Kinds per difficulty, each with a weight. Starting values, to tune.
+// Kinds per difficulty, each with a weight (DECISIONS.md 118). The tables
+// come in the order they're usually taught and found easy: 2, 5 and 10
+// first; then all of them and the squares (ties like 7 × 7 are much easier
+// than their size suggests); then the hard core, 6–9 × 6–9, and 11 and 12.
 export const KINDS: Record<number, [Gen, number][]> = {
   1: [
     [add(20, "add.20"), 1],
     [sub(20, "sub.20"), 1],
+    [mulOf([2, 5, 10], range(2, 10), "mul.easy"), 1],
   ],
   2: [
     [add(100, "add.100"), 1],
     [sub(100, "sub.100"), 1],
     [mul(2, 10, 2, 10, "mul.tables"), 2],
+    [square(range(1, 10), "sq.10"), 1],
   ],
   3: [
     [add(999, "add.999"), 1],
     [sub(999, "sub.999"), 1],
-    [mul(2, 12, 2, 12, "mul.12"), 2],
+    [mulHard, 2],
     [div(2, 12, 2, 12, "div.12"), 1.5],
-    [square(12, "sq.12"), 1],
+    [square(range(11, 15), "sq.15"), 1],
+    [root(range(2, 12), "root.12"), 1],
   ],
   4: [
     [mul(11, 99, 2, 9, "mul.2x1"), 2],
     [div(12, 111, 2, 9, "div.3x1"), 1.5],
     [negatives, 1.5],
-    [square(20, "sq.20"), 1],
+    [square(range(13, 20), "sq.20"), 1],
+    [root(range(11, 20), "root.20"), 1],
     [
       power(
-        range(1, 5).map((b) => [b, 3] as [number, number]),
+        range(2, 5).map((b) => [b, 3] as [number, number]),
         "cube",
       ),
       1,
     ],
     [
       power(
-        range(1, 10).map((e) => [2, e] as [number, number]),
+        range(3, 10).map((e) => [2, e] as [number, number]),
         "pow2",
       ),
       1,
     ],
   ],
   5: [
-    [mul(11, 99, 11, 99, "mul.2x2"), 2],
+    [mul2x2, 2],
     [percent, 2],
     [
       power(
@@ -148,17 +205,18 @@ export const KINDS: Record<number, [Gen, number][]> = {
       ),
       1.5,
     ],
-    [root, 1.5],
+    [square(BIG, "sq.big"), 1],
+    [root(BIG, "sqrt"), 1],
   ],
 };
 
 export const ROUND_TASKS = 10;
 export const TIME_LIMIT_MS: Record<number, number> = {
-  1: 45_000,
+  1: 50_000,
   2: 60_000,
   3: 60_000,
   4: 60_000,
-  5: 60_000,
+  5: 75_000,
 };
 
 function weighted(rng: Rng, kinds: [Gen, number][]): Gen {

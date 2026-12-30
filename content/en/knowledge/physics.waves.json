@@ -1,0 +1,47 @@
+{
+  "id": "physics.waves",
+  "subject": "physics",
+  "course": "naturfag-sf",
+  "title": "Waves",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "A wave carries energy from one place to another without the material itself moving far. In a transverse wave the medium vibrates across the direction of travel; in a longitudinal wave, such as sound, it vibrates along it."
+    },
+    {
+      "id": "p2",
+      "text": "The wavelength is the distance between two crests, and the frequency is the number of vibrations per second, measured in hertz (Hz). The speed of a wave is its frequency times its wavelength."
+    },
+    {
+      "id": "p3",
+      "text": "When waves meet, they add up. This is called interference: crest on crest gives a bigger wave, while crest on trough can cancel out. Waves can also be reflected, refracted and diffracted around obstacles."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "wavelength",
+      "explanation": "The distance between two crests.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "frequency",
+      "explanation": "The number of vibrations per second.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "hertz",
+      "explanation": "The unit of frequency: vibrations per second.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "interference",
+      "explanation": "Waves adding up where they meet.",
+      "paragraph": "p3"
+    }
+  ]
+}

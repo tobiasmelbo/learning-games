@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "preact/hooks";
 import * as THREE from "three";
 import type { Item } from "../catalog/schema";
-import { loadPrepared } from "../hub/models";
+import { facingYaw, loadPrepared } from "../hub/models";
 
 /**
  * One renderer for every turntable, moved to whichever is on screen (DESIGN.md
@@ -71,12 +71,14 @@ export function Turntable({ item, size = 240, spin = true }: { item: Item; size?
         m.position.sub(c);
         pivot.add(m);
       }
-      pivot.rotation.y = 0;
+      // Facing the way it does in the world (catalog `forward`).
+      const face = facingYaw(item);
+      pivot.rotation.y = face;
       const r = prep.box.getSize(new THREE.Vector3()).length() / 2 || 0.5;
       camera.position.set(0, r * 0.9, r / Math.sin((15 * Math.PI) / 180));
       camera.lookAt(0, 0, 0);
       const tick = (now: number) => {
-        if (spin) pivot.rotation.y = now / 1400;
+        if (spin) pivot.rotation.y = face + now / 1400;
         renderer.render(scene, camera);
         if (spin) raf = requestAnimationFrame(tick);
       };

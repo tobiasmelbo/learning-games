@@ -1,0 +1,52 @@
+{
+  "game": "cloze",
+  "families": ["nature", "creatures", "winter", "basic", "characters"],
+  "include": [],
+  "pity": {
+    "rarity": "rare",
+    "after": 10
+  },
+  "tiers": [
+    {
+      "id": "cloze.d1",
+      "weights": {
+        "common": 92,
+        "uncommon": 8
+      }
+    },
+    {
+      "id": "cloze.d2",
+      "weights": {
+        "common": 80,
+        "uncommon": 20
+      }
+    },
+    {
+      "id": "cloze.d3",
+      "weights": {
+        "common": 60,
+        "uncommon": 30,
+        "rare": 10
+      }
+    },
+    {
+      "id": "cloze.d4",
+      "weights": {
+        "common": 45,
+        "uncommon": 32,
+        "rare": 13.8,
+        "epic": 4.6
+      }
+    },
+    {
+      "id": "cloze.d5",
+      "weights": {
+        "common": 35,
+        "uncommon": 26.5,
+        "rare": 11.4,
+        "epic": 3.8,
+        "legendary": 1
+      }
+    }
+  ]
+}

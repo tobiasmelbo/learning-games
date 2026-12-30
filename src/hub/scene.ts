@@ -5,7 +5,8 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type { Item } from "../catalog/schema";
 import type { Piece, World } from "../storage/schema";
-import { loadPrepared, pieceMatrix, type Prepared } from "./models";
+import { loadPrepared, pieceMatrix, tableDrop, type Prepared } from "./models";
+import { WorldIndex, onTables } from "./world";
 import { Terrain } from "./terrain";
 import { RoadMarks } from "./roadmarks";
 import { lighting, mix as mixHex, type Lighting } from "./daylight";
@@ -31,7 +32,7 @@ const GHOST_BAD = new THREE.MeshBasicMaterial({
 });
 
 /** Items that give light at night (§10.9): a warm halo and a pool of light. */
-const GLOWS = /light_post|lamp|lantern|candles|campfire/;
+const GLOWS = /light_post|lamp|lantern|candles|campfire|torch/;
 
 /**
  * What the world does behind a window (§10.7): "live" with no window;
@@ -237,6 +238,11 @@ export class HubScene {
     return this.hour;
   }
 
+  /** How strongly lamps glow: 0 by day, rising through dusk to 1 at night. */
+  get nightGlow(): number {
+    return Math.max(0, (this.light.night - 0.15) / 0.85);
+  }
+
   private placeLights() {
     const l = this.light;
     const size = this.world?.size ?? { x: 32, z: 32 };
@@ -251,7 +257,7 @@ export class HubScene {
     this.hemi.groundColor.setHex(l.hemiGround);
     this.hemi.intensity = l.hemiIntensity;
     (this.scene.fog as THREE.Fog).color.setHex(l.fog);
-    const glow = Math.max(0, (l.night - 0.15) / 0.85);
+    const glow = this.nightGlow;
     (this.halos.material as THREE.PointsMaterial).opacity = glow;
     (this.pools.material as THREE.MeshBasicMaterial).opacity = glow * 0.55;
     this.halos.visible = glow > 0.02 && this.pools.count > 0;
@@ -341,6 +347,7 @@ export class HubScene {
     const byItem = new Map<string, number[]>();
     world.pieces.forEach((p, i) => byItem.set(p.item, [...(byItem.get(p.item) ?? []), i]));
     const ids = itemIds ?? [...new Set([...byItem.keys(), ...this.groups.keys()])];
+    const index = new WorldIndex(world, this.lookup);
     await Promise.all(
       ids.map(async (id) => {
         const old = this.groups.get(id);
@@ -348,6 +355,7 @@ export class HubScene {
         const item = this.lookup(id);
         let prep: Prepared | null = null;
         if (item && list.length && !this.skipItem(item)) prep = await loadPrepared(item).catch(() => null);
+        const drops = prep ? await Promise.all(list.map((pi) => this.dropOf(world.pieces[pi]!, index))) : [];
         if (this.world !== world) return;
         if (old)
           for (const m of old.meshes) {
@@ -360,7 +368,7 @@ export class HubScene {
           const m = new THREE.InstancedMesh(part.geometry, part.material, list.length);
           m.castShadow = m.receiveShadow = true;
           list.forEach((pi, k) =>
-            m.setMatrixAt(k, pieceMatrix(prep!, world.pieces[pi]!).multiply(part.local)),
+            m.setMatrixAt(k, pieceMatrix(prep!, world.pieces[pi]!, drops[k]).multiply(part.local)),
           );
           m.instanceMatrix.needsUpdate = true;
           m.computeBoundingSphere();
@@ -375,6 +383,19 @@ export class HubScene {
     this.render();
   }
 
+  /**
+   * How far below its cell a piece is drawn: a prop or decor on a table
+   * stands on the table's top (catalog `surface`), not on its cell's floor.
+   */
+  async dropOf(piece: Piece, index?: WorldIndex): Promise<number> {
+    const world = this.world;
+    const item = this.lookup(piece.item);
+    if (!world || !item || !onTables(item)) return 0;
+    const table = (index ?? new WorldIndex(world, this.lookup)).tableUnder(piece);
+    const prep = table && (await loadPrepared(table.item).catch(() => null));
+    return prep ? tableDrop(prep) : 0;
+  }
+
   private async rebuildGlows(world: World) {
     const pos: number[] = [];
     const m = new THREE.Matrix4();
@@ -383,6 +404,7 @@ export class HubScene {
       const item = this.lookup(p.item);
       if (!item || !GLOWS.test(item.id) || n >= this.pools.instanceMatrix.count) continue;
       const prep = await loadPrepared(item).catch(() => null);
+      const drop = await this.dropOf(p);
       if (!prep || this.world !== world) continue;
       const b = prep.box;
       const top = new THREE.Vector3(
@@ -390,9 +412,9 @@ export class HubScene {
         b.min.y + (b.max.y - b.min.y) * 0.85,
         (b.min.z + b.max.z) / 2,
       );
-      top.applyMatrix4(pieceMatrix(prep, p));
+      top.applyMatrix4(pieceMatrix(prep, p, drop));
       pos.push(top.x, top.y, top.z);
-      this.pools.setMatrixAt(n++, m.makeTranslation(top.x, p.y + 0.03, top.z));
+      this.pools.setMatrixAt(n++, m.makeTranslation(top.x, p.y - drop + 0.03, top.z));
     }
     if (this.world !== world) return;
     this.halos.geometry.dispose();
@@ -442,8 +464,10 @@ export class HubScene {
     this.ghostRoad = road;
     if (item && piece) {
       const prep = await loadPrepared(item).catch(() => null);
+      // On a table: the preview stands on its top, where the piece will be.
+      const drop = this.world ? await this.dropOf({ ...piece, item: item.id }) : 0;
       if (prep) {
-        const root = pieceMatrix(prep, piece);
+        const root = pieceMatrix(prep, piece, drop);
         for (const part of prep.parts) {
           const m = new THREE.Mesh(part.geometry, valid ? GHOST_OK : GHOST_BAD);
           m.matrixAutoUpdate = false;
@@ -736,7 +760,7 @@ function skyCanvas() {
 }
 
 /** A soft round glow, white in the middle (tinted by the material colour). */
-function glowTexture(): THREE.Texture {
+export function glowTexture(): THREE.Texture {
   const c = document.createElement("canvas");
   c.width = c.height = 64;
   const g = c.getContext("2d")!;

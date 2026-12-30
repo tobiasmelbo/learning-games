@@ -1,0 +1,53 @@
+{
+  "id": "physics.circuits",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Electric circuits",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Electric charge is measured in coulombs. Current is charge per time, I = Q/t, measured in amperes. Voltage is the energy each charge gains or gives off, measured in volts: 1 V is 1 joule per coulomb."
+    },
+    {
+      "id": "p2",
+      "text": "Ohm's law says that V = R * I for many conductors, where R is the resistance in ohms. Power, energy per time, is P = V * I. A 2000 W kettle connected to 230 V draws almost 9 amperes."
+    },
+    {
+      "id": "p3",
+      "text": "In a series circuit the same current flows through every component, and the voltages add up. In a parallel circuit every branch has the same voltage, and the currents add up. The sockets in a house are connected in parallel."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "charge",
+      "explanation": "A property of particles that gives electric forces, measured in coulombs.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "voltage",
+      "explanation": "Energy per charge, measured in volts.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "resistance",
+      "explanation": "How much a conductor resists the current, measured in ohms.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "series circuit",
+      "explanation": "Components one after another on the same path.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "parallel circuit",
+      "explanation": "Components on separate branches with the same voltage.",
+      "paragraph": "p3"
+    }
+  ]
+}

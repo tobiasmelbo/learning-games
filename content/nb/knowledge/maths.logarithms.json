@@ -1,0 +1,46 @@
+{
+  "id": "maths.logarithms",
+  "subject": "maths",
+  "course": "matematikk-r1",
+  "title": "Logaritmer",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 MAT03-02, R1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Logaritmen lg x er tallet vi må opphøye 10 i for å få x. Derfor er lg 1000 = 3. Den naturlige logaritmen ln x har grunntallet e, som er omtrent 2,718. Begge er bare definert for positive x."
+    },
+    {
+      "id": "p2",
+      "text": "Logaritmesetningene er lg(a * b) = lg a + lg b, lg(a/b) = lg a - lg b og lg(a^x) = x * lg a. De samme reglene gjelder for ln. Logaritmer gjør altså multiplikasjon om til addisjon."
+    },
+    {
+      "id": "p3",
+      "text": "En eksponentialligning som 2^x = 50 løses ved å ta logaritmen på begge sider: x * lg 2 = lg 50, så x = lg 50/lg 2, omtrent 5,64. En logaritmeligning som ln x = 3 har løsningen x = e^3."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "logaritmen",
+      "explanation": "Tallet vi må opphøye grunntallet i for å få et gitt tall.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "grunntallet",
+      "explanation": "Tallet som opphøyes i en potens.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "logaritmesetningene",
+      "explanation": "Regnereglene for logaritmer.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "eksponentialligning",
+      "explanation": "En ligning der den ukjente står i eksponenten.",
+      "paragraph": "p3"
+    }
+  ]
+}

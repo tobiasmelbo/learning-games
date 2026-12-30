@@ -1,0 +1,47 @@
+{
+  "id": "maths.function-types",
+  "subject": "maths",
+  "course": "matematikk-1t",
+  "title": "Types of functions",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 MAT09-02, 1T)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "A polynomial function is a sum of terms such as 3x^2 and -5x. Its degree is the highest exponent. A polynomial function of degree n has at most n zeros and at most n - 1 turning points."
+    },
+    {
+      "id": "p2",
+      "text": "A rational function is a fraction of polynomials, for example f(x) = 1/(x - 2). Where the denominator is zero the function is not defined, and the graph can have a vertical asymptote, here the line x = 2."
+    },
+    {
+      "id": "p3",
+      "text": "An exponential function f(x) = a * b^x grows by a fixed percentage each step, and b is the growth factor. A power function f(x) = a * x^b has the variable in the base instead, like the area of a circle, pi * r^2."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "degree",
+      "explanation": "The highest exponent in a polynomial.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "denominator",
+      "explanation": "The number or expression below the fraction line.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "asymptote",
+      "explanation": "A line that a graph approaches without reaching it.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "growth factor",
+      "explanation": "The number we multiply by at each step in exponential growth.",
+      "paragraph": "p3"
+    }
+  ]
+}

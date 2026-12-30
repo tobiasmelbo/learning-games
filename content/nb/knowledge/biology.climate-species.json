@@ -1,0 +1,42 @@
+{
+  "id": "biology.climate-species",
+  "subject": "biology",
+  "course": "naturfag-sf",
+  "title": "Klima og artsmangfold",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Når klimaet blir varmere, flytter mange arter nordover eller høyere opp i fjellet. Arter som allerede lever lengst nord eller høyest oppe, som fjellrev og polartorsk, får mindre plass."
+    },
+    {
+      "id": "p2",
+      "text": "Klimaendringer kan få naturens kalender ut av takt. Hvis plantene blomstrer tidligere, men insektene eller trekkfuglene kommer til samme tid som før, kan det bli for lite mat når ungene trenger den."
+    },
+    {
+      "id": "p3",
+      "text": "Arter kan tilpasse seg gjennom evolusjon, men det tar ofte mange generasjoner. Endres klimaet for raskt, kan arter dø ut, og det biologiske mangfoldet blir mindre. Havet blir også surere når det tar opp CO2."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "fjellrev",
+      "explanation": "En liten rev som lever på høyfjellet og er sterkt truet i Norge.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "trekkfuglene",
+      "explanation": "Fugler som flytter mellom sommer- og vinterområder.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "biologiske mangfoldet",
+      "explanation": "Variasjonen av gener, arter og økosystemer.",
+      "paragraph": "p3"
+    }
+  ]
+}

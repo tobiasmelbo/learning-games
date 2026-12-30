@@ -1,0 +1,47 @@
+{
+  "id": "physics.energy-claims",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Energi og klima: å vurdere påstander",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Påstander om energi kan sjekkes med fysikk. En elbil bruker for eksempel rundt 0,2 kWh per kilometer. En bensinbil bruker flere ganger så mye energi, fordi forbrenningsmotoren gjør det meste av energien i drivstoffet til varme."
+    },
+    {
+      "id": "p2",
+      "text": "En kilowattime, kWh, er 3,6 megajoule. Å løfte en bil på 1000 kg ti meter opp krever bare rundt 0,03 kWh. Mye av energien vi bruker, går til oppvarming og transport."
+    },
+    {
+      "id": "p3",
+      "text": "Når vi vurderer en påstand, regner vi selv med enheter og størrelsesordener, ser om tallene er rimelige og sjekker kilden. Å skille mellom effekt, målt i watt, og energi, målt i kilowattimer, avslører mange feil."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "drivstoffet",
+      "explanation": "Det som brennes for å drive en motor.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "kilowattime",
+      "explanation": "3,6 megajoule, en vanlig enhet for elektrisk energi.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "størrelsesordener",
+      "explanation": "Hvor store tall er, omtrent, i tierpotenser.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "effekt",
+      "explanation": "Energi per tid, målt i watt.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

@@ -75,14 +75,49 @@ export const ItemSchema = z.object({
   /**
    * A floor raised above its cell's bottom, in cells (the conveyor's belt is
    * 0.4 high): movers stand on it, and nothing else goes in its cell, as it
-   * would sink in.
+   * would sink in. On a prop or block: how high its model is, where movers
+   * stand on it (a sofa 0.46; scripts/model_tops.py writes these).
    */
-  top: z.number().gt(0).lt(1).optional(),
+  top: z.number().gt(0).lt(4).optional(),
+  /** A flat roof at the top of its cells: anything can be built on it, as on a block (the hangar). */
+  roof: z.boolean().optional(),
+  /** A spring: what lands on it is thrown this many cells up, with a boing (DECISIONS.md 90). */
+  bounce: z.number().positive().max(4).optional(),
   /**
    * Conveyors: the way the belt carries what stands on it, at rot 0 (turned
    * with the piece). Walkers and hoppers on it move slowly along.
    */
   belt: Dir.optional(),
+  /**
+   * Belongs on water: placed only on water cells, floating on the surface
+   * (a water lily, a buoy). A prop there blocks boats and swimmers; decor
+   * (the lily) doesn't.
+   */
+  water: z.boolean().optional(),
+  /**
+   * Where the model's middle is in x and z, in model units, when its bounding
+   * box would put it off the line (a log wall with a wreath on one face is
+   * deeper on that side). Walls are centred on their edge by this point.
+   */
+  centre: z.tuple([z.number(), z.number()]).optional(),
+  /**
+   * How far above its cell's floor the model's lowest point is drawn: a
+   * torch hangs on a wall at about half a level, not on the floor.
+   */
+  lift: z.number().min(0).max(1).optional(),
+  /**
+   * false: can't be jumped onto from beside it (castle walls, towers, the
+   * mausoleum). It is reached by stairs or a slope, and once up there it can
+   * be walked along. A passage with it has a deck to walk over. A slope
+   * with it (the castle stairs) is only walked up from its low end, not
+   * jumped onto from beside it (DECISIONS.md 137).
+   */
+  climb: z.boolean().optional(),
+  /**
+   * A table to put things on (tables, crates, barrels): a prop or decor can
+   * go in the cell above, and is drawn standing on the model's top.
+   */
+  surface: z.boolean().optional(),
   retired: z.boolean().optional(),
 });
 export type Item = z.infer<typeof ItemSchema>;

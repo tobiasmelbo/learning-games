@@ -5,6 +5,8 @@ import { z } from "zod";
 export const TopicSchema = z.object({
   id: z.string(),
   subject: z.string(),
+  /** The upper-secondary course a text is written for (LK20), e.g. "fysikk-1"; none for the general texts. */
+  course: z.string().optional(),
   title: z.string(),
   level: z.number().int().min(1).max(5),
   source: z.string(),

@@ -1,0 +1,41 @@
+{
+  "id": "biology.antibiotics",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Antibiotika og resistens",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Antibiotika dreper bakterier eller hindrer dem i å formere seg. De virker ikke mot virus, så de hjelper ikke mot forkjølelse eller influensa. Penicillin, som Alexander Fleming oppdaget i 1928, var et av de første."
+    },
+    {
+      "id": "p2",
+      "text": "Når vi bruker antibiotika, overlever de bakteriene som tilfeldigvis tåler stoffet, og de formerer seg. Slik blir bakteriene resistente gjennom naturlig utvalg. Bakterier kan også dele gener for resistens med hverandre."
+    },
+    {
+      "id": "p3",
+      "text": "Resistente bakterier gjør vanlige infeksjoner vanskelige å behandle. Norge bruker lite antibiotika sammenlignet med mange land. Vi bør bare bruke antibiotika når legen mener det trengs, og bruke det slik legen sier."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "antibiotika",
+      "explanation": "Medisiner som dreper bakterier eller stopper veksten deres.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "resistente",
+      "explanation": "Som tåler et stoff som før drepte dem.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "naturlig utvalg",
+      "explanation": "At de som er best tilpasset, overlever og får flest etterkommere.",
+      "paragraph": "p2"
+    }
+  ]
+}

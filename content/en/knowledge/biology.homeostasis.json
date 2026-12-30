@@ -1,0 +1,48 @@
+{
+  "id": "biology.homeostasis",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Homeostasis",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Homeostasis is the body's ability to keep its internal environment stable, such as temperature, blood sugar and water content. Most of it is controlled by negative feedback: a change sets off something that counteracts the change."
+    },
+    {
+      "id": "p2",
+      "text": "When blood sugar rises after a meal, the pancreas releases insulin, and the cells take up glucose. When blood sugar falls, glucagon is released, and the liver releases glucose into the blood."
+    },
+    {
+      "id": "p3",
+      "text": "In type 2 diabetes the cells respond poorly to insulin. The risk rises with little physical activity, overweight and an unhealthy diet, but heredity matters a lot too. Changes in lifestyle can often prevent or improve the disease."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "homeostasis",
+      "explanation": "The body's ability to keep its internal environment stable.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "negative feedback",
+      "explanation": "A change setting off something that counteracts it.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "glucagon",
+      "explanation": "A hormone that makes the liver release glucose.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "pancreas",
+      "explanation": "The organ that releases insulin and glucagon.",
+      "paragraph": "p2",
+      "daily": true
+    }
+  ]
+}

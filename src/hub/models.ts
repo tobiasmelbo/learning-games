@@ -11,6 +11,10 @@ import { itemScale, modelUrl } from "../catalog";
 import type { Item } from "../catalog/schema";
 import type { Piece } from "../storage/schema";
 import { footprint, wallEdge } from "./world";
+import { WATER_Y } from "./terrain";
+
+/** How far a lily pad's bottom sits below the still water: its top clears it by 0.008. */
+const LILY_SINK = 0.012;
 
 export interface Part {
   geometry: THREE.BufferGeometry;
@@ -40,6 +44,17 @@ const gltfs = new Map<string, Promise<GLTF>>();
 const RECOLOUR: Record<string, Record<string, number>> = {
   nature: { leafsGreen: 0x52a33f, leafsDark: 0x2f8c55, grass: 0x5fae42 },
   racing: { grass: 0x58a446 },
+  // The furniture kit is pale (DECISIONS.md 93): a warm honey wood, crisp
+  // sheets, darker metal. Fabrics differ per piece (RECOLOUR_ITEM).
+  furniture: {
+    wood: 0xc9772f,
+    carpetWhite: 0xfff6e8,
+    metal: 0x8d9aa6,
+    metalDark: 0x3a4250,
+    plant: 0x36b84a,
+    woodDark: 0xc4562e,
+    lamp: 0xffcf3a,
+  },
 };
 
 /**
@@ -48,6 +63,18 @@ const RECOLOUR: Record<string, Record<string, number>> = {
  */
 const MARS_ROAD = { road: 0x7a4532, grey: 0xe2b48f };
 const RECOLOUR_ITEM: Record<string, Record<string, number>> = {
+  // Furniture in colours that pop: each piece its own bright fabric.
+  "home.sofa": { carpet: 0xe8452f },
+  "home.armchair": { carpet: 0x1fa59b },
+  "home.bed": { carpet: 0x2f7de1 },
+  "home.bed_double": { carpet: 0x8e4fd6 },
+  "home.rug_round": { carpet: 0xf0a020, carpetDarker: 0xd2452f },
+  "home.tv": { metalDark: 0xe23b3b, metal: 0x1d2330 }, // a red frame round a dark screen
+  "home.fridge": { metalLight: 0x8fe0c8, metalMedium: 0x46b496 },
+  "home.stove": { wood: 0xd9413a, carpetWhite: 0xf2efe8 }, // a red retro stove
+  "home.bookcase": { wood: 0xa64b22 },
+  "home.table_round": { wood: 0xd9822b },
+  "home.bathtub": { metalLight: 0x9fd8f5, metalDark: 0x2f9fd8 },
   "space.road_straight": MARS_ROAD,
   "space.road_corner": MARS_ROAD,
   "space.road_cross": MARS_ROAD,
@@ -225,14 +252,26 @@ export function mergeParts(parts: Part[]): Part[] {
 
 const Y = new THREE.Vector3(0, 1, 0);
 
-/** World matrix of a placed piece's model root. Cell (x,y,z) spans [x,x+1]×[y,y+1]×[z,z+1]. */
+/**
+ * World matrix of a placed piece's model root. Cell (x,y,z) spans
+ * [x,x+1]×[y,y+1]×[z,z+1]. `drop`: how far below its cell's floor it stands
+ * (on a table lower than its cell, see tableDrop).
+ */
 export function pieceMatrix(
   prep: Prepared,
   piece: Pick<Piece, "x" | "y" | "z" | "rot" | "edge">,
+  drop = 0,
 ): THREE.Matrix4 {
   const { item, box } = prep;
   const q = new THREE.Quaternion().setFromAxisAngle(Y, (-piece.rot * Math.PI) / 2 + facingYaw(item));
-  const c = box.getCenter(new THREE.Vector3()).applyQuaternion(q);
+  const c = box.getCenter(new THREE.Vector3());
+  // A model whose box is off its middle (a wreath on one face of a wall): its own middle.
+  if (item.centre) {
+    const s = itemScale(item);
+    c.x = item.centre[0] * s;
+    c.z = item.centre[1] * s;
+  }
+  c.applyQuaternion(q);
   let target: THREE.Vector3;
   if (item.shape === "wall") {
     const e = piece.edge ?? wallEdge(piece.rot);
@@ -244,7 +283,13 @@ export function pieceMatrix(
   }
   // "fill": stretched up to the cells' full height (pieces stack flush on it).
   const sy = item.fill ? item.size[1] / Math.max(0.01, box.max.y - box.min.y) : 1;
-  const pos = new THREE.Vector3(target.x - c.x, piece.y - box.min.y * sy, target.z - c.z);
+  const lift = item.lift ?? 0;
+  const pos = new THREE.Vector3(target.x - c.x, piece.y - box.min.y * sy - drop + lift, target.z - c.z);
+  // A lily or a buoy floats on the water, which sits a little below level 0.
+  // A lily pad lies on top instead: its flat top (0.02 above its bottom)
+  // just clears the surface, and it rides the swell (props.ts), so the water
+  // never laps over it.
+  if (item.water && piece.y === 0) pos.y += WATER_Y - (item.id === "nature.lily" ? LILY_SINK : 0.03);
   // A road tile bigger than its cell (the city crossing's arms reach half a
   // cell into the next tiles) sits a hair higher, so it doesn't flicker
   // against the road it overlaps.
@@ -254,6 +299,15 @@ export function pieceMatrix(
     if (Math.max(size.x, size.z) > Math.max(w, d) + 0.05) pos.y += 0.004;
   }
   return new THREE.Matrix4().compose(pos, q, new THREE.Vector3(1, sy, 1));
+}
+
+/**
+ * How far a piece standing on a table is drawn below its cell's floor: the
+ * gap between the table's top and the cell's top (a round table is 0.37
+ * high, so what stands on it is drawn 0.63 lower).
+ */
+export function tableDrop(table: Prepared): number {
+  return Math.max(0, table.item.size[1] - (table.box.max.y - table.box.min.y));
 }
 
 /** Extra turn so the model's front points along +Z (catalog `forward`). */

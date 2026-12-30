@@ -1,0 +1,53 @@
+{
+  "id": "chemistry.acids-bases",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Syrer og baser",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Etter Brønsteds definisjon er en syre et stoff som gir fra seg et proton, H+, og en base et stoff som tar opp et proton. En slik reaksjon kalles en protolyse. Saltsyre gir H+ til vann, og det dannes oksoniumioner, H3O+."
+    },
+    {
+      "id": "p2",
+      "text": "pH er minus logaritmen til konsentrasjonen av oksoniumioner: pH = -lg[H3O+]. Ved 25 grader er nøytralt vann pH 7. Synker pH med en enhet, blir løsningen ti ganger så sur."
+    },
+    {
+      "id": "p3",
+      "text": "En sterk syre, som saltsyre, protolyseres fullstendig i vann. En svak syre, som eddiksyre, protolyseres bare delvis. To løsninger med samme konsentrasjon kan derfor ha svært ulik pH."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "syre",
+      "explanation": "Et stoff som gir fra seg protoner.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "base",
+      "explanation": "Et stoff som tar opp protoner.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "protolyse",
+      "explanation": "En reaksjon der et proton går fra en syre til en base.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "oksoniumioner",
+      "explanation": "Ionet H3O+.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "svak syre",
+      "explanation": "En syre som bare delvis gir fra seg protoner i vann.",
+      "paragraph": "p3"
+    }
+  ]
+}

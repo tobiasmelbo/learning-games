@@ -9,7 +9,8 @@ Its models colour themselves from one palette image; this script:
    those palettes:
      block-stone / block-rock   the rounded grass block
      slope-stone / slope-rock   the narrow large slope, squeezed to 1x1x1
-     steps-rock / steps-grass   two low blocks, a half-deep one on top at the back
+     steps-rock / steps-grass / steps-snow
+                                two low blocks, a half-deep one on top at the back
      arch-rock                  two narrow pillars and a thin top: a walk-through arch
    Slopes and steps rise towards +Z (south), as the catalogue's uphill "s".
 
@@ -138,6 +139,15 @@ if __name__ == "__main__":
     # The same steps in grass: the game's own palette, whose grass green
     # matches the ground (scripts/recolour_platformer_grass.py).
     make("steps-grass", steps, "colormap.png")
+    # And in snow: the kit's own low snow block, in its own palette.
+    make(
+        "steps-snow",
+        [
+            ("block-snow-low", *I),
+            ("block-snow-low", (0, 0.5, 0.27), (0, 0, 0, 1), (1, 1, 0.5)),
+        ],
+        "colormap.png",
+    )
     # Arch (the rock cave's replacement): two narrow pillars and a thin top
     # block, rounded like the rest. The opening runs north-south (the item's
     # "through"), 0.72 high and 0.44 wide; like the platformer door arch, the

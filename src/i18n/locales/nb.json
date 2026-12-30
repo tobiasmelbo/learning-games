@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Læringsspill"
+    "name": "Kubium"
   },
   "nav": {
     "label": "Hovedmeny",
@@ -31,17 +31,18 @@
     "epic": "Episk",
     "legendary": "Legendarisk"
   },
-  "categories": {
-    "block": "Blokker",
-    "slope": "Skråninger",
-    "wall": "Vegger",
-    "floor": "Gulv",
-    "building": "Bygninger",
+  "menuTabs": {
+    "ground": "Bakke",
+    "walls": "Vegger og gjerder",
+    "castle": "Borg",
+    "buildings": "Bygninger",
+    "furniture": "Møbler",
+    "fun": "Spill og moro",
+    "things": "Ting",
     "nature": "Natur",
-    "prop": "Ting",
-    "character": "Figurer",
-    "creature": "Dyr",
-    "vehicle": "Kjøretøy"
+    "figures": "Figurer",
+    "animals": "Dyr",
+    "vehicles": "Kjøretøy"
   },
   "families": {
     "basic": "Grunnleggende",
@@ -68,6 +69,20 @@
     "text": "Vi har startet en ny lagring. De gamle dataene er tatt vare på, så du kan laste dem ned i tilfelle de kan repareres.",
     "download": "Last ned gamle data"
   },
+  "subjects": {
+    "maths": {
+      "name": "Matematikk",
+      "blurb": "Regning, gangetabeller og tallgåter"
+    },
+    "computing": {
+      "name": "Teknologi",
+      "blurb": "Tastatur og programmering"
+    },
+    "science": {
+      "name": "Naturfag",
+      "blurb": "Verden rundt oss"
+    }
+  },
   "play": {
     "title": "Spill",
     "intro": "Klar en runde for å åpne en boks. Vanskeligere nivåer gir bedre sjanse for sjeldne ting.",
@@ -80,11 +95,11 @@
       "blurb": "Ti regnestykker mot klokka. Skriv svaret – neste kommer så snart du har rett.",
       "howTo": "Skriv svaret ditt. Et feil svar blinker rødt – bare prøv igjen.",
       "rules": {
-        "d1": "Pluss og minus opp til 20 · 45 s",
-        "d2": "Pluss og minus opp til 100, gangetabellen · 60 s",
-        "d3": "Tresifrede tall, 12 × 12, deling, kvadrattall · 60 s",
-        "d4": "Større produkter, negative tall, kvadrat- og kubikktall, toerpotenser · 60 s",
-        "d5": "Tosifret ganger tosifret, prosent, potenser, kvadratrøtter · 60 s"
+        "d1": "Pluss og minus opp til 20, 2-, 5- og 10-gangen · 50 s",
+        "d2": "Pluss og minus opp til 100, hele gangetabellen, kvadrattall til 10² · 60 s",
+        "d3": "Tresifrede tall, de vanskeligste gangestykkene og 11- og 12-gangen, deling, kvadrattall til 15², kvadratrøtter · 60 s",
+        "d4": "Tosifret ganger ensifret, deling, negative tall, kvadrattall og røtter til 20, kubikktall, toerpotenser · 60 s",
+        "d5": "Tosifret ganger tosifret, prosent, potenser, store kvadrattall og røtter · 75 s"
       },
       "percentOf": "{p} % av {n}",
       "solved": "Løst",
@@ -114,8 +129,9 @@
           "999": "Minus med tresifrede tall"
         },
         "mul": {
+          "easy": "2-, 5- og 10-gangen",
           "tables": "Gangetabellen",
-          "12": "Gangetabellen til 12 × 12",
+          "hard": "De vanskeligste gangestykkene (6–9 × 6–9, 11, 12)",
           "2x1": "Tosifret ganger ensifret",
           "2x2": "Tosifret ganger tosifret"
         },
@@ -124,15 +140,21 @@
           "3x1": "Deling med ensifret tall"
         },
         "sq": {
-          "12": "Kvadrattall opp til 12²",
-          "20": "Kvadrattall opp til 20²"
+          "10": "Kvadrattall opp til 10²",
+          "15": "Kvadrattall opp til 15²",
+          "20": "Kvadrattall opp til 20²",
+          "big": "Kvadrattall av større tall"
+        },
+        "root": {
+          "12": "Kvadratrøtter opp til √144",
+          "20": "Kvadratrøtter opp til √400"
         },
         "neg": "Negative tall",
         "cube": "Kubikktall",
         "pow2": "Toerpotenser",
         "pct": "Prosent",
         "pow": "Potenser",
-        "sqrt": "Kvadratrøtter"
+        "sqrt": "Kvadratrøtter av større tall"
       }
     },
     "elements": {
@@ -142,8 +164,8 @@
       "rules": {
         "d1": "15 hverdagslige grunnstoffer · 12 symboler · 60 s",
         "d2": "30 grunnstoffer fra skolekjemien · 60 s",
-        "d3": "Rundt 45 kjente grunnstoffer · 60 s",
-        "d4": "Rundt 85 grunnstoffer · 60 s",
+        "d3": "Rundt 50 kjente grunnstoffer · 60 s",
+        "d4": "Rundt 80 grunnstoffer · 60 s",
         "d5": "Alle 118 grunnstoffene · 60 s"
       },
       "correct": "Riktige",
@@ -169,12 +191,12 @@
     "typing": {
       "title": "Tastatur",
       "blurb": "En skrivetest på 30 sekunder med ekte fakta. Raskere og mer nøyaktig gir bedre premier.",
-      "howTo": "Skriv teksten så raskt og nøyaktig du kan. 30 sekunder. Klar med minst 90 % nøyaktighet.",
+      "howTo": "Skriv teksten så raskt og nøyaktig du kan. 30 sekunder. Klar med minst 90 % nøyaktighet (95 % fra nivå 4).",
       "rules": {
         "d1": "Korte ord, ingen store bokstaver · poeng × 0,8",
         "d2": "Ord av alle lengder · poeng × 1,0",
         "d3": "Ekte setninger med store bokstaver og tegn · poeng × 1,2",
-        "d4": "Kappløp: én hel tekst, slik den står · poeng × 1,4"
+        "d4": "De vanskeligste setningene: tall, tegn, lange ord. 95 % nøyaktighet for å klare den · poeng × 1,4"
       },
       "wpm": "Ord/min",
       "accuracy": "Nøyaktighet",
@@ -223,8 +245,8 @@
       "rules": {
         "d1": "4 små tall · 1 mål · svaret sjekkes av seg selv · 30 s",
         "d2": "5 tall · 1 mål · svaret sjekkes av seg selv · 30 s",
-        "d3": "6 tall, også store · 1 mål opp til 999 · 30 s",
-        "d4": "Algebra: lag et polynom av uttrykk · 1 mål · 30 s"
+        "d3": "6 tall, også store · 1 mål opp til 999 · svaret sjekkes av seg selv · 45 s",
+        "d4": "Algebra: lag et polynom av uttrykk · 1 mål · 45 s"
       },
       "solved": "Mål nådd",
       "typeNumbers": "Skriv tall og + − × ÷",
@@ -240,6 +262,691 @@
       },
       "oneWay": "Én måte å komme dit på.",
       "tipNear": "Nær er en god start: kom nær målet først, og fiks så differansen."
+    },
+    "magic": {
+      "title": "Magiske kvadrater",
+      "blurb": "Fyll ut kvadratet så hver rad, kolonne og diagonal blir like mye.",
+      "howTo": "Klikk på en rute (eller bruk piltastene), og skriv et tall eller klikk på et under. Hvert tall én gang; dobbeltklikk på en rute for å tømme den. Summene i enden blir grønne når en linje er riktig.",
+      "rules": {
+        "d1": "3 × 3 · tallene 1–9 · 3 ruter å fylle · 60 s",
+        "d2": "3 × 3 · tallene 1–9 · 5 ruter å fylle · 90 s",
+        "d3": "3 × 3 · andre tall · 6 ruter å fylle · 120 s",
+        "d4": "4 × 4 · tallene 1–16 · 7 ruter å fylle · 180 s",
+        "d5": "4 × 4 · tallene 1–16 · 10 ruter å fylle · 240 s"
+      },
+      "goal": "Hver linje blir {sum}",
+      "cell": "Rad {r}, kolonne {c}",
+      "hint": "Piltaster: flytt · skriv et tall · Backspace: tøm",
+      "filled": "Riktige ruter",
+      "solution": "Kvadratet (sum {sum})",
+      "tipMiddle": "I et 3 × 3 magisk kvadrat er midten alltid summen ÷ 3. Begynn med linjene som bare mangler én.",
+      "tipLines": "Se etter en linje som bare mangler ett tall: det er summen minus de andre.",
+      "tips": {
+        "t1": "En linje som mangler ett tall, forteller deg tallet: summen minus de to andre.",
+        "t2": "I et 3 × 3-kvadrat er tallet i midten summen ÷ 3.",
+        "t3": "Hvert tall brukes én gang: knappene under viser hvilke som er igjen."
+      }
+    },
+    "griblo": {
+      "title": "Grådige Griblo",
+      "blurb": "Programmer Griblo til å plukke opp alt gullet. Først med blokker, så med ekte Python.",
+      "howTo": "Bygg et program av blokker, og trykk Kjør. Hvert steg koster Griblo 1 mana. Går han i en vegg eller går tom for mana, stopper han: endre programmet og prøv igjen.",
+      "rules": {
+        "d1": "Steg · plukk opp alt gullet · 120 s",
+        "d2": "Gjenta-blokker · et tak på antall blokker · 180 s",
+        "d3": "Så lenge-løkker · ett program, to kart · 180 s",
+        "d4": "Trylleformler (funksjoner) · et tak på antall blokker · 240 s",
+        "d5": "Python · skriv programmet selv · 300 s"
+      },
+      "goal": "Plukk opp alt gullet 🪙",
+      "goalTwo": "Ett program for begge kartene: plukk opp gullet på hvert 🪙",
+      "mapN": "Kart {n}",
+      "mana": "Mana",
+      "manaHelp": "Hvert steg koster 1 mana. Når den er brukt opp, stopper Griblo.",
+      "blocks": "Blokker: {n} / {max}",
+      "run": "Kjør",
+      "reset": "Tilbake til start",
+      "step": "Steg",
+      "stepHelp": "Ett steg om gangen (S)",
+      "stop": "Stopp",
+      "speedSlow": "Vanlig fart (klikk: fort)",
+      "speedFast": "Fort (klikk: vanlig fart)",
+      "running": "Griblo er på vei …",
+      "undo": "Angre",
+      "clear": "Tøm",
+      "keys": {
+        "arrows": "gå",
+        "repeat": "gjenta",
+        "times": "antall ganger",
+        "while": "så lenge",
+        "spell": "bruk formelen",
+        "tab": "formel / program",
+        "esc": "ut av løkka",
+        "back": "fjern",
+        "undo": "angre",
+        "run": "kjør",
+        "step": "ett steg",
+        "indent": "rykk inn"
+      },
+      "mainTitle": "Program",
+      "spellTitle": "Trylleformelen «zap»",
+      "empty": "(tom)",
+      "inPython": "Programmet ditt i Python",
+      "tries": "Forsøk",
+      "blocksUsed": "Blokker brukt",
+      "oneWay": "Én måte",
+      "tipD1": "Tell rutene: hvor mange steg til høyre, og hvor mange opp?",
+      "tipD2": "Se etter et mønster som kommer igjen, som en trapp. Legg det i en gjenta-blokk én gang.",
+      "tipD3": "Kartene er ulikt lange, så tell med veggene: «så lenge ledig →» går til høyre til en vegg.",
+      "tipD4": "Legg et mønster som kommer igjen i trylleformelen, og bruk den så ofte du trenger.",
+      "tipD5": "Skriv det som med blokker: for i in range(3):, while free(\"right\"):, def zap():.",
+      "b": {
+        "move": "Gå {dir}",
+        "repeat": "Gjenta",
+        "while": "Så lenge ledig",
+        "whileShort": "så lenge {dir}",
+        "turn": "Bytt retning",
+        "call": "Bruk zap",
+        "remove": "Fjern"
+      },
+      "out": {
+        "win": "Alt gullet! 🎉",
+        "wall": "Bonk! Griblo gikk i en vegg.",
+        "mana": "Tom for mana: programmet tar for mange steg.",
+        "gold": "Programmet er ferdig, men det ligger gull igjen.",
+        "loop": "Programmet slutter aldri: en løkke går rundt uten å flytte Griblo.",
+        "limit": "For mange blokker: finn et kortere program."
+      },
+      "py": {
+        "starter": "# Griblos program. Du kan bruke:\n#   move(\"up\")  move(\"down\")  move(\"left\")  move(\"right\")\n#   for i in range(3):      while free(\"right\"):\n#   if free(\"up\"):  else:   def zap():\n\n",
+        "line": "Linje {n}:",
+        "badDir": "en retning er \"up\", \"down\", \"left\" eller \"right\", i anførselstegn (ikke {got}).",
+        "badCond": "jeg kan sjekke free(\"right\") eller not free(\"right\"), ikke {got}.",
+        "indent": "denne linjen er rykket inn, men ingenting over slutter med «:».",
+        "noBody": "etter en linje som slutter med «:», må de neste linjene rykkes inn.",
+        "colon": "denne linjen skal slutte med «:».",
+        "defTop": "skriv def først på en linje, ikke inni noe annet.",
+        "reserved": "{name} er allerede tatt: gi formelen et annet navn.",
+        "tooMany": "høyst 100 runder i en løkke.",
+        "elseAlone": "else og elif kommer rett etter en if.",
+        "noSpell": "det finnes ingen formel som heter {name}. Skriv def {name}(): først.",
+        "unknown": "jeg kjenner ikke «{got}»."
+      },
+      "tips": {
+        "t1": "Hvert steg koster mana: den korteste veien er den tryggeste.",
+        "t2": "En gjenta-blokk kjører det som er inni flere ganger: færre blokker for samme tur.",
+        "t3": "Kjør så ofte du vil: en bonk koster bare litt tid."
+      }
+    },
+    "binary": {
+      "title": "Binære tall",
+      "blurb": "Gjør om tall til totallsystemet og tilbake, og videre til heksadesimalt.",
+      "howTo": "Skriv svaret: du går videre så snart det er riktig. Mellomrom i binære tall går fint. Enter gir opp et spørsmål og viser hvordan det gjøres. Klart med 8 av 10.",
+      "rules": {
+        "d1": "Tall 2–15 (4 bit) · begge veier · 10 spørsmål · 150 s",
+        "d2": "Tall opp til 63 (6 bit) · hvor mye bit kan romme · 180 s",
+        "d3": "Tall opp til 255 (8 bit) · addisjon i totallsystemet · 210 s",
+        "d4": "Heksadesimalt: til og fra titallsystemet og binært · 210 s",
+        "d5": "Tall opp til 1023 · heks opp til FFF · alt blandet · 240 s"
+      },
+      "toBin": "Skriv tallet binært",
+      "toDec": "Hva er dette binære tallet i titallsystemet?",
+      "howMany": "Hvor mange forskjellige tall kan {k} bit romme?",
+      "largest": "Hva er det største tallet {k} bit kan romme?",
+      "add": "Legg sammen binært (svar binært)",
+      "hexToDec": "Hva er dette heksadesimale tallet i titallsystemet?",
+      "decToHex": "Skriv tallet heksadesimalt",
+      "binToHex": "Skriv det binære tallet heksadesimalt",
+      "hexToBin": "Skriv det heksadesimale tallet binært",
+      "howToBin": "{n} = {sum}. Sett 1 for hver av disse toerpotensene og 0 for resten: {bin}.",
+      "howToDec": "Hver 1 er en toerpotens (1, 2, 4, 8, 16 … fra høyre): {bin} = {sum} = {n}.",
+      "howHowMany": "Hver bit dobler: 2 × 2 × … ({k} ganger) = 2^{k} = {all}.",
+      "howLargest": "Alle {k} bit er 1: {ones} = 2^{k} − 1 = {all} − 1 = {max}.",
+      "howAdd": "{a} + {b} = {s}, og {s} binært er {bin}. Eller legg sammen fra høyre: 1 + 1 = 10, skriv 0 og ha 1 i mente.",
+      "howHex": "{hex} = {sum} = {n}. Sifrene A–F er 10–15.",
+      "howNibbles": "Fire bit blir ett heks-siffer: {bin} → {a} og {b} → {hex}.",
+      "tipMiss": "Lær toerpotensene utenat: 1, 2, 4, 8, 16, 32, 64, 128. Hvert binært tall er en sum av noen av dem.",
+      "tips": {
+        "t1": "Binære sifre er verdt 1, 2, 4, 8, 16 … fra høyre, hvert dobbelt så mye som det før.",
+        "t2": "For å skrive et tall binært: trekk fra den største toerpotensen som får plass, igjen og igjen.",
+        "t3": "Ett heks-siffer er nøyaktig fire bit: 1111 = F = 15."
+      }
+    },
+    "astronomy": {
+      "title": "Astronomi",
+      "blurb": "Planetene, Månen og Sola, stjerner og stjernebilder.",
+      "howTo": "Klikk et svar (eller trykk 1–4); noen skriver du. Bom viser svaret og hvorfor. Klart med 8 av 10.",
+      "rules": {
+        "d1": "Planetene og hjemmet vårt i rommet · 10 spørsmål · 150 s",
+        "d2": "Planetrekkefølge, år, Månen, dvergplaneter · 150 s",
+        "d3": "Måner, døgn og år, rare planeter, avstander · 150 s",
+        "d4": "Stjerner og stjernebilder: hvilket er dette? · 150 s",
+        "d5": "Lys, galakser, formørkelser, årstider, Sola · 150 s"
+      },
+      "tipMiss": "Planetene fra Sola: Merkur, Venus, Jorda, Mars, Jupiter, Saturn, Uranus, Neptun.",
+      "tips": {
+        "t1": "Planetene fra Sola: Merkur, Venus, Jorda, Mars, Jupiter, Saturn, Uranus, Neptun.",
+        "t2": "De fire indre planetene er små og av stein; de fire ytre er kjemper av gass og is.",
+        "t3": "Orion er lett å finne om vinteren: se etter tre klare stjerner på rad, beltet hans."
+      },
+      "planets": {
+        "mercury": "Merkur",
+        "venus": "Venus",
+        "earth": "Jorda",
+        "mars": "Mars",
+        "jupiter": "Jupiter",
+        "saturn": "Saturn",
+        "uranus": "Uranus",
+        "neptune": "Neptun"
+      },
+      "days": "{n} dager",
+      "years": "{n} år",
+      "nth": "Hvilken planet er nummer {n} fra Sola?",
+      "nearest": "Hvilken av disse er nærmest Sola?",
+      "furthest": "Hvilken av disse er lengst fra Sola?",
+      "after": "Utover fra Sola, hvilken planet kommer rett etter {p}?",
+      "place": "Hvilket nummer fra Sola er {p}? (Merkur er 1.)",
+      "giant": "Hvilken av disse er en kjempeplanet?",
+      "year": "Hvor langt er et år på {p} (én tur rundt Sola)?",
+      "picture": "Hvilket stjernebilde er dette?",
+      "starIn": "Hvilket stjernebilde er stjernen {star} i?",
+      "zodiac": "Sola ser ut til å gå gjennom noen stjernebilder i løpet av året (dyrekretsen). Hvilket av disse er ett av dem?",
+      "howOrder": "Fra Sola: {order}.",
+      "howGiant": "Jupiter og Saturn er gasskjemper, Uranus og Neptun iskjemper. Merkur, Venus, Jorda og Mars er små og av stein.",
+      "howYear": "Jo lenger fra Sola, jo lengre tur: Merkur 88 dager, Jorda 365 dager, Mars 1,9 år, Jupiter 11,9, Saturn 29,5, Uranus 84, Neptun 165 år.",
+      "howZodiac": "Dyrekretsen har blant annet Løven, Skorpionen og Tyren. Orion, Kassiopeia, Bjørnene, Svanen, Lyren, Sydkorset og Store hund er ikke med.",
+      "cons": {
+        "orion": {
+          "name": "Orion",
+          "how": "Orion jegeren: tre stjerner på rad er beltet, røde Betelgeuse skulderen, blåhvite Rigel foten."
+        },
+        "umaj": {
+          "name": "Store bjørn",
+          "how": "De sju stjernene i Karlsvogna er en del av Store bjørn."
+        },
+        "umin": {
+          "name": "Lille bjørn",
+          "how": "Lille bjørn: stjernen ytterst på hanken er Polaris, Nordstjerna."
+        },
+        "cas": {
+          "name": "Kassiopeia",
+          "how": "Kassiopeia ser ut som en W (eller M), på andre siden av Polaris fra Karlsvogna."
+        },
+        "crux": {
+          "name": "Sydkorset",
+          "how": "Sydkorset: et lite kors som sees fra den sørlige halvdelen av Jorda, på flaggene til Australia og New Zealand."
+        },
+        "cygnus": {
+          "name": "Svanen",
+          "how": "Svanen, også kalt Nordkorset: den klare Deneb er halen."
+        },
+        "leo": {
+          "name": "Løven",
+          "how": "Løven: et baklengs spørsmålstegn er hodet og manen, med Regulus nederst."
+        },
+        "scorpius": {
+          "name": "Skorpionen",
+          "how": "Skorpionen: en lang, buet hale med brodd, og røde Antares som hjertet."
+        },
+        "lyra": {
+          "name": "Lyren",
+          "how": "Lyren: en liten boks av stjerner som henger fra Vega, en av de klareste stjernene."
+        },
+        "taurus": {
+          "name": "Tyren",
+          "how": "Tyren: en V av stjerner er ansiktet, med røde Aldebaran som øyet; Pleiadene er på ryggen."
+        },
+        "cmaj": {
+          "name": "Store hund",
+          "how": "Store hund følger etter Orion. Sirius, nattens klareste stjerne, er i den."
+        }
+      },
+      "facts": {
+        "closest": {
+          "q": "Hvilken planet er nærmest Sola?",
+          "how": "Merkur er nærmest, så Venus, Jorda og Mars."
+        },
+        "furthest": {
+          "q": "Hvilken planet er lengst fra Sola?",
+          "how": "Neptun er den åttende og ytterste planeten. (Pluto er en dvergplanet nå.)"
+        },
+        "red": {
+          "q": "Hvilken planet kalles den røde planeten?",
+          "how": "Mars er rød på grunn av rustent jern i støvet."
+        },
+        "rings": {
+          "q": "Hvilken planet er kjent for de store, lyse ringene sine?",
+          "how": "Saturns ringer er is og stein. Jupiter, Uranus og Neptun har tynne, mørke ringer."
+        },
+        "biggest": {
+          "q": "Hvilken planet er størst?",
+          "how": "Jupiter: mer enn 1300 jorder ville fått plass inni den."
+        },
+        "smallest": {
+          "q": "Hvilken planet er minst?",
+          "how": "Merkur er minst, bare litt større enn Månen vår."
+        },
+        "hottest": {
+          "q": "Hvilken planet er varmest?",
+          "how": "Venus: de tykke skyene holder på varmen (rundt 465 °C), så den er varmere enn Merkur."
+        },
+        "home": {
+          "q": "Hvilken planet bor vi på?",
+          "how": "Jorda, den tredje planeten fra Sola."
+        },
+        "sunIs": {
+          "q": "Hva er Sola?",
+          "a": "En stjerne",
+          "w": "En planet|En måne|En komet",
+          "how": "Sola er en stjerne: en enorm kule av varm gass. Stjernene om natta er soler langt borte."
+        },
+        "earthYear": {
+          "q": "Hvor lang tid bruker Jorda på én tur rundt Sola?",
+          "a": "Omtrent 365 dager",
+          "w": "24 timer|Omtrent 30 dager|Omtrent 10 år",
+          "how": "Én tur rundt Sola er et år: 365 dager (og en kvart, derfor har hvert fjerde år 29. februar)."
+        },
+        "earthDay": {
+          "q": "Hvor lang tid bruker Jorda på å snu seg én gang rundt seg selv?",
+          "a": "24 timer",
+          "w": "12 timer|7 dager|365 dager",
+          "how": "Én runde er en dag og en natt: 24 timer."
+        },
+        "moonGoes": {
+          "q": "Hva går rundt Jorda?",
+          "a": "Månen",
+          "w": "Sola|Mars|Jupiter",
+          "how": "Månen går rundt Jorda, og Jorda går rundt Sola."
+        },
+        "count": {
+          "q": "Hvor mange planeter er det i solsystemet?",
+          "how": "Åtte: Merkur, Venus, Jorda, Mars, Jupiter, Saturn, Uranus og Neptun."
+        },
+        "shortestYear": {
+          "q": "Hvilken planet har kortest år?",
+          "how": "Merkur er nærmest Sola, så turen rundt er kortest: 88 dager."
+        },
+        "longestYear": {
+          "q": "Hvilken planet har lengst år?",
+          "how": "Neptun er lengst ute: én tur rundt Sola tar 165 jordår."
+        },
+        "spot": {
+          "q": "Hvilken planet har Den store røde flekken, en storm større enn Jorda?",
+          "how": "Jupiters store røde flekk er en storm som har vart i hundrevis av år."
+        },
+        "moonMonth": {
+          "q": "Omtrent hvor lang tid bruker Månen på én tur rundt Jorda?",
+          "a": "Omtrent en måned",
+          "w": "En dag|En uke|Et år",
+          "how": "Omtrent 27 dager, og 29,5 dager fra fullmåne til fullmåne: derfor heter det «måned»."
+        },
+        "belt": {
+          "q": "Hvor er asteroidebeltet?",
+          "a": "Mellom Mars og Jupiter",
+          "w": "Mellom Jorda og Mars|Mellom Venus og Jorda|Utenfor Neptun",
+          "how": "Millioner av steiner går rundt Sola mellom Mars og Jupiter."
+        },
+        "pluto": {
+          "q": "Hva kalles Pluto i dag?",
+          "a": "En dvergplanet",
+          "w": "Den niende planeten|En måne til Neptun|En stjerne",
+          "how": "Siden 2006 er Pluto en dvergplanet: den er liten og deler banen med mange andre isklumper."
+        },
+        "rocky": {
+          "q": "Hvor mange av de åtte planetene er små og av stein?",
+          "how": "Fire: Merkur, Venus, Jorda og Mars. De fire andre er kjemper."
+        },
+        "titan": {
+          "q": "Titan er en måne til hvilken planet?",
+          "how": "Titan er Saturns største måne, med en tykk, oransje himmel."
+        },
+        "ganymede": {
+          "q": "Ganymedes, den største månen i solsystemet, går rundt hvilken planet?",
+          "how": "Ganymedes går rundt Jupiter, som Io, Europa og Callisto."
+        },
+        "triton": {
+          "q": "Triton er en måne til hvilken planet?",
+          "how": "Triton går rundt Neptun, motsatt vei."
+        },
+        "phobos": {
+          "q": "Phobos og Deimos er de to månene til hvilken planet?",
+          "how": "Mars har to små måner, Phobos og Deimos."
+        },
+        "noMoons": {
+          "q": "Hvilke to planeter har ingen måner?",
+          "a": "Merkur og Venus",
+          "w": "Mars og Venus|Merkur og Mars|Uranus og Neptun",
+          "how": "Merkur og Venus har ingen måner; Jorda har én og Mars to."
+        },
+        "tilted": {
+          "q": "Hvilken planet snurrer liggende på siden?",
+          "how": "Uranus er veltet: aksen ligger nesten flatt langs banen rundt Sola."
+        },
+        "backwards": {
+          "q": "Hvilken planet snurrer motsatt vei, så Sola står opp i vest?",
+          "how": "Venus snurrer baklengs, og veldig sakte."
+        },
+        "olympus": {
+          "q": "Olympus Mons, den største vulkanen i solsystemet, er på hvilken planet?",
+          "how": "Olympus Mons på Mars er rundt 22 km høy, mer enn dobbelt så høy som Mount Everest."
+        },
+        "float": {
+          "q": "Hvilken planet er så lett for størrelsen at den ville fløtt i et stort nok badekar?",
+          "how": "Saturn er mest hydrogen og helium: lettere enn vann."
+        },
+        "shortDay": {
+          "q": "Hvilken planet har kortest døgn (snur seg på rundt 10 timer)?",
+          "how": "Jupiter snurrer raskest: et døgn der varer under 10 timer."
+        },
+        "longDay": {
+          "q": "På hvilken planet er et døgn (én runde) lengre enn året?",
+          "how": "Venus bruker 243 jorddager på å snu seg én gang, men bare 225 dager rundt Sola."
+        },
+        "au": {
+          "q": "Hva er én astronomisk enhet (AU)?",
+          "a": "Avstanden fra Jorda til Sola",
+          "w": "Avstanden fra Jorda til Månen|Bredden på Sola|Hvor langt lyset går på et år",
+          "how": "1 AU er omtrent 150 millioner km, avstanden fra Jorda til Sola."
+        },
+        "jupiterAu": {
+          "q": "Omtrent hvor langt fra Sola er Jupiter?",
+          "a": "Omtrent 5 AU",
+          "w": "Omtrent 1 AU|Omtrent 30 AU|Omtrent 100 AU",
+          "how": "Jupiter er omtrent 5,2 AU fra Sola (Jorda er 1 AU, Neptun rundt 30)."
+        },
+        "polaris": {
+          "q": "Hvilken stjerne står nesten stille hele natta og viser hvor nord er?",
+          "a": "Polaris (Nordstjerna)",
+          "w": "Sirius|Vega|Betelgeuse",
+          "how": "Polaris står nesten rett over Nordpolen, så himmelen ser ut til å dreie rundt den."
+        },
+        "sirius": {
+          "q": "Hva er den klareste stjernen på nattehimmelen?",
+          "a": "Sirius",
+          "w": "Polaris|Betelgeuse|Vega",
+          "how": "Sirius i Store hund. (Venus og Jupiter kan være klarere, men de er planeter.)"
+        },
+        "nearestStar": {
+          "q": "Hvilken stjerne er nærmest Jorda?",
+          "a": "Sola",
+          "w": "Proxima Centauri|Sirius|Polaris",
+          "how": "Sola er en stjerne! Den neste, Proxima Centauri, er rundt 4,2 lysår unna."
+        },
+        "proxima": {
+          "q": "Hvilken stjerne er nærmest etter Sola?",
+          "a": "Proxima Centauri",
+          "w": "Sirius|Polaris|Betelgeuse",
+          "how": "Proxima Centauri er rundt 4,2 lysår unna: lyset bruker over fire år hit."
+        },
+        "lightYear": {
+          "q": "Hva er et lysår?",
+          "a": "Hvor langt lyset går på et år",
+          "w": "Hvor lenge en stjerne lever|Et år på en annen planet|Hvor lang tid lyset bruker hit",
+          "how": "Et lysår er en avstand: rundt 9,5 millioner millioner km."
+        },
+        "sunLight": {
+          "q": "Omtrent hvor lang tid bruker lyset fra Sola til Jorda?",
+          "a": "Omtrent 8 minutter",
+          "w": "Omtrent 1 sekund|Omtrent 1 døgn|Omtrent 1 år",
+          "how": "Rundt 8 minutter og 20 sekunder: vi ser alltid Sola slik den var for 8 minutter siden."
+        },
+        "dipper": {
+          "q": "Karlsvogna er en del av hvilket stjernebilde?",
+          "how": "De sju stjernene i Karlsvogna er en del av Store bjørn."
+        },
+        "southern": {
+          "q": "Hvilket stjernebilde er på flaggene til Australia og New Zealand?",
+          "how": "Sydkorset, som sees fra den sørlige halvdelen av Jorda."
+        },
+        "galaxy": {
+          "q": "Hva heter galaksen vår?",
+          "a": "Melkeveien",
+          "w": "Andromeda|Karlsvogna|Orion",
+          "how": "Melkeveien: hundrevis av milliarder stjerner, og Sola er én av dem."
+        },
+        "andromeda": {
+          "q": "Hvilken stor galakse er nærmest vår?",
+          "a": "Andromeda",
+          "w": "Melkeveien|Orion|Proxima Centauri",
+          "how": "Andromeda er rundt 2,5 millioner lysår unna, og du kan så vidt se den uten kikkert."
+        },
+        "lightSpeed": {
+          "q": "Omtrent hvor fort går lyset?",
+          "a": "300 000 km i sekundet",
+          "w": "300 km i sekundet|300 000 km i timen|3 000 km i sekundet",
+          "how": "Rundt 300 000 km hvert sekund: sju og en halv gang rundt Jorda."
+        },
+        "seasons": {
+          "q": "Hvorfor har Jorda sommer og vinter?",
+          "a": "Aksen er skrå",
+          "w": "Den går nærmere og lenger fra Sola|Sola blir varmere og kaldere|Månen skygger for Sola",
+          "how": "Jorda heller rundt 23°: om sommeren heller vår halvdel mot Sola og får mer direkte sollys."
+        },
+        "solarEclipse": {
+          "q": "Ved en solformørkelse, hva er i midten?",
+          "a": "Månen, mellom Sola og Jorda",
+          "w": "Jorda, mellom Sola og Månen|Sola, mellom Jorda og Månen|Mars, mellom Sola og Jorda",
+          "how": "Månen går foran Sola, og skyggen faller på Jorda."
+        },
+        "lunarEclipse": {
+          "q": "Ved en måneformørkelse, hva er i midten?",
+          "a": "Jorda, mellom Sola og Månen",
+          "w": "Månen, mellom Sola og Jorda|Sola, mellom Jorda og Månen|Venus, mellom Jorda og Månen",
+          "how": "Jordas skygge faller på Månen, som kan bli rødlig."
+        },
+        "fullMoon": {
+          "q": "Ved fullmåne, hvor er Månen?",
+          "a": "På motsatt side av Jorda fra Sola",
+          "w": "Mellom Sola og Jorda|Bak Sola|Rett ved siden av Sola på himmelen",
+          "how": "Vi ser hele den solbelyste siden når Månen er motsatt av Sola. Ved nymåne er den mellom Sola og oss."
+        },
+        "sunAge": {
+          "q": "Omtrent hvor gammel er Sola?",
+          "a": "4,6 milliarder år",
+          "w": "4 600 år|4,6 millioner år|46 milliarder år",
+          "how": "Rundt 4,6 milliarder år, og den skal skinne i rundt 5 milliarder år til."
+        },
+        "sunMade": {
+          "q": "Hva består Sola mest av?",
+          "a": "Hydrogen",
+          "w": "Jern|Oksygen|Stein",
+          "how": "Mest hydrogen, så helium. I kjernen smelter hydrogen sammen til helium, og det lager lyset."
+        },
+        "sunSize": {
+          "q": "Omtrent hvor mange jorder får plass side om side tvers over Sola?",
+          "a": "Omtrent 109",
+          "w": "Omtrent 10|Omtrent 1 000|Omtrent 3",
+          "how": "Sola er rundt 109 ganger så bred som Jorda."
+        },
+        "moonLight": {
+          "q": "Omtrent hvor lang tid bruker lyset fra Månen til Jorda?",
+          "a": "Omtrent 1 sekund",
+          "w": "Omtrent 8 minutter|Omtrent 1 time|Omtrent 1 døgn",
+          "how": "Rundt 1,3 sekunder: Månen er rundt 384 000 km unna."
+        }
+      }
+    },
+    "advmath": {
+      "title": "Logaritmer og trigonometri",
+      "blurb": "Logaritmer (lg, ln, log₂ …) og eksakte trigonometriske verdier, i grader og radianer.",
+      "howTo": "Skriv logaritmene (brøk som 3/2 eller desimaltall går begge) og velg de eksakte verdiene (eller trykk 1–4). Bom viser hvordan. Klart med 8 av 10.",
+      "rules": {
+        "d1": "Logaritmer av hele potenser · sin, cos, tan for 0°–90° · 180 s",
+        "d2": "Negative logaritmer og brøker, ln · alle vinkler i grader · 180 s",
+        "d3": "Logaritmeregler, andre grunntall · radianer · 210 s",
+        "d4": "Løs for x · radianer hele veien rundt · arcsin, arccos, arctan · 210 s",
+        "d5": "Grader ↔ radianer, sin² + cos² = 1, lg fra lg 2 og lg 3, alt blandet · 240 s"
+      },
+      "calc": "Regn ut",
+      "findX": "Finn x",
+      "exact": "Eksakt verdi?",
+      "undefined": "ikke definert",
+      "positive": "positiv",
+      "negative": "negativ",
+      "toRad": "Skriv vinkelen i radianer",
+      "toDeg": "Skriv vinkelen i grader",
+      "pythag": "x er mellom 0° og 90°. Hva er {f} x?",
+      "approx": "lg 2 ≈ 0,301 og lg 3 ≈ 0,477. Regn ut (3 desimaler)",
+      "range": {
+        "arcsin": "mellom −π/2 og π/2",
+        "arccos": "mellom 0 og π",
+        "arctan": "mellom −π/2 og π/2"
+      },
+      "howPower": "{b} ganget med seg selv {k} ganger: {n}.",
+      "howLog": "{log} x spør: {b} opphøyd i hva er x? {b} opphøyd i {k} er {x}, så svaret er {k}.",
+      "howRoot": "{r}{b} er {b} opphøyd i {k}, så {log} {r}{b} = {k}.",
+      "howLn": "ln er logaritmen med grunntall e: ln {x} spør «e opphøyd i hva er {x}?», så ln {x} = {k}.",
+      "howBack": "e^(ln n) = n og 10^(lg n) = n: potensen og logaritmen opphever hverandre. Altså {n}.",
+      "howAdd": "Å legge sammen logaritmer ganger inni: {log} {x} + {log} {y} = {log} {xy} = {k}.",
+      "howSub": "Å trekke fra logaritmer deler inni: {log} {x} − {log} {y} = {log} {q} = {k}.",
+      "howMul": "Et tall foran blir en eksponent: {n} · {log} {x} = {n} · {k} = {nk}.",
+      "howBase": "{base} = {root}^{m} og {x} = {root}^{n}, så logaritmen til {x} med grunntall {base} er {nm}.",
+      "howQ1": "{f} {a} = {v}. sin for 0°, 30°, 45°, 60°, 90° er 0, 1/2, √2/2, √3/2, 1; cos er det samme baklengs; tan = sin/cos.",
+      "howQuadrant": "{a} er i kvadrant {q}, med referansevinkel {r}. {f} er {sign} der, så {f} {a} = {v}.",
+      "howSolveExp": "Ta {log} på begge sider: x = {log} {rhs} = {k}.",
+      "howSolveLog": "{log} x = {k} betyr x = {b} opphøyd i {k} = {x}.",
+      "howSolveShift": "{n} = {b}^{k}, så x + {s} = {k} og x = {x}.",
+      "howInverse": "{fn} gir vinkelen {range} som har {base} lik {v}: {a}.",
+      "howToRad": "180° = π, så gang med π/180: {d}° = {r}.",
+      "howToDeg": "π = 180°: {r} = {d}°.",
+      "howPythag": "Tegn en rettvinklet trekant: motstående {a}, hypotenus {c}, så hosliggende er √({c}² − {a}²) = {b}. Det gir {v}.",
+      "howApprox": "{rule}: lg {x} ≈ {v}.",
+      "tipMiss": "Lær tabellen: sin for 0°, 30°, 45°, 60°, 90° er √0/2, √1/2, √2/2, √3/2, √4/2. Og logaritmen spør «opphøyd i hva?».",
+      "tips": {
+        "t1": "log₂ 8 spør: 2 opphøyd i hva gir 8? 2³ = 8, så 3.",
+        "t2": "sin for 0°, 30°, 45°, 60°, 90°: √0/2, √1/2, √2/2, √3/2, √4/2. cos går motsatt vei.",
+        "t3": "I kvadrant 1 er alle positive, i 2 bare sin, i 3 bare tan, i 4 bare cos."
+      }
+    },
+    "units": {
+      "title": "Enheter og prefikser",
+      "blurb": "Kilo, milli, mikro … og å gjøre om mellom enheter, fra meter til kilowattimer.",
+      "howTo": "Skriv tallet (enheten trengs ikke; desimalkomma eller -punktum går begge) eller velg et svar. Bom viser hvordan. Klart med 8 av 10.",
+      "rules": {
+        "d1": "km, m, cm, mm, kg, g, L, mL · hele tall · kilo, centi, milli · 150 s",
+        "d2": "Desimaltall, begge veier · timer, minutter, sekunder · flere prefikser · 180 s",
+        "d3": "Areal, volum (m³, dm³, cm³), fart km/h ↔ m/s · hva er mest? · 180 s",
+        "d4": "Mikro og nano, mg, ms · energi (kWh, MJ) og effekt (kW, MW) · 210 s",
+        "d5": "Alt blandet · 210 s"
+      },
+      "convert": "Gjør om til {to}",
+      "prefix": "Hva betyr prefikset {name} ({p})?",
+      "prefixName": "Hvilket prefiks betyr {n}?",
+      "most": "Hva er mest?",
+      "howMul": "1 {from} = {k} {to}, så gang: {v} × {k} = {r} {to}.",
+      "howDiv": "1 {to} = {k} {from}, så del: {v} : {k} = {r} {to}.",
+      "howSpeed": "1 m/s = 3,6 km/h (3 600 sekunder i en time, 1 000 m i en km): {v} {from} = {r} {to}.",
+      "howArea": "Areal kvadrerer steget: 1 m = 100 cm, så 1 m² = 100 · 100 = 10 000 cm².",
+      "howVolume": "1 L = 1 dm³ og 1 mL = 1 cm³; volum tar steget i tredje: 1 dm³ = 10 · 10 · 10 = 1 000 cm³.",
+      "howPrefix": "{name} ({p}) betyr {n}: {ex}.",
+      "howMost": "I samme enhet: {list}.",
+      "tipMiss": "Stor enhet til liten: gang. Liten til stor: del. Og lær prefiksene: k 1 000, c 1/100, m 1/1 000, µ en milliontedel.",
+      "tips": {
+        "t1": "Til en mindre enhet gir et større tall: 3 km = 3 000 m.",
+        "t2": "kilo = 1 000, centi = 1/100, milli = 1/1 000, mikro = en milliontedel, mega = en million.",
+        "t3": "1 m/s = 3,6 km/h: fra m/s til km/h gang med 3,6, tilbake del på 3,6."
+      }
+    },
+    "cloze": {
+      "title": "Faktahull",
+      "blurb": "Fyll inn ordet som mangler i tekster fra naturfag, matematikk og fagene på videregående: naturfag, 1T, R1, fysikk 1, kjemi 1 og biologi 1.",
+      "howTo": "Les teksten, og velg ordet som mangler (eller trykk 1–4), eller skriv det. Bom viser ordet og hva det betyr. Klart med 8 av 10.",
+      "rules": {
+        "d1": "Velg ordet · allmenne tekster · 240 s",
+        "d2": "Velg blant ord fra samme fag · tekster til og med Vg1 · 240 s",
+        "d3": "Skriv ordet · første bokstav og lengden vises · 300 s",
+        "d4": "Skriv ordet · bare lengden vises · 300 s",
+        "d5": "Hvilket ord forklares? Skriv det · alle tekster · 240 s"
+      },
+      "pick": "Hvilket ord mangler? ({where})",
+      "type": "Skriv ordet som mangler ({where})",
+      "which": "Hvilket ord forklares her? ({where})",
+      "how": "{word}: {explanation}",
+      "howText": "Fra teksten: {text}",
+      "tipMiss": "Les hele setningen og den neste: teksten forklarer ofte ordet som mangler.",
+      "tips": {
+        "t1": "Ordet som mangler, er et nøkkelord i teksten, oftest det teksten forklarer.",
+        "t2": "På nivå 3 og 4 viser hullet hvor mange bokstaver ordet har.",
+        "t3": "Velg et fag på spillsiden for å øve bare på tekstene i det faget."
+      }
+    },
+    "graphs": {
+      "title": "Grafdetektiv",
+      "blurb": "Les av funksjoner fra grafen: linjer, parabler, tredjegradsfunksjoner, eksponentialfunksjoner, hyperbler og den deriverte.",
+      "howTo": "Les svaret av grafen og skriv det (hele tall, desimaltall eller brøk som 1/2), eller velg det (eller trykk 1–4). Bom viser hvordan du leser det av. Klart med 8 av 10.",
+      "rules": {
+        "d1": "Linjer: stigningstall, hvor de skjærer aksene, funksjonsuttrykket · 180 s",
+        "d2": "Parabler: nullpunkter, topp- eller bunnpunkt, symmetrilinje, hvor f < 0 · 210 s",
+        "d3": "Tredjegradsfunksjoner: topp- og bunnpunkter, hvor f synker, fortegnet til f′, nullpunkter · 240 s",
+        "d4": "Eksponentialfunksjoner og hyperbler: startverdi, vekstfaktor, asymptoter · 240 s",
+        "d5": "Den deriverte: tangenter, gjennomsnittlig vekstfart, f′ til en parabel, alt blandet · 270 s"
+      },
+      "slope": "Hva er stigningstallet til linja?",
+      "intercept": "Hvor skjærer grafen y-aksen? y = ?",
+      "zero": "Hvor skjærer grafen x-aksen? x = ?",
+      "rule": "Hvilket funksjonsuttrykk passer til grafen?",
+      "value": "Les av grafen: hva er f({x})?",
+      "howSlope": "To rutepunkter på linja: {p} og {q}. Stigningstall = endring i y ÷ endring i x = {dy} ÷ {dx} = {a}.",
+      "howIntercept": "Linja skjærer y-aksen i {p}, så y = {b}.",
+      "howZero": "Linja skjærer x-aksen i {p}: f(x) = {rule} er 0 når x = {z}.",
+      "howRule": "Den skjærer y-aksen i y = {b} og går {a} opp for hvert steg mot høyre (ned hvis tallet er negativt): f(x) = {rule}.",
+      "howValue": "Gå til x = {x}, så rett opp eller ned til grafen: punktet er {p}, så f({x}) = {y}.",
+      "zeros": "Hva er nullpunktene til f?",
+      "zerosOf": "x = {a} og x = {b}",
+      "zeroOne": "bare x = {a}",
+      "howZeros": "Nullpunktene er der grafen skjærer x-aksen: i x = {a} og x = {b}.",
+      "minValue": "Hva er den minste verdien til f?",
+      "maxValue": "Hva er den største verdien til f?",
+      "howMin": "Bunnpunktet er {p}, så den minste verdien er {k}.",
+      "howMax": "Toppunktet er {p}, så den største verdien er {k}.",
+      "axis": "Grafen er symmetrisk om en loddrett linje. x = ?",
+      "howAxis": "Symmetrilinja går gjennom toppunktet eller bunnpunktet {p}: x = {h}.",
+      "opensUp": "den åpner seg oppover, så det er ikke minus foran",
+      "opensDown": "den åpner seg nedover, så det er minus foran",
+      "howRuleZeros": "Nullpunkter i x = {a} og x = {b} gir faktorene {fa} og {fb}, og {sign}: {rule}.",
+      "howRuleVertex": "Toppunktet eller bunnpunktet er {p}, og {sign}: {rule}.",
+      "negative": "For hvilke x er f(x) < 0?",
+      "outside": "x < {a} eller x > {b}",
+      "howNegInside": "f(x) < 0 der grafen ligger under x-aksen: mellom nullpunktene, {a} < x < {b}.",
+      "howNegOutside": "f(x) < 0 der grafen ligger under x-aksen: utenfor nullpunktene, x < {a} eller x > {b}.",
+      "maxPoint": "Hvor er toppunktet (lokalt maksimum)?",
+      "minPoint": "Hvor er bunnpunktet (lokalt minimum)?",
+      "howTop": "Grafen stiger opp til toppunktet og synker etter det: {p}.",
+      "howBottom": "Grafen synker ned til bunnpunktet og stiger etter det: {p}.",
+      "decreasing": "Hvor er f synkende?",
+      "howDecreasing": "Les fra venstre mot høyre. Med toppunktet i {top} og bunnpunktet i {bottom} går grafen nedover for {ans}.",
+      "slopeSign": "For hvilken x er f′(x) {sign} 0?",
+      "howFalls": "f′(x) < 0 der grafen synker: mellom x = {a} og x = {b}, så x = {x}.",
+      "howRises": "f′(x) > 0 der grafen stiger: mellom x = {a} og x = {b}, så x = {x}.",
+      "zeroCount": "Hvor mange nullpunkter har f?",
+      "howZeroCount": "Tell stedene der grafen skjærer x-aksen: {n}.",
+      "howStart": "f(0) er der grafen skjærer y-aksen: {p}, så f(0) = {y}.",
+      "factor": "Grafen er f(x) = a · bˣ. Hva er vekstfaktoren b?",
+      "howFactor": "f(0) = {y0} og f(1) = {y1}: hvert steg mot høyre ganger med {y1} ÷ {y0} = {b}.",
+      "asymptote": "Grafen kommer nærmere og nærmere en vannrett linje {dir}. y = ?",
+      "toLeft": "langt til venstre",
+      "toRight": "langt til høyre",
+      "howAsymptote": "Når du går {dir}, blir bˣ nesten 0, så f(x) kommer nær y = {c}.",
+      "howRuleExp": "f(0) = {y0}, grafen nærmer seg y = {c}, og hvert steg mot høyre ganger med {b}: {rule}.",
+      "vertical": "Grafen har en loddrett asymptote. x = ?",
+      "howVertical": "Grafen skyter opp og ned på hver side av x = {p}: f er ikke definert der (vi ville delt på 0).",
+      "horizontal": "Grafen har en vannrett asymptote. y = ?",
+      "howHorizontal": "Langt til venstre og langt til høyre kommer grafen nær y = {q}.",
+      "howRuleRat": "Asymptotene er x = {p} og y = {q}, og grenen til høyre ligger {up}: {rule}.",
+      "rightUp": "over (positivt tall i telleren)",
+      "rightDown": "under (negativt tall i telleren)",
+      "tangent": "Den stiplede linja er tangenten i x = {x}. Hva er f′({x})?",
+      "howTangent": "Tangenten går gjennom {p} og {q}: ett steg mot høyre, {m} opp (ned hvis tallet er negativt). f′({x}) = {m}.",
+      "average": "Hva er den gjennomsnittlige vekstfarten til f fra x = {a} til x = {b}?",
+      "howAverage": "Fra A {p} til B {q}: endring i y ÷ endring i x = {dy} ÷ {dx} = {r}.",
+      "derivRule": "Hvilken er den deriverte f′(x)?",
+      "howDeriv": "Toppunktet eller bunnpunktet er {p}, så {rule}. Da er {d}.",
+      "tipMiss": "Se etter punkter der grafen går nøyaktig gjennom et hjørne i rutenettet, og tell ruter derfra.",
+      "tips": {
+        "t1": "Stigningstall = endring i y ÷ endring i x, mellom to rutepunkter på linja.",
+        "t2": "f′(x) er stigningstallet til tangenten: positivt der grafen stiger, negativt der den synker, 0 i topp- og bunnpunkter.",
+        "t3": "En eksponentialfunksjon ganges med det samme tallet for hvert steg mot høyre."
+      }
     }
   },
   "game": {
@@ -251,7 +958,9 @@
     "firstClearBonus": "Første gang du klarer det, får du en bonusboks",
     "playDifficulty": "Spill nivå {d}",
     "enterHint": "eller trykk Enter",
-    "tip": "Tips:"
+    "tip": "Tips:",
+    "keypad": "Talltaster",
+    "backspace": "Slett siste tegn"
   },
   "results": {
     "time": "Tid",
@@ -281,6 +990,12 @@
     "pity": "Garantert",
     "back": "Tilbake til resultatet",
     "next": "Neste boks (Enter)",
+    "openAll": "Åpne alle {n} (A)",
+    "tier": "Boks på nivå {n}",
+    "finds": {
+      "one": "{count} boks åpnet",
+      "other": "{count} bokser åpnet"
+    },
     "done": "Ferdig (Enter)"
   },
   "odds": {
@@ -374,6 +1089,7 @@
     },
     "shadows": "Skygger i byggeren",
     "sound": "Lyd",
+    "volume": "Lydstyrke",
     "backup": "Ta sikkerhetskopi",
     "lastExport": "Siste sikkerhetskopi: {date}.",
     "neverExported": "Du har ikke tatt sikkerhetskopi ennå.",
@@ -422,7 +1138,9 @@
       "giveAll": "Gi {count} av hver ting",
       "given": "Ferdig: alle ting ligger i inventaret (minst 20 av hver).",
       "off": "Slå av utviklermodus"
-    }
+    },
+    "fighting": "Figurer slåss",
+    "fightingHelp": "Riddere, bueskyttere og trollmenn mot skjeletter, orker og pirater. Av: alle holder fred, og kanoner bare dytter figurene."
   },
   "hub": {
     "play": "Spill",
@@ -499,7 +1217,29 @@
       "worker": "Mye å gjøre!|Tid for pause?|Fin dag å jobbe! // Hjelmen på!|Snart ferdig!|Kaffetid!",
       "spooky": "Bø!|Uuuh, skummelt!|God spøking! // Eek!|Du skremte meg!|Bø på deg også!",
       "gingerbread": "Løp, løp, så fort du kan!|Jeg lukter kaker!|Søt dag! // Nam!|Smuler!|Du tar meg ikke!",
-      "villager": "Hei!|Fin dag!|Hei på deg!|Hvordan går det?|Nydelig vær! // Hei!|Bra, takk!|Hei, hei!|For en fin dag!"
+      "villager": "Hei!|Fin dag!|Hei på deg!|Hvordan går det?|Nydelig vær! // Hei!|Bra, takk!|Hei, hei!|For en fin dag!",
+      "time": {
+        "morning": "God morgen!|Morn! Sovet godt?|Opp og hopp! // God morgen!|Morn!|Gjesp ... morn!",
+        "evening": "God kveld!|Se på solnedgangen!|Snart middag! // God kveld!|Så fint!|Jeg begynner å bli sulten!",
+        "night": "God natt!|Se på alle stjernene!|Det er sent! // Sov godt!|Natta!|Gjesp ... 🥱"
+      },
+      "pairs": {
+        "astronautAlien": "Hei, romvesen!|Er du fra Mars? // Ta meg til lederen din!|Zorp! En romvenn!",
+        "knightSpooky": "Stopp, spøkelse!|Jeg er ikke redd deg! // Bø!|Uuuh ... en skinnende ridder!",
+        "policePirate": "Stopp der, pirat!|Er det din skatt? // Arr, jeg er uskyldig!|Jo ho ... løp!",
+        "pirates": "Ohoi, skipskamerat!|Sett noen skatter? // Arr, ohoi!|Bare gullmynter, kamerat!",
+        "robots": "Pip. Robotvenn funnet.|Pip pipp? // Pipp pip!|Hallo, enhet.",
+        "knights": "For kongeriket!|Skal vi øve? // For kongeriket!|En garde!",
+        "scientistRobot": "For en fin maskin!|Får jeg sjekke kretsene dine? // Pip! Takk!|Alle systemer OK!",
+        "spookyNight": "Natten er vår!|Uuuh, fullmåne! // For en skummel natt!|Hu hu!"
+      },
+      "pet": "Hei, lille {animal}!|Hvem er en flink {animal}?|Åå, en {animal}!|Kan jeg klappe deg?",
+      "carry": {
+        "sword": "Fint sverd!|Er sverdet skarpt?",
+        "spear": "For et langt spyd!|Forsiktig med spydet!",
+        "reply": "Takk!|Jeg setter det tilbake snart.|Det skal i stativet!"
+      },
+      "bye": "Ha det!|Vi ses!|Ha det gøy!|Ha det bra!"
     },
     "soundOn": "Slå på lyd",
     "soundOff": "Slå av lyd",
@@ -574,29 +1314,20 @@
       "spring": {
         "name": "Fjær"
       },
-      "bomb": {
-        "name": "Bombe"
-      },
       "jewel": {
         "name": "Juvel"
       },
       "star": {
         "name": "Stjerne"
       },
-      "heart": {
-        "name": "Hjerte"
-      },
-      "coin_gold": {
-        "name": "Gullmynt"
-      },
-      "key": {
-        "name": "Nøkkel"
-      },
       "flag_red": {
         "name": "Rødt flagg"
       },
       "arch": {
         "name": "Bue"
+      },
+      "snow_steps": {
+        "name": "Snøtrapp"
       }
     },
     "nature": {
@@ -678,20 +1409,14 @@
       "river_end": {
         "name": "Elveende"
       },
-      "fence_planks": {
-        "name": "Plankegjerde"
-      },
       "flower_purple": {
         "name": "Lilla blomst"
       },
       "grass_large": {
         "name": "Høyt gress"
       },
-      "bush": {
-        "name": "Busk"
-      },
       "bush_large": {
-        "name": "Stor busk"
+        "name": "Busk"
       },
       "mushrooms": {
         "name": "Sopper"
@@ -762,9 +1487,6 @@
       "tree_pine_snow": {
         "name": "Snødekt furu"
       },
-      "pot": {
-        "name": "Leirkrukke"
-      },
       "hay_bale": {
         "name": "Høyball"
       },
@@ -777,11 +1499,8 @@
       "anvil": {
         "name": "Ambolt"
       },
-      "firewood": {
-        "name": "Ved"
-      },
       "palisade": {
-        "name": "Palisade"
+        "name": "Plankegjerde"
       }
     },
     "fantasy": {
@@ -790,9 +1509,6 @@
       },
       "tower_arch": {
         "name": "Slottsport"
-      },
-      "tower": {
-        "name": "Slottstårn"
       },
       "flag": {
         "name": "Flagg"
@@ -851,9 +1567,6 @@
       "bottle_crate": {
         "name": "Flaskekasse"
       },
-      "flag_pirate": {
-        "name": "Piratflagg"
-      },
       "stone_tower": {
         "name": "Steintårn"
       },
@@ -874,6 +1587,21 @@
       },
       "archery_target": {
         "name": "Blink"
+      },
+      "castle_wall_corner": {
+        "name": "Murhjørne"
+      },
+      "castle_stairs": {
+        "name": "Murtrapp"
+      },
+      "tower_mid": {
+        "name": "Tårnmur"
+      },
+      "castle_gate": {
+        "name": "Borgport"
+      },
+      "wall_torch": {
+        "name": "Veggfakkel"
       }
     },
     "creatures": {
@@ -1040,6 +1768,15 @@
       },
       "guard": {
         "name": "Vakt"
+      },
+      "wizard_blue": {
+        "name": "Blå trollmann"
+      },
+      "wizard_purple": {
+        "name": "Lilla trollmann"
+      },
+      "griblo": {
+        "name": "Griblo"
       }
     },
     "city": {
@@ -1098,16 +1835,13 @@
         "name": "Lekeautomat"
       },
       "cash_register": {
-        "name": "Kasse"
+        "name": "Kasseapparat"
       },
       "grandstand": {
         "name": "Tribune"
       },
       "flag_checkered": {
         "name": "Målflagg"
-      },
-      "banner_tower": {
-        "name": "Bannertårn"
       }
     },
     "tech": {
@@ -1216,9 +1950,6 @@
       "robot_arm": {
         "name": "Robotarm"
       },
-      "hopper": {
-        "name": "Trakt"
-      },
       "cog": {
         "name": "Tannhjul"
       },
@@ -1227,6 +1958,9 @@
       },
       "conveyor": {
         "name": "Transportbånd"
+      },
+      "solar_panel": {
+        "name": "Solcellepanel"
       }
     },
     "winter": {
@@ -1263,17 +1997,11 @@
       "snow_pile": {
         "name": "Snøhaug"
       },
-      "wreath": {
-        "name": "Krans"
-      },
       "sled": {
         "name": "Kjelke"
       },
       "lantern": {
         "name": "Gatelykt"
-      },
-      "bench": {
-        "name": "Benk"
       },
       "cabin_wall": {
         "name": "Tømmervegg"
@@ -1414,9 +2142,6 @@
       "jack_o_lantern": {
         "name": "Gresskarlykt"
       },
-      "jack_o_lantern_tall": {
-        "name": "Høy gresskarlykt"
-      },
       "candles": {
         "name": "Stearinlys"
       },
@@ -1439,15 +2164,12 @@
         "name": "Skjev høstfuru"
       },
       "bench": {
-        "name": "Parkbenk"
+        "name": "Benk"
       }
     },
     "home": {
       "bed_double": {
         "name": "Dobbeltseng"
-      },
-      "bunk_bed": {
-        "name": "Køyeseng"
       },
       "sofa": {
         "name": "Sofa"
@@ -1514,6 +2236,9 @@
       },
       "giant_cupcake": {
         "name": "Kjempemuffins"
+      },
+      "bed": {
+        "name": "Seng"
       }
     }
   },
@@ -1545,7 +2270,8 @@
       "geography": "geografi",
       "history": "historie",
       "society": "samfunnsfag",
-      "technology": "teknologi"
+      "technology": "teknologi",
+      "science": "naturfag"
     },
     "goals": {
       "title": "Dagens mål",
@@ -1566,5 +2292,89 @@
     "none": "Ingen bokser venter. Klar et spill for å få en!",
     "later": "Ikke nå? Boksene venter på deg: åpne dem senere med gaveknappen i verdenen din.",
     "again": "Spill igjen"
+  },
+  "quiz": {
+    "correct": "Riktige",
+    "answer": "Svaret ditt",
+    "next": "Neste (Enter)",
+    "typeHint": "Du går videre så snart svaret er riktig. Enter: gi opp denne og se svaret.",
+    "pickHint": "Klikk et svar eller trykk 1–4.",
+    "sky": "Stjerner på nattehimmelen",
+    "graph": "En graf i et koordinatsystem",
+    "weakTitle": "Øv mer på",
+    "weakHelp": "Rundene gir deg flere av de spørsmålene du bommer på, til de går bra. Det siste bommet ditt på hver:",
+    "weakEmpty": "Spill noen runder, så ser du her hva du synes er vanskeligst.",
+    "weakNone": "Ingenting skiller seg ut: bra jobba!",
+    "weakStat": "{pct} feil",
+    "giveUp": "Vis svaret"
+  },
+  "courses": {
+    "title": "Tekster fra",
+    "typing": "Nivå 1 og 2 henter ordene sine fra disse tekstene, og på nivå 3 og 4 skriver du tekstene.",
+    "cloze": "Når du har valgt et fag, henter alle nivåene hullene sine fra det faget.",
+    "all": "Alle tekster",
+    "general": "Allmenne tekster",
+    "naturfag-sf": "Naturfag Vg1",
+    "matematikk-1t": "Matematikk 1T",
+    "matematikk-r1": "Matematikk R1",
+    "fysikk-1": "Fysikk 1",
+    "kjemi-1": "Kjemi 1",
+    "biologi-1": "Biologi 1"
+  },
+  "touch": {
+    "hub": {
+      "help": "Trykk: plasser · Fjern-verktøyet, så trykk: fjern · Hold på en del: ta samme ting · Én finger: snu · To fingre: flytt og zoom · ⟳: roter · Sekken: alt du eier",
+      "removeHint": "Så trykk på en del",
+      "removing": "Fjerner: trykk på en del for å ta den tilbake",
+      "rotateHint": "⟳ for å rotere",
+      "pickHint": "Velg noe fra verktøylinja eller sekken",
+      "ground": {
+        "painting": "Maler bakke: trykk eller dra · to fingre flytter utsikten"
+      }
+    },
+    "games": {
+      "target": {
+        "typeNumbers": "Trykk på tall og + − × ÷",
+        "typeLetters": "Trykk på brikker, så + − × ÷",
+        "liveHint": "Nå målet for å vinne. ) setter parentes rundt det du har bygd. ⌫: angre",
+        "submitHint": "Feil svar avslutter runden, så vær sikker! ) setter parentes rundt det du har bygd. ⌫: angre"
+      },
+      "magic": {
+        "howTo": "Trykk på en rute, og trykk på et tall under. Hvert tall én gang; dobbelttrykk på en rute for å tømme den. Summene i enden blir grønne når en linje er riktig.",
+        "hint": "Trykk på en rute, så et tall · dobbelttrykk: tøm"
+      },
+      "griblo": {
+        "speedSlow": "Vanlig fart (trykk: fort)",
+        "speedFast": "Fort (trykk: vanlig fart)"
+      },
+      "astronomy": {
+        "howTo": "Trykk på et svar; noen skriver du. Bom viser svaret og hvorfor. Klart med 8 av 10."
+      },
+      "advmath": {
+        "howTo": "Skriv logaritmene (brøk som 3/2 eller desimaltall går begge) og velg de eksakte verdiene. Bom viser hvordan. Klart med 8 av 10."
+      },
+      "cloze": {
+        "howTo": "Les teksten, og velg ordet som mangler, eller skriv det. Bom viser ordet og hva det betyr. Klart med 8 av 10."
+      },
+      "graphs": {
+        "howTo": "Les svaret av grafen og skriv det (hele tall, desimaltall eller brøk som 1/2), eller velg det. Bom viser hvordan du leser det av. Klart med 8 av 10."
+      },
+      "binary": {
+        "howTo": "Skriv svaret: du går videre så snart det er riktig. Mellomrom i binære tall går fint. «Vis svaret» gir opp et spørsmål og viser hvordan det gjøres. Klart med 8 av 10."
+      },
+      "elements": {
+        "enterHint": "«Vis svaret»: hopp over og se navnet. Klar med 10 av 12."
+      },
+      "typing": {
+        "hint": "Trykk på teksten hvis tastaturet ikke vises. Skrivefeil blir røde; ⌫ retter dem. Faktaene kommer fra kunnskapsbasen."
+      }
+    },
+    "quiz": {
+      "pickHint": "Trykk på et svar.",
+      "typeHint": "Du går videre så snart svaret er riktig. Står du fast? Trykk «Vis svaret»."
+    },
+    "box": {
+      "openAll": "Åpne alle {n}"
+    }
   }
 }

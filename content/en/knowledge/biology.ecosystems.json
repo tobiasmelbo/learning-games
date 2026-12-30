@@ -1,0 +1,48 @@
+{
+  "id": "biology.ecosystems",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Ecosystems and diversity",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "An ecosystem is all the organisms in an area together with the environment they live in. Abiotic factors are non-living, such as light, temperature, water and soil. Biotic factors are other organisms, such as prey, competitors and parasites."
+    },
+    {
+      "id": "p2",
+      "text": "Biodiversity exists at three levels: genetic variation within species, the variety of species and the variety of ecosystems. A species-rich ecosystem often copes better with change, because several species can fill the same roles."
+    },
+    {
+      "id": "p3",
+      "text": "Nature gives us food, clean water, pollination and experiences. Many people also hold that nature has intrinsic value: it is valuable in itself, whether or not it is useful to us."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "abiotic",
+      "explanation": "Non-living, such as light, temperature and water.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "biotic",
+      "explanation": "To do with living organisms.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "pollination",
+      "explanation": "Pollen being carried from flower to flower, often by insects.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "intrinsic value",
+      "explanation": "Value in itself, whatever its use.",
+      "paragraph": "p3"
+    }
+  ]
+}

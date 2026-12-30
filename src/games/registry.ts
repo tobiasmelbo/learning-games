@@ -32,8 +32,17 @@ export interface RoundProps {
   onFinish: (r: RoundReport) => void;
 }
 
+/** School subjects the games are grouped by on the Play screen (DECISIONS.md 120). */
+export type Subject = "maths" | "computing" | "science";
+export const SUBJECTS: { id: Subject; icon: string }[] = [
+  { id: "maths", icon: "🔢" },
+  { id: "computing", icon: "💻" },
+  { id: "science", icon: "🔬" },
+];
+
 export interface GameDef {
   id: GameId;
+  subject: Subject;
   difficulties: number;
   accent: string;
   /** Tier for a difficulty (typing overrides per result). */
@@ -46,6 +55,7 @@ export interface GameDef {
 export const GAMES: GameDef[] = [
   {
     id: "maths",
+    subject: "maths",
     difficulties: 5,
     accent: "var(--g-maths)",
     tierId: (d) => `maths.d${d}`,
@@ -53,6 +63,7 @@ export const GAMES: GameDef[] = [
   },
   {
     id: "elements",
+    subject: "science",
     difficulties: 5,
     accent: "var(--g-elements)",
     tierId: (d) => `elements.d${d}`,
@@ -61,6 +72,7 @@ export const GAMES: GameDef[] = [
   },
   {
     id: "target",
+    subject: "maths",
     difficulties: 4,
     accent: "var(--g-target)",
     tierId: (d) => `target.d${d}`,
@@ -68,6 +80,7 @@ export const GAMES: GameDef[] = [
   },
   {
     id: "typing",
+    subject: "computing",
     difficulties: 4,
     accent: "var(--g-typing)",
     // The score picks the tier (§8.4); the run reports it.
@@ -75,6 +88,99 @@ export const GAMES: GameDef[] = [
     formatScore: (s) => `${s} p`,
     Round: lazy(() => import("./typing/TypingRound").then((m) => ({ default: m.TypingRound }))),
   },
+  {
+    id: "magic",
+    subject: "maths",
+    difficulties: 5,
+    accent: "var(--g-magic)",
+    tierId: (d) => `magic.d${d}`,
+    Round: lazy(() => import("./magic/MagicRound").then((m) => ({ default: m.MagicRound }))),
+  },
+  {
+    id: "griblo",
+    subject: "computing",
+    difficulties: 5,
+    accent: "var(--g-griblo)",
+    tierId: (d) => `griblo.d${d}`,
+    Round: lazy(() => import("./griblo/GribloRound").then((m) => ({ default: m.GribloRound }))),
+  },
+  {
+    id: "binary",
+    subject: "computing",
+    difficulties: 5,
+    accent: "var(--g-binary)",
+    tierId: (d) => `binary.d${d}`,
+    formatScore: (s) => `${Math.floor(s / 1000)} / 10`,
+    Round: lazy(() =>
+      Promise.all([import("./shared/QuizRound"), import("./binary/logic")]).then(([q, m]) => ({
+        default: q.makeQuizRound(m.BINARY),
+      })),
+    ),
+  },
+  {
+    id: "astronomy",
+    subject: "science",
+    difficulties: 5,
+    accent: "var(--g-astronomy)",
+    tierId: (d) => `astronomy.d${d}`,
+    formatScore: (s) => `${Math.floor(s / 1000)} / 10`,
+    Round: lazy(() =>
+      Promise.all([import("./shared/QuizRound"), import("./astronomy/logic")]).then(([q, m]) => ({
+        default: q.makeQuizRound(m.ASTRONOMY),
+      })),
+    ),
+  },
+  {
+    id: "advmath",
+    subject: "maths",
+    difficulties: 5,
+    accent: "var(--g-advmath)",
+    tierId: (d) => `advmath.d${d}`,
+    formatScore: (s) => `${Math.floor(s / 1000)} / 10`,
+    Round: lazy(() =>
+      Promise.all([import("./shared/QuizRound"), import("./advmath/logic")]).then(([q, m]) => ({
+        default: q.makeQuizRound(m.ADVMATH),
+      })),
+    ),
+  },
+  {
+    id: "units",
+    subject: "science",
+    difficulties: 5,
+    accent: "var(--g-units)",
+    tierId: (d) => `units.d${d}`,
+    formatScore: (s) => `${Math.floor(s / 1000)} / 10`,
+    Round: lazy(() =>
+      Promise.all([import("./shared/QuizRound"), import("./units/logic")]).then(([q, m]) => ({
+        default: q.makeQuizRound(m.UNITS_GAME),
+      })),
+    ),
+  },
+  {
+    id: "graphs",
+    subject: "maths",
+    difficulties: 5,
+    accent: "var(--g-graphs)",
+    tierId: (d) => `graphs.d${d}`,
+    formatScore: (s) => `${Math.floor(s / 1000)} / 10`,
+    Round: lazy(() =>
+      Promise.all([import("./shared/QuizRound"), import("./graphs/logic")]).then(([q, m]) => ({
+        default: q.makeQuizRound(m.GRAPHS),
+      })),
+    ),
+  },
+  {
+    id: "cloze",
+    subject: "science",
+    difficulties: 5,
+    accent: "var(--g-cloze)",
+    tierId: (d) => `cloze.d${d}`,
+    formatScore: (s) => `${Math.floor(s / 1000)} / 10`,
+    Round: lazy(() => import("./cloze/ClozeRound").then((m) => ({ default: m.ClozeRound }))),
+  },
 ];
+
+/** The games of a subject, in the registry's order. */
+export const gamesIn = (subject: Subject): GameDef[] => GAMES.filter((g) => g.subject === subject);
 
 export const gameById = (id: string): GameDef | undefined => GAMES.find((g) => g.id === id);

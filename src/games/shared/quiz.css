@@ -1,0 +1,241 @@
+/* The quiz games' round (DECISIONS.md 130). */
+.quiz-prompt {
+  font-size: 24px;
+  font-weight: 700;
+  margin: var(--space-4) 0 var(--space-2);
+  max-width: 34em;
+  margin-inline: auto;
+}
+.quiz-big {
+  font-size: 48px;
+  font-weight: 800;
+  margin: var(--space-2) 0 var(--space-4);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.quiz-sky {
+  display: block;
+  width: min(300px, 80%);
+  margin: var(--space-2) auto var(--space-3);
+  border-radius: var(--radius);
+  background: radial-gradient(ellipse at 50% 40%, #1d2b55, #0b1026 75%);
+  box-shadow: inset 0 0 0 2px #2a3970;
+}
+.quiz-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 560px;
+  margin: var(--space-3) auto;
+}
+.quiz-choice {
+  position: relative;
+  padding: 16px 18px;
+  font-size: 22px;
+  font-weight: 700;
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+}
+.quiz-choice:hover:not(:disabled) {
+  border-color: var(--accent, var(--line));
+  transform: translateY(-1px);
+}
+.quiz-choice:disabled {
+  cursor: default;
+}
+.quiz-choice.right {
+  border-color: var(--good);
+  background: #e7f6ea;
+}
+.quiz-choice.wrong {
+  border-color: var(--bad);
+  background: #fdeaea;
+  animation: shake 300ms;
+}
+.quiz-missed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+.quiz-how {
+  max-width: 32em;
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+.quiz-hint {
+  font-size: var(--fs-s);
+}
+@media (max-width: 520px) {
+  .quiz-choices {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Fact gaps: the text with its gap (DECISIONS.md 142). */
+.quiz-passage {
+  max-width: 34em;
+  margin: var(--space-2) auto var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font-size: 19px;
+  line-height: 1.6;
+  text-align: left;
+  background: #fffdf6;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+.quiz-blank {
+  display: inline-block;
+  min-width: 4em;
+  padding: 0 0.3em;
+  border-bottom: 3px solid var(--accent-game, var(--line));
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--muted);
+}
+.quiz-blank.shown {
+  color: var(--good);
+  letter-spacing: 0;
+}
+
+/* Graph detective: the coordinate system (DECISIONS.md 143). */
+.quiz-graph {
+  display: block;
+  width: min(420px, 100%);
+  margin: var(--space-2) auto var(--space-3);
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+.quiz-graph .grid {
+  stroke: #e3e7ef;
+  stroke-width: 1;
+}
+.quiz-graph .axis {
+  stroke: #3a4257;
+  stroke-width: 1.6;
+}
+.quiz-graph .axis-name {
+  font: italic 700 14px var(--font, sans-serif);
+  fill: #3a4257;
+}
+.quiz-graph .tick {
+  font: 600 11px var(--font, sans-serif);
+  fill: #5b647a;
+}
+.quiz-graph .curve {
+  fill: none;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.quiz-graph .curve.main {
+  stroke: var(--accent-game, #b8456b);
+}
+.quiz-graph .curve.second {
+  stroke: #2f6fde;
+  stroke-width: 2.2;
+  stroke-dasharray: 7 5;
+}
+.quiz-graph .point {
+  fill: #1d2433;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.quiz-graph .point-label {
+  font: 700 13px var(--font, sans-serif);
+  fill: #1d2433;
+}
+
+/* The game page: practise more, and which texts (DECISIONS.md 142). */
+.quiz-weak {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 4px;
+}
+.course-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.course-chips .chip {
+  padding: 6px 12px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.course-chips .chip.on {
+  border-color: var(--accent-game, var(--line));
+  background: color-mix(in srgb, var(--accent-game, #888) 14%, #fff);
+}
+
+/* A graph question: the graph left, the answers right, when there's room. */
+.quiz-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+}
+.quiz-split .quiz-graph {
+  margin: 0;
+}
+.quiz-split .quiz-choices {
+  grid-template-columns: 1fr;
+  margin: 0 0 var(--space-2);
+}
+.quiz-split .quiz-choice {
+  font-size: 19px;
+  padding: 12px 14px;
+}
+.quiz-split .answer.wide {
+  width: 100%;
+}
+@media (max-width: 760px) {
+  .quiz-split {
+    grid-template-columns: 1fr;
+  }
+}
+.quiz-giveup {
+  display: block;
+  margin: 10px auto 0;
+}
+/* Phones (DECISIONS.md 145): the graph gives way so the answer (and the
+   touch number pad) still fit on the screen with it. */
+@media (max-width: 600px) {
+  .quiz-graph,
+  .quiz-split .quiz-graph {
+    width: min(420px, 100%, 36vh);
+    margin-inline: auto;
+  }
+  .quiz-prompt {
+    font-size: 20px;
+    margin: var(--space-2) 0;
+  }
+  .quiz-big {
+    font-size: 36px;
+  }
+}
+@media (max-height: 560px) {
+  .quiz-graph,
+  .quiz-split .quiz-graph {
+    width: min(420px, 100%, 62vh);
+    margin-inline: auto;
+  }
+  .quiz-prompt {
+    font-size: 19px;
+    margin: var(--space-2) 0;
+  }
+  .quiz-big {
+    font-size: 34px;
+    margin-bottom: var(--space-2);
+  }
+}

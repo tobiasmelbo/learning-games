@@ -5,6 +5,7 @@ import { formatSeconds, getLocale, t } from "../../i18n";
 import { defaultRng } from "../../loot/rng";
 import { getSave, updateSave } from "../../storage/save";
 import type { RoundProps } from "../registry";
+import { isTouch } from "../../ui/touch";
 import { TimerBar } from "../shared/TimerBar";
 import { useTimer } from "../shared/useTimer";
 import {
@@ -114,7 +115,11 @@ function Round({
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== "Enter" || showing) return;
     e.preventDefault();
-    // Enter on a wrong or unfinished answer: show the name ~1 s, count it wrong (§8.3).
+    skip();
+  };
+  const skip = () => {
+    if (showing) return;
+    // Enter (or "Show the answer" on a touch screen) on a wrong or unfinished answer: show the name ~1 s, count it wrong (§8.3).
     sfx.wrong();
     setShowing(entry.name);
     setTimeout(() => {
@@ -157,6 +162,11 @@ function Round({
           onInput={(e) => onInput((e.target as HTMLInputElement).value)}
           onKeyDown={onKey}
         />
+      )}
+      {!showing && isTouch() && (
+        <button class="btn small quiz-giveup" onClick={skip}>
+          {t("quiz.giveUp")}
+        </button>
       )}
       <p class="muted" style={{ fontSize: "var(--fs-s)" }}>
         {t("games.elements.enterHint")} {fallback && t("games.elements.fallback")}

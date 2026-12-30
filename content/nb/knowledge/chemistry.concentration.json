@@ -1,0 +1,47 @@
+{
+  "id": "chemistry.concentration",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Konsentrasjon og vannkvalitet",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Konsentrasjon er stoffmengde per volum: c = n/V, målt i mol/L. Løser vi 0,50 mol natriumklorid i vann til 2,0 liter løsning, blir konsentrasjonen 0,25 mol/L."
+    },
+    {
+      "id": "p2",
+      "text": "Ved fortynning er stoffmengden den samme før og etter, så c1 * V1 = c2 * V2. Små mengder oppgis ofte i ppm, milliondeler, eller i milligram per liter. For drikkevann finnes grenseverdier for blant annet bly, nitrat og bakterier."
+    },
+    {
+      "id": "p3",
+      "text": "Luftkvaliteten i byer måles blant annet som svevestøv og nitrogendioksid, NO2, i mikrogram per kubikkmeter. Mye av forurensningen kommer fra trafikk og vedfyring, og den er verst på kalde, vindstille vinterdager."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "konsentrasjon",
+      "explanation": "Stoffmengde per volum.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "fortynning",
+      "explanation": "Å tilsette mer løsemiddel så konsentrasjonen blir lavere.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "nitrat",
+      "explanation": "Ionet NO3-, som kan komme i drikkevann fra gjødsel.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "svevestøv",
+      "explanation": "Små partikler som svever i lufta.",
+      "paragraph": "p3"
+    }
+  ]
+}

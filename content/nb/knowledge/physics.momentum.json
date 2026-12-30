@@ -1,0 +1,48 @@
+{
+  "id": "physics.momentum",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Bevegelsesmengde",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Bevegelsesmengden til et legeme er massen ganget med farten: p = m * v. Den har retning, som farten. En lastebil i lav fart kan ha like stor bevegelsesmengde som en liten bil i høy fart."
+    },
+    {
+      "id": "p2",
+      "text": "Når legemer støter sammen uten ytre krefter, er den samlede bevegelsesmengden bevart. Skyter en kanon en kule framover, får kanonen like stor bevegelsesmengde bakover. Det kalles rekyl."
+    },
+    {
+      "id": "p3",
+      "text": "I et elastisk støt er også den kinetiske energien bevart, nesten slik som når biljardkuler treffer hverandre. I et uelastisk støt blir noe av energien til varme og deformasjon, for eksempel når to biler kolliderer."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "bevegelsesmengden",
+      "explanation": "Masse ganget med fart.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "rekyl",
+      "explanation": "At noe som skyter ut noe framover, selv får fart bakover.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "elastisk",
+      "explanation": "Om et støt der den kinetiske energien er bevart.",
+      "paragraph": "p3",
+      "daily": true
+    },
+    {
+      "word": "uelastisk",
+      "explanation": "Om et støt der noe kinetisk energi går tapt.",
+      "paragraph": "p3"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "technology.modelling",
+  "subject": "technology",
+  "course": "naturfag-sf",
+  "title": "Programmer som modellerer",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Mange naturfenomener kan modelleres med et program som regner seg fram i små tidssteg. Programmet starter med en verdi, for eksempel temperaturen i en kopp kaffe, og regner ut endringen i hvert steg i en løkke."
+    },
+    {
+      "id": "p2",
+      "text": "Kaffen kjøles raskere jo varmere den er i forhold til rommet. I hvert steg trekker programmet fra en liten del av temperaturforskjellen. Slik tegner det en kurve som flater ut mot romtemperaturen."
+    },
+    {
+      "id": "p3",
+      "text": "Jo mindre tidssteg, desto mer nøyaktig blir resultatet, men programmet må regne flere ganger. En modell bør sammenlignes med målinger. Stemmer den ikke, må vi finne ut hva modellen har utelatt."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "tidssteg",
+      "explanation": "Den lille tiden et program går fram for hver utregning.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "løkke",
+      "explanation": "Del av et program som gjentas.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "romtemperaturen",
+      "explanation": "Temperaturen i rommet.",
+      "paragraph": "p2"
+    }
+  ]
+}

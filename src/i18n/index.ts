@@ -2,6 +2,7 @@
 // base and is bundled; other locales load on demand and fall back to English.
 
 import en from "./locales/en.json";
+import { isTouch } from "../ui/touch";
 
 type Tree = { [k: string]: string | Tree };
 
@@ -55,7 +56,8 @@ export const has = (key: string): boolean =>
  * is picked. Missing keys fall back to English, then to the key itself.
  */
 export function t(key: string, params: Record<string, string | number> = {}): string {
-  let msg = lookup(messages, key);
+  // On a touch screen a message may have its own wording (taps, not keys).
+  let msg = isTouch() ? (lookup(messages, `touch.${key}`) ?? lookup(messages, key)) : lookup(messages, key);
   if (msg === undefined) {
     msg = lookup(en, key);
     if (import.meta.env.DEV && locale !== "en") console.warn(`i18n: missing ${locale} key ${key}`);
@@ -69,6 +71,8 @@ export function t(key: string, params: Record<string, string | number> = {}): st
     const form = msg[plural(count)] ?? msg.other;
     msg = typeof form === "string" ? form : key;
   }
+  // A finger has no Enter or Esc key to press: "Start (Enter)" is just "Start".
+  if (isTouch()) msg = msg.replace(/ \((Enter|Esc)\)/g, "");
   return msg.replace(/\{(\w+)\}/g, (_, k: string) => {
     const v = params[k];
     return v === undefined ? `{${k}}` : typeof v === "number" ? formatNumber(v) : v;

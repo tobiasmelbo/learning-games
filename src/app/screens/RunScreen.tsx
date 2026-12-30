@@ -123,7 +123,7 @@ export function RunScreen({ game, difficulty }: { game: string; difficulty: numb
               {t("game.start")}
             </button>
           </div>
-          <p class="muted">{t("game.keys")}</p>
+          <p class="muted kbd-only">{t("game.keys")}</p>
         </div>
       )}
       {phase.k === "countdown" && (

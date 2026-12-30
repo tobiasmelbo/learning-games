@@ -1,0 +1,47 @@
+{
+  "id": "maths.limits",
+  "subject": "maths",
+  "course": "matematikk-r1",
+  "title": "Grenseverdier og kontinuitet",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 MAT03-02, R1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Grenseverdien av f(x) når x går mot a, er verdien f(x) nærmer seg når x kommer nær a. Funksjonen (x^2 - 1)/(x - 1) er ikke definert i x = 1, men grenseverdien der er 2, fordi uttrykket er lik x + 1 for alle andre x."
+    },
+    {
+      "id": "p2",
+      "text": "En funksjon er kontinuerlig i x = a hvis f(a) finnes og er lik grenseverdien der. Grafen kan da tegnes uten å løfte blyanten. En trappefunksjon, som porto etter vekt, har sprang og er diskontinuerlig."
+    },
+    {
+      "id": "p3",
+      "text": "Når x går mot uendelig, kan vi finne grenseverdier ved å dele på den høyeste potensen. For eksempel går (3x + 1)/(x - 2) mot 3, og grafen har en vannrett asymptote y = 3."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "grenseverdien",
+      "explanation": "Verdien en funksjon nærmer seg.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "kontinuerlig",
+      "explanation": "Uten brudd: grafen kan tegnes uten å løfte blyanten.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "sprang",
+      "explanation": "Et plutselig hopp i en graf.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "uendelig",
+      "explanation": "Større enn ethvert tall.",
+      "paragraph": "p3"
+    }
+  ]
+}

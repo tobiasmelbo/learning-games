@@ -35,6 +35,9 @@ const ITEMS = new Map<string, Item>([
   ["f.crate", mk("f.crate", "prop")],
   ["f.grave", mk("f.grave", "prop", [1, 1, 1], { standOn: false })],
   ["f.belt", mk("f.belt", "floor", [1, 1, 1], { top: 0.4, belt: "s" })],
+  ["f.wall", mk("f.wall", "block", [1, 1, 1], { climb: false })],
+  ["f.sofa", mk("f.sofa", "prop", [1, 1, 1], { top: 0.46 })],
+  ["f.castle_gate", mk("f.castle_gate", "passage", [1, 1, 1], { through: "ns", clearance: 1, climb: false })],
 ]);
 const lookup = (id: string) => ITEMS.get(id);
 const P = (
@@ -129,5 +132,77 @@ describe("conveyors", () => {
     // Not when beside it, or in the air above it.
     expect(c.belt(body(7.5, 0, 5.5))).toBeNull();
     expect(c.belt(body(6.5, 1.2, 5.5))).toBeNull();
+  });
+});
+
+describe("castle walls (climb false)", () => {
+  it("can't be jumped onto from the ground, unlike a block", () => {
+    const c = col(P("f.wall", 6, 0, 5));
+    expect(tryGround(c, body(5.5, 0, 5.5), body(5.8, 0, 5.5), "walk", true)).toBe("no");
+  });
+  it("are walked along once up there", () => {
+    const c = col(P("f.wall", 6, 0, 5), P("f.wall", 6, 0, 6));
+    expect(tryGround(c, body(6.5, 1, 5.5), body(6.5, 1, 6.2), "walk", true)).toBe(true);
+  });
+  it("are reached by a slope up to them", () => {
+    const c = col(P("f.slope", 6, 0, 6), P("f.wall", 6, 0, 5));
+    expect(tryGround(c, body(6.5, 0.95, 6.1), body(6.5, 0.95, 5.85), "walk", true)).toBe(true);
+  });
+  it("a gate is walked through below and over on top", () => {
+    const c = col(P("f.wall", 6, 0, 4), P("f.castle_gate", 6, 0, 5), P("f.wall", 6, 0, 6));
+    expect(tryGround(c, body(6.5, 0, 6.6 - 1), body(6.5, 0, 5.4), "walk", true)).toBe(true);
+    expect(c.support(body(6.5, 1, 5.5))).toBe(1);
+    expect(tryGround(c, body(6.5, 1, 4.5), body(6.5, 1, 5.2), "walk", true)).toBe(true);
+  });
+});
+
+describe("low props (catalog top, DECISIONS.md 91)", () => {
+  it("are stood on at their model's height, not their cell's", () => {
+    const c = col(P("f.sofa", 6, 0, 5));
+    expect(c.support(body(6.5, 0.5, 5.5))).toBeCloseTo(0.46, 5);
+  });
+  it("are hopped onto, not walked up like a step", () => {
+    const c = col(P("f.sofa", 6, 0, 5));
+    expect(tryGround(c, body(5.5, 0, 5.5), body(5.8, 0, 5.5), "walk", true)).toEqual({ climb: 0.46 });
+  });
+  it("leave the space above them free", () => {
+    const c = col(P("f.sofa", 6, 0, 5));
+    expect(tryGround(c, body(6.5, 0.46, 5.2), body(6.5, 0.46, 5.8), "walk", true)).toBe(true);
+  });
+});
+
+describe("sight lines (DECISIONS.md 137)", () => {
+  const eye = (x: number, z: number) => ({ x, y: 0.64, z });
+  it("open ground: seen", () => {
+    expect(col().sees(eye(2.5, 5.5), eye(8.5, 5.5))).toBe(true);
+  });
+  it("a block or a wall between: not seen; a gate's opening: seen", () => {
+    expect(col(P("f.tower", 5, 0, 5)).sees(eye(2.5, 5.5), eye(8.5, 5.5))).toBe(false);
+    expect(col(P("f.fence", 5, 0, 5, 0, "e")).sees(eye(2.5, 5.5), eye(8.5, 5.5))).toBe(false);
+    expect(col(P("f.gate", 5, 0, 5, 0, "e")).sees(eye(2.5, 5.5), eye(8.5, 5.5))).toBe(true);
+  });
+  it("a low prop is looked over; a wall seen past at an angle doesn't block", () => {
+    expect(col(P("f.sofa", 5, 0, 5)).sees(eye(2.5, 5.5), eye(8.5, 5.5))).toBe(true);
+    expect(col(P("f.tower", 5, 0, 8)).sees(eye(2.5, 5.5), eye(8.5, 5.5))).toBe(true);
+  });
+  it("from on top of a wall, over a low one", () => {
+    expect(col(P("f.block", 5, 0, 5)).sees({ x: 2.5, y: 1.64, z: 5.5 }, { x: 8.5, y: 1.64, z: 5.5 })).toBe(
+      true,
+    );
+  });
+});
+
+describe("castle stairs (climb false slope, DECISIONS.md 137)", () => {
+  it("walked up from the low end, not jumped onto from the side", () => {
+    // Uphill north: the low end is the south side (z = 6).
+    ITEMS.set("f.stairs", mk("f.stairs", "slope", [1, 1, 1], { uphill: "n", climb: false }));
+    const c = col(P("f.stairs", 5, 0, 5));
+    expect(tryGround(c, body(5.5, 0, 6.4), body(5.5, 0, 6.2), "walk", true)).toBe(true);
+    // From the west side, beside its high end: a wall.
+    expect(tryGround(c, body(4.6, 0, 5.3), body(4.75, 0, 5.3), "walk", true)).toBe("no");
+    // An ordinary slope there is jumped onto.
+    expect(
+      tryGround(col(P("f.slope", 5, 0, 5)), body(4.6, 0, 5.3), body(4.75, 0, 5.3), "walk", true),
+    ).not.toBe("no");
   });
 });

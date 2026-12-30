@@ -1,0 +1,47 @@
+{
+  "id": "physics.heat",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Temperature and heat",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Temperature is a measure of the average kinetic energy of the particles in a substance. On the kelvin scale zero is absolute zero, -273.15 degrees Celsius, where the particles have the lowest possible energy."
+    },
+    {
+      "id": "p2",
+      "text": "Heat is energy that flows from a hot body to a colder one. The energy needed to warm a substance is Q = c * m * dT, where c is the specific heat capacity and dT the change in temperature. Water has c = 4.18 kJ per kg and kelvin, which is very high."
+    },
+    {
+      "id": "p3",
+      "text": "During a phase change, such as ice melting, the energy goes into breaking bonds and the temperature stays constant. Melting 1 kg of ice takes 334 kJ, enough to heat the same water by almost 80 degrees."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "kelvin",
+      "explanation": "The unit of temperature that starts at absolute zero.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "absolute zero",
+      "explanation": "The lowest possible temperature, 0 K.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "heat capacity",
+      "explanation": "The energy needed to warm 1 kg of a substance by 1 kelvin.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "phase change",
+      "explanation": "A change between solid, liquid and gas.",
+      "paragraph": "p3"
+    }
+  ]
+}

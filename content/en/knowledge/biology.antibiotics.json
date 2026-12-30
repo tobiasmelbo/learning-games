@@ -1,0 +1,41 @@
+{
+  "id": "biology.antibiotics",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Antibiotics and resistance",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Antibiotics kill bacteria or stop them from multiplying. They do not work against viruses, so they do not help against colds or flu. Penicillin, discovered by Alexander Fleming in 1928, was one of the first."
+    },
+    {
+      "id": "p2",
+      "text": "When we use antibiotics, the bacteria that happen to tolerate the drug survive and multiply. In this way bacteria become resistant through natural selection. Bacteria can also share genes for resistance with each other."
+    },
+    {
+      "id": "p3",
+      "text": "Resistant bacteria make common infections hard to treat. Norway uses few antibiotics compared with many countries. We should use antibiotics only when a doctor thinks they are needed, and take them as the doctor says."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "antibiotics",
+      "explanation": "Medicines that kill bacteria or stop their growth.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "resistant",
+      "explanation": "Tolerating a substance that used to kill them.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "natural selection",
+      "explanation": "The best suited surviving and leaving the most offspring.",
+      "paragraph": "p2"
+    }
+  ]
+}

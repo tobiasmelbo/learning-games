@@ -1,0 +1,49 @@
+{
+  "id": "biology.infections",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Infectious diseases",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Bacteria are living cells that can reproduce on their own, and some of them cause disease. Viruses are much smaller and have no metabolism of their own. They must use our cells to make new viruses, and the cells can be destroyed."
+    },
+    {
+      "id": "p2",
+      "text": "Infections spread through droplets and air, by direct contact, through food and water or by carriers such as ticks and mosquitoes. The reproduction number R tells how many people one sick person infects on average. If R is below 1, the outbreak dies out."
+    },
+    {
+      "id": "p3",
+      "text": "We slow the spread with hand washing, by staying at home when we are ill, with clean drinking water and with vaccines. The Norwegian Institute of Public Health monitors infectious diseases in Norway and gives advice during outbreaks."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "virus",
+      "explanation": "An infectious particle that can only multiply inside cells.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "metabolism",
+      "explanation": "All the chemical processes in a living cell.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "tick",
+      "explanation": "A small blood-sucking animal that can spread disease.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "outbreak",
+      "explanation": "A sudden rise in cases of a disease.",
+      "paragraph": "p2",
+      "daily": true
+    }
+  ]
+}

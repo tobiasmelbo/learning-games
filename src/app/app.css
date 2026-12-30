@@ -57,9 +57,54 @@
 }
 
 /* Game picker */
+/* The games by school subject (DECISIONS.md 120): a heading per subject, its tiles under it. */
+.subject-maths {
+  --subj: #2f6fd6;
+}
+.subject-computing {
+  --subj: #7a45c8;
+}
+.subject-science {
+  --subj: #2e9a52;
+}
+.subject {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.subject-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 6px 0 0;
+  padding-bottom: 6px;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--subj);
+  border-bottom: 3px solid color-mix(in srgb, var(--subj) 35%, transparent);
+}
+.subject-icon {
+  font-size: 22px;
+}
+.subject-blurb {
+  font-size: var(--fs-s);
+  font-weight: 600;
+  color: var(--muted);
+}
+.subject-chip {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-s);
+  font-weight: 800;
+  color: #fff;
+  background: var(--subj);
+  vertical-align: 1px;
+}
 .game-tiles {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 16px;
 }
 .game-tile {
@@ -104,21 +149,23 @@
 }
 .game-tile h2 {
   margin: 0;
-  font-size: 26px;
+  /* Clear of the glyph in the corner. */
+  padding-right: 46px;
+  font-size: 23px;
+  line-height: 1.15;
   font-weight: 900;
   text-shadow: 0 3px 0 rgb(0 0 0 / 0.2);
 }
 .game-tile p {
-  margin: 0;
+  margin: 0 0 18px;
   font-weight: 600;
   opacity: 0.95;
-  max-width: 75%;
 }
 .game-glyph {
   position: absolute;
   right: 16px;
   top: 12px;
-  font-size: 40px;
+  font-size: 34px;
   font-weight: 900;
   opacity: 0.35;
 }
@@ -152,10 +199,29 @@
 }
 
 /* Level picker */
+/* Levels: all in one row when they fit; otherwise 3 a row (5 → 3 + 2, not
+   4 + 1), then 2; a short last row is centred. --n is the number of levels. */
 .levels {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
+}
+.levels > .level {
+  --cols: var(--n, 5);
+  flex: 0 0 calc((100% - (var(--cols) - 1) * 12px) / var(--cols));
+  min-width: 0;
+}
+@container (max-width: 739px) {
+  .levels > .level {
+    --cols: 3;
+  }
+}
+@container (max-width: 469px) {
+  .levels > .level {
+    --cols: 2;
+  }
 }
 .level {
   display: flex;

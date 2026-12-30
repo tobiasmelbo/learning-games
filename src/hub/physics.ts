@@ -11,7 +11,15 @@
 import type { Movement } from "./movement";
 import { terrainAt } from "./movement";
 import { groundAt } from "./ground";
-import { beltDir, footprint, passageThrough, slopeUphill, type Dir, type WorldIndex } from "./world";
+import {
+  beltDir,
+  footprint,
+  passageThrough,
+  pieceKey,
+  slopeUphill,
+  type Dir,
+  type WorldIndex,
+} from "./world";
 
 export interface Body {
   x: number;
@@ -36,7 +44,21 @@ interface Solid {
   noStand?: boolean;
   /** A raised floor (a conveyor): also stepped onto by a mover's nose (`support`'s `ahead`). */
   raised?: boolean;
+  /** Its model is lower than its cells (catalog `top`): hopped onto, not stepped up like a stair. */
+  low?: boolean;
+  /** A spring (catalog `bounce`): its piece's key and how high it throws. */
+  spring?: { key: string; up: number };
+  /** Can't be jumped onto from beside it, only stepped onto (catalog `climb` false). */
+  noClimb?: boolean;
+  /** Only stood on from above: what's under it passes (a castle gate's walkway; tall figures go through). */
+  deck?: boolean;
 }
+
+/** A low prop (a sofa, a bed) is hopped onto once it's this much above the feet: not walked up like a step. */
+const LOW_STEP = 0.15;
+
+/** The walking deck over a castle gate or bridge (`climb` false passages): this thick. */
+const DECK = 0.05;
 
 /** Above a no-standing solid, this much more height is kept clear, so nothing perches or drops onto it. */
 const PERCH = 1;
@@ -54,6 +76,8 @@ const WALL = 0.06; // half thickness of a wall
 export class Collision {
   private columns = new Map<string, Solid[]>();
   private walls: Box[] = [];
+  /** The walls per cell they touch (for sight lines). */
+  private wallCells = new Map<string, Box[]>();
   /** Conveyor belts per cell column: the height of the belt and the way it runs. */
   private belts = new Map<string, { y: number; dir: Dir }[]>();
 
@@ -72,6 +96,14 @@ export class Collision {
       if (edge === "s") this.walls.push({ x0: x, x1: x + 1, y0, y1, z0: z + 1 - WALL, z1: z + 1 + WALL });
       if (edge === "w") this.walls.push({ x0: x - WALL, x1: x + WALL, y0, y1, z0: z, z1: z + 1 });
       if (edge === "e") this.walls.push({ x0: x + 1 - WALL, x1: x + 1 + WALL, y0, y1, z0: z, z1: z + 1 });
+      const w = this.walls.at(-1)!;
+      for (let cx = Math.floor(w.x0); cx <= Math.floor(w.x1); cx++)
+        for (let cz = Math.floor(w.z0); cz <= Math.floor(w.z1); cz++) {
+          const k = `${cx},${cz}`;
+          const list = this.wallCells.get(k);
+          if (list) list.push(w);
+          else this.wallCells.set(k, [w]);
+        }
     };
     for (const p of world.pieces) {
       const item = lookup(p.item);
@@ -119,6 +151,7 @@ export class Collision {
               }
               addSolid(cx, cz, {
                 bottom: p.y,
+                ...(item.climb === false ? { noClimb: true } : {}),
                 top: (x, z) => {
                   const fx = Math.min(1, Math.max(0, (x - p.x) / w));
                   const fz = Math.min(1, Math.max(0, (z - p.z) / d));
@@ -130,9 +163,16 @@ export class Collision {
             if (open < h)
               addSolid(cx, cz, {
                 bottom: p.y + open,
-                top: () => p.y + h,
+                top: () =>
+                  p.y + ((shape === "prop" || shape === "block") && item.top ? Math.min(item.top, h) : h),
+                ...((shape === "prop" || shape === "block") && item.top ? { low: true } : {}),
+                ...(item.bounce ? { spring: { key: pieceKey(p), up: item.bounce } } : {}),
                 ...(item.standOn === false ? { noStand: true } : {}),
+                ...(item.climb === false ? { noClimb: true } : {}),
               });
+            // A castle gate or bridge in a wall: its top is walked over, along the wall.
+            else if (item.climb === false)
+              addSolid(cx, cz, { bottom: p.y + h - DECK, top: () => p.y + h, noClimb: true, deck: true });
             if (open > 0 && through !== "both") {
               // Sides of the opening.
               if (through === "ns") {
@@ -146,6 +186,33 @@ export class Collision {
           }
       }
     }
+  }
+
+  /**
+   * Can a figure with eyes at `a` see `b` (DECISIONS.md 137)? A straight line,
+   * looked along every 0.1 cell (walls are 0.12 thick, so none slips
+   * through): blocked by walls, blocks and props it passes through at its
+   * height there, not by figures, nor by what is under or over it.
+   */
+  sees(a: { x: number; y: number; z: number }, b: { x: number; y: number; z: number }): boolean {
+    const n = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 0.1);
+    for (let i = 1; i < n; i++) {
+      const t = i / n;
+      const x = a.x + (b.x - a.x) * t,
+        y = a.y + (b.y - a.y) * t,
+        z = a.z + (b.z - a.z) * t;
+      for (const s of this.solidsAt(x, z)) if (s.bottom <= y && s.top(x, z) > y && !s.deck) return false;
+      for (const w of this.wallCells.get(`${Math.floor(x)},${Math.floor(z)}`) ?? [])
+        if (x >= w.x0 && x <= w.x1 && z >= w.z0 && z <= w.z1 && y >= w.y0 && y <= w.y1) return false;
+    }
+    return true;
+  }
+
+  /** The spring it stands on (its middle over one, at its top), if any. */
+  spring(b: Body): { key: string; up: number } | null {
+    for (const s of this.solidsAt(b.x, b.z))
+      if (s.spring && Math.abs(s.top(b.x, b.z) - b.y) < 0.05) return s.spring;
+    return null;
   }
 
   /** Corner and centre points of the body's footprint (r ≤ 0.45, so they touch every cell it covers). */
@@ -195,12 +262,17 @@ export class Collision {
     for (const [x, z] of this.points(b))
       for (const s of this.solidsAt(x, z)) {
         const t = s.top(x, z);
+        if (s.deck && b.y < s.bottom - 1e-6) continue;
         if (s.noStand) {
           // Can't be climbed, nor walked over close above: go round it.
           if (t + PERCH > b.y + step + 1e-6 && s.bottom < b.y + b.h - 1e-6) return Infinity;
           continue;
         }
-        if (t > b.y + step + 1e-6 && s.bottom < b.y + b.h - 1e-6 && (worst === null || t > worst)) worst = t;
+        const st = s.low ? Math.min(step, LOW_STEP) : step;
+        const above = t > b.y + st + 1e-6 && s.bottom < b.y + b.h - 1e-6;
+        // Too high to step onto, and not to be jumped onto: like a wall.
+        if (above && s.noClimb) return Infinity;
+        if (above && (worst === null || t > worst)) worst = t;
       }
     const y0 = b.y + Math.min(step, 0.05),
       y1 = b.y + b.h;
@@ -215,6 +287,12 @@ export class Collision {
       )
         return Infinity;
     return worst;
+  }
+
+  /** The top of a conveyor's belt in cell (x, z) on level `y` (floor y … y + 1), or null. */
+  beltIn(x: number, z: number, y: number): number | null {
+    for (const s of this.belts.get(`${x},${z}`) ?? []) if (s.y >= y && s.y < y + 1) return s.y;
+    return null;
   }
 
   /** The way the belt the body stands on carries it (its middle on a conveyor's top), or null. */

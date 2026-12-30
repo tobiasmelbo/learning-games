@@ -1,0 +1,47 @@
+{
+  "id": "chemistry.green",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Green chemistry",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Green chemistry is about making chemicals and products in ways that give as little waste, energy use and hazard as possible. The twelve principles of green chemistry were set out by Anastas and Warner in 1998."
+    },
+    {
+      "id": "p2",
+      "text": "One principle is high atom economy: as many as possible of the atoms in the raw materials should end up in the product, not in the waste. Catalysts are better than reagents that get used up, and solvents should be as harmless as possible."
+    },
+    {
+      "id": "p3",
+      "text": "Renewable raw materials, such as plant material, can replace oil. Products should break down into harmless substances after use. Green chemistry is part of sustainable development: meeting today's needs without spoiling things for future generations."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "waste",
+      "explanation": "What is left over and must be thrown away.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "atom economy",
+      "explanation": "How much of the atoms in the raw materials ends up in the product.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "renewable",
+      "explanation": "Made again by nature and not running out.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "sustainable",
+      "explanation": "Meeting today's needs without spoiling things for future generations.",
+      "paragraph": "p3"
+    }
+  ]
+}

@@ -18,14 +18,14 @@ export interface Puzzle {
   tags: string[];
 }
 
-// One target per round, 30 seconds (it was 2–5 targets in 60 s: too tough).
-export const ROUND: Record<number, { targets: number; live: boolean }> = {
-  1: { targets: 1, live: true },
-  2: { targets: 1, live: true },
-  3: { targets: 1, live: false },
-  4: { targets: 1, live: false },
+// One target per round (it was 2–5 targets in 60 s: too tough). 30 s at D1–D2,
+// 45 s at D3–D4; D3 keeps the running value, so big targets aren't a cliff.
+export const ROUND: Record<number, { targets: number; live: boolean; ms: number }> = {
+  1: { targets: 1, live: true, ms: 30_000 },
+  2: { targets: 1, live: true, ms: 30_000 },
+  3: { targets: 1, live: true, ms: 45_000 },
+  4: { targets: 1, live: false, ms: 45_000 },
 };
-export const TIME_LIMIT_MS = 30_000;
 
 function numberTiles(d: number, rng: Rng): number[] {
   const small = (k: number) => Array.from({ length: k }, () => randInt(rng, 1, 10));

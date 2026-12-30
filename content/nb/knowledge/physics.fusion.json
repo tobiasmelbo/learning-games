@@ -1,0 +1,48 @@
+{
+  "id": "physics.fusion",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Fusjon og stjerner",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "I kjernen av sola smelter hydrogenkjerner sammen til helium. Det kalles fusjon. En heliumkjerne har litt mindre masse enn de fire hydrogenkjernene den lages av, og massen som mangler, blir til energi etter E = m * c^2."
+    },
+    {
+      "id": "p2",
+      "text": "Sola gjør hvert sekund om lag 4 millioner tonn masse om til energi. Fusjon krever enorm temperatur og stort trykk, fordi de positive kjernene frastøter hverandre. I solkjernen er det rundt 15 millioner grader."
+    },
+    {
+      "id": "p3",
+      "text": "Store stjerner lager tyngre grunnstoffer, som karbon, oksygen og jern. Grunnstoffer tyngre enn jern dannes når atomkjerner fanger inn nøytroner, i gamle kjempestjerner, i supernovaer og når nøytronstjerner kolliderer. Vi er laget av stjernestøv."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "fusjon",
+      "explanation": "At lette atomkjerner smelter sammen til tyngre.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "helium",
+      "explanation": "Grunnstoffet som dannes når hydrogen fusjonerer.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "supernovaer",
+      "explanation": "Enorme eksplosjoner av store stjerner.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "nøytronstjerner",
+      "explanation": "Svært tette rester av stjerner som har eksplodert.",
+      "paragraph": "p3"
+    }
+  ]
+}

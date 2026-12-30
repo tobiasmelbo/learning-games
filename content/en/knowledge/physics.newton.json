@@ -1,0 +1,47 @@
+{
+  "id": "physics.newton",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Newton's laws",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Newton's first law: if the sum of the forces on a body is zero, it stays at rest or moves at constant speed in a straight line. A puck on smooth ice slides a long way because almost no forces slow it down."
+    },
+    {
+      "id": "p2",
+      "text": "Newton's second law says that the sum of the forces equals mass times acceleration: F = m * a. Weight is G = m * g, where g is about 9.81 m/s^2 at the Earth's surface. Force is measured in newtons, N."
+    },
+    {
+      "id": "p3",
+      "text": "Newton's third law: when A pushes on B with a force, B pushes on A with an equal force in the opposite direction. When you walk, your foot pushes the ground backwards and the ground pushes you forwards."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "body",
+      "explanation": "An object in physics.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "newton",
+      "explanation": "The unit of force.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "weight",
+      "explanation": "The force with which the Earth pulls a body, G = m * g.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "opposite direction",
+      "explanation": "Pointing the other way.",
+      "paragraph": "p3"
+    }
+  ]
+}

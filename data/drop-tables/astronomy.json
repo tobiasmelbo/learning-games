@@ -1,0 +1,52 @@
+{
+  "game": "astronomy",
+  "families": ["space", "nature", "characters", "basic", "fantasy"],
+  "include": [],
+  "pity": {
+    "rarity": "rare",
+    "after": 10
+  },
+  "tiers": [
+    {
+      "id": "astronomy.d1",
+      "weights": {
+        "common": 92,
+        "uncommon": 8
+      }
+    },
+    {
+      "id": "astronomy.d2",
+      "weights": {
+        "common": 80,
+        "uncommon": 20
+      }
+    },
+    {
+      "id": "astronomy.d3",
+      "weights": {
+        "common": 60,
+        "uncommon": 30,
+        "rare": 10
+      }
+    },
+    {
+      "id": "astronomy.d4",
+      "weights": {
+        "common": 45,
+        "uncommon": 32,
+        "rare": 13.8,
+        "epic": 5
+      }
+    },
+    {
+      "id": "astronomy.d5",
+      "weights": {
+        "common": 35,
+        "uncommon": 26.5,
+        "rare": 11.4,
+        "epic": 4.6,
+        "legendary": 1
+      }
+    }
+  ]
+}

@@ -9,6 +9,60 @@ Already in the working tree before this list: free (Minecraft-style) movement
 DESIGN.md §10.5) and developer mode (`src/app/dev.ts`, Settings, `src/main.tsx`,
 locale files).
 
+## In progress: the long list of 2026-12-25 (decisions 91 on)
+
+Your unsorted list, broken into steps, worked one at a time. Ticked when
+done and checked; each step's decision number goes next to it. If work
+stops, carry on from the first unticked step.
+
+- [x] 1. **Removals and merges.** (91; `scripts/remove_items.py`, `replaced.ts`, picks `2026-12-25b.mjs`) Only the plain Tårntak stays (Høyt and Rundt
+      go). Removed: Trakt, Bombe, Krans, Piratflagg, Gullmynt, Hjerte,
+      Leirkrukke, Ved. Busk goes and Stor busk becomes "Busk". Køyeseng is
+      replaced by a single bed. Saves map every removed item to a near one.
+- [x] 2. **Collision fits the models.** (92; `scripts/model_tops.py`, `glb_bounds.py`, physics `low`, catalog `roof`) Pieces are stood on at their model's
+      real height, not the cell's. The Hangar's flat roof takes pieces on top.
+- [x] 3. **Furniture colours pop** (93; `src/hub/models.ts` RECOLOUR): table, TV, bed, sofa and the rest.
+- [x] 4. **Rarities and drop amounts** (94; `scripts/rarity_rules.py`, `npm run balance-tables`) made sensible. Animals, creatures and
+      vehicles drop one at a time. Unique and usable pieces are scarce, basic
+      building pieces plentiful.
+- [x] 5. **New items:** (95; `scripts/make_extras.py`, `boxmodel.py`) solar panels (built, as Kenney has none); two wizards,
+      a blue robe (rare) and a purple robe (epic), made from a Kenney figure
+      with a hat.
+- [x] 6. **Opened by characters:** (96; props `opens`/`gold`, recipes chest/fridge) the treasure chest (gold glows inside, "🪎",
+      then it closes) and the fridge.
+- [x] 7. **Sleep:** (97; props `sleep`/`lieYaw`, creatures `place()` lying, `SLEEP_CHANCE`, `--only sleep`) beds and the camp tent. Characters only, more often at
+      night, sometimes a nap by day.
+- [x] 8. **Campfire:** (98; props `burn`/`pose`/`makeFire`, recipes ignite/crackle) logs in it. A character lights it: fire, light and
+      smoke for a while.
+- [x] 9. **Air hockey for two:** (99; creatures `arrive`/`waitStep`/`callMate`/`startPair`/`endPlay`, `--only hockey`) one waits (⏳), a passer-by joins, and the
+      winner cheers.
+- [x] 10. **Weapons:** (100; `held.ts`, props `rack`/`forge`, creatures `Job`/`carry`/`hold`, `--only weapons`) the weapon rack holds weapons. Characters take one,
+      carry it about and put it back. The anvil makes new weapons for the
+      rack.
+- [x] 11. **Ballista and cannon** (101; `projectiles.ts`, props `fire`, creatures `shotHits`/`knock`, `--only siege`) fire projectiles. A character that's hit is
+      knocked along the way the shot went.
+- [x] 12. **Robot arm** (102; props `armSolve`/`armPose`, creatures `armStep`, `--only arm`) lifts a character standing near it onto a conveyor
+      belt.
+- [x] 13. **Boats with a crew:** the canoe, rowboats, sailing ship and pirate
+      ship wait until a character comes by, who boards and rows or steers
+      (at the helm) for a while, then leaves it at a shore. Other boats sail
+      as now.
+- [x] 14. **Conversations,** reworked step by step: time of day, special
+      exchanges between certain characters and animals, and more.
+
+## Games round of 2026-12-25 (decisions 105 on) — done
+
+- [x] Balance fixes (105–110): uncommon at level 1, characters in every box,
+      Number target pays less per minute and keeps the running value at level
+      3, Mental maths level 5 friendlier, element levels evened out.
+- [x] Griblo the goblin wizard, legendary (111; `--only griblo`).
+- [x] Magic squares (112) and Griblo's code (113), 5 levels each
+      (`--only puzzles`).
+- [x] Griblo's Greed editor reworked (121; `src/games/griblo/GribloRound.tsx`,
+      `griblo.css`, locale files, `scripts/shots.mjs` `--only gribloui`).
+- [ ] Next, when you've tried them: your notes on difficulty and looks;
+      daily goals for the new games (question 29).
+
 ## 1. Test harness — done
 `npm run shots [-- --only hub,menu,movement]`: starts Vite, opens every screen
 in headless Chrome, saves `shots/*.png`, fails on console errors. The hub is
@@ -305,3 +359,71 @@ While building, movers' home cells show as coloured dashed outlines with a line 
   error), `src/hub/scene.ts` (a failing tick is reported once; the loop goes on)
 - `scripts/shots.mjs --only clicks` (Firefox-strict sound times, sounds broken on purpose); `REAL_GPU=1`
 - Idea: run the harness in Firefox too (`npx playwright install firefox`, then a `BROWSER=firefox` option)
+
+### Testing notes: moving props, tables, water items, removals — done (DECISIONS.md 83–84)
+- Moving props and arcade play: `src/hub/props.ts` (new; `LiveProps`, `MACHINES`), `src/hub/creatures.ts`
+  (`goPlay`, `startPlay`, `leaveMachine`; walkers land with a hop sound), `src/audio/recipes.ts` (`MACHINES`),
+  `src/audio/world.ts` (`machine()`, `LOOP_VOL` 0.25), `src/hub/scene.ts` (`glowTexture` exported, `dropOf`)
+- Catalog fields `water`, `centre`, `surface`: `src/catalog/schema.ts`, `src/hub/ground.ts`, `src/hub/models.ts`
+  (`pieceMatrix` drop, `tableDrop`), `src/hub/world.ts` (`standable(…, item)`, `tableUnder`, `onTables`)
+- Removed items in saves: `src/storage/replaced.ts` (new), `src/storage/save.ts`
+- Data: `data/items.json`, locales, `data/review.json`, `data/thumbs.json`, picks files; new models
+  `public/models/platformer/steps-snow.glb` (`scripts/make_stone_blocks.py`) and
+  `public/models/mini-dungeon/banner-stand.glb` (`scripts/make_banner_stand.py`, new)
+- Checks: `tests/world.test.ts`, `movement.test.ts`, `storage.test.ts`, `audio.test.ts`;
+  `scripts/shots.mjs --only liveprops` (new); the `clicks` check listens from closer in
+- Ideas: a figure that sits on a bench; things on stacked tables; a buoy light at night
+
+### Castle pieces, gate, torch, thrown animals — done (DECISIONS.md 87)
+- Picks `scripts/picker/picks/2026-12-25.mjs`; `scripts/make_castle.py` (new: gate, torch, widened tower middles)
+- `data/items.json` (castle walls one level, `fantasy.tower` removed, gate, torch), locales, `src/catalog/schema.ts`
+  (`lift`), `src/hub/models.ts`, `src/hub/scene.ts` (torches glow), `src/storage/replaced.ts`
+- `src/hub/props.ts` (gate door, torch flame, catapult and trebuchet arms), `src/hub/creatures.ts` (`goLaunch`,
+  `rideStep`, `throwFrom`, `land`), `src/audio/recipes.ts` (`launch`)
+- `scripts/shots.mjs --only castle`
+- Ideas: hexagon towers at 1.3 levels; wall banners; a drawbridge over water; siege tower and ram
+
+### World names, the TV — done (DECISIONS.md 88)
+- `src/app/screens/Worlds.tsx` (`NameInput`); `scripts/shots.mjs --only worldname`
+- `src/hub/tv.ts` (new: `SHOWS`, `TvScreen`), `src/hub/props.ts` (TV as a watched machine, `takeSounds`, tables),
+  `src/hub/creatures.ts` (watching), `src/audio/recipes.ts` (`tv_*`), `src/audio/world.ts` (`machine`: calls, steps,
+  the news reader); `scripts/shots.mjs --only tv`
+- Ideas: the space station's computer showing screens too; a remote, so the player can change the channel
+
+### Catapults, walls, the dance — done (DECISIONS.md 89)
+- `src/hub/physics.ts` (`noClimb`, gate decks), catalog `climb`; `creatures.ts` (`goLaunch` by path, `danceStep`);
+  `props.ts` (`onTop`, `again`, `padAt`); tests in `tests/physics.test.ts`
+
+### Seats, springs, the stove, the till, the potion — done (DECISIONS.md 90)
+- `props.ts` MACHINES (`seat`, `done`, `dark`, `time`; spring kind), `creatures.ts` (sitting via `danceStep`, springs,
+  `goSpring`, `devUse`), `physics.ts` (`spring`, prop `top`), `recipes.ts` (register, sizzle, slurp, flush);
+  `scripts/make_castle.py` (`widen_doc`); `scripts/shots.mjs --only uses`
+
+### Gentler knock-out, deck crew, siege engines in fights — done (DECISIONS.md 138–140)
+- `src/hub/combat.ts` (`DOWN`), `src/hub/creatures.ts` (`fade`, `place` about the feet; `SHIP_DECK`, `GATHER`,
+  `goBoard`/`boardBoat`/`deckFree`/`callCrew`/`disembark`/`stepOff`; `manSiege`, `inLineOfFire`, `Fight.gun`,
+  dropping a catapult for a foe), `src/hub/props.ts` (`AIM_ARC`, `siegesNear`, `aimFor`, `aimAt`, `Live.aim`)
+- `scripts/shots.mjs` (`openWorld`, `--only volley`, `--only deckcrew`; brawl's "down for good" in game time)
+
+### School texts for six upper-secondary courses — done (DECISIONS.md 141)
+- 67 new topics in `content/nb/knowledge/` and `content/en/knowledge/` (ids under `physics.`, `chemistry.`,
+  `biology.`, `maths.`, `technology.`, `science.`; each has `course`); `src/content/knowledge.ts` (`course`);
+  `daily.subjects.science` in `en.json` / `nb.json`; `tests/typing.test.ts` (typable characters, unique daily
+  words); `scripts/shots.mjs --only typingtexts`
+
+### Fact gaps, Graph detective, course picker, quiz weak spots — done (DECISIONS.md 142–143)
+- `src/games/cloze/` (`logic.ts`, `ClozeRound.tsx`), `src/games/graphs/logic.ts`, `src/games/shared/GraphView.tsx`,
+  `CoursePicker.tsx`, `QuizWeak.tsx`, `quiz.ts` (`passage`, `graph`, `recap`, `lean`, `noteAnswer`),
+  `QuizRound.tsx`, `quiz.css`; `src/storage/schema.ts` (`cloze`, `graphs`, `weak`, `course`); registry, Play glyphs,
+  tokens, `data/drop-tables/{cloze,graphs}.json`, catalog; typing `logic.ts`/`TypingRound.tsx` (course);
+  `GameHome.tsx`; locales (`games.cloze`, `games.graphs`, `courses`, `quiz.weak*`); `tests/newquiz.test.ts`;
+  `scripts/shots.mjs` (quiz list, screens)
+- Ideas: graph questions where you pick the graph (f from f′); Fact gaps on the elements and astronomy facts
+
+### Phones and tablets — done (DECISIONS.md 145)
+- `src/ui/touch.ts` (`isTouch`, `<html class="touch">`), `src/i18n/index.ts` (`touch.<key>` wordings), `src/main.tsx`,
+  `index.html` (viewport), `src/ui/base.css` / `window.css` (phone windows, 44 px controls, `.kbd-only`, `.key`),
+  `src/hub/Hub.tsx` (pinch guard, long press to pick up, HUD markup), `src/hub/hub.css` (phone/tablet HUD),
+  `src/hub/Clock.tsx`; `src/games/shared/Keypad.tsx` (+ `game.css`), `QuizRound.tsx`, `quiz.css`, `MathsRound.tsx`,
+  `ElementsRound.tsx` (Show the answer on touch); `daily.css`, `box.css`, `GameHome.tsx`, `RunScreen.tsx`;
+  locales (`touch.*`); `scripts/shots.mjs --only mobile` (`MOBILE_PAGES=`)

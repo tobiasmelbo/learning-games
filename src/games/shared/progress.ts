@@ -35,8 +35,16 @@ export interface RoundOutcome {
 export const RANKING: Record<GameId, "time" | "score"> = {
   maths: "time",
   target: "time",
+  magic: "time",
+  griblo: "time",
   elements: "score",
   typing: "score",
+  units: "score",
+  advmath: "score",
+  astronomy: "score",
+  binary: "score",
+  cloze: "score",
+  graphs: "score",
 };
 
 export function better(

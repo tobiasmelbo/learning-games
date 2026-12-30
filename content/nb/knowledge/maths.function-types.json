@@ -1,0 +1,47 @@
+{
+  "id": "maths.function-types",
+  "subject": "maths",
+  "course": "matematikk-1t",
+  "title": "Funksjonstyper",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 MAT09-02, 1T)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "En polynomfunksjon er en sum av ledd som 3x^2 og -5x. Graden er den høyeste eksponenten. En polynomfunksjon av grad n har høyst n nullpunkter og høyst n - 1 topp- og bunnpunkter."
+    },
+    {
+      "id": "p2",
+      "text": "En rasjonal funksjon er en brøk med polynomer, for eksempel f(x) = 1/(x - 2). Der nevneren er null, er funksjonen ikke definert, og grafen kan ha en loddrett asymptote. Her er den linjen x = 2."
+    },
+    {
+      "id": "p3",
+      "text": "En eksponentialfunksjon f(x) = a * b^x vokser med en fast prosent per steg, og b er vekstfaktoren. En potensfunksjon f(x) = a * x^b har variabelen i grunntallet i stedet, som arealet av en sirkel, pi * r^2."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "graden",
+      "explanation": "Den høyeste eksponenten i et polynom.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "nevneren",
+      "explanation": "Tallet eller uttrykket under brøkstreken.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "asymptote",
+      "explanation": "En linje som grafen nærmer seg uten å nå.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "vekstfaktoren",
+      "explanation": "Tallet vi ganger med for hvert steg ved eksponentiell vekst.",
+      "paragraph": "p3"
+    }
+  ]
+}

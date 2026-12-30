@@ -86,7 +86,7 @@ describe("maths: weak spots", () => {
       expect(typeof get(en, tag), tag).toBe("string");
       expect(typeof get(nb, tag), tag).toBe("string");
     }
-    expect(Object.keys(TAG_LEVEL)).toHaveLength(20);
+    expect(Object.keys(TAG_LEVEL)).toHaveLength(25);
   });
   it("lists the weakest three, from the threshold up", () => {
     const s = (seen: number, wrong: number, avgMs: number) => ({ seen, wrong, avgMs });
@@ -95,9 +95,9 @@ describe("maths: weak spots", () => {
       "add.20": s(20, 0, 2000),
       neg: s(10, 5, 6000),
       pct: s(2, 2, 9000), // too few to tell
-      "sq.12": s(10, 2, 5000),
+      "sq.15": s(10, 2, 5000),
       "div.12": s(10, 1, 6000),
     }).map((w) => w.tag);
-    expect(weak).toEqual(["neg", "mul.tables", "sq.12"]);
+    expect(weak).toEqual(["neg", "mul.tables", "sq.15"]);
   });
 });

@@ -97,7 +97,8 @@ describe("catalog data", () => {
         f,
       ).toBe(true);
   });
-  it("every item can drop somewhere", () => {
+  // Slow (every item against every table): 5 s wasn't enough on a slow machine.
+  it("every item can drop somewhere", { timeout: 20_000 }, () => {
     for (const i of catalogItems)
       expect(sourcesOf(i.id, dropTables, catalogItems).length, i.id).toBeGreaterThan(0);
   });

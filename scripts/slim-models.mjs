@@ -28,7 +28,16 @@ export const KEEP = [
   "run",
   "eat",
   "dance",
+  "sit",
   "gesture-positive",
+  // Figures' doings (DECISIONS.md 97–): carrying, picking up, hammering,
+  // steering, crouching.
+  "holding-right",
+  "pick-up",
+  "interact-right",
+  "attack-melee-right",
+  "drive",
+  "crouch",
 ];
 const FIGURE = ["idle", "walk", "sprint", "jump", "fall"];
 const PET = ["idle", "walk", "run"];

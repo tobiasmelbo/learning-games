@@ -1,0 +1,47 @@
+{
+  "id": "maths.algorithms",
+  "subject": "maths",
+  "course": "matematikk-1t",
+  "title": "Algoritmisk tenkning",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 MAT09-02, 1T)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "En algoritme er en presis oppskrift med et endelig antall steg. Algoritmisk tenkning er å dele et problem i mindre deler, finne mønstre og beskrive løsningen så nøyaktig at en datamaskin kan følge den."
+    },
+    {
+      "id": "p2",
+      "text": "Halveringsmetoden løser ligninger som f(x) = 0. Har f ulikt fortegn i a og b, ligger et nullpunkt mellom dem. Vi ser på midtpunktet, beholder halvdelen der fortegnet skifter, og gjentar i en løkke."
+    },
+    {
+      "id": "p3",
+      "text": "Etter 10 halveringer er intervallet blitt over 1000 ganger mindre, fordi 2^10 = 1024. Programmet stopper når intervallet er mindre enn den nøyaktigheten vi ønsker, for eksempel 0,0001."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "algoritme",
+      "explanation": "En presis oppskrift med et endelig antall steg.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "mønstre",
+      "explanation": "Noe som gjentar seg på en fast måte.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "halveringsmetoden",
+      "explanation": "Å finne et nullpunkt ved å halvere intervallet om og om igjen.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "nullpunkt",
+      "explanation": "En x-verdi der funksjonen er null.",
+      "paragraph": "p2"
+    }
+  ]
+}

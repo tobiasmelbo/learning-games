@@ -1,0 +1,49 @@
+{
+  "id": "biology.cell-division",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Cell division",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "In mitosis a cell divides into two daughter cells with exactly the same genetic material. It happens when we grow and when wounds heal. Bacteria divide more simply, by binary fission, and can double in twenty minutes."
+    },
+    {
+      "id": "p2",
+      "text": "Meiosis makes sex cells. The number of chromosomes is halved, and in crossing over the chromosomes swap pieces. Each sex cell therefore gets a new mix of genes, and no siblings are exactly alike, except identical twins."
+    },
+    {
+      "id": "p3",
+      "text": "The cell cycle has checkpoints that stop division if something is wrong with the DNA. If mutations destroy this control, the cell can divide without restraint. That is what happens in cancer."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "mitosis",
+      "explanation": "Cell division that gives two identical cells.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "meiosis",
+      "explanation": "Cell division that makes sex cells with half the chromosome number.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "crossing over",
+      "explanation": "Chromosomes swapping pieces during meiosis.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "cancer",
+      "explanation": "A disease in which cells divide without restraint.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

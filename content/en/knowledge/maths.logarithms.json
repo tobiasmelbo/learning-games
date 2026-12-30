@@ -1,0 +1,47 @@
+{
+  "id": "maths.logarithms",
+  "subject": "maths",
+  "course": "matematikk-r1",
+  "title": "Logarithms",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 MAT03-02, R1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The logarithm lg x is the number we must raise 10 to in order to get x, so lg 1000 = 3. The natural logarithm ln x has the base e, which is about 2.718. Both are defined only for positive x."
+    },
+    {
+      "id": "p2",
+      "text": "The rules of logarithms are lg(a * b) = lg a + lg b, lg(a/b) = lg a - lg b and lg(a^x) = x * lg a. The same rules hold for ln. Logarithms turn multiplication into addition."
+    },
+    {
+      "id": "p3",
+      "text": "An exponential equation such as 2^x = 50 is solved by taking the logarithm of both sides: x * lg 2 = lg 50, so x = lg 50/lg 2, about 5.64. A logarithmic equation such as ln x = 3 has the solution x = e^3."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "logarithm",
+      "explanation": "The number we must raise the base to in order to get a given number.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "base",
+      "explanation": "The number that is raised to a power.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "rules of logarithms",
+      "explanation": "The rules for calculating with logarithms.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "exponential equation",
+      "explanation": "An equation with the unknown in the exponent.",
+      "paragraph": "p3"
+    }
+  ]
+}

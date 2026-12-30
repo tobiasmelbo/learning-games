@@ -109,7 +109,15 @@ export const PICKS = [
     "Toy capsule machine",
     "Lekeautomat",
   ],
-  ["mini-shop/cash-register", "city.cash_register", "prop", "prop", "common", "Checkout counter", "Kasse"],
+  [
+    "mini-shop/cash-register",
+    "city.cash_register",
+    "prop",
+    "prop",
+    "common",
+    "Checkout counter",
+    "Kasseapparat",
+  ],
   // --- city: racing set pieces (racing kit) ---
   ["racing/grandStandCovered", "city.grandstand", "building", "block", "uncommon", "Grandstand", "Tribune"],
   [
@@ -120,16 +128,6 @@ export const PICKS = [
     "common",
     "Checkered flag",
     "Målflagg",
-    noTop,
-  ],
-  [
-    "racing/bannerTowerRed",
-    "city.banner_tower",
-    "prop",
-    "prop",
-    "uncommon",
-    "Banner tower",
-    "Bannertårn",
     noTop,
   ],
 
@@ -178,7 +176,6 @@ export const PICKS = [
 
   // --- home: furniture ---
   ["furniture/bedDouble", "home.bed_double", "prop", "prop", "uncommon", "Double bed", "Dobbeltseng"],
-  ["furniture/bedBunk", "home.bunk_bed", "prop", "prop", "rare", "Bunk bed", "Køyeseng"],
   ["furniture/loungeSofa", "home.sofa", "prop", "prop", "common", "Sofa", "Sofa"],
   ["furniture/loungeChair", "home.armchair", "prop", "prop", "common", "Armchair", "Lenestol"],
   ["furniture/tableRound", "home.table_round", "prop", "prop", "common", "Round table", "Rundt bord"],
@@ -248,7 +245,6 @@ export const PICKS = [
   // --- nature: survival camp ---
   ["survival/tent-canvas", "nature.camp_tent", "prop", "prop", "uncommon", "Camp tent", "Leirtelt", noTop],
   ["survival/workbench-anvil", "nature.anvil", "prop", "decor", "uncommon", "Anvil", "Ambolt"],
-  ["survival/resource-wood", "nature.firewood", "prop", "decor", "common", "Firewood", "Ved"],
   ["survival/fence-fortified", "nature.palisade", "wall", "wall", "common", "Palisade", "Palisade"],
 
   // --- fantasy: dungeon, arena, archery ---
@@ -328,7 +324,6 @@ export const PICKS = [
     "Robotarm",
     { ...noTop, size: [1, 3, 1] },
   ], // 3.2 high
-  ["factory/hopper-round", "tech.hopper", "building", "prop", "uncommon", "Hopper", "Trakt", noTop],
   ["factory/cog-a", "tech.cog", "prop", "decor", "common", "Cog", "Tannhjul"],
   ["factory/box-large", "tech.crate_large", "prop", "prop", "common", "Large box", "Stor kasse"],
   ["factory/conveyor-stripe", "tech.conveyor", "floor", "floor", "common", "Conveyor belt", "Transportbånd"],

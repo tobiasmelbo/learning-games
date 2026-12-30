@@ -1,0 +1,52 @@
+{
+  "game": "graphs",
+  "families": ["city", "spooky", "fantasy", "basic", "characters"],
+  "include": [],
+  "pity": {
+    "rarity": "rare",
+    "after": 10
+  },
+  "tiers": [
+    {
+      "id": "graphs.d1",
+      "weights": {
+        "common": 92,
+        "uncommon": 8
+      }
+    },
+    {
+      "id": "graphs.d2",
+      "weights": {
+        "common": 80,
+        "uncommon": 20
+      }
+    },
+    {
+      "id": "graphs.d3",
+      "weights": {
+        "common": 60,
+        "uncommon": 30,
+        "rare": 10
+      }
+    },
+    {
+      "id": "graphs.d4",
+      "weights": {
+        "common": 45,
+        "uncommon": 32,
+        "rare": 13.8,
+        "epic": 4.6
+      }
+    },
+    {
+      "id": "graphs.d5",
+      "weights": {
+        "common": 35,
+        "uncommon": 26.5,
+        "rare": 11.4,
+        "epic": 3.8,
+        "legendary": 1
+      }
+    }
+  ]
+}

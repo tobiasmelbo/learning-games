@@ -1,0 +1,43 @@
+{
+  "id": "maths.polynomial-division",
+  "subject": "maths",
+  "course": "matematikk-1t",
+  "title": "Polynomdivisjon",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 MAT09-02, 1T)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Polynomdivisjon fungerer som vanlig oppstilt divisjon. For eksempel er (x^2 + 5x + 6) : (x + 2) = x + 3, fordi (x + 2)(x + 3) = x^2 + 5x + 6. Går ikke divisjonen opp, får vi en rest."
+    },
+    {
+      "id": "p2",
+      "text": "Hvis P(a) = 0, er x - a en faktor i polynomet P(x). For P(x) = x^3 - 6x^2 + 11x - 6 ser vi at P(1) = 0. Da kan vi dele på x - 1 og få x^2 - 5x + 6, som vi kan faktorisere videre."
+    },
+    {
+      "id": "p3",
+      "text": "Slik kan vi skrive P(x) = (x - 1)(x - 2)(x - 3) og løse P(x) = 0 eller ulikheten P(x) > 0 med fortegnsskjema. Polynomdivisjon brukes også til å skrive om rasjonale uttrykk."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "polynomdivisjon",
+      "explanation": "Divisjon der vi deler et polynom på et annet.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "rest",
+      "explanation": "Det som blir igjen når en divisjon ikke går opp.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "faktor",
+      "explanation": "Noe som ganges med noe annet i et produkt.",
+      "paragraph": "p2",
+      "daily": true
+    }
+  ]
+}

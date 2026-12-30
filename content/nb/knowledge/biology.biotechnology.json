@@ -1,0 +1,42 @@
+{
+  "id": "biology.biotechnology",
+  "subject": "biology",
+  "course": "naturfag-sf",
+  "title": "Bioteknologi",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Bioteknologi er å bruke levende organismer eller deler av dem til å lage produkter eller løse problemer. Gjær i brød er gammel bioteknologi. I dag lager genmodifiserte bakterier blant annet insulin til diabetikere."
+    },
+    {
+      "id": "p2",
+      "text": "Med genredigering, som CRISPR, kan forskere klippe i DNA på et bestemt sted og endre et gen. Metoden brukes i forskning og i nye behandlinger, og den kan gi planter som tåler tørke eller sykdom bedre."
+    },
+    {
+      "id": "p3",
+      "text": "Bioteknologi reiser etiske spørsmål: Hvem eier genene? Er det greit å endre arvestoffet til mennesker som ikke er født ennå? I Norge regulerer genteknologiloven og bioteknologiloven hva som er lov."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "insulin",
+      "explanation": "Hormon som senker blodsukkeret, i dag laget av genmodifiserte bakterier.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "genredigering",
+      "explanation": "Å endre DNA på et bestemt sted.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "etiske",
+      "explanation": "Som handler om hva som er rett og galt.",
+      "paragraph": "p3"
+    }
+  ]
+}

@@ -134,3 +134,36 @@ describe("round outcome", () => {
     expect(s.games.maths.unlocked).toBe(1);
   });
 });
+
+describe("removed items (DECISIONS.md 83)", () => {
+  it("become their replacements everywhere in a save", async () => {
+    const { REPLACED } = await import("../src/storage/replaced");
+    const { parseSave } = await import("../src/storage/save");
+    const s = newSave();
+    s.worlds[0]!.pieces.push({ item: "winter.bench", x: 1, y: 0, z: 1, rot: 0 });
+    s.inventory["nature.fence_planks"] = 2;
+    s.inventory["nature.fence"] = 3;
+    s.discovered["city.banner_tower"] = "2026-12-01T00:00:00.000Z";
+    const { save, migrated } = parseSave(JSON.stringify(s));
+    expect(migrated).toBe(true);
+    expect(save.worlds[0]!.pieces.at(-1)!.item).toBe("spooky.bench");
+    expect(save.inventory["nature.fence"]).toBe(5);
+    expect(save.inventory["nature.fence_planks"]).toBeUndefined();
+    expect(save.discovered["fantasy.banner"]).toBeDefined();
+    // Every replacement is in the catalog; no removed item is.
+    for (const [from, to] of Object.entries(REPLACED)) {
+      expect(
+        items.some((i) => i.id === to),
+        to,
+      ).toBe(true);
+      expect(
+        items.some((i) => i.id === from),
+        from,
+      ).toBe(false);
+    }
+  });
+  it("leaves a save without them as it is", async () => {
+    const { parseSave } = await import("../src/storage/save");
+    expect(parseSave(JSON.stringify(newSave())).migrated).toBe(false);
+  });
+});

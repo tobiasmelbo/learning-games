@@ -174,3 +174,71 @@ describe("conveyors (raised floors with a belt)", () => {
     expect(check(world(P("f.floor", 3, 0, 3)), P("f.tree", 3, 0, 3))).toBeNull();
   });
 });
+
+describe("tables and water (DECISIONS.md 83)", () => {
+  const T = new Map<string, Item>([
+    ...ITEMS,
+    ["f.table", mk("f.table", "prop", [1, 1, 1], { surface: true })],
+    ["f.crate", mk("f.crate", "prop")],
+    ["f.lamp", mk("f.lamp", "prop")],
+    ["f.lily", mk("f.lily", "decor", [1, 1, 1], { water: true })],
+    ["f.buoy", mk("f.buoy", "prop", [1, 1, 1], { water: true })],
+  ]);
+  const look = (id: string) => T.get(id);
+  const at = (w: ReturnType<typeof world>, p: Piece) => canPlace(new WorldIndex(w, look), p);
+
+  it("puts props and decor on a table, not movers, blocks or walls", () => {
+    const w = world(P("f.table", 3, 0, 3));
+    expect(at(w, P("f.lamp", 3, 1, 3))).toBeNull();
+    expect(at(w, P("f.flower", 3, 1, 3))).toBeNull();
+    expect(at(w, P("f.kid", 3, 1, 3))).toBe("support");
+    expect(at(w, P("f.block", 3, 1, 3))).toBe("support");
+    expect(at(w, P("f.fence", 3, 1, 3))).toBe("support");
+  });
+  it("puts nothing on a prop that isn't a table", () => {
+    expect(at(world(P("f.crate", 3, 0, 3)), P("f.lamp", 3, 1, 3))).toBe("support");
+  });
+  it("keeps a table with something on it", () => {
+    const w = world(P("f.table", 3, 0, 3), P("f.lamp", 3, 1, 3));
+    expect(canRemove(w, look, 0)).toBe(false);
+    expect(canRemove(w, look, 1)).toBe(true);
+  });
+  it("finds the table under a piece", () => {
+    const w = world(P("f.table", 3, 0, 3), P("f.lamp", 3, 1, 3));
+    expect(new WorldIndex(w, look).tableUnder(P("f.lamp", 3, 1, 3))?.item.id).toBe("f.table");
+    expect(new WorldIndex(w, look).tableUnder(P("f.lamp", 4, 1, 3))).toBeNull();
+  });
+  it("builds on a table's top: the cell above it", () => {
+    const w = world(P("f.table", 3, 0, 3));
+    expect(buildLevel(w, look, 0.4, 0, 1)).toBe(1);
+  });
+  it("puts lilies and buoys only on water, at level 0", () => {
+    const pond = { ...world(), ground: "w".repeat(32 * 32) };
+    expect(at(pond, P("f.lily", 3, 0, 3))).toBeNull();
+    expect(at(pond, P("f.buoy", 3, 0, 3))).toBeNull();
+    expect(at(world(), P("f.lily", 3, 0, 3))).toBe("land");
+    expect(at(world(), P("f.buoy", 3, 0, 3))).toBe("land");
+    expect(at(world(P("f.block", 3, 0, 3)), P("f.lily", 3, 1, 3))).toBe("land");
+  });
+});
+
+describe("flat roofs (DECISIONS.md 91)", () => {
+  const T = new Map<string, Item>([
+    ...ITEMS,
+    ["f.hangar", mk("f.hangar", "prop", [2, 1, 2], { roof: true })],
+  ]);
+  const look = (id: string) => T.get(id);
+  it("take anything on top, on every cell, as a block does", () => {
+    const w = world(P("f.hangar", 3, 0, 3));
+    for (const [x, z] of [
+      [3, 3],
+      [4, 4],
+    ])
+      expect(canPlace(new WorldIndex(w, look), P("f.block", x!, 1, z!))).toBeNull();
+    expect(canPlace(new WorldIndex(w, look), P("f.kid", 4, 1, 3))).toBeNull();
+  });
+  it("aren't taken away from under what stands on them", () => {
+    const w = world(P("f.hangar", 3, 0, 3), P("f.block", 4, 1, 4));
+    expect(canRemove(w, look, 0)).toBe(false);
+  });
+});

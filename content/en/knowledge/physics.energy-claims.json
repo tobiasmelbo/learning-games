@@ -1,0 +1,48 @@
+{
+  "id": "physics.energy-claims",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Energy and climate: judging claims",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Claims about energy can be checked with physics. An electric car, for example, uses about 0.2 kWh per kilometre. A petrol car uses several times as much energy, because its combustion engine turns most of the energy in the fuel into heat."
+    },
+    {
+      "id": "p2",
+      "text": "A kilowatt-hour, kWh, is 3.6 megajoules. Lifting a 1000 kg car ten metres up takes only about 0.03 kWh. Much of the energy we use goes into heating and transport."
+    },
+    {
+      "id": "p3",
+      "text": "When we judge a claim, we do our own calculations with units and orders of magnitude, see whether the numbers are reasonable and check the source. Telling power, measured in watts, from energy, measured in kilowatt-hours, reveals many mistakes."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "fuel",
+      "explanation": "What is burnt to drive an engine.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "kilowatt-hour",
+      "explanation": "3.6 megajoules, a common unit of electrical energy.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "orders of magnitude",
+      "explanation": "How large numbers are, roughly, in powers of ten.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "power",
+      "explanation": "Energy per time, measured in watts.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "biology.cell-division",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Celledeling",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Ved mitose deler en celle seg i to datterceller med nøyaktig det samme arvestoffet. Det skjer når vi vokser og når sår gror. Bakterier deler seg enklere, ved todeling, og kan doble seg på tjue minutter."
+    },
+    {
+      "id": "p2",
+      "text": "Meiose lager kjønnsceller. Kromosomtallet halveres, og ved overkrysning bytter kromosomene biter med hverandre. Hver kjønnscelle får derfor en ny blanding av gener, og ingen søsken blir helt like, bortsett fra eneggede tvillinger."
+    },
+    {
+      "id": "p3",
+      "text": "Cellesyklusen har kontrollpunkter som stopper delingen hvis noe er galt med DNA. Hvis mutasjoner ødelegger denne kontrollen, kan cellen dele seg uhemmet. Det er det som skjer ved kreft."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "mitose",
+      "explanation": "Celledeling som gir to like celler.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "meiose",
+      "explanation": "Celledeling som lager kjønnsceller med halvt kromosomtall.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "overkrysning",
+      "explanation": "At kromosomer bytter biter med hverandre under meiosen.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "kreft",
+      "explanation": "Sykdom der celler deler seg uhemmet.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "physics.motion",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Motion in a straight line",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Speed is distance per time, and acceleration is change in velocity per time, measured in metres per second squared, m/s^2. A car that goes from 0 to 27 m/s in 9 seconds has an average acceleration of 3 m/s^2."
+    },
+    {
+      "id": "p2",
+      "text": "With constant acceleration the equations of motion v = v0 + a * t and s = v0 * t + 1/2 * a * t^2 hold, where v0 is the starting velocity. A stone that is dropped falls 4.9 metres in the first second."
+    },
+    {
+      "id": "p3",
+      "text": "In a velocity-time graph the slope equals the acceleration, and the area under the graph is the distance travelled. In a position-time graph the slope is the velocity. The graphs make it easy to see what is happening."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "speed",
+      "explanation": "Distance per time.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "acceleration",
+      "explanation": "Change in velocity per time.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "equations of motion",
+      "explanation": "The formulas for motion with constant acceleration.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "velocity",
+      "explanation": "Speed in a given direction.",
+      "paragraph": "p2",
+      "daily": true
+    }
+  ]
+}

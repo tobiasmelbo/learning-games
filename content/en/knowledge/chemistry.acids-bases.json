@@ -1,0 +1,47 @@
+{
+  "id": "chemistry.acids-bases",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Acids and bases",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "In Brønsted's definition an acid is a substance that gives away a proton, H+, and a base is a substance that takes up a proton. Such a reaction is called a protolysis. Hydrochloric acid gives H+ to water, forming oxonium ions, H3O+."
+    },
+    {
+      "id": "p2",
+      "text": "pH is minus the logarithm of the concentration of oxonium ions: pH = -lg[H3O+]. At 25 degrees neutral water has pH 7. When the pH falls by one unit, the solution becomes ten times as acidic."
+    },
+    {
+      "id": "p3",
+      "text": "A strong acid, such as hydrochloric acid, is fully protolysed in water. A weak acid, such as acetic acid, is only partly protolysed. Two solutions with the same concentration can therefore have very different pH."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "acid",
+      "explanation": "A substance that gives away protons.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "protolysis",
+      "explanation": "A reaction in which a proton moves from an acid to a base.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "oxonium ions",
+      "explanation": "The ion H3O+.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "weak acid",
+      "explanation": "An acid that only partly gives away protons in water.",
+      "paragraph": "p3"
+    }
+  ]
+}

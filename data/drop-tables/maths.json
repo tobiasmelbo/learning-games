@@ -10,7 +10,8 @@
     {
       "id": "maths.d1",
       "weights": {
-        "common": 100
+        "common": 92,
+        "uncommon": 8
       }
     },
     {
@@ -34,7 +35,7 @@
         "common": 45,
         "uncommon": 33,
         "rare": 11.5,
-        "epic": 5
+        "epic": 4.6
       }
     },
     {
@@ -43,7 +44,7 @@
         "common": 35.5,
         "uncommon": 31.5,
         "rare": 11,
-        "epic": 4.9,
+        "epic": 4.4,
         "legendary": 2
       }
     }

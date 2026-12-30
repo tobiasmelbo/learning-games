@@ -1,0 +1,46 @@
+{
+  "id": "physics.thermal-radiation",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Varmestråling",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Alle legemer sender ut elektromagnetisk stråling, og jo varmere de er, desto mer stråler de. Stefan-Boltzmanns lov sier at utstrålt effekt per areal øker med temperaturen i kelvin opphøyd i fjerde. Dobbel temperatur gir 16 ganger så mye stråling."
+    },
+    {
+      "id": "p2",
+      "text": "Wiens forskyvningslov sier at bølgelengden med mest stråling er omvendt proporsjonal med temperaturen. Sola, med en overflate på rundt 5800 K, stråler mest synlig lys, mens jorda og kroppen vår stråler mest infrarødt."
+    },
+    {
+      "id": "p3",
+      "text": "Også overflaten betyr noe. En mørk, matt flate absorberer og stråler godt, mens en blank flate reflekterer mye. Emissiviteten er et tall mellom 0 og 1 som forteller hvor godt en flate stråler sammenlignet med et ideelt svart legeme."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "Stefan-Boltzmanns lov",
+      "explanation": "Utstrålt effekt per areal er proporsjonal med T^4.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "forskyvningslov",
+      "explanation": "Wiens lov: bølgelengden med mest stråling er omvendt proporsjonal med temperaturen.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "emissiviteten",
+      "explanation": "Hvor godt en flate stråler, mellom 0 og 1.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "svart legeme",
+      "explanation": "Et tenkt legeme som absorberer all stråling som treffer det.",
+      "paragraph": "p3"
+    }
+  ]
+}

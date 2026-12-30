@@ -13,7 +13,9 @@ describe("maths generators", () => {
         for (const t of tasks) {
           expect(Number.isInteger(t.answer)).toBe(true);
           if (d < 4) expect(t.answer).toBeGreaterThanOrEqual(0);
-          if (d === 1) expect(t.answer).toBeLessThanOrEqual(20);
+          if (d === 1 && t.calc.op !== "×") expect(t.answer).toBeLessThanOrEqual(20);
+          if (d === 1 && t.calc.op === "×")
+            expect([2, 5, 10].some((f) => f === t.calc.a || f === t.calc.b)).toBe(true);
         }
       }
     });
@@ -36,5 +38,28 @@ describe("maths generators", () => {
     expect(checkAnswer("-", -5)).toBe("typing");
     expect(checkAnswer("5", -5)).toBe("wrong");
     expect(checkAnswer("-5", -5)).toBe("correct");
+  });
+});
+
+describe("maths levels (DECISIONS.md 118)", () => {
+  const ops = (d: number) => {
+    const rng = mulberry32(d);
+    const all = Array.from({ length: 200 }, () => generateRound(d, rng)).flat();
+    return all;
+  };
+  it("level 1 has easy multiplication, level 2 squares and the harder facts, level 3 roots", () => {
+    expect(ops(1).some((t) => t.calc.op === "×")).toBe(true);
+    const two = ops(2);
+    expect(two.some((t) => t.calc.op === "²")).toBe(true);
+    expect(two.some((t) => t.text === "7 × 8" || t.text === "8 × 7")).toBe(true);
+    expect(ops(3).some((t) => t.calc.op === "√")).toBe(true);
+  });
+  it("level 3's hard facts are 6–9 × 6–9 (no squares), 11 or 12", () => {
+    for (const t of ops(3).filter((t) => t.tag === "mul.hard")) {
+      const [a, b] = [t.calc.a, t.calc.b];
+      expect(
+        a === 11 || a === 12 || b === 11 || b === 12 || (a !== b && a >= 6 && b >= 6 && a <= 9 && b <= 9),
+      ).toBe(true);
+    }
   });
 });

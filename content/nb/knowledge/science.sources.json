@@ -1,0 +1,47 @@
+{
+  "id": "science.sources",
+  "subject": "science",
+  "course": "naturfag-sf",
+  "title": "Helse og kildekritikk",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Mange påstander om helse spres i sosiale medier. Før vi stoler på en påstand, kan vi spørre: Hvem står bak, hva vil de oppnå, og hvilke belegg har de? En som selger et produkt, har en egeninteresse."
+    },
+    {
+      "id": "p2",
+      "text": "En enkelt studie er sjelden nok. Sterkest er oversiktsartikler som samler mange studier. At to ting skjer samtidig, betyr heller ikke at det ene fører til det andre: korrelasjon er ikke kausalitet."
+    },
+    {
+      "id": "p3",
+      "text": "Søvn, fysisk aktivitet og et variert kosthold er godt dokumentert som viktig for helsa. Helsedirektoratet anbefaler at barn og unge er fysisk aktive i minst 60 minutter hver dag."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "egeninteresse",
+      "explanation": "Noe en selv tjener på.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "korrelasjon",
+      "explanation": "At to ting varierer sammen.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "kausalitet",
+      "explanation": "At det ene fører til det andre.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "søvn",
+      "explanation": "Hvile som kroppen og hjernen trenger hver natt.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

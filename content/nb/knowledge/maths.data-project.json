@@ -1,0 +1,42 @@
+{
+  "id": "maths.data-project",
+  "subject": "maths",
+  "course": "matematikk-r1",
+  "title": "Prosjekt med reelle data",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 MAT03-02, R1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "I et dataprosjekt velger vi et spørsmål fra naturfag eller samfunn, for eksempel hvordan CO2-innholdet i lufta har endret seg. Vi henter data fra en pålitelig kilde og skriver ned hvor de kommer fra."
+    },
+    {
+      "id": "p2",
+      "text": "Vi plotter dataene, prøver ulike modeller med regresjon og vurderer hvilken som passer best. Den deriverte av modellen viser hvor fort størrelsen endrer seg, og kan sammenlignes med endringen mellom målingene."
+    },
+    {
+      "id": "p3",
+      "text": "Til slutt presenterer vi funnene: hva modellen viser, hvor godt den passer, og hva den ikke kan si noe om. Å spå langt fram i tid utenfor dataene er usikkert, og det må vi si tydelig."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "kilde",
+      "explanation": "Der informasjonen kommer fra.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "plotter",
+      "explanation": "Tegner målinger som punkter i et diagram.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "funnene",
+      "explanation": "Det vi har funnet ut.",
+      "paragraph": "p3"
+    }
+  ]
+}

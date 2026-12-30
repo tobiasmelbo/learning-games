@@ -16,6 +16,7 @@ const models = walk(path.join(ROOT, "public/models")).filter((f) => f.endsWith("
 const rel = (f: string) => path.relative(ROOT, f).replace(/\\/g, "/");
 
 interface Gltf {
+  asset?: { generator?: string };
   accessors?: {
     bufferView?: number;
     byteOffset?: number;
@@ -69,6 +70,30 @@ describe("slim models (DESIGN.md §10.7)", () => {
         broken.push(`${rel(f)}: buffer longer than its chunk`);
     }
     expect(broken).toEqual([]);
+  });
+});
+
+describe("castle pieces made to fit (DECISIONS.md 124)", () => {
+  // Copying the kit's file over one of these (the picker once did) undoes
+  // the fit: run python scripts/make_castle.py when this fails.
+  it("are the ones scripts/make_castle.py made", () => {
+    const kit = [
+      "wall",
+      "wall-narrow-stairs",
+      "tower-square-base",
+      "tower-square-mid",
+      "tower-square-mid-windows",
+      "tower-square-mid-door",
+      "tower-square-arch",
+      "castle-gate",
+      "bridge-straight",
+    ].filter((n) => {
+      const { json } = readGlb(fs.readFileSync(path.join(ROOT, `public/models/castle/${n}.glb`))) as {
+        json: Gltf;
+      };
+      return json.asset?.generator !== "make_castle.py";
+    });
+    expect(kit).toEqual([]);
   });
 });
 

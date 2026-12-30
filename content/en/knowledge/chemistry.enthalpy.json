@@ -1,0 +1,47 @@
+{
+  "id": "chemistry.enthalpy",
+  "subject": "chemistry",
+  "course": "kjemi-1",
+  "title": "Enthalpy",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 KJE01-02, Kjemi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The enthalpy change, delta H, is the heat a reaction gives off or takes in at constant pressure. In an exothermic reaction delta H is negative and the surroundings get warmer. In an endothermic reaction delta H is positive."
+    },
+    {
+      "id": "p2",
+      "text": "Breaking bonds takes energy, and forming new bonds releases energy. If the bonds in the products are stronger than in the reactants, the reaction is exothermic. Burning methane is one example."
+    },
+    {
+      "id": "p3",
+      "text": "Hess's law says that the enthalpy change is the same whichever route the reaction takes. With a calorimeter we can measure the temperature change of water and calculate the heat with q = c * m * dT."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "enthalpy",
+      "explanation": "A measure of the energy in a substance, used for heat at constant pressure.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "exothermic",
+      "explanation": "Of a reaction that gives off heat.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "endothermic",
+      "explanation": "Of a reaction that takes in heat.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "calorimeter",
+      "explanation": "An insulated vessel for measuring the heat from reactions.",
+      "paragraph": "p3"
+    }
+  ]
+}

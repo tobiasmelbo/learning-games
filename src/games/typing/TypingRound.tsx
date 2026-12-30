@@ -9,8 +9,9 @@ import type { RoundProps } from "../registry";
 import { TimerBar } from "../shared/TimerBar";
 import { useTimer } from "../shared/useTimer";
 import { BoxMeter } from "./BoxMeter";
-import { CLEAR_ACCURACY, MULTIPLIER, ROUND_MS, buildText, points, score, tierFor } from "./logic";
+import { MULTIPLIER, ROUND_MS, buildText, clearAccuracy, points, score, tierFor } from "./logic";
 import { fingerFor, missedKeys } from "./fingers";
+import { inCourse } from "../cloze/logic";
 
 export function TypingRound(props: RoundProps) {
   const [topics, setTopics] = useState<Topic[] | null>(null);
@@ -20,10 +21,10 @@ export function TypingRound(props: RoundProps) {
 }
 
 function Round({ difficulty, onFinish, topics }: RoundProps & { topics: Topic[] }) {
-  const text = useMemo(
-    () => buildText(difficulty, defaultRng(), topics, getSave().games.typing.keyStats),
-    [difficulty, topics],
-  );
+  const text = useMemo(() => {
+    const { keyStats, course } = getSave().games.typing;
+    return buildText(difficulty, defaultRng(), inCourse(topics, course), keyStats, course === "all");
+  }, [difficulty, topics]);
   devExpose({ __answer: text });
   const [typed, setTyped] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -32,6 +33,7 @@ function Round({ difficulty, onFinish, topics }: RoundProps & { topics: Topic[] 
   const keys = useRef({ all: 0, wrong: 0, last: 0 });
   const perKey = useRef<Record<string, { seen: number; wrong: number; ms: number }>>({});
   const ended = useRef(false);
+  const need = clearAccuracy(difficulty);
 
   const finish = (elapsedMs: number, finalTyped = typed) => {
     if (ended.current) return;
@@ -39,7 +41,7 @@ function Round({ difficulty, onFinish, topics }: RoundProps & { topics: Topic[] 
     const st = score(text, finalTyped, keys.current.all, keys.current.wrong, elapsedMs);
     const pts = points(st.wpm, difficulty);
     const tierId = tierFor(dropTables.typing!, pts);
-    const cleared = st.accuracy >= CLEAR_ACCURACY && st.correctChars > 0;
+    const cleared = st.accuracy >= need && st.correctChars > 0;
     updateSave((s) => {
       for (const [k, v] of Object.entries(perKey.current)) {
         const m = (s.games.typing.keyStats[k] ??= { seen: 0, wrong: 0, avgMs: 0 });
@@ -68,7 +70,7 @@ function Round({ difficulty, onFinish, topics }: RoundProps & { topics: Topic[] 
       flawless: cleared && st.accuracy === 1,
       tierId,
       practice,
-      tip: st.correctChars > 0 && st.accuracy < CLEAR_ACCURACY ? t("games.typing.tipSlow") : undefined,
+      tip: st.correctChars > 0 && st.accuracy < need ? t("games.typing.tipSlow") : undefined,
       details: [
         { label: t("games.typing.wpm"), value: formatNumber(Math.round(st.wpm)) },
         { label: t("games.typing.accuracy"), value: formatPercent(st.accuracy) },
@@ -154,10 +156,9 @@ function Round({ difficulty, onFinish, topics }: RoundProps & { topics: Topic[] 
       <BoxMeter
         table={dropTables.typing!}
         points={points(live.wpm, difficulty)}
+        need={need}
         clears={
-          keys.current.all === 0 ||
-          (live.accuracy >= CLEAR_ACCURACY && live.correctChars > 0) ||
-          typed.length < 8
+          keys.current.all === 0 || (live.accuracy >= need && live.correctChars > 0) || typed.length < 8
         }
       />
       <div class="typing-text" ref={box} lang={getLocale()}>

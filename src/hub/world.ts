@@ -2,7 +2,8 @@
 //
 // A cell can hold, at the same time: one floor (thin, at the bottom), one
 // volume piece (block, slope, prop, passage, vehicle, creature, character)
-// standing on that floor, or one decor; and walls on its edges.
+// standing on that floor, or one decor; and walls on its edges. A table
+// (catalog `surface`) carries a prop or decor in the cell above it.
 // Level 0 stands on the world's base plate. A raised floor (a conveyor,
 // catalog `top`) shares its cell only with movers.
 
@@ -17,6 +18,10 @@ import {
   type GroundCell,
   type GroundType,
 } from "./ground";
+
+/** A piece's name in the world (a live prop's key; a spring's in physics). */
+export const pieceKey = (p: Pick<Piece, "item" | "x" | "y" | "z" | "rot" | "edge">): string =>
+  `${p.item}@${p.x},${p.y},${p.z},${p.rot},${p.edge ?? ""}`;
 
 export type Dir = "n" | "e" | "s" | "w";
 export const DIRS: readonly Dir[] = ["n", "e", "s", "w"];
@@ -111,12 +116,26 @@ export class WorldIndex {
     return { piece, item, index: i };
   }
 
-  /** Can something stand in cell (x,y,z)? On the base plate, on a floor in the cell, or on top of a block below. */
-  standable(x: number, y: number, z: number): boolean {
+  /**
+   * Can something stand in cell (x,y,z)? On the base plate, on a floor in the
+   * cell, or on top of a block below. With `item` given, a prop or decor can
+   * also stand on a table below (catalog `surface`).
+   */
+  standable(x: number, y: number, z: number, item?: Item): boolean {
     if (y === 0) return groundAt(this.world, x, z) !== null;
     if (this.at(x, y, z).floor !== undefined) return true;
     const below = this.pieceAt(x, y - 1, z, "volume");
-    return !!below && below.item.shape === "block";
+    if (!below) return false;
+    return (
+      below.item.shape === "block" || !!below.item.roof || (!!item && onTables(item) && !!below.item.surface)
+    );
+  }
+
+  /** The table under the piece at `piece` (its bottom cell's), if it stands on one. */
+  tableUnder(piece: Pick<Piece, "x" | "y" | "z">): { piece: Piece; item: Item } | null {
+    if (piece.y === 0 || this.at(piece.x, piece.y, piece.z).floor !== undefined) return null;
+    const below = this.pieceAt(piece.x, piece.y - 1, piece.z, "volume");
+    return below?.item.surface ? below : null;
   }
 }
 
@@ -136,7 +155,8 @@ export function buildLevel(
 ): number {
   const under = hit !== null && normalY > 0.7 ? world.pieces[hit] : undefined;
   const item = under && lookup(under.item);
-  if (under && item?.shape === "block") return under.y + footprint(item, under.rot)[1];
+  // On a table's top too: the cell above it, where things stand on it.
+  if (under && (item?.shape === "block" || item?.surface)) return under.y + footprint(item, under.rot)[1];
   return Math.max(0, Math.floor(y + 1e-6));
 }
 
@@ -154,6 +174,8 @@ export function canPlace(index: WorldIndex, piece: Piece): PlaceError | null {
   const slot = slotOf(item);
   const cells = cellsOf(piece, item);
   if (!cells.every((c) => inBounds(index.world, c))) return "bounds";
+  // A lily or a buoy floats on water, which is only at level 0.
+  if (item.water && piece.y !== 0) return "land";
   // At level 0 every bottom cell needs ground of the right kind (§10.8).
   if (piece.y === 0)
     for (const c of cells)
@@ -195,7 +217,7 @@ export function canPlace(index: WorldIndex, piece: Piece): PlaceError | null {
   const supported = bottom.some((c) =>
     slot === "floor"
       ? c.y === 0 || index.pieceAt(c.x, c.y - 1, c.z, "volume")?.item.shape === "block"
-      : index.standable(c.x, c.y, c.z),
+      : index.standable(c.x, c.y, c.z, item),
   );
   return supported ? null : "support";
 }
@@ -269,13 +291,16 @@ export function canRemove(world: World, lookup: ItemLookup, i: number): boolean 
     return bottom.some((c) =>
       slotOf(item) === "floor"
         ? c.y === 0 || without.pieceAt(c.x, c.y - 1, c.z, "volume")?.item.shape === "block"
-        : without.standable(c.x, c.y, c.z),
+        : without.standable(c.x, c.y, c.z, item),
     );
   });
 }
 
 /** Characters, creatures and vehicles: pieces that move about once placed. */
 export const isMover = (item: Item) => ["creature", "character", "vehicle"].includes(item.shape);
+
+/** What can stand on a table (catalog `surface`): props and decor, not movers, blocks or other shapes. */
+export const onTables = (item: Item): boolean => item.shape === "prop" || item.shape === "decor";
 
 /** World direction a conveyor carries things, or null if it isn't one. */
 export function beltDir(item: Item, rot: number): Dir | null {

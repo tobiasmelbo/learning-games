@@ -1,0 +1,42 @@
+{
+  "id": "biology.biotechnology",
+  "subject": "biology",
+  "course": "naturfag-sf",
+  "title": "Biotechnology",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Biotechnology means using living organisms, or parts of them, to make products or solve problems. Yeast in bread is old biotechnology. Today genetically modified bacteria make insulin for people with diabetes, among other things."
+    },
+    {
+      "id": "p2",
+      "text": "With gene editing, such as CRISPR, researchers can cut DNA at a chosen place and change a gene. The method is used in research and in new treatments, and it can give plants that cope better with drought or disease."
+    },
+    {
+      "id": "p3",
+      "text": "Biotechnology raises ethical questions: who owns genes? Is it right to change the genes of people who are not yet born? In Norway the Gene Technology Act and the Biotechnology Act regulate what is allowed."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "insulin",
+      "explanation": "A hormone that lowers blood sugar, today made by genetically modified bacteria.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "gene editing",
+      "explanation": "Changing DNA at a chosen place.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "ethical",
+      "explanation": "About what is right and wrong.",
+      "paragraph": "p3"
+    }
+  ]
+}

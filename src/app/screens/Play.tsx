@@ -1,7 +1,6 @@
 import { useEffect } from "preact/hooks";
-import { GAMES } from "../../games/registry";
+import { SUBJECTS, gamesIn, type GameDef } from "../../games/registry";
 import { t } from "../../i18n";
-import { GAMES as ALL } from "../../storage/schema";
 import { go } from "../router";
 import { useSave } from "../state";
 import { DailyGoals } from "../../games/daily/DailyGoals";
@@ -10,12 +9,25 @@ import { ensureDay } from "../../games/daily/progress";
 import { updateSave } from "../../storage/save";
 import "../../games/daily/daily.css";
 
-const GLYPH: Record<string, string> = { maths: "+−", elements: "He", typing: "Aa", target: "24" };
+const GLYPH: Record<string, string> = {
+  maths: "+−",
+  elements: "He",
+  typing: "Aa",
+  target: "24",
+  magic: "15",
+  griblo: "{ }",
+  units: "km",
+  advmath: "π",
+  astronomy: "☾",
+  binary: "01",
+  cloze: "a_c",
+  graphs: "f(x)",
+};
 
-/** Game picker: one big tile per game; 1–4 jump straight in. */
+/** Game picker: the games by subject, one big tile each; 1–9 jump straight in, in screen order. */
 export function Play() {
-  const save = useSave();
-  const playable = ALL.filter((id) => GAMES.some((g) => g.id === id));
+  useSave(); // redraw when the save changes
+  const playable = SUBJECTS.flatMap((s) => gamesIn(s.id).map((g) => g.id));
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
@@ -33,50 +45,59 @@ export function Play() {
         {t("play.intro")}
       </p>
       <DailyCard />
-      <div class="game-tiles">
-        {ALL.map((id, i) => {
-          const def = GAMES.find((g) => g.id === id);
-          const g = save.games[id];
-          const n = playable.indexOf(id);
-          return (
-            <button
-              key={id}
-              class="game-tile"
-              // --i: tiles pop in one after the other as the window opens.
-              style={{ "--g": `var(--g-${id})`, "--i": String(i) } as Record<string, string>}
-              disabled={!def}
-              onClick={() => go(`#/play/${id}`)}
-            >
-              <span class="game-glyph" aria-hidden="true">
-                {GLYPH[id]}
-              </span>
-              <h2>{t(`games.${id}.title`)}</h2>
-              <p>{t(`games.${id}.blurb`)}</p>
-              {def ? (
-                <div
-                  class="pips"
-                  title={t("play.progress", {
-                    d: g.unlocked,
-                    total: def.difficulties,
-                    cleared: g.stats.cleared,
-                  })}
-                >
-                  {Array.from({ length: def.difficulties }, (_, i) => (
-                    <span
-                      key={i}
-                      class={`pip ${g.firstClears.includes(i + 1) ? "done" : i < g.unlocked ? "open" : ""}`}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <p>{t("play.soon")}</p>
-              )}
-              {n >= 0 && <span class="key">{n + 1}</span>}
-            </button>
-          );
-        })}
-      </div>
+      {SUBJECTS.map((subject) => (
+        <section key={subject.id} class={`subject subject-${subject.id}`}>
+          <h2 class="subject-head">
+            <span class="subject-icon" aria-hidden="true">
+              {subject.icon}
+            </span>
+            {t(`subjects.${subject.id}.name`)}
+            <span class="subject-blurb">{t(`subjects.${subject.id}.blurb`)}</span>
+          </h2>
+          <div class="game-tiles">
+            {gamesIn(subject.id).map((def) => (
+              <GameTile key={def.id} def={def} n={playable.indexOf(def.id)} />
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
+  );
+}
+
+function GameTile({ def, n }: { def: GameDef; n: number }) {
+  const save = useSave();
+  const id = def.id;
+  const g = save.games[id];
+  return (
+    <button
+      class="game-tile"
+      // --i: tiles pop in one after the other as the window opens.
+      style={{ "--g": `var(--g-${id})`, "--i": String(n) } as Record<string, string>}
+      onClick={() => go(`#/play/${id}`)}
+    >
+      <span class="game-glyph" aria-hidden="true">
+        {GLYPH[id]}
+      </span>
+      <h2>{t(`games.${id}.title`)}</h2>
+      <p>{t(`games.${id}.blurb`)}</p>
+      <div
+        class="pips"
+        title={t("play.progress", {
+          d: g.unlocked,
+          total: def.difficulties,
+          cleared: g.stats.cleared,
+        })}
+      >
+        {Array.from({ length: def.difficulties }, (_, i) => (
+          <span
+            key={i}
+            class={`pip ${g.firstClears.includes(i + 1) ? "done" : i < g.unlocked ? "open" : ""}`}
+          />
+        ))}
+      </div>
+      {n >= 0 && n < 9 && <span class="key">{n + 1}</span>}
+    </button>
   );
 }
 

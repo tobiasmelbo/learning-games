@@ -29,10 +29,10 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run i18n:check
-      # Project site: served from /<repo>/
+      # Served from the custom domain kubium.no (set under Settings → Pages), so the root path.
       - run: npm run build
         env:
-          BASE: /${{ github.event.repository.name }}/
+          BASE: /
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

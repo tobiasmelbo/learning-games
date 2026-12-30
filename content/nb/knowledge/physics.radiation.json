@@ -1,0 +1,47 @@
+{
+  "id": "physics.radiation",
+  "subject": "physics",
+  "course": "naturfag-sf",
+  "title": "Stråling",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Det elektromagnetiske spekteret går fra lange radiobølger via mikrobølger, infrarødt, synlig lys og ultrafiolett til røntgenstråling og gammastråling. Jo kortere bølgelengde, desto mer energi har hvert foton."
+    },
+    {
+      "id": "p2",
+      "text": "Ioniserende stråling har nok energi til å rive elektroner løs fra atomer, og den kan skade DNA i cellene. Røntgen, gammastråling og stråling fra radioaktive stoffer er ioniserende, men synlig lys og radiobølger er det ikke."
+    },
+    {
+      "id": "p3",
+      "text": "Radioaktive kjerner sender ut alfa-, beta- eller gammastråling. Halveringstiden er tiden det tar før halvparten av kjernene har gått i oppløsning. Vi beskytter oss med avstand, skjerming og kort tid nær kilden."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "foton",
+      "explanation": "En liten pakke med lysenergi.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "ioniserende",
+      "explanation": "Med nok energi til å rive elektroner løs fra atomer.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "halveringstiden",
+      "explanation": "Tiden før halvparten av de radioaktive kjernene har gått i oppløsning.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "skjerming",
+      "explanation": "Materiale, som bly eller betong, mellom oss og en strålekilde.",
+      "paragraph": "p3"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "chemistry.carbon",
+  "subject": "chemistry",
+  "course": "naturfag-sf",
+  "title": "Carbon compounds",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Carbon forms four bonds and can build long chains and rings, which is why there are millions of organic compounds. The simplest are hydrocarbons, such as methane, CH4, and octane, which is found in petrol."
+    },
+    {
+      "id": "p2",
+      "text": "A functional group gives a substance its properties. Ethanol has an OH group and is an alcohol, while acetic acid has a carboxyl group. The proteins, fats and carbohydrates in the body are organic substances too."
+    },
+    {
+      "id": "p3",
+      "text": "Inorganic carbon compounds include carbon dioxide and limestone, CaCO3. Photosynthesis binds CO2 in sugar, and burning and cellular respiration release CO2 again. In this way carbon moves in a cycle."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "hydrocarbons",
+      "explanation": "Substances made of carbon and hydrogen only.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "methane",
+      "explanation": "The simplest hydrocarbon, CH4.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "functional group",
+      "explanation": "A group of atoms that gives an organic substance its properties.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "cycle",
+      "explanation": "A path that brings a substance back to where it started.",
+      "paragraph": "p3"
+    }
+  ]
+}

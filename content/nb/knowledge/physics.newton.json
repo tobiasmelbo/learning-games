@@ -1,0 +1,48 @@
+{
+  "id": "physics.newton",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Newtons lover",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Newtons første lov: Er summen av kreftene på et legeme null, ligger det i ro eller beveger seg med konstant fart i en rett linje. En puck på glatt is glir lenge fordi nesten ingen krefter bremser den."
+    },
+    {
+      "id": "p2",
+      "text": "Newtons andre lov sier at summen av kreftene er lik masse ganger akselerasjon: F = m * a. Tyngden er G = m * g, der g er omtrent 9,81 m/s^2 ved jordoverflaten. Kraft måles i newton, N."
+    },
+    {
+      "id": "p3",
+      "text": "Newtons tredje lov: Når A virker på B med en kraft, virker B på A med en like stor og motsatt rettet kraft. Når du går, skyver foten bakken bakover, og bakken skyver deg framover."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "legeme",
+      "explanation": "En gjenstand i fysikken.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "newton",
+      "explanation": "Enheten for kraft.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "tyngden",
+      "explanation": "Kraften jorda trekker et legeme med, G = m * g.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "motsatt rettet",
+      "explanation": "Med motsatt retning.",
+      "paragraph": "p3"
+    }
+  ]
+}

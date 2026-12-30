@@ -1,0 +1,48 @@
+{
+  "id": "maths.growth-rate",
+  "subject": "maths",
+  "course": "matematikk-1t",
+  "title": "Rate of change and the derivative",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 MAT09-02, 1T)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The average rate of change tells how much a function changes per unit over an interval. It is the slope of the line through two points on the graph: (f(b) - f(a))/(b - a)."
+    },
+    {
+      "id": "p2",
+      "text": "The instantaneous rate of change is the rate of change at one particular point. We find it as the slope of the tangent there. One example is the speed on a speedometer, while the average speed is distance divided by time."
+    },
+    {
+      "id": "p3",
+      "text": "The derivative f'(x) is the instantaneous rate of change for each x. If f(x) = x^2, then f'(x) = 2x, so at x = 3 the graph rises by 6 per unit. Where f'(x) = 0, the graph may have a maximum or a minimum."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "slope",
+      "explanation": "How much a line rises per unit across.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "tangent",
+      "explanation": "A line that touches the graph at one point with the same slope.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "instantaneous",
+      "explanation": "At one particular moment or point.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "derivative",
+      "explanation": "The function that gives the instantaneous rate of change for each x.",
+      "paragraph": "p3"
+    }
+  ]
+}

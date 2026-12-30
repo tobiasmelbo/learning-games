@@ -2,25 +2,33 @@
 // the camera, sits left or right by where it is on screen, and only the
 // loudest few loops play at once. Pure, so tests can check the numbers.
 
-/** Within this distance of the camera (world units, a cell is 1) a sound is at full loudness. */
-export const NEAR = 10;
-/** Beyond this it isn't heard at all. The camera zooms out to 70. */
-export const HEAR = 90;
+/** Within this distance of the listener (world units, a cell is 1) a sound is at full loudness. */
+export const NEAR = 4;
+/** Beyond this it isn't heard at all. */
+export const HEAR = 28;
 /**
  * How fast it fades: 1 would halve the loudness at each doubling of the
- * distance, as in the open air. A little gentler, so the whole world murmurs
- * from the usual building view (40–60 away) and zooming in still brings a
- * mover up clearly.
+ * distance, as in the open air. Three times that: from the view a world
+ * opens at it's all but silent, and a mover is only heard well when you zoom
+ * in on it.
  */
-export const ROLLOFF = 0.8;
+export const ROLLOFF = 3;
+/**
+ * Where the listener sits: this far from the point the camera looks at,
+ * toward the camera (0 at that point, 1 at the camera). Measuring from the
+ * camera itself would put everything on screen at about the same distance;
+ * from here, what's in the middle is louder than what's at the edges, and
+ * zooming out still makes the whole world quieter.
+ */
+export const LISTENER = 0.4;
 /** Loops (engines, hums) playing at once: the loudest win. */
-export const MAX_LOOPS = 6;
+export const MAX_LOOPS = 3;
 /** Quieter than this isn't worth playing. */
 export const MIN_GAIN = 0.02;
 
 /**
  * Loudness at distance `d` from the camera: full up close, then falling a
- * bit gentler than 1/d (each doubling of the distance takes 0.57 of it), and
+ * faster than 1/d (each doubling of the distance takes 0.125 of it), and
  * easing to nothing over the last stretch before `far`.
  */
 export function falloff(d: number, near = NEAR, far = HEAR): number {

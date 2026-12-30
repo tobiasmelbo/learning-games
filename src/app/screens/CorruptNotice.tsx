@@ -8,7 +8,7 @@ export function CorruptNotice({ onClose }: { onClose: () => void }) {
     if (!data) return;
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([data], { type: "application/json" }));
-    a.download = "learning-games-corrupt-save.json";
+    a.download = "kubium-corrupt-save.json";
     a.click();
   };
   return (

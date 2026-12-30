@@ -153,6 +153,40 @@ export function reachable(
   return paths;
 }
 
+/**
+ * The way to the nearest cell `good` accepts, within `radius` steps
+ * (breadth first, DECISIONS.md 137): the cells after `start`, or null if none
+ * is in reach. A fighter's way to a foe, round walls and through gates.
+ */
+export function pathTo(
+  index: WorldIndex,
+  start: Cell,
+  movement: Exclude<Movement, "fly">,
+  radius: number,
+  good: (c: Cell) => boolean,
+): Cell[] | null {
+  if (good(start)) return [];
+  const k = (c: Cell) => `${c.x},${c.y},${c.z}`;
+  const from = new Map<string, Cell | null>([[k(start), null]]);
+  let frontier = [start];
+  for (let r = 0; r < radius && frontier.length; r++) {
+    const next: Cell[] = [];
+    for (const c of frontier)
+      for (const n of neighbours(index, c, movement)) {
+        if (from.has(k(n))) continue;
+        from.set(k(n), c);
+        if (good(n)) {
+          const path = [n];
+          for (let p = from.get(k(n)); p && p !== start; p = from.get(k(p))) path.unshift(p);
+          return path;
+        }
+        next.push(n);
+      }
+    frontier = next;
+  }
+  return null;
+}
+
 /** One cell of a vehicle's route: entered moving `dir`, left moving `next`. */
 export interface RouteStep {
   cell: Cell;

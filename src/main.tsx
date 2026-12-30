@@ -4,6 +4,7 @@ import { readDevFlag } from "./app/dev";
 import { setLocale } from "./i18n";
 import { flush, loadSave } from "./storage/save";
 import "./ui/base.css";
+import "./ui/touch";
 
 readDevFlag();
 const browserLocale = navigator.language.toLowerCase().startsWith("n") ? "nb" : "en";

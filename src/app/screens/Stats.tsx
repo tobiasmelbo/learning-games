@@ -2,6 +2,7 @@ import { itemById, items } from "../../catalog";
 import { RARITIES } from "../../catalog/schema";
 import { formatNumber, formatPercent, formatSeconds, t } from "../../i18n";
 import { GAMES } from "../../storage/schema";
+import { RANKING } from "../../games/shared/progress";
 import { gameById } from "../../games/registry";
 import { RarityTag, itemName } from "../../ui/components";
 import { useSave } from "../state";
@@ -77,7 +78,7 @@ export function Stats() {
                     <tr key={d}>
                       <td>{t("stats.best", { d })}</td>
                       <td class="num">
-                        {b.timeMs !== undefined && (id === "maths" || id === "target")
+                        {b.timeMs !== undefined && RANKING[id] === "time"
                           ? t("results.seconds", { s: formatSeconds(b.timeMs) })
                           : (gameById(id)?.formatScore?.(b.score) ?? formatNumber(b.score))}
                       </td>

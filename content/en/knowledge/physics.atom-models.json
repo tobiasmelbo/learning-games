@@ -1,0 +1,46 @@
+{
+  "id": "physics.atom-models",
+  "subject": "physics",
+  "course": "fysikk-1",
+  "title": "Models of the atom",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 FYS01-02, Fysikk 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "Thomson discovered the electron in 1897 and pictured the atom as a positive ball with electrons in it, like raisins in a bun. In Rutherford's experiment alpha particles were fired at a thin gold foil, and a few bounced straight back."
+    },
+    {
+      "id": "p2",
+      "text": "This could only be explained if nearly all the mass and the positive charge sat in a tiny nucleus. In 1913 Bohr proposed that electrons can only have certain energy levels, and that the atom gives off light when an electron jumps down."
+    },
+    {
+      "id": "p3",
+      "text": "Bohr's model explains the line spectrum of hydrogen, where each line matches a particular jump. It works poorly for larger atoms. In quantum mechanics electrons are described as clouds of probability, not as orbits."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "gold foil",
+      "explanation": "Very thin gold, used in Rutherford's experiment.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "nucleus",
+      "explanation": "The small, heavy centre of the atom.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "energy levels",
+      "explanation": "The particular energies an electron can have.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "line spectrum",
+      "explanation": "Light with only a few particular wavelengths.",
+      "paragraph": "p3"
+    }
+  ]
+}

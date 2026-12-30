@@ -1,0 +1,48 @@
+{
+  "id": "physics.waves",
+  "subject": "physics",
+  "course": "naturfag-sf",
+  "title": "Bølger",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "En bølge frakter energi fra ett sted til et annet uten at stoffet selv flytter seg langt. I en transversal bølge svinger mediet på tvers av fartsretningen, i en longitudinal bølge langs med den, slik som i lyd."
+    },
+    {
+      "id": "p2",
+      "text": "Bølgelengden er avstanden mellom to bølgetopper, og frekvensen er antall svingninger per sekund, målt i hertz (Hz). Farten til en bølge er frekvensen ganget med bølgelengden."
+    },
+    {
+      "id": "p3",
+      "text": "Når bølger møtes, legges de sammen. Det kalles interferens: topp mot topp gir en større bølge, mens topp mot bunn kan slukke hverandre. Bølger kan også reflekteres, brytes og bøyes av rundt hindringer."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "bølgelengden",
+      "explanation": "Avstanden mellom to bølgetopper.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "frekvens",
+      "explanation": "Antall svingninger per sekund.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "hertz",
+      "explanation": "Enheten for frekvens: svingninger per sekund.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "interferens",
+      "explanation": "At bølger som møtes, legges sammen.",
+      "paragraph": "p3"
+    }
+  ]
+}

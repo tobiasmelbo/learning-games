@@ -1,0 +1,47 @@
+{
+  "id": "physics.radiation",
+  "subject": "physics",
+  "course": "naturfag-sf",
+  "title": "Radiation",
+  "level": 3,
+  "source": "Written for Learning Games (LK20 NAT01-05, Vg1 studieforberedende)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The electromagnetic spectrum runs from long radio waves through microwaves, infrared, visible light and ultraviolet to X-rays and gamma rays. The shorter the wavelength, the more energy each photon carries."
+    },
+    {
+      "id": "p2",
+      "text": "Ionising radiation has enough energy to knock electrons out of atoms, and it can damage the DNA in cells. X-rays, gamma rays and radiation from radioactive substances are ionising; visible light and radio waves are not."
+    },
+    {
+      "id": "p3",
+      "text": "Radioactive nuclei emit alpha, beta or gamma radiation. The half-life is the time it takes for half of the nuclei to decay. We protect ourselves with distance, shielding and little time near the source."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "photon",
+      "explanation": "A small packet of light energy.",
+      "paragraph": "p1",
+      "daily": true
+    },
+    {
+      "word": "ionising",
+      "explanation": "With enough energy to knock electrons out of atoms.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "half-life",
+      "explanation": "The time it takes for half of the radioactive nuclei to decay.",
+      "paragraph": "p3"
+    },
+    {
+      "word": "shielding",
+      "explanation": "Material, such as lead or concrete, between us and a source of radiation.",
+      "paragraph": "p3"
+    }
+  ]
+}

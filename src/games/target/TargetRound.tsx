@@ -8,7 +8,7 @@ import type { RoundProps } from "../registry";
 import { TimerBar } from "../shared/TimerBar";
 import { useTimer } from "../shared/useTimer";
 import { canAppend, closeParen, evalNumbers, evalPoly, usedTiles, type Op, type Token } from "./expr";
-import { ROUND, TIME_LIMIT_MS, generateRound, type Puzzle } from "./generators";
+import { ROUND, generateRound, type Puzzle } from "./generators";
 import * as P from "./poly";
 
 const LETTERS = "abcde";
@@ -17,6 +17,7 @@ const OPS: Record<string, Op> = { "+": "+", "-": "−", "*": "×", x: "×", X: "
 export function TargetRound({ difficulty, onFinish }: RoundProps) {
   const poly = difficulty === 4;
   const live = ROUND[difficulty]!.live;
+  const TIME_LIMIT_MS = ROUND[difficulty]!.ms;
   const puzzles = useMemo(
     () => generateRound(difficulty, defaultRng(), getSave().games.target.mastery),
     [difficulty],

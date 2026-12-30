@@ -1,0 +1,48 @@
+{
+  "id": "biology.membrane",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "The cell membrane",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "The cell membrane is a double layer of phospholipids with proteins in it. The water-loving heads face out towards the water, and the water-fearing tails face inwards. The model is called the fluid mosaic model."
+    },
+    {
+      "id": "p2",
+      "text": "Small molecules such as O2 and CO2 diffuse through the membrane from high to low concentration. Water passes through by osmosis. Active transport uses energy from ATP to pump substances against the concentration difference."
+    },
+    {
+      "id": "p3",
+      "text": "Cells communicate with signal molecules. A hormone such as insulin binds to a receptor in the membrane, and this starts a chain of reactions inside the cell. In this way one molecule outside can control a great deal inside."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "phospholipids",
+      "explanation": "Fats with a water-loving head and water-fearing tails.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "osmosis",
+      "explanation": "Water passing through a membrane towards a higher concentration of dissolved substances.",
+      "paragraph": "p2",
+      "daily": true
+    },
+    {
+      "word": "active transport",
+      "explanation": "Transport that uses energy to pump substances.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "receptor",
+      "explanation": "A protein that a signal molecule binds to.",
+      "paragraph": "p3",
+      "daily": true
+    }
+  ]
+}

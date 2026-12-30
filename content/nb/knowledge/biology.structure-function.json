@@ -1,0 +1,46 @@
+{
+  "id": "biology.structure-function",
+  "subject": "biology",
+  "course": "biologi-1",
+  "title": "Bygning og funksjon",
+  "level": 4,
+  "source": "Written for Learning Games (LK20 BIO01-02, Biologi 1)",
+  "licence": "CC0",
+  "reviewed": false,
+  "paragraphs": [
+    {
+      "id": "p1",
+      "text": "I biologien henger bygning og funksjon sammen. Lungene har rundt 300 millioner lungeblærer. Til sammen gir de en flate på 50 til 100 kvadratmeter, så oksygen og karbondioksid utveksles raskt."
+    },
+    {
+      "id": "p2",
+      "text": "Tynntarmen har tarmtotter som gir stor overflate for opptak av næring. Hjertet har tykkest muskelvegg i venstre hjertekammer, som pumper blodet ut i hele kroppen. Plantenes spalteåpninger regulerer gassutveksling og fordamping."
+    },
+    {
+      "id": "p3",
+      "text": "I cellene skjer celleånding: glukose og oksygen blir til karbondioksid og vann, og energien lagres i ATP. Fotosyntesen i grønne planter går motsatt vei og bygger glukose av karbondioksid og vann med energi fra lys."
+    }
+  ],
+  "keywords": [
+    {
+      "word": "lungeblærer",
+      "explanation": "Små luftsekker i lungene der gassene utveksles.",
+      "paragraph": "p1"
+    },
+    {
+      "word": "tarmtotter",
+      "explanation": "Små fingre i tynntarmen som gir stor overflate.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "spalteåpninger",
+      "explanation": "Små åpninger i bladene som slipper gasser ut og inn.",
+      "paragraph": "p2"
+    },
+    {
+      "word": "celleånding",
+      "explanation": "Prosessen som henter energi fra glukose ved hjelp av oksygen.",
+      "paragraph": "p3"
+    }
+  ]
+}
